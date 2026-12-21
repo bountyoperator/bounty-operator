@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { button, checkbox, closingBand, field, html, input, link, raw, select } from '../components.mjs';
 import { absoluteUrl, breadcrumbsLd } from '../layout.mjs';
 import { PLATFORMS } from '../../public/board/platforms.mjs';
-import { SORTS, contestList, costPanel, count, freshList, platformTable, programTable, select as selectPrograms, shortDate, shownLine, tiles, updatedLine, withFresh } from '../../public/board/render.mjs';
+import { SORTS, contestList, costPanel, count, freshList, ledeLine, platformTable, programTable, select as selectPrograms, shortDate, shownLine, tiles, updatedLine, withFresh } from '../../public/board/render.mjs';
 import { toHtml } from '../../public/board/tree.mjs';
 
 const PATH = '/board';
@@ -48,8 +48,13 @@ const body = html`
 <section class="section section--tight wrap wrap--wide" id="board" data-day="${SNAPSHOT.day}" data-at="${SNAPSHOT.at}">
 <header class="page-head page-field board-head">
 <h1>Every public bug bounty, on one board</h1>
-<p class="lede">${count(SNAPSHOT.totals.programs)} programs on ${nameList}: what each one pays, what it costs to file there, and what changed this month.</p>
+<p class="lede" id="board-lede">${ledeLine(SNAPSHOT)}</p>
 <p class="meta board-updated" id="board-updated">${updatedLine(SNAPSHOT)}</p>
+<div class="cluster page-head__actions">
+${button({ label: 'Search programs', href: '#programs', variant: 'primary', size: 'lg' })}
+${button({ label: 'Open contests', href: '#contests', variant: 'secondary', size: 'lg' })}
+${button({ label: 'What filing costs', href: '#cost', variant: 'secondary', size: 'lg' })}
+</div>
 </header>
 <div id="board-tiles">${tree(tiles(SNAPSHOT))}</div>
 </section>
@@ -93,7 +98,10 @@ ${button({ label: 'Report templates', href: '/templates' })}
 <section class="section section--tight wrap wrap--wide" aria-labelledby="programs">
 <h2 id="programs">Every program</h2>
 ${controls}
+<div class="board-bar">
 <p class="fine board-count" id="board-count" role="status">${shownLine(Math.min(FIRST_ROWS, firstRows.length), firstRows.length, open.length)}</p>
+${button({ label: 'Clear filters', id: 'board-clear', variant: 'quiet', size: 'sm', attrs: { hidden: true } })}
+</div>
 <div id="board-programs">${tree(programTable(firstRows, SNAPSHOT, { limit: FIRST_ROWS }))}</div>
 <div class="board-more">${button({ label: 'Show more programs', id: 'board-more', variant: 'secondary', attrs: { hidden: true } })}</div>
 <noscript><p class="fine">The list above is the first ${FIRST_ROWS} programs by reward. Searching and filtering the other ${count(open.length - FIRST_ROWS)} needs JavaScript.</p></noscript>

@@ -161,9 +161,12 @@ function platformRow(entry, snapshot) {
   if (entry.missing) return h('tr', {}, [name, h('td', { colspan: 7, class: 'muted' }, ['Not read yet.'])]);
   const notes = filingNotes(entry);
   const idle = entry.programs === 0 && entry.contests === 0;
+  const programCount = entry.programs > 0
+    ? h('button', { type: 'button', class: 'board-filter-num', 'data-filter-platform': entry.id, 'aria-label': `Filter ${known.name} programs (${count(entry.programs)})` }, [count(entry.programs)])
+    : count(entry.programs);
   return h('tr', { 'data-platform': entry.id }, [
     name,
-    figureCell('Programs', count(entry.programs)),
+    figureCell('Programs', programCount),
     figureCell('Paying', count(entry.paying), spark(entry.series?.paying, `${known.name}, paying programs`)),
     figureCell('Assets in scope', entry.assets ? count(entry.assets) : EMPTY, spark(entry.series?.assets, `${known.name}, assets in scope`)),
     figureCell(`Added to scope, ${snapshot.newDays} d`, entry.new30 ? `+${count(entry.new30)}` : EMPTY),
@@ -388,6 +391,14 @@ export function shownLine(shown, total, all) {
   if (total === 0) return 'No program matches. Clear a filter or shorten the search.';
   const of = total === all ? `${count(all)} programs` : `${count(total)} matching programs`;
   return shown >= total ? `All ${of}.` : `Showing ${count(shown)} of ${of}.`;
+}
+
+const platformNames = PLATFORMS.map((entry) => entry.name);
+const platformList = `${platformNames.slice(0, -1).join(', ')} and ${platformNames.at(-1)}`;
+
+/** The lead sentence under the page heading, kept in step with live totals. */
+export function ledeLine(snapshot) {
+  return `${count(snapshot.totals.programs)} programs on ${platformList}: what each one pays, what it costs to file there, and what changed this month.`;
 }
 
 /** The line under the page title that says how fresh the board is. */

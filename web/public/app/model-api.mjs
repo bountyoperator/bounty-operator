@@ -188,6 +188,8 @@ function showToday(block) {
   if (start) {
     start.dataset.state = block.state;
     start.dataset.open = String(block.open);
+    const page = start.closest?.('.model-api-page');
+    if (page) page.dataset.apiBuying = String(block.buying || block.state === 'unknown');
   }
   if (buy && block.open && !block.buying) buy.replaceChildren(el('strong', { text: BUYING_CLOSED_STEP.title }), ` ${BUYING_CLOSED_STEP.text}`);
 }
@@ -403,12 +405,17 @@ function mountCatalog(modelsList, { checked = true } = {}) {
     snippetCode.hidden = snippetActions.hidden = snippetHelp.hidden = !callable;
     snippetCode.textContent = callable ? buildSnippet(chosen, activeTab) : '';
     snippetNotice.hidden = Boolean(callable);
+    const hasAvailable = checked && modelsList.some((entry) => entry.availability === 'available');
     snippetNotice.replaceChildren(...(callable ? [] : [
       !checked ? 'Availability has not been verified. Refresh before making a request. '
         : chosen ? `${chosen.name} is ${availabilityLabel(chosen.availability).toLowerCase()}. No request snippet is offered. `
           : activeModelId ? 'The linked model is not in the current catalog. '
             : 'No model is available for a request right now. ',
-      el('a', { href: '#models', text: 'Choose an available model below.' }),
+      hasAvailable
+        ? el('a', { href: '#models', text: 'Choose an available model below.' })
+        : checked
+          ? el('a', { href: '#infron-stack', text: 'Use Infron’s models with your own key below.' })
+          : el('a', { href: '#models', text: 'Browse models below.' }),
     ]));
     snippetStatus.textContent = '';
   };

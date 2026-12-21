@@ -14,7 +14,7 @@ import { backfillDays } from '../../scripts/board/backfill.mjs';
 import * as normalize from '../../scripts/board/normalize.mjs';
 import { readAll, readJson } from '../../scripts/board/sources.mjs';
 import { PLATFORMS, platform, programLink } from '../public/board/platforms.mjs';
-import { contestList, costLabel, costLines, costPanel, filingNotes, freshList, hours, money, platformTable, programTable, select, shortDate, shownLine, spark, tiles, unseenCounts, updatedLine, withFresh } from '../public/board/render.mjs';
+import { contestList, costLabel, costLines, costPanel, filingNotes, freshList, hours, ledeLine, money, platformTable, programTable, select, shortDate, shownLine, spark, tiles, unseenCounts, updatedLine, withFresh } from '../public/board/render.mjs';
 import { h, toHtml } from '../public/board/tree.mjs';
 import { BOARD_SOURCE, boardData, clearBoardData } from '../src/board.ts';
 import { CLIENT_EVENTS } from '../src/funnel.ts';
@@ -517,6 +517,26 @@ test('the route serves the later day of the branch and the deployed copy, and a 
   clearBoardData();
   branch = {};
   await assert.rejects(boardData(boardEnv({}), 'snapshot'), (error) => error.status === 503 && error.code === 'board_unavailable');
+});
+
+test('ledeLine reflects live snapshot totals and concurrent boardData calls coalesce upstream fetches', async (t) => {
+  assert.match(ledeLine(BUILT.snapshot), /^11 programs on HackerOne, Bugcrowd, Intigriti, YesWeHack, Immunefi, Cantina, Sherlock and Code4rena:/);
+
+  let fetches = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    fetches += 1;
+    await new Promise((resolve) => setTimeout(resolve, 15));
+    return new Response(doc('snapshot', '2026-11-12'));
+  });
+  const env = boardEnv({ snapshot: doc('snapshot', '2026-11-10') });
+  clearBoardData();
+  const responses = await Promise.all([
+    boardData(env, 'snapshot'),
+    boardData(env, 'snapshot'),
+    boardData(env, 'snapshot'),
+  ]);
+  assert.equal(fetches, 1);
+  assert.deepEqual(responses.map((res) => res.headers.get('x-board-day')), ['2026-11-12', '2026-11-12', '2026-11-12']);
 });
 
 test('no Worker code asks fetch for the redirect mode the Workers runtime does not implement', async () => {

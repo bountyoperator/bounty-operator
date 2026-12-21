@@ -961,6 +961,11 @@ describe('model catalog availability and provenance', () => {
     assert.deepEqual([top.start.dataset.state, top.start.dataset.open], ['closed', 'false']);
     assert.match(nodes.get('model-api-status').textContent, /^Not open right now, so no model below can be bought or called\. Reviews on your own AI provider API key work today\.$/);
     assert.doesNotMatch(nodes.get('model-api-status').textContent, /model key/);
+    const quickstart = nodes.get('model-api-quickstart');
+    const code = descendants(quickstart).find((node) => node.tagName === 'pre');
+    assert.equal(code.hidden, true);
+    assert.doesNotMatch(quickstart.textContent, /Choose an available model below/);
+    assert.match(quickstart.textContent, /Use Infron’s models with your own key below/);
   });
 
   test('a paused catalog says paused in the heading and the line, and hides the steps and the first call', async (t) => {

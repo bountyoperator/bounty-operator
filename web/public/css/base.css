@@ -1287,7 +1287,12 @@ pre {
   background-position: right 0.75rem center;
   background-size: 1.125rem;
   background-repeat: no-repeat;
+  -webkit-appearance: none;
   appearance: none;
+}
+
+.select::picker-icon {
+  display: none;
 }
 
 /* Checkbox row. The whole row is the touch target; the box is a form's tick box. */
@@ -1883,6 +1888,9 @@ button.ref:hover {
 .code__pre {
   padding-block: var(--sp-12);
   overflow-x: auto;
+  color-scheme: dark;
+  scrollbar-color: var(--code-line) var(--code-bg);
+  scrollbar-width: thin;
   font-size: var(--fs-13);
   line-height: 1.7;
   tab-size: 4;
@@ -2595,6 +2603,8 @@ button.ref:hover {
 .table-wrap {
   position: relative;
   overflow-x: auto;
+  scrollbar-color: var(--line-strong) var(--surface);
+  scrollbar-width: thin;
   border: 1px solid var(--rule);
   border-radius: var(--r-card);
   background: var(--surface);

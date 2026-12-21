@@ -11,6 +11,7 @@ A hosted review sends the user's files and provider key through bountyoperator.c
 ## Product
 
 - [Model API](https://bountyoperator.com/model-api): Hosted cybersecurity and low-refusal model API (`/v1/chat/completions`, `/v1/models`) with prepaid credit, per-key spending limits, function tools, streaming, workload cost estimator and interactive quickstart, plus native Infron 7-model cybersecurity stack support (`provider: "infron"`, `INFRON_API_KEY`) in the workbench, Gauntlet, Panel review, CLI and MCP. No subscription required; the monthly Operator plan includes US$2 API credit per paid month. Optional auto top-ups are off by default.
+- [Bounty board](https://bountyoperator.com/board): Daily public index of bug bounty programs and open audit contests across HackerOne, Bugcrowd, Intigriti, YesWeHack, Immunefi, Cantina, Sherlock and Code4rena, with rewards, scope sizes, 30-day changes, submission fees, KYC and PoC requirements. Public JSON endpoints: https://bountyoperator.com/api/board/snapshot and https://bountyoperator.com/api/board/programs.
 
 - [Benchmark](https://bountyoperator.com/benchmark): Paydirt, the model benchmark: which model finds the planted bug, leaves the fixed twin alone and catches an overclaimed report, with cost per run.
 - [Benchmark method](https://bountyoperator.com/benchmark/method): How Paydirt is built and scored, and how to check every published number.

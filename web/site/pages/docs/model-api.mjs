@@ -7,6 +7,10 @@ const today = html`<section class="api-today" id="model-api-start" data-open="fa
 <div class="api-today__text">
 <h2 id="start">Checking availability</h2>
 <p class="api-today__line" id="model-api-today">Live availability and prices load here before a request is offered.</p>
+<div class="cluster api-today__alt">
+${button({ label: 'Start a free review', href: '/#workspace', variant: 'primary' })}
+${button({ label: 'Use your own Infron key', href: '#infron-stack', variant: 'secondary' })}
+</div>
 <div class="api-today__start">
 <h3 class="api-today__how">How to start</h3>
 <ol class="steps api-steps">
@@ -35,7 +39,7 @@ ${docHead({
   crumbs: [{ label: 'Bounty Operator', href: '/' }, { label: 'Model API' }],
   title: 'Cybersecurity model API.',
   lede: 'Call a security-tuned model from your own code or agent through an OpenAI-compatible API, and pay for it with prepaid credit.',
-  actions: html`${button({ label: 'Get an API key', href: '/#account/api', variant: 'primary', size: 'lg' })}${button({ label: 'See all models', href: '#models', variant: 'secondary', size: 'lg' })}${button({ label: 'Setup guide', href: '/docs/model-api', variant: 'secondary', size: 'lg' })}`,
+  actions: html`${button({ label: 'Get an API key', href: '/#account/api', variant: 'primary', size: 'lg', attrs: { 'data-api-buy': true } })}${button({ label: 'See all models', href: '#models', variant: 'secondary', size: 'lg' })}${button({ label: 'Setup guide', href: '/docs/model-api', variant: 'secondary', size: 'lg' })}`,
 })}
 ${today}
 <ul class="api-highlights" aria-label="API features"><li>Works with tools that use the OpenAI chat API</li><li>Prepaid credit, no subscription</li><li>A spending limit on every key</li><li>We don’t store your prompts or answers</li></ul>
@@ -76,7 +80,7 @@ ${button({ label: 'Use in review', href: `/?provider=infron&model=${encodeURICom
 </section>
 <section class="docs-section" aria-labelledby="pricing">
 <div class="api-start">
-<div><h2 id="pricing">One balance.<br>Every model.</h2><p class="lede">Add US$20, US$50 or US$100.<br>No subscription required. Auto top-ups are off by default.</p>${button({ label: 'Get an API key', href: '/#account/api', variant: 'primary', size: 'lg' })}</div>
+<div><h2 id="pricing">One balance.<br>Every model.</h2><p class="lede">Add US$20, US$50 or US$100.<br>No subscription required. Auto top-ups are off by default.</p>${button({ label: 'Get an API key', href: '/#account/api', variant: 'primary', size: 'lg', attrs: { 'data-api-buy': true } })}</div>
 <div class="prose"><h3>Pay for what you use</h3><p>Each request costs the token price or the model’s minimum charge, whichever is higher. Requests with no confirmed usage are not charged.</p><p>Credit does not expire. The US$10 monthly Operator plan also includes US$2 in API credit per paid month.</p><p><a href="/docs/model-api#cost">How billing works</a> · <a href="/terms#api-credit">Credit and refund terms</a> · <a href="/privacy#model-api">Data handling</a></p></div>
 </div>
 <p class="fine catalog-footnote">For authorized security work. Models can make mistakes; check their answers. <a href="/docs/model-api#scope">Model licenses and use</a></p>

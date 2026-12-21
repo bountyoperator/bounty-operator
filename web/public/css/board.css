@@ -191,6 +191,87 @@
   color: var(--accent);
 }
 
+.board-filter-num {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+
+.board-filter-num:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.board-filter-num:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--r-chip);
+}
+
+@media (pointer: coarse) {
+  .board-filter-num {
+    min-width: var(--tap);
+    min-height: var(--tap);
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 60em) {
+  .table-wrap > .table.board-platforms th,
+  .table-wrap > .table.board-platforms td {
+    padding: var(--sp-12) var(--sp-8);
+  }
+
+  .table-wrap > .table.board-platforms th:first-child,
+  .table-wrap > .table.board-platforms td:first-child {
+    padding-left: var(--sp-16);
+  }
+
+  .table-wrap > .table.board-platforms th:last-child,
+  .table-wrap > .table.board-platforms td:last-child {
+    padding-right: var(--sp-16);
+  }
+
+  .table-wrap > .table.board-platforms thead th {
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  .table-wrap > .table.board-platforms :is(th, td):not(.num) {
+    min-width: 0;
+  }
+
+  .table-wrap > .table.board-platforms .board-platforms__name {
+    min-width: 7.5rem;
+  }
+
+  .table-wrap > .table.board-platforms .board-platforms__name .link--external {
+    white-space: nowrap;
+  }
+
+  .table-wrap > .table.board-platforms .board-top__name {
+    max-width: 10.5rem;
+  }
+
+  .table-wrap > .table.board-platforms tbody td:not(.num, .mono):last-child,
+  .table-wrap > .table.board-platforms .board-notes {
+    min-width: 12.5rem;
+  }
+
+  .table-wrap > .table.board-platforms .board-spark {
+    width: 4rem;
+  }
+}
+
 @media (max-width: 59.99em) {
   .board-spark {
     margin-left: 0;
@@ -430,8 +511,17 @@
   }
 }
 
-.board-count {
+.board-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8);
   margin: 0 0 var(--sp-8);
+}
+
+.board-count {
+  margin: 0;
 }
 
 .board-row__name {

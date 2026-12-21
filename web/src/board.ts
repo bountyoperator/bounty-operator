@@ -24,10 +24,12 @@ interface Kept { at: number; day: string; text: string }
 
 // One read per file and isolate every half hour, however many visitors ask.
 const kept = new Map<BoardFile, Kept>();
+const inflight = new Map<BoardFile, Promise<Kept | null>>();
 
 /** For tests: forget what was read. */
 export function clearBoardData(): void {
   kept.clear();
+  inflight.clear();
 }
 
 /** The document, when the text is one of ours: version 1, a day, and for the list an array of programs. */
@@ -84,10 +86,18 @@ async function newest(name: BoardFile): Promise<Kept | null> {
 export async function boardData(env: Env, name: BoardFile): Promise<Response> {
   let found = kept.get(name) ?? null;
   if (!found || Date.now() - found.at > KEEP_MS) {
-    const [fresh, own] = await Promise.all([newest(name), deployed(env, name)]);
+    let pending = inflight.get(name);
+    if (!pending) {
+      pending = Promise.all([newest(name), deployed(env, name)])
+        .then(([fresh, own]) => (fresh && own ? (fresh.day >= own.day ? fresh : own) : fresh ?? own))
+        .finally(() => {
+          inflight.delete(name);
+        });
+      inflight.set(name, pending);
+    }
+    const best = await pending;
     // The later day wins; a deploy can be newer than the branch, and the branch
     // newer than the deploy. On the same day the branch wins: it is read later.
-    const best = fresh && own ? (fresh.day >= own.day ? fresh : own) : fresh ?? own;
     // A failed read is not kept, so the next request tries again; the last good one stands meanwhile.
     if (best) kept.set(name, best);
     found = best ?? found;
