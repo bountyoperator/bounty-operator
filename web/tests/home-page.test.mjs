@@ -81,7 +81,7 @@ test('the record links both leaderboards, the profile, and the firm pages', asyn
     const mentions = [...stated.matchAll(new RegExp(`\\b${IMMUNEFI.rank}\\b`, 'g'))];
     assert.ok(mentions.length >= 1, `${file}: the all-time rank is stated`);
     for (const mention of mentions) {
-      assert.ok(stated.slice(mention.index, mention.index + 200).replace(/<[^>]+>/g, '').includes(IMMUNEFI.readOn), `${file}: the rank is given with the day it was read`);
+      assert.ok(textOf(stated.slice(mention.index, mention.index + 200)).includes(IMMUNEFI.readOn), `${file}: the rank is given with the day it was read`);
     }
   }
   assert.ok(linksTo('https://immunefi.com', '/profile/Tradi3/'), 'no link to the Immunefi profile');
