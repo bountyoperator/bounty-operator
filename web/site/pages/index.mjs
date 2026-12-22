@@ -62,7 +62,7 @@ const BUGS = [
     band: 'dark',
     side: 'left',
     title: html`The prover sent <em>three</em> block roots and the contract accepts one`,
-    text: 'The contract wants one block root for every 30 blocks. The official prover sent one for every 10, so each proof had three in it and could never pass. Nobody could prove a challenge with the official tools.',
+    text: 'When a wrong result about the chain gets posted, someone has to send a proof to stop it. The contract wants one block root for every 30 blocks, and the official prover sent one for every 10. Each proof had three in it, so it could never pass.',
     fixed: 'With the fix, the prover asks the contract for the interval and sends one root.',
     bug: 'A plug with three pins slides towards a plate with one hole. Two pins hit the metal and it stops.',
     fix: 'A plug with one pin slides into the hole, and a green ring lights up.',
@@ -108,14 +108,14 @@ RECORD.push({ place: '67th all time', where: 'Immunefi’s leaderboard', when: V
 
 const STEPS = [
   ['I read the code, and so do several AI models', 'The models come up with a lot of leads, and most of them turn out to be wrong.'],
-  ['I put each lead through twelve questions', 'For example, I drop it if someone has already reported it or it isn’t in the live version.'],
+  ['I try to rule each one out', 'If it can’t happen in real use, or it isn’t in the version you’re shipping, it doesn’t go in your report.'],
   ['I write a test for what’s left', 'If the attack works, I write it up with a patch for you.'],
 ];
 
 const FAQ_ITEMS = [
   {
     q: 'Who does the audit?',
-    a: 'I do. Nobody else works on it.',
+    a: 'I do. Nobody else works on it. AI models help me look for leads, and I check each one myself.',
   },
   {
     q: 'What do I get at the end?',
@@ -153,7 +153,7 @@ ${vault({
   <div class="wrap">
     <header class="band__head">
       <h2 class="display" id="findings-heading" data-reveal="words">Four bugs I found in public contests</h2>
-      <p class="lede" data-reveal>Each picture shows the bug first. Press The fix to see it fixed.</p>
+      <p class="lede" data-reveal>In a public contest, a protocol opens its code and pays the people who find bugs in it. Each picture shows the bug first. Press The fix to see it fixed.</p>
     </header>
     ${BUGS.filter((entry) => entry.band === 'light').map(bugPanel)}
   </div>

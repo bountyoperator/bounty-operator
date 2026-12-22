@@ -2,7 +2,7 @@
 // between the bug and the fix. A film loads when it is about to be seen. With
 // motion paused each one rests on its poster, and the switch still works.
 
-import { motionOn } from './motion.mjs';
+import { motionOn, painted } from './motion.mjs';
 
 const seen = new Set();
 
@@ -45,7 +45,7 @@ if (typeof document !== 'undefined') {
       sync(target);
     }
   }, { rootMargin: '12% 0px' });
-  for (const stage of stages) watch.observe(stage);
+  painted.then(() => { for (const stage of stages) watch.observe(stage); });
   const all = () => stages.forEach(sync);
   document.addEventListener('motionchange', all);
   document.addEventListener('visibilitychange', all);

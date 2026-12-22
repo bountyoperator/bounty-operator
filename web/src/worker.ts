@@ -443,7 +443,7 @@ export default {
 
     if (url.pathname.startsWith('/api/')) return finalize(await handleApi(call), 'api', url.pathname);
     if (url.pathname.startsWith('/v1/')) return finalize(await inferenceEndpoint(call), 'api', url.pathname);
-    return compressPage(finalize(await serveAsset(call), 'static', url.pathname), request);
+    return compressPage(finalize(await serveAsset(call), 'static', url.pathname, url.search), request);
   },
 
   async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {

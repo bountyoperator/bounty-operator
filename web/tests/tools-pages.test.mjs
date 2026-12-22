@@ -21,7 +21,7 @@ import secretCheck from '../site/pages/tools/secret-check.mjs';
 import acceptanceRates, { DATASET, ROWS, SMALL_SAMPLE } from '../site/pages/tools/acceptance-rates.mjs';
 import slitherFocus from '../site/pages/tools/slither-focus.mjs';
 import { COUNTER_LINE, LOCAL_LINE, TOOLS } from '../site/pages/tools/_shared.mjs';
-import { PING_EVENTS, ping } from '../public/tools/ping.mjs';
+import { PING_EVENTS, ping } from '../public/tools/used.mjs';
 import { CHECKS } from '../public/tools/report-check-core.mjs';
 import { DEFAULT_CHECKS } from '../public/tools/slither-focus-core.mjs';
 import { assertNoBannedNames } from './private-lists.mjs';
@@ -198,16 +198,16 @@ describe('tool browser modules', () => {
 
   test('no markup injection, and no network call outside the name-only counter', () => {
     assert.ok(modules.length >= 11);
-    assert.ok(modules.includes('ping.mjs'));
+    assert.ok(modules.includes('used.mjs'));
     for (const name of modules) {
       const source = read(name);
       assert.doesNotMatch(source, /\.(?:innerHTML|outerHTML)\b|insertAdjacentHTML|document\.write|\beval\(|new Function\(/, name);
-      if (name !== 'ping.mjs') assert.doesNotMatch(source, NETWORK, name);
+      if (name !== 'used.mjs') assert.doesNotMatch(source, NETWORK, name);
     }
   });
 
   test('the counter module makes one kind of request: the event name to /api/event', () => {
-    const source = read('ping.mjs');
+    const source = read('used.mjs');
     assert.equal([...source.matchAll(/\bfetch\(/g)].length, 1);
     assert.match(source, /const EVENT_PATH = '\/api\/event';/);
     assert.match(source, /fetch\(EVENT_PATH, \{/);
@@ -231,7 +231,7 @@ describe('tool browser modules', () => {
       'verify.mjs': 'tool_verify',
       'acceptance-rates.mjs': 'tool_acceptance_rates',
     };
-    for (const name of modules.filter((file) => file !== 'ping.mjs')) {
+    for (const name of modules.filter((file) => file !== 'used.mjs')) {
       const calls = [...read(name).matchAll(/\bping\(([^)]*)\)/g)].map((match) => match[1]);
       // A tool reports its own name and no other, from every place it reports.
       assert.deepEqual([...new Set(calls)], expected[name] ? [`'${expected[name]}'`] : [], name);
@@ -241,7 +241,7 @@ describe('tool browser modules', () => {
     // The template pages count a copy and a hand-off, each by its own literal.
     const others = {
       'templates/template.mjs': ["'template_copied'", "'template_handoff'"],
-      'docs/copy-ping.mjs': ["'mcp_command_copied'"],
+      'docs/copied.mjs': ["'mcp_command_copied'"],
     };
     for (const [file, literals] of Object.entries(others)) {
       const source = readFileSync(path.join(PUBLIC_DIR, file), 'utf8');
@@ -283,7 +283,7 @@ describe('tool browser modules', () => {
     const { default: worker } = await import('../src/worker.ts');
     const { BROWSER_AGENT, SITE_ORIGIN, createContext, createEnv, funnelCounts } = await import('./worker-helpers.mjs');
     // A fresh copy of the module: the one imported above has already sent a name.
-    const fresh = await import('../public/tools/ping.mjs?worker-contract');
+    const fresh = await import('../public/tools/used.mjs?worker-contract');
 
     const calls = [];
     const original = globalThis.fetch;
@@ -339,9 +339,9 @@ describe('tool browser modules', () => {
 
   test('page scripts preload the modules they import', async () => {
     const reportCheckPreloads = await modulePreloads(['/tools/report-check.mjs'], PUBLIC_DIR);
-    assert.deepEqual(reportCheckPreloads.slice(0, 5), ['/tools/report-check-core.mjs', '/tools/dom.mjs', '/tools/ping.mjs', '/tools/report-evidence-core.mjs', '/review-core.mjs']);
-    assert.deepEqual(await modulePreloads(['/tools/acceptance-rates.mjs'], PUBLIC_DIR), ['/tools/dom.mjs', '/tools/ping.mjs']);
-    assert.deepEqual(await modulePreloads(['/tools/slither-focus.mjs'], PUBLIC_DIR), ['/tools/slither-focus-core.mjs', '/tools/dom.mjs', '/tools/ping.mjs']);
+    assert.deepEqual(reportCheckPreloads.slice(0, 5), ['/tools/report-check-core.mjs', '/tools/dom.mjs', '/tools/used.mjs', '/tools/report-evidence-core.mjs', '/review-core.mjs']);
+    assert.deepEqual(await modulePreloads(['/tools/acceptance-rates.mjs'], PUBLIC_DIR), ['/tools/dom.mjs', '/tools/used.mjs']);
+    assert.deepEqual(await modulePreloads(['/tools/slither-focus.mjs'], PUBLIC_DIR), ['/tools/slither-focus-core.mjs', '/tools/dom.mjs', '/tools/used.mjs']);
   });
 
   test('tools.css uses tokens only', () => {

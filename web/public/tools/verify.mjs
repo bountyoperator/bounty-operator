@@ -1,12 +1,12 @@
 // /tools/verify: reads a packet or manifest and the source files, hashes the
 // files in this tab and shows one result per listed file. The first
-// verification is counted by name (ping.mjs): no file name and no hash is sent.
+// verification is counted by name (used.mjs): no file name and no hash is sent.
 
 import { manifestFor } from '../review-core.mjs';
 import { reviewPacket } from '../evidence.mjs';
 import { STATUS_LABELS, readManifest, summaryLine, verificationMarkdown, verifyFiles } from './verify-core.mjs';
 import { byId, chip, clear, copyWithFeedback, el, hashText, notice, readTextFiles, wireDrop } from './dom.mjs';
-import { ping } from './ping.mjs';
+import { ping } from './used.mjs';
 
 const CHIPS = {
   match: ['Match', 'ok', false],

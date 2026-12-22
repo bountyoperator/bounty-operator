@@ -8,12 +8,12 @@
 //    data-handoff-go button hands it over, each with its own
 //    data-handoff-profile and data-handoff-focus where it has them.
 //
-// Two counts, each made once per page load by name (/tools/ping.mjs): the
+// Two counts, each made once per page load by name (/tools/used.mjs): the
 // first copy (template_copied) and the first press of a hand-off button
 // (template_handoff). Each carries the event name and nothing of a draft. The DOM is built with createElement
 // and textContent only.
 
-import { ping } from '../tools/ping.mjs';
+import { ping } from '../tools/used.mjs';
 
 const HANDOFF_KEY = 'bo:handoff';
 const WORKBENCH = '/workbench#workspace';

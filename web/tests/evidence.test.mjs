@@ -8,7 +8,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 import { EXAMPLES } from '../public/example.mjs';
-import { EXAMPLE, REPORTS, SAMPLE } from '../site/evidence.mjs';
+import { EXAMPLE, PROVEN, REPORTS, SAMPLE } from '../site/evidence.mjs';
 import { claimCells, excerpt, reportCells } from '../site/exhibits.mjs';
 import { html } from '../site/components.mjs';
 import { COMPETITIONS, FINDINGS, finding, findingHref } from '../site/findings.mjs';
@@ -57,6 +57,15 @@ test('the sample finding on /services is report #89347 in its own words', async 
   for (const text of [SAMPLE.wrong, SAMPLE.fix, SAMPLE.run, SAMPLE.commit, SAMPLE.result, ...SAMPLE.output, ...SAMPLE.files.flat()]) {
     assert.ok(words.includes(text.replaceAll('`', '')), text);
   }
+});
+
+test('the answers on /systems are held by the published report', async () => {
+  const body = await saved(PROVEN.report);
+  for (const check of PROVEN.checks) for (const text of check.from) assert.ok(body.includes(flat(text)), text);
+  assert.equal(1 - PROVEN.after / PROVEN.before, 0.99);
+  assert.ok(body.includes(`balance before : ${PROVEN.before}`) && body.includes(`balance after : ${PROVEN.after}`));
+  const page = await readFile(new URL('../public/systems.html', import.meta.url), 'utf8');
+  for (const check of PROVEN.checks) assert.ok(page.includes(String(html`<dt>${check.ask}</dt><dd>${check.answer}</dd>`)), check.ask);
 });
 
 test('the example on /systems is drawn from the draft, the log and the review the workbench opens', async () => {

@@ -77,11 +77,17 @@ export function vault({ hero, foot }) {
 </section>`;
 }
 
-/** A film on its first picture. The picture is an <img>, because a poster cannot wait until it is near. */
-const film = ({ name, state, alt }) => {
-  const at = (type) => `/film/${name}.${type}?v=${version(`/film/${name}.${type}`)}`;
+/**
+ * A film on its first picture. The picture is an <img>, because a poster cannot
+ * wait until it is near. `sizes` says how wide it is shown, for the two smaller
+ * copies of it; without it there is only the full one. `first` is the picture at
+ * the top of a page, which does not wait at all.
+ */
+const film = ({ name, state, alt, sizes, first = false }) => {
+  const at = (type, size = '') => `/film/${name}${size}.${type}?v=${version(`/film/${name}${size}.${type}`)}`;
+  const smaller = sizes && html` srcset="${[800, 1200].map((wide) => `${at('webp', `-${wide}`)} ${wide}w`).join(', ')}, ${at('webp')} 1600w" sizes="${sizes}"`;
   return html`<div class="object__film"${state && html` data-state="${state}"`}>
-    <img src="${at('webp')}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    <img src="${at('webp')}" alt="" width="1600" height="900" decoding="async"${smaller}${first ? html` fetchpriority="high"` : html` loading="lazy"`}>
     <video${state && html` data-state="${state}"`} muted loop playsinline preload="none" width="1600" height="900" aria-label="${alt}"><source src="${at('webm')}" type="video/webm"><source src="${at('mp4')}" type="video/mp4"></video>
   </div>`;
 };
@@ -94,11 +100,14 @@ const film = ({ name, state, alt }) => {
  */
 const tag = (name, { part, says, when, bug, side }) => html`<span class="${cx('tag', `tag--${name}-${part}`, bug && 'tag--bug', side && `tag--${side}`)}"${when && html` data-when="${when}"`}><span class="tag__line"></span><span class="tag__text">${says}</span></span>`;
 
+/** How wide the picture of a bug is on the home page (world.css, .panel). */
+const PANEL = '(max-width: 60em) 100vw, 58vw';
+
 /** An object with two states. The bug shows first, and the switch over it shows the fix. Its [data-object] is whatever holds it. */
 export function bugObject({ name, bug, fix, tags = [] }) {
   return html`<div class="stage"><div class="object">
-  ${film({ name: `${name}-bug`, state: 'bug', alt: bug })}
-  ${film({ name: `${name}-fixed`, state: 'fixed', alt: fix })}
+  ${film({ name: `${name}-bug`, state: 'bug', alt: bug, sizes: PANEL })}
+  ${film({ name: `${name}-fixed`, state: 'fixed', alt: fix, sizes: PANEL })}
   <div class="object__tags" aria-hidden="true">${tags.map((each) => tag(name, each))}</div>
   </div>
   <div class="object__switch" role="group" aria-label="Show">
@@ -109,8 +118,8 @@ export function bugObject({ name, bug, fix, tags = [] }) {
 }
 
 /** An object that only loops. */
-export function loopObject({ name, alt, className }) {
-  return html`<div class="${cx('object', 'object--loop', className)}" data-object>${film({ name, alt })}</div>`;
+export function loopObject({ name, alt, className, sizes, first }) {
+  return html`<div class="${cx('object', 'object--loop', className)}" data-object>${film({ name, alt, sizes, first })}</div>`;
 }
 
 /** A wide picture of the world at the head of a page or a band. */
@@ -123,7 +132,7 @@ export function scene({ name, alt = '', className, first = false, height = 1125 
  * the window, with the title on its calm side.
  */
 export function worldHead({ name, loop, alt = '', theme = 'dark', title, lede, actions, className }) {
-  const media = loop ? loopObject({ name: loop, alt, className: 'world__media' }) : scene({ name, alt, className: 'world__media', first: true });
+  const media = loop ? loopObject({ name: loop, alt, className: 'world__media', first: true }) : scene({ name, alt, className: 'world__media', first: true });
   return html`<header class="${cx('world', `theme-${theme}`, className)}" data-nav-band="${theme}" data-nav-bare>
   ${media}
   <div class="wrap world__inner">

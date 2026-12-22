@@ -67,6 +67,7 @@ export function auditRequestForm({ heading = 'Your request', id = 'audit-request
       <fieldset class="choices">
         <legend class="label">What do you need?</legend>
         <div class="choices__list">${TYPES.map(type)}</div>
+        <p class="fine">Rust and ZK add 25% to a pull request audit, and a full audit goes up to $45,000.</p>
         ${errorSlot('engagementType')}
       </fieldset>
 

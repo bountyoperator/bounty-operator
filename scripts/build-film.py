@@ -12,8 +12,9 @@ Writes web/public/film/vault-wide-N.bin and vault-tall-N.bin, and the stills
 web/public/art/vault-*.webp. A pack is a count, then the place and the length of
 each picture, then the pictures (WebP). All numbers are little-endian uint32,
 and a place is in thousandths of a frame, from 0. Pack 0 holds every eighth
-picture, so the film can be scrubbed after one download, and the pictures in
-between come last. web/public/js/vault.mjs reads them.
+picture, and every 24th of the film comes first in it: a picture can be shown as
+soon as it has arrived, so nine of them already cover the whole film. The
+pictures in between come last. web/public/js/vault.mjs reads them.
 """
 import io
 import struct
@@ -53,6 +54,7 @@ def order(places):
     """The places of the film in packs. Each pack makes the whole film smoother: every eighth, fourth, second frame, all of them."""
     whole = [p for p in places if p % 1000 == 0]
     first = [p for p in whole if p % 8000 == 0 or p == whole[-1]]
+    first.sort(key=lambda p: (p % 24000 != 0 and p != whole[-1], p))
     rest = sorted((p for p in whole if p not in first), key=lambda p: (0 if p % 4000 == 0 else 1 if p % 2000 == 0 else 2, p))
     rest += sorted(p for p in places if p % 1000)
     return [first] + [rest[i:i + PACK] for i in range(0, len(rest), PACK)]

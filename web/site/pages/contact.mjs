@@ -35,7 +35,7 @@ const facts = html`<section aria-labelledby="request-reply">
 </section>
 <section aria-labelledby="request-private">
   <h3 id="request-private">Your code stays private</h3>
-  <p>Your code and the findings stay between us. I don’t publish anything unless you agree to it in writing.</p>
+  <p>I don’t publish your code or the findings unless you agree to it in writing. If the code is private, send me a few lines about it first. We’ll agree on an NDA and on how I can use AI models before you share it.</p>
 </section>
 <section aria-labelledby="request-email">
   <h3 id="request-email">Prefer email?</h3>

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.25 — 2026-12-22
+## 0.9.25 — 2026-12-23
 
 Website
 
@@ -8,6 +8,20 @@ Website
   being read could make it fail for everyone after them.
 - The short films answer byte ranges, which Safari asks for before it plays a
   video.
+- The vault film starts on its first pictures and fills in while you scroll, so
+  a slow line no longer waits for the whole first pack.
+- Films start after the first paint and the shaders are built in the background.
+  In Lighthouse's phone test the home page went from 68 to 95, the track record
+  from 72 to 94 and /systems from 81 to 96.
+- Smaller pictures for phones. Pictures, films and fonts are kept for a month
+  when their address carries their version.
+- /systems explains the checks before a finding on one published bug, in place of
+  a list of questions written for bug hunters. Other lines that only made sense
+  to an auditor are reworded, and the request form gives the Rust and ZK prices.
+- Every page was checked against the lists uBlock Origin, AdGuard and Brave use:
+  nothing is blocked or hidden. The counter the free tools import is no longer
+  called ping, a word those lists have many rules for.
+- Without scripts, the browser's own video controls no longer cover the pictures.
 
 MCP
 

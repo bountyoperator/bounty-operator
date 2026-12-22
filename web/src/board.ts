@@ -89,7 +89,10 @@ export async function boardData(env: Env, name: BoardFile): Promise<Response> {
     const [fresh, own] = await Promise.all([newest(name), deployed(env, name)]);
     // The later day wins; a deploy can be newer than the branch, and the branch
     // newer than the deploy. On the same day the branch wins: it is read later.
-    const best = fresh && own ? (fresh.day >= own.day ? fresh : own) : fresh ?? own;
+    const read = fresh && own ? (fresh.day >= own.day ? fresh : own) : fresh ?? own;
+    // Another request may have kept a later day while this one was still reading.
+    const now = kept.get(name) ?? null;
+    const best = read && now && now.day > read.day ? now : read;
     // A failed read is not kept, so the next request tries again; the last good one stands meanwhile.
     if (best) kept.set(name, best);
     found = best ?? found;

@@ -1,16 +1,15 @@
-// /systems: what AI does in an audit, one claim held against its own test, the
-// twelve questions a finding has to answer, and what happens to the code.
+// /systems: what AI does in an audit, one claim held against its own test, what
+// a bug has to pass before a client reads it, and what happens to the code.
 //
-// The questions are the headings of the public checks on /method.
+// The twelve checks for bounty reports are on /method, for people who file them.
 // How a check or a gauntlet stage is carried out is the hosted product and is
 // not described here.
 
 import { button, html, link } from '../components.mjs';
-import { EXAMPLE } from '../evidence.mjs';
-import { claimCells } from '../exhibits.mjs';
+import { EXAMPLE, PROVEN } from '../evidence.mjs';
+import { claimCells, reportLink } from '../exhibits.mjs';
 import { breadcrumbsLd } from '../layout.mjs';
 import { finale, worldHead } from '../scenes.mjs';
-import { CHECKS, QUESTIONS } from './method/_shared.mjs';
 
 const PATH = '/systems';
 
@@ -21,8 +20,8 @@ const PHASES = [
     more: html`The tool I built for this is open source, with 249 stars on GitHub on 22 December 2026: ${link({ label: 'Agent Hub', href: 'https://github.com/ichikuruma22-star/agent-hub', external: true })}`,
   },
   {
-    title: 'I put each lead through twelve questions',
-    text: 'For example, I drop it if someone has already reported it or it isn’t in the live version.',
+    title: 'I try to rule each one out',
+    text: 'If it can’t happen in real use, or it isn’t in the version you’re shipping, it doesn’t go in your report.',
   },
   {
     title: 'I write a test that shows the damage',
@@ -34,8 +33,6 @@ const PHASES = [
   },
 ];
 
-const question = (check) => html`<li><a href="/method#check-${check.n}"><span class="questions__n" aria-hidden="true">${check.n}</span><span>${QUESTIONS[check.n]}</span></a></li>`;
-
 const HANDLING = [
   {
     title: 'In an audit',
@@ -44,7 +41,7 @@ const HANDLING = [
   },
   {
     title: 'On this website',
-    text: 'The hosted tools keep what you send in memory for one request. They don’t store files, prompts, keys or answers.',
+    text: 'If you use the tools on this site, your files are only held in memory while your request runs. They aren’t stored.',
     link: { label: 'How the site is secured', href: '/security' },
   },
   {
@@ -54,8 +51,8 @@ const HANDLING = [
   },
   {
     title: 'Afterwards',
-    text: 'A review from the tools comes as a packet with a hash of every file it read, so you can check later which version was reviewed.',
-    link: { label: 'Verify a packet', href: '/tools/verify' },
+    text: 'I don’t publish anything about your audit unless you agree to it in writing.',
+    link: { label: 'See what I’ve published', href: '/work' },
   },
 ];
 
@@ -66,7 +63,7 @@ ${worldHead({
   title: 'How I use AI in an audit',
   lede: 'AI models are quick at suggesting where to look, and they’re wrong a lot. A Critical, High or Medium only goes in your report once a test shows it and I’ve read the code myself.',
   actions: html`${button({ label: 'Request an audit', href: '/contact', variant: 'primary', size: 'lg', iconEnd: 'arrow-up-right' })}
-      ${button({ label: 'The twelve questions', href: '#checks', size: 'lg' })}`,
+      ${button({ label: 'What I check first', href: '#checks', size: 'lg' })}`,
 })}
 
 <section class="band theme-light" data-nav-band="light" id="workflow" aria-labelledby="workflow-heading">
@@ -82,8 +79,8 @@ ${worldHead({
 <section class="band theme-dark" data-nav-band="dark" id="example" aria-labelledby="example-heading">
   <div class="wrap twin">
     <div class="twin__text">
-      <h2 id="example-heading" data-reveal="words">A report that claimed more than its test showed</h2>
-      <p class="lede">I made up this contract and bug report to show how one of the checks works. The report says an attacker can take every deposit, but its own test only took the reward money, and depositors can still withdraw. So the bug is real, but it’s a Medium and not a Critical.</p>
+      <h2 id="example-heading" data-reveal="words">How I check how bad a bug is</h2>
+      <p class="lede">This is an example I built. The report says an attacker can take every deposit, but its test only took the reward money, and depositors can still withdraw. The bug is real, but it’s a Medium and not a Critical.</p>
       <p>${link({ label: 'Open the whole example', href: EXAMPLE.href })}</p>
     </div>
     <div>
@@ -96,10 +93,13 @@ ${worldHead({
 <section class="band theme-light" data-nav-band="light" id="checks" aria-labelledby="checks-heading">
   <div class="wrap">
     <div class="twin twin--head">
-      <h2 id="checks-heading" data-reveal="words">The twelve questions</h2>
-      <p class="lede">They come from 105 real cases on five platforms, some paid and some closed. A few only apply to contests. Open one to see why I ask it.</p>
+      <h2 id="checks-heading" data-reveal="words">What I check before you hear about a bug</h2>
+      <div>
+        <p class="lede">Here’s how that went for a Critical I found in Quantus. Its high-security accounts are meant to delay every transfer so a guardian can cancel it.</p>
+        <p>${reportLink(PROVEN.report)}</p>
+      </div>
     </div>
-    <ol class="questions">${CHECKS.map(question)}</ol>
+    <dl class="proven">${PROVEN.checks.map((check) => html`<div data-reveal><dt>${check.ask}</dt><dd>${check.answer}</dd></div>`)}</dl>
   </div>
 </section>
 
@@ -107,7 +107,7 @@ ${worldHead({
   <div class="wrap">
     <div class="twin twin--head">
       <h2 id="opsec-heading" data-reveal="words">What happens to your code</h2>
-      <p class="lede">We settle this before you share anything.</p>
+      <p class="lede">If your code is private, we settle this before you share it.</p>
     </div>
     <dl class="handling">${HANDLING.map((entry) => html`<div><dt>${entry.title}</dt><dd><p>${entry.text}</p><p><a class="link" href="${entry.link.href}">${entry.link.label}</a></p></dd></div>`)}</dl>
   </div>
@@ -121,7 +121,7 @@ ${finale({
 export default {
   path: PATH,
   title: 'How AI Fits In | Bounty Operator',
-  description: 'AI models suggest where to look in an audit, and a runnable test decides. The twelve questions a finding has to answer, and what happens to your code.',
+  description: 'AI models suggest where to look in an audit, and a runnable test decides. What I check before you hear about a bug, and what happens to your code.',
   nav: 'systems',
   styles: ['/css/firm.css', '/css/world.css'],
   scripts: ['/js/evidence.mjs', '/js/objects.mjs'],

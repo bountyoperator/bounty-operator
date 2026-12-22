@@ -1,10 +1,10 @@
 // /tools/slither-focus: parses Slither JSON in this tab, keeps the curated
 // detectors, ranks them and shows the queue as Markdown. The first queue is
-// counted by name (ping.mjs): nothing of the scan is sent.
+// counted by name (used.mjs): nothing of the scan is sent.
 
 import { DEFAULT_CHECKS, MAX_INPUT_BYTES, parseSlither, triageQueue, workbenchHandoff } from './slither-focus-core.mjs';
 import { byId, chip, clear, downloadText, el, formatBytes, isPlainClick, notice, sendToWorkbench, wireDrop } from './dom.mjs';
-import { ping } from './ping.mjs';
+import { ping } from './used.mjs';
 
 // One file in a review is at most 120 KB (LIMITS.fileBytes in review-core.mjs).
 const WORKBENCH_FILE_BYTES = 120_000;

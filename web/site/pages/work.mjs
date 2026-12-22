@@ -31,7 +31,7 @@ const OBJECTS = [
 ].map((entry) => ({ ...entry, finding: finding(entry.ref) }));
 
 const objectTile = ({ name, finding: entry }) => html`<li><a class="shelf__item" href="${findingHref(entry.ref).replace(PATH, '')}">
-  ${loopObject({ name, alt: '' })}
+  ${loopObject({ name, alt: '', sizes: '45vw' })}
   <span class="shelf__name">${entry.title}</span>
   <span class="shelf__where">${entry.program}</span>
 </a></li>`;
@@ -57,7 +57,7 @@ const findingRow = (entry) => {
   const domain = DOMAINS.find(({ id }) => id === entry.domain);
   if (!domain) throw new Error(`Finding ${entry.ref} has the unknown domain ${entry.domain}.`);
   return html`<li class="bug" id="${entry.ref.toLowerCase()}" data-severity="${entry.severity}" data-domain="${entry.domain}">
-  <p class="bug__tag">${severityMark(entry.severity)}<span class="bug__ref">${entry.ref}</span></p>
+  <p class="bug__tag">${severityMark(entry.severity)}</p>
   <div class="bug__name">
     <h3>${entry.title}</h3>
     <p>${entry.program}, ${monthOf(entry.date)}</p>

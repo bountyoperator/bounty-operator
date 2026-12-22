@@ -218,7 +218,7 @@ export const FINDINGS = Object.freeze([
     code: 'Rust, Substrate runtime',
     title: 'A locked account could be emptied through the tip',
     impact:
-      'High-security accounts delay their transfers so a guardian can stop a thief. The check read the call and ignored the tip, which left at once: 99% of the balance in one transaction. The contest report lists this bug as IMM-BC-CRITICAL-88609.',
+      'High-security accounts delay their transfers so a guardian can stop a thief. The check read the call and ignored the tip, which left at once: 99% of the balance in one transaction. Immunefi’s PDF of the contest lists it under another number, 88609.',
     links: [
       {
         label: 'Report #89347',
@@ -391,7 +391,7 @@ export const FINDINGS = Object.freeze([
     code: 'Rust prover and Solidity',
     title: 'The prover sent three block roots and the contract accepts one',
     impact:
-      'The contract checks one block root for every 30 blocks, and the official prover sent one for every 10. With the official tools, no challenge could be proved.',
+      'The contract checks one block root for every 30 blocks, and the official prover sent one for every 10. No proof it built could pass, so a wrong result couldn’t be challenged with it.',
     links: [
       {
         label: 'Report #75354',

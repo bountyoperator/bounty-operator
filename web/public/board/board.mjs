@@ -12,7 +12,7 @@
 // you last looked at, so that the next visit can mark what is new since.
 // Nothing about it is sent anywhere.
 
-import { ping } from '../tools/ping.mjs';
+import { ping } from '../tools/used.mjs';
 import { contestList, costPanel, freshList, ledeLine, platformTable, programTable, select, shownLine, shortDate, unseenCounts, updatedLine, withFresh } from './render.mjs';
 import { mount } from './tree.mjs';
 

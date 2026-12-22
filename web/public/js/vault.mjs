@@ -12,7 +12,7 @@
 // screen, the page shows its stills with the same words beside them (world.css,
 // .vault).
 
-import { glideTo, jumpTo, motionOn } from './motion.mjs';
+import { glideTo, jumpTo, motionOn, painted } from './motion.mjs';
 
 const VERTEX = `#version 300 es
 out vec2 v;
@@ -109,38 +109,66 @@ export class Reel {
   /**
    * A pack is a count, then a place and a length for each picture, then the
    * pictures. All little-endian Uint32, the place in thousandths of a frame.
+   * Each picture is handed on as soon as all of it is here, so a slow line
+   * shows a film long before the pack is complete. `onPicture` ends the
+   * download by returning false.
    */
-  static read(buffer) {
-    const view = new DataView(buffer);
-    const count = view.getUint32(0, true);
-    const found = [];
-    let at = 4 + count * 8;
+  static async read(body, onPicture) {
+    const reader = body.getReader();
+    const held = [];
+    let size = 0;
+    const take = async (length) => {
+      while (size < length) {
+        const { done, value } = await reader.read();
+        if (done) throw new Error('The film pack was cut short');
+        held.push(value);
+        size += value.length;
+      }
+      const out = new Uint8Array(length);
+      for (let filled = 0; filled < length;) {
+        const part = held[0].subarray(0, length - filled);
+        out.set(part, filled);
+        filled += part.length;
+        if (part.length === held[0].length) held.shift();
+        else held[0] = held[0].subarray(part.length);
+      }
+      size -= length;
+      return out;
+    };
+    const number = (bytes, at) => new DataView(bytes.buffer).getUint32(at, true);
+    const count = number(await take(4), 0);
+    const list = await take(count * 8);
     for (let index = 0; index < count; index += 1) {
-      const length = view.getUint32(8 + index * 8, true);
-      found.push([view.getUint32(4 + index * 8, true) / 1000, new Blob([new Uint8Array(buffer, at, length)], { type: 'image/webp' })]);
-      at += length;
+      const picture = new Blob([await take(number(list, index * 8 + 4))], { type: 'image/webp' });
+      if (onPicture(number(list, index * 8) / 1000, picture) === false) {
+        await reader.cancel().catch(() => { /* It has ended by itself. */ });
+        return;
+      }
     }
-    return found;
   }
 
-  async pack(index) {
+  async pack(index, onPicture) {
     const answer = await fetch(`${this.url}-${index}.bin?v=${this.packs[index]}`);
     if (!answer.ok) throw new Error(`Film pack ${index}: ${answer.status}`);
-    for (const [place, blob] of Reel.read(await answer.arrayBuffer())) this.packed.set(place, blob);
-    this.places = [...this.packed.keys()].sort((one, other) => one - other);
+    await Reel.read(answer.body, (place, picture) => {
+      if (this.over) return false;
+      this.packed.set(place, picture);
+      this.places = [...this.packed.keys()].sort((one, other) => one - other);
+      onPicture(place);
+      return true;
+    });
   }
 
   /** One pack after the other, each when `turn` lets it. A lost one is asked for once more; only the first is needed. */
-  async load(turn, onPack) {
+  async load(turn, onPicture) {
     for (const index of this.packs.keys()) {
       await turn(index);
       if (this.over) return;
       try {
-        await this.pack(index).catch(async () => {
+        await this.pack(index, onPicture).catch(async () => {
           await new Promise((resolve) => { setTimeout(resolve, 1500); });
-          await this.pack(index);
+          await this.pack(index, onPicture);
         });
-        onPack(index);
       } catch (error) {
         if (!index) throw error;
       }
@@ -252,17 +280,22 @@ export function pace(text) {
   return { frame, share };
 }
 
-function program(gl) {
+/** Built in the background where the browser can: asking how it went before it is done holds the page still. */
+async function program(gl) {
+  const background = gl.getExtension('KHR_parallel_shader_compile');
   const made = gl.createProgram();
-  for (const [kind, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+  const shaders = [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]].map(([kind, source]) => {
     const shader = gl.createShader(kind);
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
     gl.attachShader(made, shader);
-  }
+    return shader;
+  });
   gl.linkProgram(made);
-  if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(made));
+  while (background && !gl.isContextLost() && !gl.getProgramParameter(made, background.COMPLETION_STATUS_KHR)) {
+    await new Promise((resolve) => { setTimeout(resolve, 16); });
+  }
+  if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(shaders.map((shader) => gl.getShaderInfoLog(shader)).find(Boolean) || gl.getProgramInfoLog(made));
   return made;
 }
 
@@ -283,7 +316,8 @@ const UNDER = '(max-width: 59.99em) and (min-height: 30.01em), (max-aspect-ratio
 /** Below this the first screen does not fit on a stage that stays, for example at 400% zoom. */
 const LOW = '(max-height: 22em)';
 
-export function startVault(section) {
+/** Settles once the vault runs, or to null when it cannot. */
+export async function startVault(section) {
   const canvas = section.querySelector('[data-vault-canvas]');
   const hero = section.querySelector('[data-vault-hero]');
   const list = section.querySelector('[data-vault-lines]');
@@ -297,7 +331,7 @@ export function startVault(section) {
 
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
   if (!gl) return null;
-  const run = program(gl);
+  const run = await program(gl);
   const at = Object.fromEntries(['day', 'inside', 'shot', 'view', 'picture', 'moving', 'drift', 'trail', 'film', 'lens', 'radius', 'idle', 'speed', 'time'].map((name) => [name, gl.getUniformLocation(run, name)]));
   gl.useProgram(run);
   gl.bindVertexArray(gl.createVertexArray());
@@ -561,9 +595,10 @@ if (typeof document !== 'undefined') {
       section.setAttribute('data-vault', 'still');
       document.dispatchEvent(new CustomEvent('bandchange'));
     };
-    const begin = () => {
+    const begin = async () => {
       try {
-        if (!startVault(section)) still();
+        await painted;
+        if (!await startVault(section)) still();
       } catch (error) {
         still();
         console.warn('The vault film did not start.', error);

@@ -1,11 +1,11 @@
 // /tools/secret-check: scans dropped or pasted files with the workbench's
 // privacy scanner and lists each hit as file:line and kind. The matched text
 // is never read back out, so it never reaches the page. The first scan is
-// counted by name (ping.mjs): no file name, line or match is sent.
+// counted by name (used.mjs): no file name, line or match is sent.
 
 import { scanFiles, scanMarkdown, scanSummary, workbenchHandoff } from './secret-check-core.mjs';
 import { byId, chip, clear, copyWithFeedback, el, isPlainClick, notice, readTextFiles, refChip, sendToWorkbench, wireDrop } from './dom.mjs';
-import { ping } from './ping.mjs';
+import { ping } from './used.mjs';
 
 const noticeBox = byId('secret-notice');
 const resultBox = byId('secret-result');

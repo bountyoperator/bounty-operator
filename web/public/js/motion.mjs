@@ -10,6 +10,27 @@ const root = document.documentElement;
 export const motionOn = () => root.getAttribute('data-motion') === 'on';
 
 const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+/**
+ * Settles once the first screen has been painted and the browser has a moment.
+ * Films wait for it: asked for sooner, a canvas or a video holds the whole page
+ * still until the browser's graphics process has started.
+ */
+export const painted = new Promise((resolve) => {
+  const name = 'first-contentful-paint';
+  const seen = (list) => list.getEntriesByName(name).length > 0;
+  if (typeof PerformanceObserver === 'undefined' || seen(performance)) {
+    resolve();
+    return;
+  }
+  const watch = new PerformanceObserver((list) => { if (seen(list)) resolve(); });
+  watch.observe({ type: 'paint', buffered: true });
+  // A browser that does not report paints, or a tab in the background.
+  setTimeout(resolve, 2000);
+}).then(() => new Promise((resolve) => {
+  if (window.requestIdleCallback) window.requestIdleCallback(resolve, { timeout: 300 });
+  else setTimeout(resolve, 0);
+}));
 const HEADER = 76;
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 

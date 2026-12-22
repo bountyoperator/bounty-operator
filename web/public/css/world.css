@@ -405,6 +405,13 @@
   object-fit: cover;
 }
 
+/* Nothing plays a film without scripts, and the browser would put its own controls over the picture. */
+@media (scripting: none) {
+  .object__film > video {
+    display: none;
+  }
+}
+
 .object__film[data-state] {
   visibility: hidden;
   opacity: 0;

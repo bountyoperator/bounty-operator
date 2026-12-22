@@ -8,6 +8,7 @@ import {
   CODE_CACHE,
   CONTENT_SECURITY_POLICY,
   HTML_CACHE,
+  LASTING_CACHE,
   SECURITY_HEADERS,
   cachePolicy,
   aliasRedirect,
@@ -144,6 +145,20 @@ test('cachePolicy: modules and stylesheets revalidate, other assets are cached f
   assert.equal(cachePolicy({ kind: 'static', pathname: '/social-v2.png', contentType: 'image/png' }), ASSET_CACHE);
   assert.equal(cachePolicy({ kind: 'static', pathname: '/icon.svg', contentType: null }), ASSET_CACHE);
   assert.equal(cachePolicy({ kind: 'static', pathname: '/llms.txt', contentType: 'text/plain' }), ASSET_CACHE);
+});
+
+test('cachePolicy: a picture or film with its version in the address, and a font, is kept for a month', () => {
+  const policy = (pathname, search, contentType = null) => cachePolicy({ kind: 'static', pathname, contentType, search });
+  assert.equal(LASTING_CACHE, 'public, max-age=2592000, stale-while-revalidate=86400');
+  assert.equal(policy('/film/vault-wide-0.bin', '?v=457bcbf3'), LASTING_CACHE);
+  assert.equal(policy('/art/services.webp', '?v=88fc137a', 'image/webp'), LASTING_CACHE);
+  assert.equal(policy('/fonts/geist-latin.woff2', ''), LASTING_CACHE);
+  // Without a version the same address can hold another file tomorrow, and code is always asked for again.
+  assert.equal(policy('/film/vault-wide-0.bin', ''), ASSET_CACHE);
+  assert.equal(policy('/film/vault-wide-0.bin', '?v=latest'), ASSET_CACHE);
+  assert.equal(policy('/js/vault.mjs', '?v=457bcbf3'), CODE_CACHE);
+  assert.equal(policy('/work', '?v=457bcbf3', 'text/html'), HTML_CACHE);
+  assert.equal(finalize(new Response('gone', { status: 404 }), 'static', '/film/none.bin', '?v=457bcbf3').headers.get('Cache-Control'), HTML_CACHE);
 });
 
 test('the MCP package and its checksum list revalidate, and the package has a media type', () => {

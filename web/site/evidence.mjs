@@ -95,6 +95,43 @@ export const SAMPLE = Object.freeze({
 });
 
 /**
+ * What a bug has to pass before a client reads it, on /systems, answered for
+ * report #89347. `from` is where the published text says so, word for word.
+ */
+export const PROVEN = Object.freeze({
+  report: REPORTS.quantus,
+  before: 100_000_000_000,
+  after: 1_000_000_000,
+  checks: [
+    {
+      ask: 'Can someone really do it?',
+      answer: 'Yes. A thief with the account’s key could do it in one transaction, without anyone else’s approval.',
+      from: ['An attacker who compromises account keys', 'in one extrinsic', 'no guardian signature, and no privileged role'],
+    },
+    {
+      ask: 'Is it in the version that ships?',
+      answer: 'Yes. I ran the attack on the exact commit the team put up for audit.',
+      from: ['at commit `3b243b870a5442a6e5f443056f67bbba87d472f5`'],
+    },
+    {
+      ask: 'Was it built that way on purpose?',
+      answer: 'No. Their own README says a thief with the key can’t steal the funds immediately.',
+      from: ['cannot disable protections to steal funds immediately'],
+    },
+    {
+      ask: 'How much could be lost?',
+      answer: 'In my test, 99% of the account’s balance. A normal transfer from the same account was blocked.',
+      from: ['victim free balance before : 100000000000', 'victim free balance after : 1000000000', 'control: direct transfer BLOCKED by high-security whitelist'],
+    },
+    {
+      ask: 'How urgent is it?',
+      answer: 'It’s a Critical. The money leaves at once, so the guardian has nothing to cancel.',
+      from: ['**Report severity:** Critical', 'There is no delay, no pending transfer, and nothing for the guardian to cancel.'],
+    },
+  ],
+});
+
+/**
  * The site's own example, public/examples/critical-to-medium: a contract and a
  * draft report written to show a check. `claimed` is what the draft says was
  * stolen in its test, `taken` is what that test printed. A bead on /systems

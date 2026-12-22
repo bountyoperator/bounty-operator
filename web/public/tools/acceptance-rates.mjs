@@ -1,9 +1,9 @@
 // /tools/acceptance-rates: sorts the table and copies one row as Markdown.
 // The table itself is static markup; this module only reorders its rows. The
-// first sort or copy is counted by name (ping.mjs): no row and no tag is sent.
+// first sort or copy is counted by name (used.mjs): no row and no tag is sent.
 
 import { copyWithFeedback } from './dom.mjs';
-import { ping } from './ping.mjs';
+import { ping } from './used.mjs';
 
 const PAGE = 'https://bountyoperator.com/tools/acceptance-rates';
 const ICONS = { ascending: 'icon--sort-up', descending: 'icon--sort-down', none: 'icon--sort' };

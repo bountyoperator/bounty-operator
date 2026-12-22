@@ -8,6 +8,9 @@
 // answer nor reads it. This is the only module of a tool page that makes a
 // request. Apart from it, a page sends one name after it has loaded: the
 // page_seen counter of /theme.js, which every page sends the same way.
+//
+// The tools import this file, so it must load. Blocker lists are full of rules
+// for addresses with ping, beacon or track in them: this name has none of them.
 
 /** The names a page may report. Anything else is dropped before a request is made. */
 export const PING_EVENTS = Object.freeze([

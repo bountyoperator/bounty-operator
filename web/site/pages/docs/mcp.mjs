@@ -666,7 +666,7 @@ export default {
   description:
     'Copy-paste install for the Bounty Operator MCP server in Claude Code, Codex, Cursor and OpenCode v1 or v2. Start a core review with no Bounty Operator account.',
   styles: [...DOCS_STYLES],
-  scripts: ['/docs/tabs.mjs', '/docs/copy-ping.mjs'],
+  scripts: ['/docs/tabs.mjs', '/docs/copied.mjs'],
   jsonld: [breadcrumbsLd([{ name: 'MCP server', path: PATH }]), faqPageLd(FAQ)],
   // The day this page's own text last changed, not the legal pages' date.
   lastmod: '2026-12-22',

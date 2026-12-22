@@ -407,11 +407,11 @@ test('the privacy policy names every counter the Worker keeps', async () => {
 
 test('the MCP page counts a copied install command by name, and says which profiles each tool takes', async () => {
   const markup = rendered.get('/mcp');
-  assert.match(markup, /<script type="module" src="\/docs\/copy-ping\.mjs" fetchpriority="low"><\/script>/);
+  assert.match(markup, /<script type="module" src="\/docs\/copied\.mjs" fetchpriority="low"><\/script>/);
   assert.match(markup, /<section class="install"/, 'the block the counter listens on');
 
-  const source = await readFile(path.join(PUBLIC_DIR, 'docs', 'copy-ping.mjs'), 'utf8');
-  assert.match(source, /import \{ ping \} from '\.\.\/tools\/ping\.mjs';/);
+  const source = await readFile(path.join(PUBLIC_DIR, 'docs', 'copied.mjs'), 'utf8');
+  assert.match(source, /import \{ ping \} from '\.\.\/tools\/used\.mjs';/);
   assert.match(source, /querySelector\('\.install'\)/);
   assert.deepEqual([...source.matchAll(/\bping\(([^)]*)\)/g)].map((match) => match[1]), ["'mcp_command_copied'"]);
   assert.doesNotMatch(source, /\bfetch\(|XMLHttpRequest|sendBeacon|textContent|innerText|\.value\b|clipboard/, 'it reads nothing from the page');
@@ -508,7 +508,7 @@ test('the licences page lists the runtime packages of the Worker and of the MCP 
 });
 
 test('the docs scripts build no markup from strings and the stylesheet defines no colours', async () => {
-  for (const name of ['docs/tabs.mjs', 'docs/handoff.mjs', 'docs/copy-ping.mjs']) {
+  for (const name of ['docs/tabs.mjs', 'docs/handoff.mjs', 'docs/copied.mjs']) {
     const source = await readFile(path.join(PUBLIC_DIR, name), 'utf8');
     assert.doesNotMatch(source, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(/, name);
   }

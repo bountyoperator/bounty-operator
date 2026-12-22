@@ -1,11 +1,11 @@
 // /tools/report-check: runs the seventeen checks on the pasted draft and renders
 // the result. The draft never leaves this tab; the workbench handoff writes it
 // to session storage and opens /#workspace. The first check of a draft is
-// counted by name (ping.mjs): the request carries nothing of the draft.
+// counted by name (used.mjs): the request carries nothing of the draft.
 
 import { checkReport, checklistMarkdown, workbenchHandoff } from './report-check-core.mjs';
 import { byId, chip, clear, copyWithFeedback, downloadText, el, isPlainClick, notice, readTextFiles, sendToWorkbench, wireDrop } from './dom.mjs';
-import { ping } from './ping.mjs';
+import { ping } from './used.mjs';
 import { addEvidence, checkEvidence, createEvidencePacket, evidenceExcerpt, evidenceLimits, evidenceMarkdown, PACKET_MAX_BYTES, REFERENCE_STATUS, reportFiles, restoreEvidencePacket } from './report-evidence-core.mjs';
 
 const DEBOUNCE_MS = 200;

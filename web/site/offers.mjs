@@ -55,8 +55,8 @@ export const OFFERS = Object.freeze([
     range: '$18,000 to $36,000',
     note: 'Rust and ZK up to $45,000. Several repositories take 3 to 4 weeks.',
     includes: [
-      'A written threat model and an invariant test suite',
-      'Runnable tests, each with a control run, and suggested patches',
+      'A written threat model (who could attack the protocol, and how), and tests for the rules that must always hold',
+      'Tests you can run, each next to a normal run so you can see the difference, and suggested patches',
       'A full second audit of your fixes, and a PDF report',
     ],
     href: '/contact?type=smart-contract-audit',
@@ -74,8 +74,8 @@ export const OFFERS = Object.freeze([
     range: '$6,500 to $10,000 a month',
     note: 'Two-month minimum. I take on two or three teams at a time.',
     includes: [
-      'A review of each release and pull request',
-      'New invariant tests as the code grows',
+      'Reviews of your releases and pull requests, within the monthly hours',
+      'New tests as the code grows',
       'Design questions answered before you build',
     ],
     href: '/contact?type=security-retainer',

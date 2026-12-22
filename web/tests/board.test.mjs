@@ -541,6 +541,24 @@ test('a request never waits on another request’s read', async (t) => {
   assert.equal(reads, 2, 'the third request reads what the second one kept');
 });
 
+test('a slow read that fails does not put an earlier day back', async (t) => {
+  let fail;
+  let reads = 0;
+  t.mock.method(globalThis, 'fetch', () => {
+    reads += 1;
+    return reads === 1 ? new Promise((_, reject) => { fail = reject; }) : Promise.resolve(new Response(doc('snapshot', '2026-11-12')));
+  });
+  const env = boardEnv({ snapshot: doc('snapshot', '2026-11-10') });
+  clearBoardData();
+  const slow = boardData(env, 'snapshot');
+  await boardData(env, 'snapshot');
+  fail(new Error('timed out'));
+  // The slow one only has the deployed day, and answers with the later one that is kept.
+  assert.equal((await slow).headers.get('x-board-day'), '2026-11-12');
+  assert.equal((await boardData(env, 'snapshot')).headers.get('x-board-day'), '2026-11-12');
+  assert.equal(reads, 2);
+});
+
 test('no Worker code asks fetch for the redirect mode the Workers runtime does not implement', async () => {
   const { readdirSync } = await import('node:fs');
   const dir = path.join(WEB_DIR, 'src');

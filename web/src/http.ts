@@ -184,6 +184,10 @@ export const SECURITY_HEADERS: Readonly<Record<string, string>> = Object.freeze(
 // policy above then blocks and reports in every visitor's console.
 export const HTML_CACHE = 'public, max-age=0, must-revalidate, no-transform';
 export const ASSET_CACHE = 'public, max-age=3600, stale-while-revalidate=86400';
+// A picture or film whose address carries the version of its content
+// (?v=1a2b3c4d), and the fonts: a changed file gets a new address. Not
+// `immutable`, so a reload still puts a bad copy right.
+export const LASTING_CACHE = 'public, max-age=2592000, stale-while-revalidate=86400';
 // Modules and stylesheets have no hash in their names and import each other.
 // A cached copy next to a fresh one is a broken page, so the browser
 // revalidates them on every load; an unchanged file costs one 304.
@@ -196,6 +200,8 @@ export interface CachePolicyInput {
   kind: ResponseKind;
   pathname: string;
   contentType: string | null;
+  /** The query of the request, with its question mark. */
+  search?: string;
 }
 
 function extensionOf(pathname: string): string {
@@ -221,14 +227,18 @@ function isCode(contentType: string | null, extension: string): boolean {
   return type.includes('javascript') || type.startsWith('text/css');
 }
 
+/** Eight hexadecimal digits of the content's hash, as web/site writes them into an address. */
+const VERSIONED = /^\?v=[0-9a-f]{8}$/;
+
 /** The Cache-Control value for a response. */
-export function cachePolicy({ kind, pathname, contentType }: CachePolicyInput): string {
+export function cachePolicy({ kind, pathname, contentType, search = '' }: CachePolicyInput): string {
   if (kind === 'api') return API_CACHE;
   if (kind === 'redirect') return 'public, max-age=3600';
 
   const extension = extensionOf(pathname);
   if (isHtml(contentType, extension)) return HTML_CACHE;
   if (isCode(contentType, extension) || isDownload(pathname)) return CODE_CACHE;
+  if (extension === 'woff2' || (VERSIONED.test(search) && /^\/(?:art|film)\//.test(pathname))) return LASTING_CACHE;
   return ASSET_CACHE;
 }
 
@@ -270,7 +280,7 @@ export function compressPage(response: Response, request: Request): Response {
   return result;
 }
 
-export function finalize(response: Response, kind: ResponseKind, pathname: string): Response {
+export function finalize(response: Response, kind: ResponseKind, pathname: string, search = ''): Response {
   const result = new Response(response.body, response);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) result.headers.set(name, value);
 
@@ -281,7 +291,7 @@ export function finalize(response: Response, kind: ResponseKind, pathname: strin
     result.headers.set('Content-Type', 'application/gzip');
   }
   const contentType = result.headers.get('content-type');
-  result.headers.set('Cache-Control', failed ? HTML_CACHE : cachePolicy({ kind, pathname, contentType }));
+  result.headers.set('Cache-Control', failed ? HTML_CACHE : cachePolicy({ kind, pathname, contentType, search }));
   // Discovery documents (security.txt, the skills index, the AI catalog) are
   // public and meant to be read by tools on any origin.
   if (kind === 'static' && !failed && pathname.startsWith('/.well-known/')) result.headers.set('Access-Control-Allow-Origin', '*');

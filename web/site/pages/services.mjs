@@ -121,7 +121,7 @@ ${worldHead({
   className: 'world--right',
   theme: 'light',
   title: 'Security audits at a fixed price',
-  lede: 'I do the whole audit myself, and you get the price before I start.',
+  lede: 'You get the price before I start, and you deal with me the whole way through.',
   actions: html`${button({ label: 'Request an audit', href: '/contact', variant: 'primary', size: 'lg', iconEnd: 'arrow-up-right' })}
       ${button({ label: 'See past findings', href: '/work', size: 'lg' })}`,
 })}
@@ -155,7 +155,7 @@ ${worldHead({
   <div class="wrap twin">
     <div class="twin__text twin__stay">
       <h2 id="process-heading" data-reveal="words">How an audit goes</h2>
-      <p class="lede">I do every step myself.</p>
+      <p class="lede">AI models help me look for leads, and I check each one myself.</p>
     </div>
     <ol class="phases">${STEPS.map((step) => html`<li data-reveal><h3>${step.title}</h3><p>${step.text}</p></li>`)}</ol>
   </div>

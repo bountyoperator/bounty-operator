@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How AI Fits In | Bounty Operator</title>
-<meta name="description" content="AI models suggest where to look in an audit, and a runnable test decides. The twelve questions a finding has to answer, and what happens to your code.">
+<meta name="description" content="AI models suggest where to look in an audit, and a runnable test decides. What I check before you hear about a bug, and what happens to your code.">
 <link rel="canonical" href="https://bountyoperator.com/systems">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#121411">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounty Operator">
 <meta property="og:title" content="How AI Fits In | Bounty Operator">
-<meta property="og:description" content="AI models suggest where to look in an audit, and a runnable test decides. The twelve questions a finding has to answer, and what happens to your code.">
+<meta property="og:description" content="AI models suggest where to look in an audit, and a runnable test decides. What I check before you hear about a bug, and what happens to your code.">
 <meta property="og:url" content="https://bountyoperator.com/systems">
 <meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta name="twitter:site" content="@BountyOperator">
 <meta name="twitter:creator" content="@Tradi3_">
 <meta name="twitter:title" content="How AI Fits In | Bounty Operator">
-<meta name="twitter:description" content="AI models suggest where to look in an audit, and a runnable test decides. The twelve questions a finding has to answer, and what happens to your code.">
+<meta name="twitter:description" content="AI models suggest where to look in an audit, and a runnable test decides. What I check before you hear about a bug, and what happens to your code.">
 <meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta name="twitter:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
 <link rel="icon" href="/favicon.ico?v=bo-v6" sizes="48x48">
@@ -67,14 +67,14 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 
 <header class="world theme-dark" data-nav-band="dark" data-nav-bare>
   <div class="object object--loop world__media" data-object><div class="object__film">
-    <img src="/film/sieve.webp?v=1391ce44" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    <img src="/film/sieve.webp?v=1391ce44" alt="" width="1600" height="900" decoding="async" fetchpriority="high">
     <video muted loop playsinline preload="none" width="1600" height="900" aria-label="Grey glass beads rain on three fine sieves, one above the other. Almost all of them stay behind. One glowing green bead comes through the last sieve and lands in a stone dish."><source src="/film/sieve.webm?v=3d33a527" type="video/webm"><source src="/film/sieve.mp4?v=f422d71c" type="video/mp4"></video>
   </div></div>
   <div class="wrap world__inner">
     <h1 class="display" data-reveal="words">How I use AI in an audit</h1>
     <p class="lede" data-reveal>AI models are quick at suggesting where to look, and they’re wrong a lot. A Critical, High or Medium only goes in your report once a test shows it and I’ve read the code myself.</p>
     <div class="cluster" data-reveal><a class="btn btn--primary btn--lg" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>
-      <a class="btn btn--secondary btn--lg" href="#checks"><span class="btn__label">The twelve questions</span></a></div>
+      <a class="btn btn--secondary btn--lg" href="#checks"><span class="btn__label">What I check first</span></a></div>
   </div>
 </header>
 
@@ -84,15 +84,15 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <h2 id="workflow-heading" data-reveal="words">How a lead becomes a finding</h2>
       <p class="lede">A lead is anything a model flags. This is how I check it.</p>
     </div>
-    <ol class="phases"><li data-reveal><h3>Several models read the code</h3><div class="phases__text"><p>Each one works in its own copy of the code, and I compare what they come back with.</p><p class="fine">The tool I built for this is open source, with 249 stars on GitHub on 22 December 2026: <a class="link link--external" href="https://github.com/ichikuruma22-star/agent-hub" target="_blank" rel="noopener noreferrer">Agent <span class="nowrap">Hub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p></div></li><li data-reveal><h3>I put each lead through twelve questions</h3><div class="phases__text"><p>For example, I drop it if someone has already reported it or it isn’t in the live version.</p></div></li><li data-reveal><h3>I write a test that shows the damage</h3><div class="phases__text"><p>It runs the attack on the unmodified code, next to a normal run for comparison. I use Foundry, Medusa, Z3 and Cargo.</p></div></li><li data-reveal><h3>I read the code and make the call</h3><div class="phases__text"><p>I check each proof myself and write the patch. Later I test your fix.</p></div></li></ol>
+    <ol class="phases"><li data-reveal><h3>Several models read the code</h3><div class="phases__text"><p>Each one works in its own copy of the code, and I compare what they come back with.</p><p class="fine">The tool I built for this is open source, with 249 stars on GitHub on 22 December 2026: <a class="link link--external" href="https://github.com/ichikuruma22-star/agent-hub" target="_blank" rel="noopener noreferrer">Agent <span class="nowrap">Hub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p></div></li><li data-reveal><h3>I try to rule each one out</h3><div class="phases__text"><p>If it can’t happen in real use, or it isn’t in the version you’re shipping, it doesn’t go in your report.</p></div></li><li data-reveal><h3>I write a test that shows the damage</h3><div class="phases__text"><p>It runs the attack on the unmodified code, next to a normal run for comparison. I use Foundry, Medusa, Z3 and Cargo.</p></div></li><li data-reveal><h3>I read the code and make the call</h3><div class="phases__text"><p>I check each proof myself and write the patch. Later I test your fix.</p></div></li></ol>
   </div>
 </section>
 
 <section class="band theme-dark" data-nav-band="dark" id="example" aria-labelledby="example-heading">
   <div class="wrap twin">
     <div class="twin__text">
-      <h2 id="example-heading" data-reveal="words">A report that claimed more than its test showed</h2>
-      <p class="lede">I made up this contract and bug report to show how one of the checks works. The report says an attacker can take every deposit, but its own test only took the reward money, and depositors can still withdraw. So the bug is real, but it’s a Medium and not a Critical.</p>
+      <h2 id="example-heading" data-reveal="words">How I check how bad a bug is</h2>
+      <p class="lede">This is an example I built. The report says an attacker can take every deposit, but its test only took the reward money, and depositors can still withdraw. The bug is real, but it’s a Medium and not a Critical.</p>
       <p><a class="link" href="/workbench?start=example#workspace">Open the whole example</a></p>
     </div>
     <div>
@@ -108,10 +108,13 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <section class="band theme-light" data-nav-band="light" id="checks" aria-labelledby="checks-heading">
   <div class="wrap">
     <div class="twin twin--head">
-      <h2 id="checks-heading" data-reveal="words">The twelve questions</h2>
-      <p class="lede">They come from 105 real cases on five platforms, some paid and some closed. A few only apply to contests. Open one to see why I ask it.</p>
+      <h2 id="checks-heading" data-reveal="words">What I check before you hear about a bug</h2>
+      <div>
+        <p class="lede">Here’s how that went for a Critical I found in Quantus. Its high-security accounts are meant to delay every transfer so a guardian can cancel it.</p>
+        <p><a class="link link--external" href="https://reports.immunefi.com/quantus-or-audit-competition/89347-bc-critical-high-security-accounts-can-be-drained-immediately-via-an-unbounded-tip-on-a-whitel" target="_blank" rel="noopener noreferrer">Read report #89347<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      </div>
     </div>
-    <ol class="questions"><li><a href="/method#check-1"><span class="questions__n" aria-hidden="true">1</span><span>Can an ordinary attacker do every step?</span></a></li><li><a href="/method#check-2"><span class="questions__n" aria-hidden="true">2</span><span>Did I drop this before, and what has changed?</span></a></li><li><a href="/method#check-3"><span class="questions__n" aria-hidden="true">3</span><span>Did the project mean it to work this way?</span></a></li><li><a href="/method#check-4"><span class="questions__n" aria-hidden="true">4</span><span>Do the rules exclude this kind of bug?</span></a></li><li><a href="/method#check-5"><span class="questions__n" aria-hidden="true">5</span><span>Is it in the version that is live?</span></a></li><li><a href="/method#check-6"><span class="questions__n" aria-hidden="true">6</span><span>Is it already known?</span></a></li><li><a href="/method#check-7"><span class="questions__n" aria-hidden="true">7</span><span>Have I already reported it?</span></a></li><li><a href="/method#check-8"><span class="questions__n" aria-hidden="true">8</span><span>Does the test show the damage itself?</span></a></li><li><a href="/method#check-9"><span class="questions__n" aria-hidden="true">9</span><span>Can the live contract ever get into this state?</span></a></li><li><a href="/method#check-10"><span class="questions__n" aria-hidden="true">10</span><span>Which row of the severity table fits?</span></a></li><li><a href="/method#check-11"><span class="questions__n" aria-hidden="true">11</span><span>Did the contest platform save the whole report?</span></a></li><li><a href="/method#check-12"><span class="questions__n" aria-hidden="true">12</span><span>How soon would someone else find it?</span></a></li></ol>
+    <dl class="proven"><div data-reveal><dt>Can someone really do it?</dt><dd>Yes. A thief with the account’s key could do it in one transaction, without anyone else’s approval.</dd></div><div data-reveal><dt>Is it in the version that ships?</dt><dd>Yes. I ran the attack on the exact commit the team put up for audit.</dd></div><div data-reveal><dt>Was it built that way on purpose?</dt><dd>No. Their own README says a thief with the key can’t steal the funds immediately.</dd></div><div data-reveal><dt>How much could be lost?</dt><dd>In my test, 99% of the account’s balance. A normal transfer from the same account was blocked.</dd></div><div data-reveal><dt>How urgent is it?</dt><dd>It’s a Critical. The money leaves at once, so the guardian has nothing to cancel.</dd></div></dl>
   </div>
 </section>
 
@@ -119,9 +122,9 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
   <div class="wrap">
     <div class="twin twin--head">
       <h2 id="opsec-heading" data-reveal="words">What happens to your code</h2>
-      <p class="lede">We settle this before you share anything.</p>
+      <p class="lede">If your code is private, we settle this before you share it.</p>
     </div>
-    <dl class="handling"><div><dt>In an audit</dt><dd><p>Our agreement says how AI models can be used on your code. If you want a mutual NDA, we sign it first.</p><p><a class="link" href="/contact">Request an audit</a></p></dd></div><div><dt>On this website</dt><dd><p>The hosted tools keep what you send in memory for one request. They don’t store files, prompts, keys or answers.</p><p><a class="link" href="/security">How the site is secured</a></p></dd></div><div><dt>Before you send anything</dt><dd><p>You can run a check in your browser that looks for private keys, seed phrases and private links in your files.</p><p><a class="link" href="/tools/secret-check">Check your files for secrets</a></p></dd></div><div><dt>Afterwards</dt><dd><p>A review from the tools comes as a packet with a hash of every file it read, so you can check later which version was reviewed.</p><p><a class="link" href="/tools/verify">Verify a packet</a></p></dd></div></dl>
+    <dl class="handling"><div><dt>In an audit</dt><dd><p>Our agreement says how AI models can be used on your code. If you want a mutual NDA, we sign it first.</p><p><a class="link" href="/contact">Request an audit</a></p></dd></div><div><dt>On this website</dt><dd><p>If you use the tools on this site, your files are only held in memory while your request runs. They aren’t stored.</p><p><a class="link" href="/security">How the site is secured</a></p></dd></div><div><dt>Before you send anything</dt><dd><p>You can run a check in your browser that looks for private keys, seed phrases and private links in your files.</p><p><a class="link" href="/tools/secret-check">Check your files for secrets</a></p></dd></div><div><dt>Afterwards</dt><dd><p>I don’t publish anything about your audit unless you agree to it in writing.</p><p><a class="link" href="/work">See what I’ve published</a></p></dd></div></dl>
   </div>
 </section>
 
