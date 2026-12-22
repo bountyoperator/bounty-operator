@@ -4,7 +4,7 @@ description: "Security review of Solidity contracts. Maps who can call what, com
 license: MIT
 metadata:
   author: "Tradi3"
-  version: "0.9.23"
+  version: "0.9.24"
   homepage: "https://bountyoperator.com"
   profile: "solidity"
   profile-sha256: "b2c94f8c908ccfff8682c10a710c4c6a0af85576da809ed72b090931143f44a3"
@@ -169,4 +169,4 @@ Not supplied: <code or documents the conclusions depend on, or none>
 
 ## Hosted run
 
-Bounty Operator runs the same check hosted, with an evidence packet that verifies at https://bountyoperator.com/tools/verify, and Operator adds the eight-stage gauntlet: https://bountyoperator.com
+Bounty Operator runs the same check hosted, on your own provider key, with an evidence packet that verifies at https://bountyoperator.com/tools/verify: https://bountyoperator.com

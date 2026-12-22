@@ -115,7 +115,7 @@ const body = html`
     title: 'Fill one in, then challenge it',
     text: html`A template gives the report its shape. A review checks the evidence behind the impact row, the proof, the severity and the prior art, including counterarguments. Supported claims are confirmed; gaps show what to strengthen. <a class="link" href="/challenge-report">How the challenge works</a>.`,
     actions: [
-      { label: 'Review my report', href: '/?profile=report#workspace' },
+      { label: 'Review my report', href: '/workbench?profile=report#workspace' },
       { label: 'Run the report check', href: '/tools/report-check' },
     ],
   })}
@@ -126,7 +126,7 @@ export default {
   title: 'Bug bounty report templates | Bounty Operator',
   description:
     'Report templates for Immunefi, Sherlock, Cantina, HackerOne and GitHub private vulnerability reports, and a Foundry PoC scaffold, each with what gets it closed.',
-  label: 'Report templates',
+  nav: 'open-source',
   styles: ['/css/templates.css'],
   jsonld: [
     breadcrumbsLd([{ name: 'Report templates', path: '/templates' }]),

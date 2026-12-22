@@ -42,7 +42,7 @@ import { account, currentAccount, planOf, streamReview, subscribeAccount, track 
 import { blockOf, blockedCopy, blockedNotice } from './blocked.mjs';
 import { VERDICT_LABELS, openExampleRun, panelFileName, panelResult, seatRecord } from './dossier.mjs';
 import { EVENTS } from './events.mjs';
-import { compactFile, effectiveMode, extraInputs, liveBox, preflight, signatureOf, upgradeNote } from './gauntlet.mjs';
+import { compactFile, effectiveMode, extraInputs, liveBox, planNote, preflight, runShown, signatureOf } from './gauntlet.mjs';
 import { checkCredentials, heldKey, holdKey, modelUsageNote } from './providers-ui.mjs';
 import { ensureSignedIn, failureFor } from './run.mjs';
 import { EXPORT_PROVIDER, readSession, removeSession, workbench, writeSession } from './state.mjs';
@@ -248,9 +248,9 @@ function note(node) {
   if (!target) return;
   clear(target);
   if (node) target.append(node);
-  // The upgrade panel stands in for the button, unless finished reviews are waiting.
+  // The plan note stands in for the button, unless finished reviews are waiting.
   const actions = qs('#wb-panel-actions');
-  if (actions) actions.hidden = Boolean(node?.classList?.contains('wb-upgrade')) && keptCount() === 0;
+  if (actions) actions.hidden = Boolean(node?.classList?.contains('wb-limit')) && keptCount() === 0;
 }
 
 function seatError(index, message) {
@@ -333,16 +333,16 @@ function paint() {
   const row = qs('#wb-row-panel');
   if (!row) return;
   const { via, example } = view.get();
-  row.hidden = via === 'export';
-
   const plan = planOf(currentAccount());
   const kept = keptCount();
+  row.hidden = via === 'export' || !runShown({ plan, stored: Boolean(example) && exampleHasRun, kept });
+
   const runButton = qs('#wb-panel-run');
   const busy = controller !== null;
   let label = 'Run the panel';
   let hint = plan === 'operator'
     ? `${seats.length} reviews at once, then one cross-check.`
-    : 'An Operator run: four reviews at a time.';
+    : 'Update the card in your account to run it again.';
   if (example && exampleHasRun && !kept) {
     label = 'Show the panel on this example';
     hint = 'Stored with the example: the model reviews and their cross-examination. No account needed.';
@@ -356,7 +356,7 @@ function paint() {
   }
   const hintNode = qs('#wb-panel-hint');
   if (hintNode) hintNode.textContent = hint;
-  if (plan === 'operator' && qs('#wb-panel-note .wb-upgrade')) note(null);
+  if (plan === 'operator' && qs('#wb-panel-note .wb-limit')) note(null);
 }
 
 function setSeats(next, nextJudge = judge) {
@@ -401,7 +401,7 @@ function sleep(ms, signal) {
   });
 }
 
-async function runSeat(seat, index, { state, profile, mode, acknowledge, live, signal, onStatus }) {
+async function runSeat(seat, index, { state, profile, mode, acknowledge, live, signal }) {
   const cached = held.records[seatKey(seat)];
   if (cached) {
     live.start(seat.model);
@@ -426,11 +426,6 @@ async function runSeat(seat, index, { state, profile, mode, acknowledge, live, s
         acknowledgeWarnings: acknowledge,
       }, {
         signal,
-        // A hosted model that is starting can take minutes: the seat and the status line say so until its review starts arriving.
-        onStatus: (status) => {
-          live.status(status);
-          onStatus?.(status);
-        },
         onDelta: live.write,
       });
       if (result.refused || blockOf(result)) throw declined(result);
@@ -444,7 +439,6 @@ async function runSeat(seat, index, { state, profile, mode, acknowledge, live, s
       live.end('done', seat.model, VERDICT_LABELS[record.verdict] ?? 'Done');
       return record;
     } catch (error) {
-      onStatus?.(null);
       // Another tab holds a slot: wait for it instead of failing the seat.
       if (error?.code === 'review_running' && attempt < SLOT_RETRIES && !signal.aborted) {
         live.end('queued', `${seat.model} · waiting for a free slot`, 'Waiting');
@@ -538,18 +532,8 @@ export async function runPanel(options = {}) {
   setBusy(runButton, true, 'Running');
   runButton.after(button({ label: 'Cancel', id: 'wb-panel-cancel', variant: 'quiet', icon: 'x', onClick: () => controller?.abort() }));
   if (fresh) track(EVENTS.PANEL_STARTED);
-  const running = `Panel running: ${chosen.length} models on ${profile.name}.`;
-  say(running, { hold: true });
+  say(`Panel running: ${chosen.length} models on ${profile.name}.`, { hold: true });
   const startedAt = Date.now();
-  // The seats whose hosted model is starting, with what the Worker said. The
-  // status line carries it while any of them is still waiting.
-  const starting = new Map();
-  const seatStatus = (index, status) => {
-    if (status) starting.set(index, status.message);
-    else if (!starting.delete(index)) return;
-    const message = starting.values().next().value;
-    say(message ? `${running} ${message}` : running, { hold: true });
-  };
 
   const current = await account().catch(() => currentAccount());
   const limit = Math.min(CONCURRENCY, Number(current.usage?.concurrency) || CONCURRENCY);
@@ -560,7 +544,6 @@ export async function runPanel(options = {}) {
     acknowledge,
     live: boxes[index],
     signal,
-    onStatus: (status) => seatStatus(index, status),
   }));
 
   const answered = outcomes.map((outcome) => Boolean(outcome && 'value' in outcome));
@@ -580,9 +563,9 @@ export async function runPanel(options = {}) {
   if (quota) {
     finishRun(runButton);
     const plan = planOf(await account().catch(() => currentAccount()));
-    note(upgradeNote({ feature: 'panel', plan: plan === 'operator' ? 'free' : plan, kept: keptCount(), used: true, retry: () => runPanel() }));
+    note(planNote({ feature: 'panel', plan: plan === 'operator' ? 'free' : plan, kept: keptCount(), used: true, retry: () => runPanel() }));
     say(`Today's free review is used.${keptLine()}`, { tone: 'warn', hold: true });
-    qs('#wb-row-panel [data-upgrade]')?.focus();
+    qs('#wb-row-panel .wb-limit button')?.focus();
     return;
   }
   const signedOut = failed.find(({ outcome }) => outcome?.error?.code === 'signin');
@@ -627,8 +610,7 @@ export async function runPanel(options = {}) {
   merge.box.classList.add('rn-stream--wide');
   liveRoot.append(merge.box);
   merge.start(`Cross-examination · ${judgeSeat.model}`);
-  const judging = `Panel running: ${judgeSeat.model} cross-examines ${records.length} reviews.`;
-  say(judging, { hold: true });
+  say(`Panel running: ${judgeSeat.model} cross-examines ${records.length} reviews.`, { hold: true });
 
   let result = null;
   let failure = null;
@@ -645,10 +627,6 @@ export async function runPanel(options = {}) {
       acknowledgeWarnings: acknowledge || inputs.warnings > 0,
     }, {
       signal,
-      onStatus: (status) => {
-        merge.status(status);
-        say(status ? `${judging} ${status.message}` : judging, { hold: true });
-      },
       onDelta: merge.write,
     });
     if (result.refused || blockOf(result)) failure = declined(result);
@@ -672,9 +650,9 @@ export async function runPanel(options = {}) {
       // The allowance ran out, or the server refused the cross-examination because the plan does not cover it.
       const used = failure.code === 'daily_used';
       const plan = planOf(await account().catch(() => currentAccount()));
-      note(upgradeNote({ feature: 'panel', plan: plan === 'operator' ? 'free' : plan, kept: keptCount(), used, retry: () => runPanel() }));
-      say(`${used ? "Today's free review is used." : 'The panel runs on Operator.'}${keptLine()}`, { tone: 'warn', hold: true });
-      qs('#wb-row-panel [data-upgrade]')?.focus();
+      note(planNote({ feature: 'panel', plan: plan === 'operator' ? 'free' : plan, kept: keptCount(), used, retry: () => runPanel() }));
+      say(`${used ? "Today's free review is used." : 'The panel runs for Operator subscribers.'}${keptLine()}`, { tone: 'warn', hold: true });
+      qs('#wb-row-panel .wb-limit button')?.focus();
       return;
     }
     const blocked = blockedCopy(failure);

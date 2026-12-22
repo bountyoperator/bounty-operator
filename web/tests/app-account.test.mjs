@@ -1,29 +1,15 @@
 // The account panel's modules under node: the passkey ceremonies against
-// stand-in WebAuthn and Worker answers, the checkout round trip, the view
-// models of the account sheet, and the copy rules. The DOM side is checked in
+// stand-in WebAuthn and Worker answers, the way to Stripe's customer portal,
+// the view models of the account sheet, and the copy rules. The DOM side is checked in
 // a real browser against `wrangler dev`; see the report of the account stream.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, test } from 'node:test';
 
-import { ACCOUNT_LINKS, REASONS, capabilityMessage, headerControl, inAppBrowser, onAccountChange, opensOnSignIn, reasonText, requireSignIn } from '../public/app/account.mjs';
+import { ACCOUNT_LINKS, REASONS, capabilityMessage, accountControl, inAppBrowser, onAccountChange, opensOnSignIn, reasonText, requireSignIn } from '../public/app/account.mjs';
 import { ApiError, currentAccount, refreshAccount } from '../public/app/api.mjs';
-import {
-  OPERATOR_ACTIVE,
-  PLAN_ROWS,
-  PRICE_LINE,
-  billingMessage,
-  confirmCheckout,
-  goToAutoTopupSetup,
-  goToBillingPortal,
-  goToCheckout,
-  planLabel,
-  readCheckoutReturn,
-  rememberPlace,
-  subscriptionPriceLine,
-  takePlace,
-} from '../public/app/billing-ui.mjs';
+import { PLAN_ROWS, billingMessage, goToBillingPortal, planLabel, subscriptionPriceLine } from '../public/app/billing-ui.mjs';
 import {
   PASSKEY_PROVIDERS,
   addPasskey,
@@ -38,7 +24,7 @@ import {
   toBase64Url,
   toBytes,
 } from '../public/app/passkey.mjs';
-import { MCP_ENDPOINT, MCP_PACKAGE, TABS, TOKEN_VAR, apiPanelCopy, autoTopupAuthorization, autoTopupSettings, autoTopupUnavailableText, connectionCommands, reviewRows, topupsUnavailableText, usageSummary } from '../public/app/portal.mjs';
+import { MCP_ENDPOINT, MCP_PACKAGE, TABS, TOKEN_VAR, connectionCommands, modelApiLeftovers, reviewRows, usageSummary } from '../public/app/portal.mjs';
 import { PROFILES } from '../public/profiles.mjs';
 import { ACCOUNT_SCRIPTS, ACCOUNT_STYLES, accountDialog } from '../site/fragments/account-dialog.mjs';
 import { assertNoBannedNames } from './private-lists.mjs';
@@ -52,7 +38,7 @@ const realNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
 
 const USAGE_FREE = { plan: 'free', usedToday: 0, remainingToday: 1, running: 0, concurrency: 1, resetsAt: '2026-10-03T00:00:00.000Z', paidUntil: null };
 const USAGE_PAID = { plan: 'weekly', usedToday: 3, remainingToday: null, running: 2, concurrency: 4, resetsAt: '2026-10-03T00:00:00.000Z', paidUntil: '2026-10-08T12:00:00.000Z' };
-const SIGNED_OUT = { signedIn: false, usage: null, billing: 'live', hasSubscription: false, limits: {}, price: { usd: 10, interval: 'month', included_api_credit_usd: 2 }, version: '0.7.0' };
+const SIGNED_OUT = { signedIn: false, usage: null, billing: 'live', hasSubscription: false, limits: {}, version: '0.7.0' };
 const SIGNED_IN = { ...SIGNED_OUT, signedIn: true, csrf: 'csrf-1', usage: USAGE_FREE };
 
 function json(body, status = 200) {
@@ -128,7 +114,7 @@ const REGISTER_OPTIONS = {
 };
 const LOGIN_OPTIONS = { challenge: 'AQIDBA', rpId: 'localhost', userVerification: 'required' };
 
-/** A sessionStorage and a location for the checkout round trip. */
+/** A sessionStorage and a location for leaving the page. */
 function mockPage({ pathname = '/', hash = '', search = '' } = {}) {
   const store = new Map();
   const assigned = [];
@@ -424,19 +410,17 @@ describe('ceremonies', () => {
 // ---------------------------------------------------------------------------
 
 describe('the plan', () => {
-  test('the price is fixed and the rows are SPEC section 2', () => {
-    assert.equal(PRICE_LINE, 'US$10 a month');
-    assert.equal(OPERATOR_ACTIVE, 'Operator is active. Unlimited reviews, gauntlet and panel are unlocked.');
+  test('the rows say what a subscriber has, and nothing about credit', () => {
     const row = (feature) => PLAN_ROWS.find((entry) => entry.feature === feature);
     assert.deepEqual([row('Reviews on your API key').free, row('Reviews on your API key').operator], ['1 a day (resets 00:00 UTC)', 'Unlimited']);
     assert.deepEqual([row('Gauntlet').free, row('Gauntlet').operator], ['Example', 'Included']);
     assert.deepEqual([row('Panel review').free, row('Panel review').operator], ['Example', 'Included']);
     assert.deepEqual([row('Reviews at once').free, row('Reviews at once').operator], ['1', '4']);
-    assert.deepEqual([row('Model API credit').free, row('Model API credit').operator], ['Buy credit as needed', 'US$2 per paid month on the monthly plan']);
     assert.match(row('Gauntlet').detail, /Eight stages/);
-    for (const entry of PLAN_ROWS.filter((item) => !['Reviews on your API key', 'Gauntlet', 'Panel review', 'Reviews at once', 'Model API credit'].includes(item.feature))) {
+    for (const entry of PLAN_ROWS.filter((item) => !['Reviews on your API key', 'Gauntlet', 'Panel review', 'Reviews at once'].includes(item.feature))) {
       assert.deepEqual([entry.free, entry.operator], ['Included', 'Included'], entry.feature);
     }
+    assert.doesNotMatch(JSON.stringify(PLAN_ROWS), /credit|Model API/i);
   });
 
   test('the plan in one word', () => {
@@ -446,14 +430,13 @@ describe('the plan', () => {
     assert.equal(planLabel({ signedIn: true, usage: { ...USAGE_FREE, plan: 'past_due' } }), 'Past due');
   });
 
-  test('the account preserves actual billing terms separately from the current offer', async () => {
+  test('the account shows the terms of the customer\'s own subscription', async () => {
     for (const interval of ['week', 'month']) {
       const subscription = { interval, usd: 10, currency: 'usd', legacy: interval === 'week', included_api_credit_usd: interval === 'month' ? 2 : 0 };
       mockFetch({ 'GET /api/account': () => json({ ...SIGNED_IN, usage: USAGE_PAID, subscription }) });
       const account = await refreshAccount();
       assert.deepEqual(account.subscription, subscription);
       assert.equal(subscriptionPriceLine(account.subscription), `US$10 a ${interval}`);
-      assert.equal(account.price.interval, 'month');
     }
     for (const subscription of [null, {}, { interval: 'year', usd: 10, currency: 'usd' }, { interval: 'week', usd: 10, currency: 'aud' }]) assert.equal(subscriptionPriceLine(subscription), '');
     mockFetch({ 'GET /api/account': () => json({ ...SIGNED_OUT, subscription: { interval: 'week', usd: 10, currency: 'usd' } }) });
@@ -461,243 +444,66 @@ describe('the plan', () => {
   });
 });
 
-describe('automatic top-up authorization', () => {
-  test('all offered combinations enforce threshold and monthly-cap limits', () => {
-    for (const amount_usd of [20, 50, 100]) for (const threshold_usd of [5, 10, 20]) for (const monthly_cap_usd of [20, 50, 100, 200, 500]) {
-      const settings = { amount_usd, threshold_usd, monthly_cap_usd };
-      if (threshold_usd >= amount_usd || monthly_cap_usd < amount_usd) assert.throws(() => autoTopupSettings(settings));
-      else assert.deepEqual(autoTopupSettings(settings), settings);
-    }
-    for (const settings of [{ amount_usd: 25, threshold_usd: 5, monthly_cap_usd: 100 }, { amount_usd: 20, threshold_usd: 0, monthly_cap_usd: 100 }, { amount_usd: 20, threshold_usd: 5, monthly_cap_usd: Infinity }]) assert.throws(() => autoTopupSettings(settings));
-  });
-
-  test('consent names the exact charge, trigger, cap, and ongoing authorization', () => {
-    assert.equal(autoTopupAuthorization({ amount_usd: 50, threshold_usd: 10, monthly_cap_usd: 200 }), 'I authorize Bounty Operator to charge my saved payment method US$50 when available API credit falls below US$10, up to US$200 per calendar month (UTC), until I disable automatic top-ups.');
-  });
-
-  test('a setting that is on says it waits, with no payment, and names the cause the server reports', () => {
-    assert.equal(autoTopupUnavailableText({ available: true, closure: null, enabled: true }), '');
-    for (const closure of ['paused', 'unavailable']) {
-      assert.equal(autoTopupUnavailableText({ available: false, closure, enabled: true }), 'No automatic payment is made while the model service is unavailable. Automatic top-ups resume when it is available again.', closure);
-    }
-    assert.equal(autoTopupUnavailableText({ available: false, closure: 'unknown', enabled: true }), 'No automatic payment is made while the model service status is being confirmed. Automatic top-ups resume on their own once it is.');
-    // The operator's switch, Stripe configuration, or an older server without a closure field: never blame the model service.
-    for (const closure of ['closed', undefined]) {
-      const text = autoTopupUnavailableText({ available: false, closure, enabled: true });
-      assert.equal(text, 'No automatic payment is made while automatic top-ups are closed. They resume on their own when top-ups reopen.', String(closure));
-      assert.doesNotMatch(text, /model service/);
-    }
-    for (const closure of ['closed', 'paused', 'unknown']) {
-      assert.equal(autoTopupUnavailableText({ available: false, closure, enabled: false }), 'Automatic top-up setup is currently unavailable.', closure);
+describe('what the closed Model API left on an account', () => {
+  test('nothing to say when there is no balance and no automatic top-up', () => {
+    for (const api of [undefined, null, {}, { balance_micro: 0 }, { balance_micro: 0, auto_topup: { enabled: false, status: 'disabled' } }, { balance_micro: 'x' }]) {
+      assert.equal(modelApiLeftovers(api), null, JSON.stringify(api));
     }
   });
 
-  test('the manual top-up line names the cause too, and never blames the model service for a switch or Stripe', () => {
-    assert.equal(topupsUnavailableText({ topups_enabled: true, topups_closure: null }), '');
-    assert.equal(topupsUnavailableText({ topups_enabled: false, topups_closure: 'paused' }), 'Top-ups are closed while model inference is paused. Existing credit stays available and is spent only on confirmed usage.');
-    assert.equal(topupsUnavailableText({ topups_enabled: false, topups_closure: 'unknown' }), 'Top-ups are closed while the model service is being verified. Existing credit stays available and is spent only on confirmed usage.');
-    assert.equal(topupsUnavailableText({ topups_enabled: false, topups_closure: 'unavailable' }), 'Top-ups are closed while the model service is unavailable. Existing credit stays available and is spent only on confirmed usage.');
-    for (const closure of ['disabled', 'billing_not_ready']) {
-      const text = topupsUnavailableText({ topups_enabled: false, topups_closure: closure });
-      assert.equal(text, 'Top-ups are closed right now. Existing credit stays available and is spent only on confirmed usage.', closure);
-      assert.doesNotMatch(text, /model service|inference/);
-    }
-    // An older server sends no closure field: fall back to the status, then to neutral text.
-    assert.equal(topupsUnavailableText({ topups_enabled: false, status: 'paused' }), 'Top-ups are closed while model inference is paused. Existing credit stays available and is spent only on confirmed usage.');
-    assert.doesNotMatch(topupsUnavailableText({ topups_enabled: false, status: 'available' }), /model service|inference/);
-  });
-});
-
-describe('the Model API panel copy', () => {
-  test('at capacity with top-ups open the Add credit buttons stay live and the panel says why', () => {
-    const capacity = apiPanelCopy({ enabled: false, status: 'unavailable', topups_enabled: true });
-    assert.equal(capacity.topupsOpen, true, 'the Add $20/$50/$100 buttons are not disabled');
-    assert.equal(capacity.topupsNote, null);
-    assert.match(capacity.modelsNote, /^Every model is at capacity right now/);
-    assert.match(capacity.modelsNote, /Top-ups stay open: new credit adds capacity\.$/);
+  test('a balance on either side of zero is shown', () => {
+    assert.deepEqual(modelApiLeftovers({ balance_micro: 12_500_000 }), { balance: 12_500_000, autoTopup: false });
+    // A reversed payment after the credit was spent leaves a debt: hiding it would hide what is owed.
+    assert.deepEqual(modelApiLeftovers({ balance_micro: -3_000_000, auto_topup: { enabled: false } }), { balance: -3_000_000, autoTopup: false });
   });
 
-  test('every other state keeps its own copy', () => {
-    // The top-ups line comes from topupsUnavailableText, so it names the closure the server sent.
-    const closed = apiPanelCopy({ enabled: false, status: 'unavailable', topups_enabled: false, topups_closure: 'unavailable' });
-    assert.deepEqual([closed.topupsOpen, closed.modelsNote], [false, 'Model inference is not available yet.']);
-    assert.match(closed.topupsNote, /closed while the model service is unavailable/);
-    const unknown = apiPanelCopy({ enabled: true, status: 'available', topups_enabled: false, topups_closure: 'unknown' });
-    assert.match(unknown.topupsNote, /being verified/);
-    const paused = apiPanelCopy({ enabled: false, status: 'paused', topups_enabled: false });
-    assert.match(paused.topupsNote, /closed while model inference is paused/);
-    assert.match(paused.modelsNote, /^Model inference is paused right now/);
-    const live = apiPanelCopy({ enabled: true, status: 'available', topups_enabled: true });
-    assert.equal(live.topupsNote, null);
-    assert.match(live.modelsNote, /^Choose a model in your harness/);
-  });
-});
-
-describe('the return from Stripe', () => {
-  test('the query string is read strictly', () => {
-    assert.deepEqual(readCheckoutReturn('?checkout=complete&session_id=cs_live_a1B2c3'), { state: 'complete', sessionId: 'cs_live_a1B2c3' });
-    assert.deepEqual(readCheckoutReturn('?checkout=complete&session_id=cs_test_a1B2c3'), { state: 'complete', sessionId: '' });
-    assert.deepEqual(readCheckoutReturn('?checkout=complete&session_id=cs_live_<script>'), { state: 'complete', sessionId: '' });
-    assert.deepEqual(readCheckoutReturn('?checkout=complete'), { state: 'complete', sessionId: '' });
-    assert.deepEqual(readCheckoutReturn('?ref=x&checkout=cancelled'), { state: 'cancelled', sessionId: '' });
-    assert.equal(readCheckoutReturn('?checkout=yes'), null);
-    assert.equal(readCheckoutReturn(''), null);
-  });
-
-  test('reconcile is asked until the plan is Operator, at most five times', async () => {
-    const sent = [];
-    const waits = [];
-    const answers = [USAGE_FREE, USAGE_FREE, USAGE_PAID];
-    const result = await confirmCheckout({
-      sessionId: 'cs_live_abc',
-      send: async (path, options) => {
-        sent.push([path, options.body]);
-        return { usage: answers[sent.length - 1] };
-      },
-      wait: async (ms) => waits.push(ms),
-    });
-    assert.deepEqual(result, { active: true, attempts: 3, error: null });
-    assert.deepEqual(sent[0], ['/api/billing/reconcile', { sessionId: 'cs_live_abc' }]);
-    assert.deepEqual(waits, [2000, 2000]);
-
-    let asked = 0;
-    const pending = await confirmCheckout({
-      sessionId: 'cs_live_abc',
-      send: async () => {
-        asked += 1;
-        return { usage: USAGE_FREE };
-      },
-      wait: async () => {},
-    });
-    assert.deepEqual(pending, { active: false, attempts: 5, error: null });
-    assert.equal(asked, 5);
-  });
-
-  test('a Stripe hiccup is retried; a decision is not', async () => {
-    let asked = 0;
-    const busy = await confirmCheckout({
-      sessionId: 'cs_live_abc',
-      send: async () => {
-        asked += 1;
-        if (asked < 3) throw new ApiError('The payment provider did not answer.', { code: 'billing_unavailable', status: 503 });
-        return { usage: USAGE_PAID };
-      },
-      wait: async () => {},
-    });
-    assert.deepEqual([busy.active, busy.attempts, asked], [true, 3, 3]);
-
-    for (const code of ['signin', 'forbidden', 'bad_request', 'rate_limited']) {
-      let calls = 0;
-      const stopped = await confirmCheckout({
-        sessionId: 'cs_live_abc',
-        send: async () => {
-          calls += 1;
-          throw new ApiError('No.', { code, status: 400 });
-        },
-        wait: async () => {},
-      });
-      assert.deepEqual([stopped.active, stopped.attempts, stopped.error.code, calls], [false, 1, code, 1], code);
+  test('an automatic top-up that is on, paused or half set up can still be turned off', () => {
+    for (const auto_topup of [{ enabled: true, status: 'active' }, { enabled: false, status: 'paused' }, { enabled: false, status: 'setup_pending' }]) {
+      assert.deepEqual(modelApiLeftovers({ balance_micro: 0, auto_topup }), { balance: 0, autoTopup: true }, auto_topup.status);
     }
   });
 
-  test('without a session id the account is reloaded instead', async () => {
-    let reloads = 0;
-    const result = await confirmCheckout({
-      send: async () => {
-        throw new Error('reconcile must not be called without a session id');
-      },
-      reload: async () => {
-        reloads += 1;
-        return { signedIn: true, usage: reloads === 2 ? USAGE_PAID : USAGE_FREE };
-      },
-      wait: async () => {},
-    });
-    assert.deepEqual([result.active, result.attempts], [true, 2]);
+  test('the panel says the API is closed, where the money goes, and offers no way to add any', () => {
+    const portal = read('../public/app/portal.mjs');
+    assert.match(portal, /'The Model API is closed\.'/);
+    assert.match(portal, /the unused part you bought goes back to the original payment method/);
+    assert.match(portal, /'\/api\/inference\/autotopup\/disable'/);
+    assert.doesNotMatch(portal, /autotopup\/setup|\/api\/inference\/topup|\/api\/inference\/keys/);
   });
 });
 
 describe('leaving for Stripe', () => {
-  test('automatic top-up setup requires consent and preserves the return location', async () => {
-    const page = mockPage({ hash: '#account/api' });
-    const calls = mockFetch({ 'GET /api/account': () => json(SIGNED_IN), 'POST /api/inference/autotopup/setup': () => json({ url: 'https://checkout.stripe.com/c/pay/cs_live_setup' }) });
-    await refreshAccount();
-    const settings = { amount_usd: 20, threshold_usd: 5, monthly_cap_usd: 100, request_id: '5dc4e5bb-d70c-4864-8619-1e996872cc38' };
-    await assert.rejects(() => goToAutoTopupSetup(settings), /Authorize automatic top-ups/);
-    assert.equal(calls.length, 1, 'no setup request without consent');
-    await goToAutoTopupSetup({ ...settings, consent: true });
-    assert.deepEqual(calls.at(-1).body, { ...settings, consent: true });
-    assert.equal(calls.at(-1).headers['X-CSRF-Token'], 'csrf-1');
-    assert.deepEqual(page.assigned, ['https://checkout.stripe.com/c/pay/cs_live_setup']);
-    assert.equal(takePlace().hash, '#account/api');
-  });
-
-  test('automatic top-up setup refuses a redirect outside Stripe Checkout', async () => {
+  test('the customer portal is the one page of Stripe\'s the site opens', async () => {
     const page = mockPage();
-    mockFetch({ 'GET /api/account': () => json(SIGNED_IN), 'POST /api/inference/autotopup/setup': () => json({ url: 'https://example.com/setup' }) });
-    await refreshAccount();
-    await assert.rejects(() => goToAutoTopupSetup({ consent: true }), /Stripe did not return a setup page/);
-    assert.deepEqual(page.assigned, []);
-  });
-
-  test('checkout stores the place, then goes to the URL the Worker returned', async () => {
-    const page = mockPage({ pathname: '/', hash: '#workspace' });
-    const calls = mockFetch({
-      'GET /api/account': () => json(SIGNED_IN),
-      'POST /api/billing/checkout': () => json({ url: 'https://checkout.stripe.com/c/pay/cs_live_abc' }),
-    });
-    await refreshAccount();
-    await goToCheckout();
-
-    assert.deepEqual(page.assigned, ['https://checkout.stripe.com/c/pay/cs_live_abc']);
-    assert.equal(calls.at(-1).headers['X-CSRF-Token'], 'csrf-1');
-    const place = takePlace();
-    assert.deepEqual([place.path, place.hash, place.y], ['/', '#workspace', 640]);
-    assert.equal(takePlace(), null, 'the place is read once');
-  });
-
-  test('the customer portal goes the same way', async () => {
-    const page = mockPage();
-    mockFetch({ 'GET /api/account': () => json(SIGNED_IN), 'POST /api/billing/portal': () => json({ url: 'https://billing.stripe.com/p/session/abc' }) });
+    const calls = mockFetch({ 'GET /api/account': () => json(SIGNED_IN), 'POST /api/billing/portal': () => json({ url: 'https://billing.stripe.com/p/session/abc' }) });
     await refreshAccount();
     await goToBillingPortal();
     assert.deepEqual(page.assigned, ['https://billing.stripe.com/p/session/abc']);
+    assert.equal(calls.at(-1).headers['X-CSRF-Token'], 'csrf-1');
+    assert.equal(page.store.size, 0, 'nothing is kept for a way back');
+    // Operator takes no new subscribers: no module starts a checkout.
+    for (const [name, source] of Object.entries(sources)) assert.doesNotMatch(source, /billing\/checkout|billing\/reconcile/, name);
   });
 
   test('an answer that is not an https URL goes nowhere', async () => {
     for (const url of ['javascript:alert(1)', 'http://checkout.stripe.com/x', '/relative', '', undefined]) {
       const page = mockPage();
-      mockFetch({ 'GET /api/account': () => json(SIGNED_IN), 'POST /api/billing/checkout': () => json({ url }) });
+      mockFetch({ 'GET /api/account': () => json(SIGNED_IN), 'POST /api/billing/portal': () => json({ url }) });
       await refreshAccount();
-      await assert.rejects(goToCheckout(), (error) => error.code === 'bad_response', String(url));
+      await assert.rejects(goToBillingPortal(), (error) => error.code === 'bad_response', String(url));
       assert.deepEqual(page.assigned, []);
-      assert.equal(takePlace(), null);
     }
   });
 
-  test('a billing refusal keeps its code and nothing is stored', async () => {
+  test('a billing refusal keeps its code and the page stays', async () => {
     const page = mockPage();
     mockFetch({
       'GET /api/account': () => json(SIGNED_IN),
-      'POST /api/billing/checkout': () => json({ error: 'This account already has a subscription. Open Manage subscription.', code: 'billing_exists' }, 409),
+      'POST /api/billing/portal': () => json({ error: 'This account has no subscription to manage.', code: 'billing_none' }, 409),
     });
     await refreshAccount();
-    await assert.rejects(goToCheckout(), (error) => error.code === 'billing_exists' && error.status === 409);
+    await assert.rejects(goToBillingPortal(), (error) => error.code === 'billing_none' && error.status === 409);
     assert.deepEqual(page.assigned, []);
-    assert.equal(takePlace(), null);
-  });
-
-  test('a stored place is checked before it is used', () => {
-    const page = mockPage({ pathname: '/pricing', hash: '#plans' });
-    assert.deepEqual(Object.keys(rememberPlace()).sort(), ['at', 'hash', 'path', 'y']);
-    assert.equal(takePlace().path, '/pricing');
-
-    const stale = { path: '/', hash: '', y: 0, at: Date.now() - 3 * 3600 * 1000 };
-    for (const bad of [stale, { path: 'https://elsewhere.example/', hash: '', y: 0, at: Date.now() }, { path: '/', hash: '#"><img>', y: 0, at: Date.now() }, 'text', null]) {
-      page.store.set('bo:return', JSON.stringify(bad));
-      assert.equal(takePlace(), null, JSON.stringify(bad));
-    }
-    page.store.set('bo:return', '{not json');
-    assert.equal(takePlace(), null);
   });
 });
 
@@ -707,10 +513,10 @@ describe('billingMessage', () => {
   test('each code gets its message and one action', () => {
     assert.equal(billingMessage(error('billing_exists')).action, 'manage');
     assert.match(billingMessage(error('billing_exists')).title, /already has a subscription/);
-    assert.equal(billingMessage(error('billing_none')).action, 'checkout');
+    const none = billingMessage(error('billing_none'));
+    assert.deepEqual([none.title, none.body, none.action], ['This account has no subscription.', 'Operator takes no new subscribers. The free plan works as usual.', null]);
     assert.equal(billingMessage(error('signin')).action, 'signin');
     assert.deepEqual([billingMessage(error('billing_unavailable')).title, billingMessage(error('billing_unavailable')).action], ['Worker text for billing_unavailable.', null]);
-    assert.equal(billingMessage(error('billing_busy')).tone, 'warn');
     assert.equal(billingMessage(error('internal')).tone, 'error');
   });
 
@@ -808,8 +614,8 @@ describe('reviewRows and connectionCommands', () => {
     assert.ok(local.code.includes(`npx -y ${MCP_PACKAGE}`) && local.code.includes(`--env ${TOKEN_VAR}=${token}`));
   });
 
-  test('the sheet separates model API credit from review billing', () => {
-    assert.deepEqual(TABS.map((tab) => tab.id), ['overview', 'reviews', 'connections', 'api', 'security', 'billing']);
+  test('the sheet has five tabs, and none for the closed Model API', () => {
+    assert.deepEqual(TABS.map((tab) => tab.id), ['overview', 'reviews', 'connections', 'security', 'billing']);
   });
 });
 
@@ -820,7 +626,8 @@ describe('reviewRows and connectionCommands', () => {
 describe('account.mjs', () => {
   test('the reason is the first line of the dialog', () => {
     assert.equal(reasonText('review'), 'Create a free account to run this review. One passkey prompt, no email.');
-    assert.equal(reasonText('operator'), 'Operator is US$10 a month. Account first, then Stripe.');
+    // Not a reason any more: the word is shown as a sentence of the caller's own.
+    assert.equal(Object.hasOwn(REASONS, 'operator'), false);
     assert.equal(reasonText('review', true), 'Sign in to run this review. One passkey prompt.');
     assert.equal(reasonText('  Sign in to keep this packet.  '), 'Sign in to keep this packet.');
     assert.equal(reasonText(undefined), REASONS.account.create);
@@ -832,17 +639,17 @@ describe('account.mjs', () => {
   // A new browser is asked to sign up, and the account's benefit is the first
   // line it reads. A browser that has signed in before is asked to sign in.
   test('the header control follows the plan', () => {
-    assert.deepEqual(headerControl({ signedIn: false }), { label: 'Sign up', chip: '', tone: 'neutral', name: 'Sign up' });
-    assert.deepEqual(headerControl({ signedIn: false }, true), { label: 'Sign in', chip: '', tone: 'neutral', name: 'Sign in' });
-    assert.equal(headerControl({ signedIn: true, usage: USAGE_FREE }, true).label, 'Account');
-    assert.deepEqual([headerControl({ signedIn: true, usage: USAGE_FREE }).label, headerControl({ signedIn: true, usage: USAGE_FREE }).chip], ['Account', 'Free']);
-    assert.deepEqual([headerControl({ signedIn: true, usage: USAGE_PAID }).chip, headerControl({ signedIn: true, usage: USAGE_PAID }).tone], ['Operator', 'operator']);
-    const pastDue = headerControl({ signedIn: true, usage: { ...USAGE_FREE, plan: 'past_due' } });
+    assert.deepEqual(accountControl({ signedIn: false }), { label: 'Sign up', chip: '', tone: 'neutral', name: 'Sign up' });
+    assert.deepEqual(accountControl({ signedIn: false }, true), { label: 'Sign in', chip: '', tone: 'neutral', name: 'Sign in' });
+    assert.equal(accountControl({ signedIn: true, usage: USAGE_FREE }, true).label, 'Account');
+    assert.deepEqual([accountControl({ signedIn: true, usage: USAGE_FREE }).label, accountControl({ signedIn: true, usage: USAGE_FREE }).chip], ['Account', 'Free']);
+    assert.deepEqual([accountControl({ signedIn: true, usage: USAGE_PAID }).chip, accountControl({ signedIn: true, usage: USAGE_PAID }).tone], ['Operator', 'operator']);
+    const pastDue = accountControl({ signedIn: true, usage: { ...USAGE_FREE, plan: 'past_due' } });
     assert.deepEqual([pastDue.chip, pastDue.tone, pastDue.name], ['Past due', 'danger', 'Account, payment failed']);
   });
 
   test('a new browser is offered an account first, whatever opened the dialog but billing', () => {
-    for (const reason of ['account', 'review', 'operator', 'token', 'Sign in to keep this packet.', undefined]) {
+    for (const reason of ['account', 'review', 'signup', 'token', 'Sign in to keep this packet.', undefined]) {
       assert.equal(opensOnSignIn(reason), false, String(reason));
       assert.equal(opensOnSignIn(reason, true), true, String(reason));
     }
@@ -862,9 +669,11 @@ describe('account.mjs', () => {
 
   test('the /mcp token link opens the dialog for a token and lands on Connections', () => {
     assert.deepEqual(ACCOUNT_LINKS['#account/connections'], { tab: 'connections', reason: 'token' });
-    // The Model API's key link has its own line, not the review account's sales line.
-    assert.deepEqual(ACCOUNT_LINKS['#account/api'], { tab: 'api', reason: 'api' });
-    assert.match(reasonText('api'), /^Create a free account to get a Model API key\./);
+    // /terms and /support say where to cancel, and link to it.
+    assert.deepEqual(ACCOUNT_LINKS['#account/billing'], { tab: 'billing', reason: 'billing' });
+    // Bookmarks of the closed Model API's tab land where its leftover credit is shown.
+    assert.deepEqual(ACCOUNT_LINKS['#account/api'], { tab: 'billing', reason: 'billing' });
+    for (const link of Object.values(ACCOUNT_LINKS)) assert.ok(TABS.some((tab) => tab.id === link.tab) && Object.hasOwn(REASONS, link.reason), link.tab);
     assert.match(reasonText('signup'), /Triager simulation/);
     assert.ok(TABS.some((tab) => tab.id === 'connections'));
     assert.equal(reasonText('token'), 'Create a free account to get your MCP token. One passkey prompt, no email. The token is shown once, with the setup command for your client.');
@@ -1041,10 +850,11 @@ describe('source rules', () => {
     }
   });
 
-  test('the current offer is monthly and only includes the stated API credit', () => {
+  test('the panel sells nothing: a price is read from the customer\'s own subscription', () => {
     for (const [name, source] of Object.entries(sources)) {
-      for (const [amount] of source.matchAll(/US\$\d+/g)) assert.ok(['US$10', 'US$2'].includes(amount), `${name}: ${amount}`);
-      assert.doesNotMatch(source, /US\$10 a week/, name);
+      // Comments may show what a function returns; the words a visitor reads may not name a price.
+      assert.doesNotMatch(source.replace(/\/\*[\s\S]*?\*\//g, ''), /US\$\d/, name);
+      assert.doesNotMatch(source, /Get Operator|upgradeButton|goToCheckout/, name);
       assert.doesNotMatch(source, /\b(free trial|trial period|discount|coupon|% off)\b/i, name);
     }
   });
@@ -1066,11 +876,11 @@ describe('source rules', () => {
     assert.match(sources['portal.mjs'], /support@bountyoperator\.com/);
   });
 
-  // A new free account lands on Overview: next to the upgrade, the first check only an account runs.
+  // A new free account lands on Overview: its one button is the first check only an account runs.
   test('the free Overview opens Triager simulation in the workbench', () => {
     const portal = sources['portal.mjs'];
-    assert.match(portal, /: \[upgradeButton\('overview-upgrade'\), triageLink\(\)\];/);
-    assert.match(portal, /id: 'overview-triage', href: '\/\?profile=triage#workspace'/);
+    assert.match(portal, /: \[triageLink\(\)\];/);
+    assert.match(portal, /id: 'overview-triage', href: '\/workbench\?profile=triage#workspace'/);
     assert.match(portal, /text: 'Run Triager simulation'/);
     const triage = PROFILES.find((profile) => profile.id === 'triage');
     assert.deepEqual([triage.name, triage.listed, triage.hosted], ['Triager simulation', true, true]);
@@ -1106,8 +916,8 @@ describe('account.css', () => {
       for (const [, list] of source.matchAll(/class(?:Name)?:\s*'([^']+)'/g)) for (const name of list.split(/\s+/)) used.add(name);
       for (const [, list] of source.matchAll(/class(?:Name)?:\s*\['([^']+)'/g)) for (const name of list.split(/\s+/)) used.add(name);
     }
-    // Hooks with no rule of their own: two that base.css leaves to the notice, three wrappers.
-    const unstyled = new Set(['notice__content', 'notice--info', 'portal-section__head', 'secret__head', 'connection-form']);
+    // Hooks with no rule of their own: the words of a button, two that base.css leaves to the notice, three wrappers.
+    const unstyled = new Set(['btn__label', 'notice__content', 'notice--info', 'portal-section__head', 'secret__head', 'connection-form']);
     const missing = [...used].filter((name) => name && !known.has(name) && !unstyled.has(name));
     assert.deepEqual(missing, []);
   });

@@ -41,7 +41,7 @@ ${localLine()}
 ${nextAction({
   title: 'Want an AI review?',
   text: 'Add your draft and supporting files. Get a verdict and next steps.',
-  primary: { label: 'Review my report', href: '/?profile=report#workspace' },
+  primary: { label: 'Review my report', href: '/workbench?profile=report#workspace' },
   secondary: { label: 'Report guide', href: '/guide' },
 })}`;
 
@@ -49,8 +49,7 @@ export default {
   path: '/tools',
   title: 'Free bug bounty tools | Bounty Operator',
   description: `Five free bug bounty tools: report check, packet verifier, secret check, acceptance rates and a Slither triage queue. ${LOCAL_LINE}`,
-  nav: 'tools',
-  label: 'All tools',
+  nav: 'open-source',
   styles: TOOL_STYLES,
   jsonld: [breadcrumbsLd([{ name: 'Tools', path: '/tools' }]), itemListLd],
   lastmod: LASTMOD,

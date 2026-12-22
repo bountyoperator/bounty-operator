@@ -54,8 +54,8 @@ test('every page opens on the shared head, and the home page on its own', async 
     assert.equal((markup.match(/<h1\b/g) ?? []).length, 1, `${file}: one h1`);
     const fields = [...markup.matchAll(/<(\w+) class="([^"]*\bpage-field\b[^"]*)">/g)];
     if (file === HOME) {
-      assert.equal(fields.length, 0, `${file}: Spec's portrait leads without the code field`);
-      assert.equal((markup.match(/<div class="home-top">/g) ?? []).length, 1, `${file}: one home hero`);
+      assert.equal(fields.length, 0, `${file}: the firm homepage leads without the inner page-field head`);
+      assert.equal((markup.match(/<section class="firm-hero\b/g) ?? []).length, 1, `${file}: one firm hero`);
       continue;
     }
     assert.equal(fields.length, 1, `${file}: one page head on the field`);
@@ -109,7 +109,6 @@ test('a page that ends on a call to action ends on the shared closing band', asy
     assert.ok(boxes[0].includes('btn--primary'), `${file}: the first action is the solid one`);
     for (const box of boxes) assert.ok(box.includes('btn--lg'), `${file}: ${box.join('.')} is the large box`);
     for (const box of boxes.slice(1)) assert.ok(box.includes('btn--secondary'), `${file}: the other actions are outlined`);
-    assert.doesNotMatch(inside, /\bon-stock\b/, `${file}: the band is not printed on vermilion`);
   }
   // Every tool page and every landing page with a review to start closes on one.
   for (const file of ['tools.html', 'tools/report-check.html', 'tools/verify.html', 'gauntlet.html', 'compare.html', 'guide.html', 'mcp.html', 'templates.html']) {
@@ -169,17 +168,4 @@ test('one head rule sets where the heading starts, at both widths', async () => 
   const padded = rules(base).filter(({ selectors, declarations }) => selectors.some((selector) => /^\.page-head$/.test(selector)) && declarations.some((name) => name.startsWith('padding')));
   assert.equal(padded.length, 2, 'the rule, and its one step up at 48em');
   assert.match(base, /@media \(min-width: 48em\) \{\s*\.page-head \{\s*padding-top: var\(--sp-48\);\s*\}\s*\}/);
-});
-
-// The one page of the visit the site does not draw: Stripe's. It takes two colours from us,
-// and they were left on the palette of an earlier design once already.
-test('the payment page uses the site brand cream and charcoal', async () => {
-  const { 'base.css': base } = await sheets();
-  const billing = await readFile(path.resolve(CSS_DIR, '..', '..', 'src', 'billing.ts'), 'utf8');
-  const colours = /branding_settings: \{ display_name: 'Bounty Operator', background_color: '(#[0-9a-f]{6})', button_color: '(#[0-9a-f]{6})' \}/.exec(billing);
-  assert.ok(colours, 'the Checkout session sets its two colours');
-  const brand = /:root\s*\{([^}]*)\}/.exec(base)[1];
-  const token = (name) => new RegExp(`--${name}: (#[0-9a-f]{6});`).exec(brand)?.[1];
-  assert.equal(colours[1], token('spec-cream'), 'the ground is the brand cream');
-  assert.equal(colours[2], token('spec-ink'), 'the action is the brand charcoal');
 });

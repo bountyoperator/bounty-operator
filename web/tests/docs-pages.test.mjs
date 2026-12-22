@@ -17,7 +17,7 @@ const WEB_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PUBLIC_DIR = path.join(WEB_DIR, 'public');
 /** A link as it stands in Markdown, YAML or plain text: up to the first space, bracket or quote. */
 const LINK = /https?:\/\/[^\s)\]>"']+/g;
-const EXPECTED_PATHS = ['/changelog', '/docs/model-api', '/docs/model-selection', '/guide', '/licenses', '/mcp', '/model-api', '/privacy', '/security', '/support', '/terms'];
+const EXPECTED_PATHS = ['/changelog', '/docs/model-selection', '/guide', '/licenses', '/mcp', '/privacy', '/security', '/support', '/terms'];
 
 const site = { pages: [], has: () => true, preloadsFor: () => [] };
 const pages = (await loadPages(path.join(WEB_DIR, 'site', 'pages'))).filter((page) => page.source.startsWith('docs/'));
@@ -56,6 +56,34 @@ test('every docs page has a description of 50 to 160 characters and a breadcrumb
   }
 });
 
+test('the worked example on /mcp prints what the endpoint answers for the same files', async () => {
+  const [{ EXAMPLES }, { handleMcpMessage }] = await Promise.all([import('../public/example.mjs'), import('../src/mcp.ts')]);
+  const [example] = EXAMPLES;
+  const call = async (name, args) => {
+    const { body } = await handleMcpMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, {});
+    assert.equal(body.result.isError, false, `${name}: ${body.result.content[0].text}`);
+    return body.result.structuredContent;
+  };
+  const prepared = await call('prepare_review', { files: example.files, profile: 'report', mode: 'bounty' });
+  const packet = await call('build_packet', { review: example.review, manifest: prepared.manifest, profile: 'report' });
+
+  const page = textOf(rendered.get('/mcp'));
+  const printed = (value) => JSON.stringify(value, null, 2).replace(/\s+/g, ' ');
+  assert.ok(page.includes(printed({ manifest: prepared.manifest.slice(0, 1), findings: prepared.findings })), 'prepare_review');
+  assert.ok(page.includes(printed({ ok: packet.ok, verdict: packet.verdict, referenceProblems: packet.referenceProblems })), 'build_packet');
+  assert.ok(page.includes(`Headline: ${packet.headline}`), 'the review it quotes');
+});
+
+test('a subscriber finds where to cancel: the terms and the support page link to Billing, and /workbench has the account button', async () => {
+  for (const pagePath of ['/terms', '/support']) {
+    assert.match(rendered.get(pagePath), /<a href="\/workbench#account\/billing">Billing in your account<\/a>/, pagePath);
+  }
+  const { ACCOUNT_LINKS } = await import('../public/app/account.mjs');
+  assert.equal(ACCOUNT_LINKS['#account/billing'].tab, 'billing');
+  const workbench = await readFile(path.join(PUBLIC_DIR, 'workbench.html'), 'utf8');
+  assert.equal(workbench.split('id="account-button"').length, 2, 'one button');
+});
+
 test('the sentence that a review is not an audit appears once, in the terms', () => {
   for (const [pagePath, markup] of rendered) {
     const count = textOf(markup).split('not an audit').length - 1;
@@ -84,19 +112,29 @@ test('legal pages name the builder, the operator and the support address', () =>
   assert.equal(operators[0], operators[1]);
   assert.notEqual(operators[0], 'Tradi3');
   const terms = textOf(rendered.get('/terms'));
-  assert.match(terms, /New Operator subscriptions cost US\$10 every month/);
+  // Operator takes no new subscriptions, and an existing one keeps what it was sold with.
+  assert.match(terms, /Operator takes no new subscriptions\. An existing one renews automatically at its own price until you cancel: US\$10 every month, or US\$10 every week on the older weekly plan\./);
+  assert.match(terms, /A weekly subscription is not moved to the monthly plan\./);
   assert.match(terms, /Price changes are posted here 14 days ahead and never apply to a period already paid\./);
   assert.match(terms, /If you paid and got no access, or the service was down for a material part of your paid period, we fix it or refund that charge\./);
-  assert.match(terms, /Existing weekly subscriptions keep their US\$10 weekly price and billing interval shown in the Stripe portal/);
-  assert.match(terms, /They are not automatically moved to the monthly plan and do not receive the monthly plan’s API credit\./);
-  assert.match(terms, /Each verified paid US\$10 monthly Operator invoice also adds US\$2 in API credit\./);
-  assert.match(terms, /Unpaid invoices and grace periods add no credit\./);
-  assert.match(terms, /Included credit rolls over without expiring, and cancelling a subscription does not remove credit from a paid month\./);
-  assert.match(terms, /Included Operator credit has no separate cash refund/);
-  assert.match(terms, /Auto top-ups are off by default\./);
-  assert.match(terms, /a calendar-month cap of US\$20, US\$50, US\$100, US\$200 or US\$500/);
-  assert.match(terms, /limits automatic top-ups only/);
-  assert.match(terms, /a payment already processing may still complete/);
+  // What was promised to whoever bought Model API credit still stands now that the API is closed.
+  assert.match(terms, /The Model API is closed\. It takes no requests, no new keys and no payments, and no automatic top-up is charged\./);
+  assert.match(terms, /Credit you bought does not expire\. Write to support@bountyoperator\.com for a refund to the original payment method\./);
+  assert.match(terms, /We refund the unused purchased amount/);
+  assert.match(terms, /The monthly Operator plan came with US\$2 in API credit per paid month\. That credit can no longer be spent and has no separate cash refund/);
+  assert.equal(terms.split('Your statutory consumer rights are unaffected.').length - 1, 2, 'after both sections that take money or keep it');
+});
+
+test('no document offers the Model API, a price for it or a subscription as something to buy', () => {
+  for (const [pagePath, markup] of rendered) {
+    if (pagePath === '/changelog') continue; // what a past release said stays as it was
+    const main = markup.slice(markup.indexOf('<main'), markup.indexOf('</main>'));
+    const text = textOf(main);
+    assert.doesNotMatch(main, /href="(?:\/model-api|\/docs\/model-api|\/benchmark)/, pagePath);
+    assert.doesNotMatch(text, /Get Operator|Subscribe|[Tt]op up (?:your|a) |Buy credit|Add credit/, pagePath);
+    // "Model API" is named only to say that it is closed, and what became of the credit.
+    if (/Model API/.test(text)) assert.match(text, /Model API is closed|closed Model API/i, pagePath);
+  }
 });
 
 test('the privacy policy states the cookie count, the keyed IP hash and the counters', () => {
@@ -105,8 +143,8 @@ test('the privacy policy states the cookie count, the keyed IP hash and the coun
   assert.match(privacy, /Abuse limits use a keyed hash of your IP address that expires within a day\./);
   assert.match(privacy, /no account identifier, no IP address/);
   assert.match(privacy, /No ad cookies\. No tracking pixels\./);
-  assert.match(privacy, /If you opt in to auto top-ups, Stripe saves your payment method\./);
-  assert.match(privacy, /the time and version of your consent, and payment attempts and outcomes/);
+  assert.match(privacy, /If you turned on automatic top-ups, Stripe saved your payment method\./);
+  assert.match(privacy, /the time and version of your consent, and the payment attempts and outcomes/);
   assert.match(privacy, /Full card details stay with Stripe; we retain the method type and masked details/);
 });
 
@@ -117,7 +155,7 @@ test('the privacy policy lists every key the site scripts keep in the browser', 
   // passed to localStorage, sessionStorage or indexedDB.
   const { readdir } = await import('node:fs/promises');
   const scripts = ['theme.js'];
-  for (const dir of ['app', 'benchmark', 'board', 'docs', 'templates', 'tools']) {
+  for (const dir of ['app', 'board', 'docs', 'intake', 'js', 'templates', 'tools']) {
     for (const name of await readdir(path.join(PUBLIC_DIR, dir))) if (name.endsWith('.mjs')) scripts.push(`${dir}/${name}`);
   }
   const used = new Set();
@@ -218,10 +256,8 @@ test('the security page, the privacy page and the code agree on what is kept of 
 
   // A key is kept as its SHA-256 and its first 15 characters, and is shown once.
   assert.ok(credits.includes('await sha256(token), token.slice(0, 15), label'));
-  assert.match(security, /Bounty Operator API keys: a SHA-256 hash, the visible prefix, the label, the spending limit/);
-  assert.match(security, /We keep its hash and its first 15 characters/);
-  assert.match(security, /A Bounty Operator API key itself: it is shown once, when you create it/);
-  assert.match(privacy, /We store hashes of API keys, their visible prefixes and labels/);
+  assert.match(security, /From the closed Model API: each key’s SHA-256 hash, visible prefix, label, limit and spend/);
+  assert.match(privacy, /We still store hashes of API keys, their visible prefixes and labels/);
   // What is never stored is the visitor's own provider key, on both pages.
   assert.doesNotMatch(security, /Model API keys and GitHub tokens/);
   assert.match(security, /Never stored .*Your own AI provider API keys \(OpenRouter, Anthropic, OpenAI and the rest\) and GitHub tokens/);
@@ -229,7 +265,7 @@ test('the security page, the privacy page and the code agree on what is kept of 
 
   // Request rows go after 30 days; the ledger stays.
   assert.ok(worker.includes("DELETE FROM inference_requests WHERE status != 'running' AND created_at < ?\").bind(now - 30 * day)"));
-  assert.match(security, /Per Model API request: model, key, time, status, token counts, credit held and the charge, for 30 days/);
+  assert.match(security, /each request’s model, token counts and charge, for 30 days/);
   assert.match(privacy, /Request metadata is deleted after 30 days\./);
   assert.match(security, /The prepaid credit ledger and Stripe payment references, kept for accounting/);
 
@@ -237,19 +273,15 @@ test('the security page, the privacy page and the code agree on what is kept of 
   assert.match(autoTopup, /type: method\.type, brand: method\.card\?\.brand \?\? null,/);
   assert.match(autoTopup, /exp_month: method\.card\?\.exp_month \?\? null, exp_year: method\.card\?\.exp_year \?\? null/);
   assert.match(security, /its type and masked details \(for a card, the brand, the last four digits and the expiry month and year\)/);
-  // A key's life is one of the four the code accepts.
-  assert.ok(credits.includes('if (![7, 30, 90, 365].includes(Number(days)))'));
-  assert.match(security, /A key lasts 7, 30, 90 or 365 days/);
   assert.match(privacy, /we retain the method type and masked details/);
   assert.match(security, /Full card details/);
   assert.doesNotMatch(rendered.get('/security'), /<li>Card details<\/li>/);
 
-  // The Model API is in scope, and its testing rule is in SECURITY.md too.
-  assert.match(security, /The Model API The `?\/v1`? endpoints, Bounty Operator API keys and their limits/);
+  // A closed door is in scope too: the endpoints have to refuse, and the records behind them stay private.
+  assert.match(security, /The closed Model API/);
   const policy = await readFile(path.join(WEB_DIR, '..', 'SECURITY.md'), 'utf8');
-  assert.match(policy, /\*\*The Model API\*\* at `\/v1`/);
-  for (const text of [security, policy.replace(/\s+/g, ' ')]) assert.match(text, /Test the Model API with your own key and your own credit, a few small requests at a time\./);
-  assert.match(rendered.get('/security'), /Last updated <time datetime="2026-10-15">15 October 2026<\/time>/);
+  assert.match(policy, /\*\*The closed Model API\*\* at `\/v1`: the endpoints, which should refuse every\s+request, and the credit records behind them\./);
+  for (const text of [security, policy]) assert.doesNotMatch(text, /Test the Model API/);
 });
 
 test('parseChangelog reads releases, group labels, wrapped items and drops comments', () => {
@@ -341,7 +373,7 @@ test('the privacy policy names every counter the Worker keeps', async () => {
   // Each named action the browser may report has its words in the list.
   const words = {
     example_loaded: 'an example loaded', prompt_exported: 'a prompt exported', reply_pasted: 'a reply pasted', packet_saved: 'a packet saved',
-    repo_imported: 'a repository imported', signin_opened: 'the sign-in opened', upgrade_clicked: 'the upgrade button pressed',
+    repo_imported: 'a repository imported', signin_opened: 'the sign-in opened',
     gauntlet_started: 'a gauntlet or a panel started and finished', gauntlet_finished: 'a gauntlet or a panel started and finished',
     panel_started: 'a gauntlet or a panel started and finished', panel_finished: 'a gauntlet or a panel started and finished',
     tool_report_check: 'a free tool run', tool_secret_check: 'a free tool run', tool_slither_focus: 'a free tool run', tool_verify: 'a free tool run',
@@ -363,7 +395,11 @@ test('the privacy policy names every counter the Worker keeps', async () => {
     assert.notEqual(referrerBucket(`https://${host}/`, 'https://bountyoperator.com'), 'other', host);
   }
   // What our own checks send is not counted, and the page says which counters leave it out.
-  assert.match(privacy, /Our release checks and our account audit name themselves in each request\. Their page views, named actions, MCP sessions and tool calls, sign-ups, sign-ins and checkouts are not counted\./);
+  assert.match(privacy, /Our release checks and our account audit name themselves in each request\. Their page views, named actions, MCP sessions and tool calls, sign-ups and sign-ins are not counted\./);
+  // The counters the server writes itself, by the words the page uses for them.
+  const counted = { quota_hit: 'daily-limit hits', audit_request_submitted: 'audit requests sent', sub_active: 'subscriptions activated', register: 'sign-ups and sign-ins', login: 'sign-ups and sign-ins' };
+  const server = (await Promise.all(['audit-request.ts', 'auth.ts', 'billing.ts', 'review.ts'].map((file) => readFile(path.join(WEB_DIR, 'src', file), 'utf8')))).join('\n');
+  for (const [, name] of server.matchAll(/\bcount\(env, ctx, '([a-z_]+)'\)/g)) assert.ok(counted[name] && privacy.includes(counted[name]), `/privacy does not name ${name}`);
   assert.match(privacy, /completed reviews per profile, failed reviews per kind of failure, and answers withheld per profile/);
   assert.match(privacy, /on the MCP endpoint: sessions opened, tool calls per tool, and calls turned away at the limit\. A session is counted under the kind of agent that opened it, from a fixed list: Claude, Codex, Cursor, or “other”\. A registry or a monitor is counted apart/);
   assert.match(privacy, /A counter holds a date, a name and a total\. It holds no account identifier, no IP address and no cookie value\./);
@@ -529,7 +565,7 @@ test('the guide says what to do when the model refuses, at #model-refuses, with 
   assert.equal(faq.mainEntity[0].name, 'When the model refuses');
   assert.ok(text.includes(faq.mainEntity[0].acceptedAnswer.text), 'the answer in the structured data is the visible text');
   const article = blocks.find((block) => block['@type'] === 'TechArticle');
-  assert.equal(article.dateModified, '2026-10-09');
+  assert.equal(article.dateModified, '2026-12-22');
 });
 
 test('the help page sends each kind of request to its place, and says first what stays out of public', async () => {

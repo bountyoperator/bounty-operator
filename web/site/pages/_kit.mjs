@@ -4,7 +4,7 @@
 // and is never listed in the sitemap. The example review is the TidalStaking
 // staking contract: one file, two findings, four items checked and found safe.
 
-import { CHAT_LINE, FREE_LINE, OPERATOR_LINE } from '../plans.mjs';
+import { CHAT_LINE, FREE_LINE, OPERATOR_CLOSED } from '../plans.mjs';
 import {
   button,
   card,
@@ -208,22 +208,18 @@ const findingSection = kitSection(
         bar: { name: FILE, hash: FILE_SHA256, tag: '179 lines' },
         code: { code: UPDATE_REWARD_SOURCE, name: FILE, start: 60, highlight: [64], flag: [63], copy: true },
         reveal: true,
-        className: 'finding--raised',
       })}
       ${findingCard(reentrancyFinding)}
       ${findingCard(unratedFinding)}
     </div>
-    ${demo(
-      'Always dark, lifted like a loose sheet: .theme-dark .finding--glow',
-      findingCard(unratedFinding, { id: 'hero-f-3', rows: ['impact', 'counter', 'next'], className: 'theme-dark finding--glow' }),
-    )}
+    ${demo('Chosen rows only', findingCard(unratedFinding, { id: 'short-f-3', rows: ['impact', 'counter', 'next'] }))}
   </div>`,
 );
 
 const chipsSection = kitSection(
   'chips',
   'Chips',
-  'Square stamps in the metadata voice. Severity colour is the text; the fill and border are tints of it.',
+  'Plain labels with a thin outline. The colour is in the text, and the outline is a tint of it.',
   html`
   <div class="stack stack--24">
     ${demo(
@@ -264,16 +260,16 @@ const buttonsSection = kitSection(
       html`<div class="cluster">
         ${button({ label: 'Run review', variant: 'primary', iconEnd: 'arrow-right' })}
         ${button({ label: 'Download packet', icon: 'download' })}
-        ${button({ label: 'Back to files', variant: 'quiet', icon: 'arrow-left' })}
+        ${button({ label: 'History', variant: 'quiet', icon: 'clock' })}
         ${button({ label: 'Delete account', variant: 'danger' })}
       </div>`,
     )}
     ${demo(
       'Sizes',
       html`<div class="cluster">
-        ${button({ label: 'Get Operator', variant: 'primary', size: 'lg' })}
-        ${button({ label: 'Get Operator', variant: 'primary' })}
-        ${button({ label: 'Get Operator', variant: 'primary', size: 'sm' })}
+        ${button({ label: 'Start a review', variant: 'primary', size: 'lg' })}
+        ${button({ label: 'Start a review', variant: 'primary' })}
+        ${button({ label: 'Start a review', variant: 'primary', size: 'sm' })}
         ${button({ label: 'Copy reference', iconOnly: true, icon: 'copy' })}
         ${button({ label: 'Copy reference', iconOnly: true, icon: 'copy', size: 'sm' })}
       </div>`,
@@ -477,7 +473,7 @@ const runningSection = kitSection(
 const tablesSection = kitSection(
   'tables',
   'Tables',
-  'Headers in the metadata voice. A sortable column is a button; aria-sort carries the state.',
+  'A sortable column is a button, and aria-sort carries its state.',
   html`
   <div class="stack stack--24">
     ${table({
@@ -502,7 +498,7 @@ const tablesSection = kitSection(
 const codeSection = kitSection(
   'code',
   'Code',
-  'Carbon in both themes. Line numbers are not selectable and stay put while a long line scrolls.',
+  'Line numbers are not selectable and stay put while a long line scrolls.',
   html`
   <div class="stack stack--24">
     ${codeBlock({ code: 'forge test --match-test test_freshStakerEarnsNothingAtStake -vvv', numbers: false, copy: true, label: 'Test command' })}
@@ -530,12 +526,12 @@ const FAQ_ITEMS = [
     a: `${FREE_LINE} ${CHAT_LINE}. The free tools, repo import and local history have no limit.`,
   },
   {
-    q: 'What does Operator add?',
-    a: `${OPERATOR_LINE} US$10 per month, including US$2 API credit per paid month.`,
+    q: 'Can I still subscribe to Operator?',
+    a: OPERATOR_CLOSED,
   },
   {
     q: 'Which models can I use?',
-    a: 'Your own key for OpenRouter, Anthropic, OpenAI, Gemini, xAI, DeepSeek, Mistral, Groq, Infron, OrcaRouter or Bounty Operator. With ChatGPT or Claude, copy the prompt of a code, Solidity or draft-report review and paste the answer back.',
+    a: 'Your own key for OpenRouter, Anthropic, OpenAI, Gemini, xAI, DeepSeek, Mistral, Groq, Infron or OrcaRouter. With ChatGPT or Claude, copy the prompt of a code, Solidity or draft-report review and paste the answer back.',
   },
 ];
 
@@ -599,7 +595,6 @@ const cardsSection = kitSection(
     })}
     ${card({
       title: 'Review settings',
-      variant: 'raised',
       body: kv([
         ['Profile', 'Solidity review'],
         ['Mode', 'Own code'],
@@ -609,10 +604,8 @@ const cardsSection = kitSection(
     })}
     ${card({
       title: 'Operator',
-      variant: 'accent',
       meta: statusChip('operator'),
-      body: html`<div class="stack stack--12"><p class="h2">US$10 <span class="muted small">per month</span></p><p class="muted small">${OPERATOR_LINE}</p></div>`,
-      foot: 'Renews monthly until cancelled. Includes US$2 API credit per paid month.',
+      body: html`<p class="muted small">${OPERATOR_CLOSED}</p>`,
     })}
   </div>`,
 );
@@ -625,7 +618,7 @@ const closingSection = kitSection(
     title: 'Now your own draft',
     text: 'Paste your draft into the report check, start from a platform template, or run a review against your own files.',
     actions: [
-      { label: 'Review my report', href: '/?profile=report#workspace' },
+      { label: 'Review my report', href: '/workbench?profile=report#workspace' },
       { label: 'Report guide', href: '/guide' },
     ],
     note: FREE_LINE,
@@ -636,22 +629,23 @@ const closingSection = kitSection(
 const tokensSection = kitSection(
   'tokens',
   'Tokens',
-  'Every colour on the site is one of these. Vermilion is the one hot ink: the action, links, the pen. Green is what the code shows. Ochre is unproven.',
+  'Every colour on the site is one of these. Blue draws the object under review and marks links. Orange marks the finding and nothing else. Green is a check that passed. Ochre is unproven.',
   html`
   <div class="stack stack--24">
     ${demo(
-      'Paper, stock and rules',
+      'Grounds and rules',
       html`<ul class="swatches">
-        ${swatch('bg', 'Page')}${swatch('surface', 'Cards, inputs')}${swatch('surface-2', 'Bars, office-use boxes')}
-        ${swatch('field', 'Page head field')}${swatch('stock', 'Vermilion stock')}${swatch('rule', 'Printed rules')}
+        ${swatch('bg', 'Page')}${swatch('surface', 'Cards, inputs')}${swatch('surface-2', 'Bars, the closing band')}
+        ${swatch('field', 'Page head field')}${swatch('stock', 'Ink ground')}${swatch('rule', 'Rules')}
         ${swatch('line', 'Hairlines')}${swatch('line-strong', 'Emphasis')}${swatch('line-control', 'Control borders')}
       </ul>`,
     )}
     ${demo(
-      'Ink, vermilion, green and ochre',
+      'Ink, blue, orange, green and ochre',
       html`<ul class="swatches">
-        ${swatch('text', 'Body ink')}${swatch('muted', 'Secondary ink')}${swatch('accent', 'Links, the pen')}${swatch('observed', 'What the code shows')}
-        ${swatch('accent-solid', 'Primary button')}${swatch('gap', 'Unproven')}${swatch('gap-bg', 'Unproven fill')}
+        ${swatch('text', 'Body ink')}${swatch('muted', 'Secondary ink')}${swatch('accent', 'Links')}${swatch('observed', 'What the code shows')}
+        ${swatch('scan-fill', 'The object under review')}${swatch('scan-line', 'Its outline')}${swatch('flag', 'The finding')}${swatch('flag-ink', 'The finding, as text')}
+        ${swatch('accent-solid', 'Chosen control')}${swatch('gap', 'Unproven')}${swatch('gap-bg', 'Unproven fill')}
       </ul>`,
     )}
     ${demo(
@@ -671,19 +665,18 @@ const tokensSection = kitSection(
 const typeSection = kitSection(
   'type',
   'Type',
-  'Archivo, self-hosted and variable: condensed and heavy for the display and stamps, semi-condensed for headings and printed labels. Running text uses the system face. Mono is for code, paths and hashes only. 12px is the floor.',
+  'Archivo, self-hosted and variable: set wide for the two large headings, at text width from h3 down and for running text. Mono is for code, paths and hashes only. 12px is the floor.',
   html`
   <div class="specimen">
-    <div class="specimen__row"><span class="meta">Display 88</span><p class="display">Make your strongest case before you submit.</p></div>
-    <div class="specimen__row"><span class="meta">H1 52</span><p class="h1">Challenge a draft report</p></div>
-    <div class="specimen__row"><span class="meta">H2 38</span><p class="h2">What a triager checks first</p></div>
-    <div class="specimen__row"><span class="meta">H3 22</span><p class="h3">A first stake is credited with the whole reward history</p></div>
+    <div class="specimen__row"><span class="meta">H1 60</span><p class="h1">Challenge a draft report</p></div>
+    <div class="specimen__row"><span class="meta">H2 40</span><p class="h2">What a triager checks first</p></div>
+    <div class="specimen__row"><span class="meta">H3 21</span><p class="h3">A first stake is credited with the whole reward history</p></div>
     <div class="specimen__row"><span class="meta">H4 18</span><p class="h4">Counterargument, resolved</p></div>
-    <div class="specimen__row"><span class="meta">Lede 18</span><p class="lede">Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask.</p></div>
+    <div class="specimen__row"><span class="meta">Lede 20</span><p class="lede">Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask.</p></div>
     <div class="specimen__row"><span class="meta">Body 16</span><p>State who loses what, and give the bound. A reader who stops after one sentence should know the worst case.</p></div>
     <div class="specimen__row"><span class="meta">Small 14</span><p class="small">Each call is a normal review with a profile id.</p></div>
     <div class="specimen__row"><span class="meta">Fine 13</span><p class="fine">Files stay in this tab until you run a review.</p></div>
-    <div class="specimen__row"><span class="meta">Meta 12</span><p class="meta">Observed · input-1 · sha256</p></div>
+    <div class="specimen__row"><span class="meta">Meta 13</span><p class="meta">Observed · input-1 · sha256</p></div>
   </div>`,
 );
 

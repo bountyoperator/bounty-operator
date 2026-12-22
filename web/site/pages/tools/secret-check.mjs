@@ -50,7 +50,7 @@ ${button({ label: 'Clear', id: 'secret-clear', variant: 'quiet' })}
 <p class="tool-state" id="secret-clean"></p>
 <p class="tool-state" id="secret-skipped"></p>
 <div class="cluster tool-actions">
-${button({ label: 'Review this proof', href: '/?profile=poc#workspace', id: 'secret-handoff', variant: 'primary' })}
+${button({ label: 'Review this proof', href: '/workbench?profile=poc#workspace', id: 'secret-handoff', variant: 'primary' })}
 ${button({ label: 'Copy result as Markdown', id: 'secret-copy', icon: 'copy' })}
 </div>
 </div>`,
@@ -119,7 +119,7 @@ ${faq(QUESTIONS, { className: 'tool-faq' })}
 ${nextAction({
   title: 'Clean files. Next, the proof itself.',
   text: 'A proof review reads the test as the triager who will run it once: real path or mock, concrete values, and the assertion that proves the impact.',
-  primary: { label: 'Run a proof review', href: '/?profile=poc#workspace' },
+  primary: { label: 'Run a proof review', href: '/workbench?profile=poc#workspace' },
   secondary: { label: 'Check the report draft', href: '/tools/report-check' },
 })}
 
@@ -129,9 +129,7 @@ export default {
   path: PATH,
   title: 'Scan a PoC or gist for secrets | Bounty Operator',
   description: 'Drop a PoC folder or paste a gist and get every private key, API token, seed phrase and private report link as file:line. Runs in your browser.',
-  nav: 'tools',
-  label: 'Secret check',
-  order: 3,
+  nav: 'open-source',
   styles: TOOL_STYLES,
   scripts: ['/tools/secret-check.mjs'],
   jsonld: [toolCrumbsLd(PATH), faqPageLd(QUESTIONS)],

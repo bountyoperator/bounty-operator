@@ -1,7 +1,7 @@
 // API keys authorize inference only. They cannot manage the account or buy credit.
 import { autoTopupData } from './api-autotopup.ts';
 import { randomToken, sha256 } from './crypto.ts';
-import { seconds } from './env.ts';
+import { SUPPORT_EMAIL, seconds } from './env.ts';
 import type { Call, Env } from './env.ts';
 import type { Session } from './auth.ts';
 import { ApiError, json, readJson } from './http.ts';
@@ -41,7 +41,13 @@ export async function apiCreditData(env: Env, accountId: string, full = false, b
   };
 }
 
+/** The one answer of the Model API while INFERENCE_ENABLED is not true: no request, no list, no new key. */
+export function modelApiClosed(): ApiError {
+  return new ApiError(`The Bounty Operator Model API is closed. Call a model provider with your own key. Unused credit is refunded: write to ${SUPPORT_EMAIL}.`, 410, 'model_api_closed');
+}
+
 export async function createInferenceKey({ env, request }: Call, session: Session): Promise<Response> {
+  if (env.INFERENCE_ENABLED !== 'true') throw modelApiClosed();
   const body = await readJson(request, 2000);
   const label = typeof body.label === 'string' ? body.label.trim() : '';
   if (!label || label.length > 60 || /[\x00-\x1f]/.test(label)) throw new ApiError('Give this key a name of 1–60 characters.');

@@ -19,7 +19,7 @@ export const LOCAL_LINE = 'Your content never leaves the browser.';
  */
 export const COUNTER_LINE = 'After the page has loaded it sends two counters at most, with nothing of yours in either: one says the page was seen, the other that the tool was used.';
 
-/** The tools, in the order the hub and the footer list them. */
+/** The tools, in the order the hub lists them. */
 export const TOOLS = [
   {
     path: '/tools/report-check',

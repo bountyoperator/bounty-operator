@@ -91,10 +91,10 @@ test('every document names the three core profiles and lists every hosted one as
   const hostedLine = /Every other profile is hosted: ([^.]+)\./.exec(mcpReadme)[1];
   assert.deepEqual([...hostedLine.matchAll(/`([a-z-]+)`/g)].map((match) => match[1]), HOSTED.map((profile) => profile.id));
 
-  // The pricing page names the three that run in a chat app, read from the engine, and counts the rest.
+  // The pricing page prices audits, and says that the monthly plan is closed.
   const pricing = text('pricing.html');
-  assert.ok(pricing.includes('Yes, for 3 review types: Code security review, Solidity review and Challenge a draft report.'));
-  assert.ok(pricing.includes(`The other ${HOSTED.length} review types, the Gauntlet and Panel review need an API key.`));
+  assert.ok(pricing.includes('Operator, the monthly plan for the review tool, takes no new subscribers.'));
+  assert.doesNotMatch(pricing, /US\$10/);
 });
 
 test('no page or document offers prompt export, paste-back or prepare_review for a hosted profile', () => {
@@ -120,7 +120,7 @@ test('no page or document offers prompt export, paste-back or prepare_review for
   // The two hosted landing pages say where the review runs and how an agent reaches it.
   for (const file of ['triager-simulation.html', 'prior-art-check.html']) {
     const body = text(file);
-    assert.match(body, /It counts as a review: 1 a day on Free, unlimited on Operator\. From a coding agent it runs through run_review over MCP, on the same allowance\./, file);
+    assert.match(body, /It counts as the review of the day on Free\. From a coding agent it runs through run_review over MCP, on the same allowance\./, file);
     assert.match(body, /Through our server to the model provider you choose, with your key, for that one request\. The server adds the method of this profile on the way\./, file);
     assert.doesNotMatch(body, /prepare_review/, file);
   }
@@ -185,9 +185,9 @@ test('the gauntlet over MCP is seven hosted reviews and one stage on the agent�
 
   const mcp = text('mcp.html');
   assert.match(mcp, /gauntlet lists the eight stages with the tool that runs each one\. Seven are hosted and run through run_review\./);
-  assert.match(mcp, /The run needs an account token and your provider key, and it uses seven hosted reviews\. Free covers one hosted review per UTC day, so a full run takes Operator\./);
-  assert.match(mcp, /A gauntlet run over MCP uses seven hosted reviews, one for every stage but the report stage, so a full run takes Operator\./);
-  assert.match(flat(mcpReadme), /A run uses seven hosted reviews\. Free covers one hosted review per UTC day, so a full run takes Operator\./);
+  assert.match(mcp, /The run needs an account token and your provider key, and it uses seven hosted reviews\. Free covers one hosted review per UTC day, so a full run needs an existing Operator subscription\./);
+  assert.match(mcp, /A gauntlet run over MCP uses seven hosted reviews, one for every stage but the report stage, so a full run needs an existing Operator subscription\./);
+  assert.match(flat(mcpReadme), /A run uses seven hosted reviews and its last stage runs for Operator subscribers only\. Operator takes no new subscribers: a free account runs one hosted stage per UTC day, any stage but the last\./);
   assert.match(llms, /seven hosted through `run_review`, and the report stage through `prepare_review` on the agent's own model/);
   assert.match(flat(release), /The `gauntlet` prompt runs seven stages through `run_review` and the report stage on your agent's own model, so a full run over MCP takes Operator\./);
   assert.match(text('gauntlet.html'), /seven hosted reviews through run_review with a connection token, and the report stage on your agent’s own model/);
@@ -280,7 +280,6 @@ test('the data flow of a hosted review is stated the way the Worker runs it', as
   assert.match(privacy, /The Worker adds the review method of the profile and holds everything in memory for that one request\./);
   assert.match(privacy, /Your files, your instructions and your key are never written to our database or our logs, and neither is the review that comes back\./);
 
-  assert.match(text('index.html'), /Your files and API key pass through our server to your provider\. The server adds the review instructions and stores no files, prompts, keys or results\./);
   assert.match(text('terms.html'), /A hosted review sends your files and your key through our server to that provider\. Our server adds the review method and stores none of the request or the answer\./);
   assert.match(text('compare.html'), /Through our server to the model provider you choose, on your key\./);
   assert.match(llms, /A hosted review sends the user's files and provider key through bountyoperator\.com to the provider the user chose\. The server adds the review method and stores no files, prompts, keys or results\./);
@@ -305,7 +304,7 @@ test('the panel page names the keys the workbench takes', async () => {
   assert.match(panel, /dataset: \{ seatKey: provider\.id \}/);
 
   const page = text('panel-review.html');
-  assert.match(page, /One OpenRouter, Infron, OrcaRouter or Bounty Operator key reaches models from several labs, so a panel of different models runs on a single key\. A panel model on Anthropic, OpenAI, Google Gemini, xAI, DeepSeek, Mistral or Groq takes that provider’s own key\./);
+  assert.match(page, /One OpenRouter, Infron or OrcaRouter key reaches models from several labs, so a panel of different models runs on a single key\. A panel model on any other provider takes that provider’s own key\./);
   assert.match(page, /A panel of three is four hosted reviews\. Each goes through our server to your provider and is billed to your key\./);
   assert.match(page, /The cross-examination is a hosted profile: its method is added on our server/);
   assert.doesNotMatch(page, /on your own OpenRouter key|billed by OpenRouter/);

@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { buildSite, modulePreloads, outputFile, renderSite, scanTags, sitemapXml, validateMarkup } from '../../scripts/build-site.mjs';
 import { attrs, codeBlock, faq, findingCard, html, inline, raw, refChip, stackTable, textOf } from '../site/components.mjs';
-import { SITE, breadcrumbsLd, faqPageLd, renderPage, softwareApplicationLd } from '../site/layout.mjs';
+import { SITE, breadcrumbsLd, faqPageLd, renderPage } from '../site/layout.mjs';
 
 const WEB_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const COMPONENTS_URL = pathToFileURL(path.join(WEB_DIR, 'site', 'components.mjs')).href;
@@ -30,7 +30,7 @@ async function fixtureSite(pages, publicFiles = {}) {
     await writeFile(file, `import { html } from '${COMPONENTS_URL}';\n${source}\n`);
   }
   // Every page links to these from the shared head, header and footer.
-  const shared = ['index.html', 'guide.html', 'mcp.html', 'tools.html', 'privacy.html', 'terms.html', 'theme.js', 'field.mjs', 'favicon.ico', 'icon.svg', 'apple-touch-icon.png', 'site.webmanifest', 'css/base.css'];
+  const shared = ['index.html', 'guide.html', 'mcp.html', 'tools.html', 'privacy.html', 'terms.html', 'theme.js', 'favicon.ico', 'icon.svg', 'apple-touch-icon.png', 'site.webmanifest', 'css/base.css'];
   for (const name of [...shared, ...Object.keys(publicFiles)]) {
     const file = path.join(publicDir, name);
     await mkdir(path.dirname(file), { recursive: true });
@@ -158,25 +158,29 @@ test('renderPage emits the head contract and no markup the CSP would block', () 
     path: '/tools/report-check',
     title: 'Report check | Bounty Operator',
     description: DESCRIPTION,
-    nav: 'tools',
+    nav: 'open-source',
     styles: ['/css/tools.css'],
     scripts: ['/tools/report-check.mjs'],
     jsonld: [breadcrumbsLd([{ name: 'Tools', path: '/tools' }]), faqPageLd([{ q: 'Q </script>', a: html`<p>A</p>` }])],
     body: html`<h1>Report check</h1>`,
   };
-  const site = { has: (pathname) => pathname === '/benchmark', pages: [page], preloadsFor: () => ['/parse.mjs'] };
+  const site = {
+    has: (pathname) => ['/open-source', '/services', '/contact'].includes(pathname),
+    pages: [page],
+    preloadsFor: () => ['/parse.mjs'],
+  };
   const markup = renderPage(page, site);
 
   assert.match(markup, /<link rel="canonical" href="https:\/\/bountyoperator\.com\/tools\/report-check">/);
   assert.match(markup, /<meta name="twitter:card" content="summary_large_image">/);
-  // One look, the black page: one colour scheme and one theme colour, the page's own.
-  assert.match(markup, /<meta name="color-scheme" content="dark">/);
-  assert.equal([...markup.matchAll(/<meta name="theme-color" content="#18232d">/g)].length, 1);
+  // One look, on white: one colour scheme and one theme colour, the page's own.
+  assert.match(markup, /<meta name="color-scheme" content="light">/);
+  assert.equal([...markup.matchAll(/<meta name="theme-color" content="#ffffff">/g)].length, 1);
   assert.equal([...markup.matchAll(/<meta name="theme-color"/g)].length, 1);
   assert.doesNotMatch(markup, /data-theme-toggle|theme-toggle/);
   assert.match(markup, /<script src="\/theme\.js"><\/script>/);
   // Shared headings stay quiet; only the page's functional modules are loaded.
-  assert.doesNotMatch(markup, /src="\/field\.mjs"/);
+  assert.deepEqual([...markup.matchAll(/<script type="module" src="([^"]+)"/g)].map((match) => match[1]), ['/tools/report-check.mjs']);
   assert.match(markup, /<link rel="stylesheet" href="\/css\/base\.css">\n<link rel="stylesheet" href="\/css\/tools\.css">/);
   // The page's modules load at low priority, so they do not compete with what the first paint needs.
   assert.match(markup, /<link rel="modulepreload" href="\/parse\.mjs" fetchpriority="low">/);
@@ -184,17 +188,15 @@ test('renderPage emits the head contract and no markup the CSP would block', () 
   // What the first paint needs keeps the browser's own priority: the stylesheets, the theme script and the font.
   for (const tag of markup.match(/<link rel="(?:stylesheet|preload)"[^>]*>|<script src="\/theme\.js"[^>]*>/g)) assert.doesNotMatch(tag, /fetchpriority/, tag);
   assert.equal(markup.split('fetchpriority="low"').length - 1, markup.split('rel="modulepreload"').length - 1 + markup.split('<script type="module"').length - 1, 'only the modules carry it');
-  assert.match(markup, /<a href="\/tools" aria-current="page">Tools<\/a>/);
-  assert.match(markup, /<a href="\/benchmark">Benchmark<\/a>/);
-  // The same labels for a signed-out visitor on every page: the link here, the button on the home page.
-  // Sign up for a new browser, Sign in for one that has signed in before; the stylesheet shows one.
-  const labels = '<span class="account-label account-label--new">Sign up</span><span class="account-label account-label--known">Sign in</span>';
-  assert.ok(markup.includes(`<a class="btn btn--secondary btn--sm" href="/#account">${labels}</a>`));
+  assert.match(markup, /<a href="\/open-source" aria-current="page">Open Source<\/a>/);
+  assert.match(markup, /<a href="\/services">Services<\/a>/);
+  // The header asks for an audit request, not for a sign-up.
+  assert.match(markup, /class="btn btn--primary btn--sm site-header__cta" href="\/contact"/);
   assert.doesNotMatch(markup, /id="account-button"/);
   // The phone header's Menu button names the navigation it opens.
   assert.match(markup, /<nav class="site-nav" id="site-nav" aria-label="Main">/);
-  assert.ok(markup.includes('<button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="icon icon--menu" aria-hidden="true"></span><span class="visually-hidden">Menu</span></button>'));
-  assert.match(markup, /support@bountyoperator\.com/);
+  assert.ok(markup.includes('class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle'));
+  assert.match(markup, /audits@bountyoperator\.com/);
   assert.match(markup, /Built by <a href="https:\/\/immunefi\.com\/profile\/Tradi3\/"/);
   assert.doesNotMatch(markup, /Q <\/script>/);
 
@@ -202,79 +204,82 @@ test('renderPage emits the head contract and no markup the CSP would block', () 
   assert.deepEqual(errors, []);
 
   const home = renderPage({ ...page, path: '/', nav: undefined }, { has: () => false, pages: [] });
-  assert.ok(home.includes(`<button id="account-button" class="btn btn--secondary btn--sm" type="button">${labels}</button>`));
-  assert.doesNotMatch(home, /Benchmark/);
+  assert.doesNotMatch(home, /id="account-button"/);
+  // A page that does not exist has no link in the header or the footer.
+  assert.doesNotMatch(home, /Track Record|Open Source/);
 });
 
-test('the header and footer link the method, the pricing page and the security page once those pages exist', () => {
-  const page = { path: '/guide', title: 'Guide | Bounty Operator', description: DESCRIPTION, nav: 'guide', body: html`<h1>Guide</h1>` };
+test('the header and footer link firm pages, open source, and trust pages once those pages exist', () => {
+  const page = { path: '/services', title: 'Services | Bounty Operator', description: DESCRIPTION, nav: 'services', body: html`<h1>Services</h1>` };
   const all = { has: () => true, pages: [page] };
   const inner = renderPage(page, all);
-  assert.match(inner, /<a href="\/guide" aria-current="page">Guide<\/a>/);
-  // Off the home page, Pricing is the pricing page: its button starts checkout there.
-  assert.match(inner, /<nav class="site-nav"[\s\S]*?<a href="\/pricing">Pricing<\/a>/);
+  assert.match(inner, /<a href="\/services" aria-current="page">Services<\/a>/);
+  assert.match(inner, /<nav class="site-nav"[\s\S]*?<a href="\/work">Track Record<\/a>/);
+  assert.match(inner, /<nav class="site-nav"[\s\S]*?<a href="\/open-source">Open Source<\/a>/);
   assert.doesNotMatch(inner, /href="\/#pricing"/);
-  for (const href of ['/method', '/mcp', '/templates', '/pricing', '/security']) {
+  for (const href of ['/services', '/work', '/systems', '/contact', '/security', '/open-source', '/tools', '/privacy', '/terms', '/licenses', '/support']) {
     assert.match(inner.slice(inner.indexOf('<footer')), new RegExp(`<a href="${href}">`), href);
   }
 
-  // On the home page the pricing section is one scroll away.
-  const home = renderPage({ ...page, path: '/', nav: undefined }, all);
-  assert.match(home, /<nav class="site-nav"[\s\S]*?<a href="\/#pricing">Pricing<\/a>/);
+  // On /contact the header CTA jumps directly to the scope form on the page.
+  const contact = renderPage({ ...page, path: '/contact', nav: undefined }, all);
+  assert.match(contact, /class="btn btn--primary btn--sm site-header__cta" href="#audit-request"/);
 
-  // Until the pages exist, nothing links to them.
+  // Until optional pages exist, nothing links to them.
   const bare = renderPage(page, { has: () => false, pages: [page] });
-  assert.doesNotMatch(bare, /href="\/method"|href="\/pricing"|href="\/security"/);
-  assert.match(bare, /<a href="\/#pricing">Pricing<\/a>/);
+  assert.doesNotMatch(bare, /href="\/services"|href="\/method"|href="\/security"|href="\/open-source"/);
 });
 
-// At 390px the nav used to be a row that scrolled sideways with no hint, and
-// Pricing sat wholly off the screen. Now no link can leave the screen. With
-// scripts running, a phone folds the links behind Menu (the next test); these
-// rules are what a phone shows without them, and what a tablet shows.
-test('without scripts every header link is on a phone screen: a shared row that wraps, four abreast under 384px, never a sideways scroll', async () => {
+// With scripts off, narrow screens wrap the firm nav cleanly without horizontal overflow.
+// With scripts on, a phone puts the nav in the sheet that Menu opens.
+test('without scripts every header link wraps cleanly on narrow screens, never a sideways scroll', async () => {
   const css = (await readFile(path.join(WEB_DIR, 'public', 'css', 'base.css'), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
-  /** The body of the media block that opens with `open`, braces balanced. */
   const block = (open) => {
-    const start = css.indexOf(open);
-    assert.ok(start >= 0, `no block opens with ${open}`);
-    let depth = 0;
-    for (let index = css.indexOf('{', start); index < css.length; index += 1) {
-      if (css[index] === '{') depth += 1;
-      else if (css[index] === '}' && (depth -= 1) === 0) return css.slice(css.indexOf('{', start) + 1, index);
+    const chunks = [];
+    let from = 0;
+    while (from < css.length) {
+      const start = css.indexOf(open, from);
+      if (start < 0) break;
+      let depth = 0;
+      let end = -1;
+      for (let index = css.indexOf('{', start); index < css.length; index += 1) {
+        if (css[index] === '{') depth += 1;
+        else if (css[index] === '}' && (depth -= 1) === 0) {
+          end = index;
+          break;
+        }
+      }
+      if (end < 0) throw new Error(`the block ${open} does not close`);
+      chunks.push(css.slice(css.indexOf('{', start) + 1, end));
+      from = end + 1;
     }
-    throw new Error(`the block ${open} does not close`);
+    assert.ok(chunks.length > 0, `no block opens with ${open}`);
+    return chunks.join('\n');
   };
-  const narrow = block('@media (max-width: 57.99em) {\n  .site-header__inner {');
-  // The links share the row: each keeps a little padding and takes an equal share of what is left.
-  assert.match(narrow, /\.site-nav ul \{\s*flex-wrap: wrap;\s*padding-inline: var\(--sp-4\);\s*gap: 0;\s*\}/);
-  assert.match(narrow, /\.site-nav li \{\s*flex: 1 1 auto;\s*\}/);
-  assert.match(narrow, /\.site-nav a \{\s*padding-inline: var\(--sp-4\);\s*border-radius: 0;\s*\}/);
+  const narrow = block('@media (max-width: 59.99em) {');
+  assert.match(narrow, /\.site-header__inner \{[\s\S]*?flex-wrap: wrap;/);
+  assert.match(narrow, /\.site-nav ul \{[\s\S]*?flex-wrap: wrap;/);
   // Nothing in the header can scroll sideways or size the row past the screen.
   for (const rule of css.matchAll(/([^{}]*\.site-(?:nav|header)[^{}]*)\{([^{}]*)\}/g)) {
     assert.doesNotMatch(rule[2], /overflow(?:-x)?:\s*(?:auto|scroll)|width:\s*max-content|scrollbar-width/, rule[1].trim());
   }
-  // Under 384px the seven links take a row of four and a row of three.
-  assert.match(block('@media (max-width: 23.99em) {'), /^\s*\.site-nav ul \{\s*display: grid;\s*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);\s*\}\s*$/);
+  // Under 480px the button is smaller, so the brand, the button and Menu fit one row. Under 388px the name would push Menu off the screen, so the mark stands alone.
+  assert.match(block('@media (max-width: 29.99em) {'), /\.site-header__cta \{/);
+  assert.match(block('@media (max-width: 24.24em) {'), /\.site-header \.brand__name \{/);
 
   // The script that scrolled the current link into view is gone with the scroll.
   assert.doesNotMatch(await readFile(path.join(WEB_DIR, 'public', 'theme.js'), 'utf8'), /site-nav|scrollLeft/);
 
-  // These seven labels, measured in a browser with scripts off (11 Nov 2026): one row from
-  // 430px, two rows at 390px, four and three at 360px, and no sideways scroll at any width.
-  // With scripts a phone shows Menu instead. A new or longer label needs a fresh look.
-  const nav = renderPage({ path: '/guide', title: 'Guide | Bounty Operator', description: DESCRIPTION, nav: 'guide', body: html`<h1>Guide</h1>` }, { has: () => true, pages: [] });
+  // Four firm pages, and nothing else.
+  const nav = renderPage({ path: '/services', title: 'Services | Bounty Operator', description: DESCRIPTION, nav: 'services', body: html`<h1>Services</h1>` }, { has: () => true, pages: [] });
   const labels = [...nav.slice(nav.indexOf('<nav class="site-nav"'), nav.indexOf('</nav>')).matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((match) => match[1]);
-  assert.deepEqual(labels, ['Review', 'Board', 'Benchmark', 'Model API', 'Tools', 'Guide', 'Pricing']);
+  assert.deepEqual(labels, ['Services', 'Track Record', 'Systems', 'Open Source']);
 });
 
-// The two-row phone header pushed every headline down: at 390px the h1 of the
-// home page and of /templates/immunefi started 166 and 167px down. One row
-// (the brand, the account control, Menu) starts them at 129 and 130.
-test('on a phone with scripts the header is one row, and Menu opens the links under it', async () => {
+test('under 960px with scripts the header is one row that stays, and Menu opens the nav sheet', async () => {
   const css = (await readFile(path.join(WEB_DIR, 'public', 'css', 'base.css'), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
-  const start = css.indexOf('@media (max-width: 39.99em) {\n  :root[data-js] .site-header__inner {');
-  assert.ok(start >= 0, 'the phone header block');
+  const start = css.indexOf('@media (max-width: 59.99em) {\n  :root[data-js] .site-header {');
+  assert.ok(start >= 0, 'the narrow header block');
   let depth = 0;
   let end = css.indexOf('{', start);
   for (; end < css.length; end += 1) {
@@ -282,22 +287,18 @@ test('on a phone with scripts the header is one row, and Menu opens the links un
     else if (css[end] === '}' && (depth -= 1) === 0) break;
   }
   const phone = css.slice(start, end);
+  assert.match(phone, /:root\[data-js\] \.site-header \{\s*position: sticky;\s*\}/);
   assert.match(phone, /:root\[data-js\] \.site-header__menu \{\s*display: inline-flex;\s*\}/);
   assert.match(phone, /:root\[data-js\] \.site-nav:not\(\[data-menu-open\]\) \{\s*display: none;\s*\}/);
-  // The open list is ruled rows, the current page marked by its label, never a stripe.
-  assert.match(phone, /:root\[data-js\] \.site-nav li \+ li \{\s*border-top: 1px solid var\(--line\);\s*\}/);
-  assert.match(phone, /\.site-header__menu\[aria-expanded="true"\] \.icon \{\s*--icon: var\(--icon-x\);\s*\}/);
+  assert.match(phone, /:root\[data-js\] \.site-nav\[data-menu-open\] li \{\s*border-bottom: 1px solid var\(--line\);\s*\}/);
   // Its entrance runs only while the page's motion is on.
-  assert.match(phone, /:root\[data-motion="on"\] \.site-nav\[data-menu-open\] \{\s*animation: rise /);
+  assert.match(phone, /:root\[data-motion="on"\] \.site-nav\[data-menu-open\] \{\s*animation: nav-sheet-in /);
   assert.doesNotMatch(phone, /prefers-reduced-motion/);
   // Wider screens never show the button, and nothing folds the links away where no script runs.
-  assert.match(css, /\n\.site-header__menu \{\s*display: none;\s*\}/);
-  // (Print hides the whole header with !important; that rule is not a screen layout.)
+  assert.match(css, /\n\.site-header__menu \{[^}]*display: none;/);
   for (const rule of css.matchAll(/([^{}]*\.site-nav[^{}]*)\{([^{}]*)\}/g)) {
     if (/display:\s*none/.test(rule[2]) && !/!important/.test(rule[2])) assert.match(rule[1], /:root\[data-js\]/, rule[1].trim());
   }
-  // A new browser reads Sign up, one that has signed in before Sign in: one label shows.
-  assert.match(css, /:root\[data-known\] \.account-label--new,\s*:root:not\(\[data-known\]\) \.account-label--known \{\s*display: none;\s*\}/);
 });
 
 test('theme.js: Menu opens and closes the navigation, moves focus into it, and Escape or a link closes it', async () => {
@@ -393,33 +394,6 @@ test('theme.js: Menu opens and closes the navigation, moves focus into it, and E
   assert.ok(!rootAttributes.has('data-known'));
 });
 
-// At 320px the price-view button 'Agent session (8 requests, 12.5K in · 2K out
-// each)' was 332px wide and could not wrap, so /model-api scrolled 28px
-// sideways. The labels are short now (app-core tests), and a label that is
-// still too long for the row wraps inside its button.
-test('on /model-api a catalog button wraps its label rather than push a phone page sideways', async () => {
-  const css = (await readFile(path.join(WEB_DIR, 'public', 'css', 'catalog.css'), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
-  const rule = /(?:^|\n)\.catalog-filter-buttons \.btn \{([^}]*)\}/.exec(css);
-  assert.ok(rule, 'a rule for the catalog buttons');
-  assert.match(rule[1], /white-space: normal;/);
-  assert.match(rule[1], /max-width: 100%;/);
-  // No later catalog rule puts nowrap back on a button.
-  for (const later of css.matchAll(/([^{}]*\.btn[^{}]*)\{([^{}]*)\}/g)) {
-    assert.doesNotMatch(later[2], /white-space: nowrap/, later[1].trim());
-  }
-  // A workload too long for a model shows one box across the whole row, not a squeezed third.
-  assert.match(css, /\.catalog-rate--wide \{ grid-column: 1 \/ -1; \}/);
-});
-
-test('softwareApplicationLd carries the two fixed offers', () => {
-  const offers = softwareApplicationLd().offers;
-  assert.deepEqual(offers.map((offer) => [offer.name, offer.price, offer.priceCurrency]), [
-    ['Free', '0', 'USD'],
-    ['Operator', '10.00', 'USD'],
-  ]);
-  assert.equal(offers[1].priceSpecification.billingDuration, 'P1M');
-});
-
 test('faq and faqPageLd share one list of items', () => {
   const items = [{ q: 'What do you keep?', a: 'Account and `passkey` records.' }];
   assert.match(faq(items).toString(), /<summary class="accordion__summary">What do you keep\?<\/summary>/);
@@ -511,25 +485,26 @@ test('modulePreloads follows static imports and ignores dynamic and bare ones', 
   }
 });
 
-test('base.css declares one palette for the page and a complete paper palette for the slip', async () => {
+test('base.css declares one palette for the page and a complete dark one for what stands on ink', async () => {
   const css = (await readFile(path.join(WEB_DIR, 'public', 'css', 'base.css'), 'utf8')).replace(/\r\n/g, '\n');
   const names = (block) => [...block.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((match) => match[1]).sort();
 
-  const page = css.match(/\n:root,\n\.theme-dark \{([\s\S]*?)\n\}/);
-  const paper = css.match(/\n\.theme-light \{([\s\S]*?)\n\}/);
-  assert.ok(page && paper, 'both palettes are present');
+  const page = css.match(/\n:root,\n\.theme-light \{([\s\S]*?)\n\}/);
+  const ink = css.match(/\n\.theme-dark \{([\s\S]*?)\n\}/);
+  assert.ok(page && ink, 'both palettes are present');
   assert.ok(names(page[1]).length > 50);
-  // Whatever lies on paper finds every colour it asks for.
-  assert.deepEqual(names(paper[1]), names(page[1]));
-  assert.match(page[1], /color-scheme: dark;/);
-  assert.match(page[1], /--bg: #18232d;/);
+  // Whatever stands on ink finds every colour it asks for.
+  assert.deepEqual(names(ink[1]), names(page[1]));
+  assert.match(page[1], /color-scheme: light;/);
+  assert.match(page[1], /--bg: #ffffff;/);
+  assert.match(ink[1], /color-scheme: dark;/);
   // The site has one look: nothing follows the system's scheme or a stored choice.
-  for (const name of ['base.css', 'home.css', 'workbench.css', 'benchmark.css', 'landing.css', 'docs.css', 'tools.css', 'templates.css', 'account.css', 'runners.css', 'kit.css']) {
+  for (const name of ['base.css', 'firm.css', 'home.css', 'workbench.css', 'landing.css', 'docs.css', 'tools.css', 'templates.css', 'account.css', 'runners.css', 'kit.css']) {
     const sheet = await readFile(path.join(WEB_DIR, 'public', 'css', name), 'utf8');
     assert.doesNotMatch(sheet, /prefers-color-scheme|\[data-theme/, name);
   }
   // The theme colour in the head is the page's own.
-  assert.equal(SITE.themeColor.dark, '#18232d');
+  assert.equal(SITE.themeColor, '#ffffff');
 });
 
 test('stackTable writes the column name into every cell after the first and takes two modifiers', () => {
@@ -615,92 +590,11 @@ test('textOf leaves no tag behind when one tag is nested inside another', () => 
   assert.equal(textOf(html`${'1 < 2 and 3 > 2'}`), '1 < 2 and 3 > 2');
 });
 
-test('the moving field draws nothing per frame, and holds still when less motion is asked for', async () => {
-  const source = await readFile(path.join(WEB_DIR, 'public', 'field.mjs'), 'utf8');
-  // No frame loop: the text and the shade are drawn once, and the browser moves the shade.
-  assert.doesNotMatch(source, /requestAnimationFrame|setInterval/);
-  assert.match(source, /for \(const host of document\.querySelectorAll\('\.page-field'\)\) field\(host\);/);
-  // It follows the page's motion switch, and hears when the switch is pressed.
-  assert.match(source, /document\.documentElement\.dataset\.motion === 'on'/);
-  assert.match(source, /document\.addEventListener\('motionchange', sync\)/);
-  assert.doesNotMatch(source, /prefers-reduced-motion/);
-  assert.match(source, /root\.setAttribute\('aria-hidden', 'true'\)/);
-  // It reads nothing from the page and keeps nothing in the browser.
-  assert.doesNotMatch(source, /localStorage|sessionStorage|fetch\(|XMLHttpRequest|cookie/);
-
-  const css = (await readFile(path.join(WEB_DIR, 'public', 'css', 'base.css'), 'utf8')).replace(/\r\n/g, '\n');
-  const start = css.indexOf('/* The moving field (/field.mjs)');
-  const block = css.slice(start, css.indexOf('/* Long-form pages', start));
-  assert.ok(start > 0 && block.length > 500);
-  // The shade moves by a transform, and only when motion is welcome.
-  assert.match(block, /\n:root\[data-motion="on"\] \.field-bg__shade \{\n  animation: field-drift \d+s linear infinite;/);
-  const frames = block.slice(block.indexOf('@keyframes field-drift'), block.indexOf(':root[data-motion="on"] .field-bg__shade'));
-  const moved = [...frames.matchAll(/\n\s+([a-z-]+): /g)].map((match) => match[1]);
-  assert.ok(moved.length >= 5);
-  assert.deepEqual([...new Set(moved)], ['transform']);
-  // Nothing in the field uses a mask, a filter or a group opacity: a frame costs the compositor one picture.
-  const rules = block.replace(/\/\*[\s\S]*?\*\//g, '');
-  assert.doesNotMatch(rules, /mask|filter:|backdrop/);
-  assert.ok(rules.includes('.field-bg {'));
-  assert.doesNotMatch(rules.slice(rules.indexOf('.field-bg {'), rules.indexOf('}', rules.indexOf('.field-bg {'))), /opacity/);
-  // No field on paper or in forced colours.
-  assert.match(block, /@media \(forced-colors: active\), print \{\n  \.field-bg \{\n    display: none;/);
-});
-
 test('supporting page content is visible without a scroll-triggered entrance', async () => {
   const css = (await readFile(path.join(WEB_DIR, 'public', 'css', 'base.css'), 'utf8')).replace(/\r\n/g, '\n');
   assert.doesNotMatch(css, /animation: rise-in|@keyframes rise-in/);
   assert.doesNotMatch(css, /\.rise \{[^}]*opacity: 0/);
 });
-
-test('the moving field takes no class name that a page, a component or the app already uses', async () => {
-  // 0.9.0 named the field's root .field, the class of the form field wrapper, and its rules
-  // (absolute, hidden until built) hid the model, key and sign-in fields for 17 minutes.
-  const { readdir } = await import('node:fs/promises');
-  const source = await readFile(path.join(WEB_DIR, 'public', 'field.mjs'), 'utf8');
-  const made = [...source.matchAll(/\.className = '([^']+)'/g)].map((match) => match[1]);
-  assert.deepEqual(made.sort(), ['field-bg', 'field-bg__fade', 'field-bg__shade', 'field-bg__strike', 'field-bg__text']);
-
-  // Every class token in the built pages.
-  const used = new Set();
-  const walk = async (dir) => {
-    for (const entry of await readdir(dir, { withFileTypes: true })) {
-      const file = path.join(dir, entry.name);
-      if (entry.isDirectory()) await walk(file);
-      else if (entry.name.endsWith('.html')) {
-        for (const [, value] of (await readFile(file, 'utf8')).matchAll(/\sclass="([^"]*)"/g)) for (const name of value.split(/\s+/)) if (name) used.add(name);
-      }
-    }
-  };
-  await walk(path.join(WEB_DIR, 'public'));
-  assert.ok(used.has('field'), 'the form field wrapper is on a page');
-  assert.ok(used.has('page-field'));
-  for (const name of made) assert.ok(!used.has(name), name + ' is already a class in a built page');
-
-  // Every class the app scripts and the site's helpers write.
-  const scripts = [];
-  for (const dir of ['public/app', 'public/tools', 'public/benchmark', 'public/docs', 'public/templates', 'site', 'site/fragments']) {
-    for (const name of await readdir(path.join(WEB_DIR, dir))) if (name.endsWith('.mjs')) scripts.push(path.join(WEB_DIR, dir, name));
-  }
-  for (const file of scripts) {
-    const code = await readFile(file, 'utf8');
-    for (const name of made) assert.ok(!new RegExp('[\'"\\s.]' + name + '[\'"\\s]').test(code), name + ' appears in ' + path.relative(WEB_DIR, file));
-  }
-
-  // In base.css each of its selectors lives in the field's own block and nowhere else,
-  // and the form field wrapper keeps its one rule.
-  const css = (await readFile(path.join(WEB_DIR, 'public', 'css', 'base.css'), 'utf8')).replace(/\r\n/g, '\n');
-  const start = css.indexOf('/* The moving field (/field.mjs)');
-  const end = css.indexOf('/* Long-form pages', start);
-  const outside = css.slice(0, start) + css.slice(end);
-  assert.doesNotMatch(outside, /\.field-bg/);
-  assert.equal(css.split('\n.field {').length - 1, 1);
-  assert.doesNotMatch(css.slice(start, end), /\.field[ \[{,]/);
-  for (const name of ['home.css', 'workbench.css', 'account.css', 'tools.css', 'landing.css', 'docs.css', 'templates.css', 'benchmark.css', 'runners.css']) {
-    assert.doesNotMatch(await readFile(path.join(WEB_DIR, 'public', 'css', name), 'utf8'), /\.field-bg/, name);
-  }
-});
-
 
 test('the motion switch: on unless the system asks for less, and the visitor\'s choice wins', async () => {
   const vm = await import('node:vm');

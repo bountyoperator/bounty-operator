@@ -1,4 +1,4 @@
-// The workbench markup for the home page: the three-step shell and its dialogs.
+// The workbench markup for /workbench: the three-step shell and its dialogs.
 //
 // Everything here is static structure. The browser modules under
 // web/public/app/ fill the lists (profiles, providers, evidence fields, files,
@@ -11,7 +11,7 @@
 //   import { workbench, workbenchDialogs, workbenchStyles, workbenchScripts } from '../fragments/workbench.mjs';
 //
 //   export default {
-//     path: '/',
+//     path: '/workbench',
 //     styles: [...workbenchStyles],
 //     scripts: [...workbenchScripts],
 //     body: html`…${workbench()}…`,
@@ -20,8 +20,7 @@
 //
 // Other controls on the page can drive the workbench without script of their own:
 //   data-example[="<id>"]            loads the bundled example and opens the result
-//   href="/?profile=<id>#workspace"  preselects a profile
-//   href="/?start=report#workspace"  the same, for the hero button
+//   href="/workbench?profile=<id>#workspace"  preselects a profile
 
 import { button, checkbox, dialog, field, html, icon, input, progress, select, statusChip, stepper, textarea } from '../components.mjs';
 
@@ -35,6 +34,11 @@ export const WORKBENCH_STEPS = Object.freeze([
   Object.freeze({ id: 'review', label: 'Run' }),
   Object.freeze({ id: 'results', label: 'Result' }),
 ]);
+
+// The way into the account panel. Both words are in the page and base.css shows
+// one, so a browser that has signed in here before never sees the other flash
+// by. app/account.mjs writes "Account" and the plan over them once it knows.
+const accountButton = html`<button class="btn btn--quiet btn--sm account-control" type="button" id="account-button">${icon('user')}<span class="btn__label"><span class="account-label account-label--new">Sign up</span><span class="account-label account-label--known">Sign in</span></span></button>`;
 
 function row({ label, labelFor, labelId, id, hidden = false, body, className }) {
   const heading = labelFor
@@ -153,7 +157,7 @@ ${button({ label: 'Edit', variant: 'quiet', size: 'sm', attrs: { 'data-step-targ
   const via = html`<div class="wb-picks wb-picks--wide" id="wb-via" role="radiogroup" aria-labelledby="wb-via-label">
 ${viaChoice({ value: 'export', title: 'My AI chat · no API key', text: 'Copy the prompt into your chat and paste the reply back. Code security, Solidity and draft-report reviews need no Bounty Operator account. Your chat provider’s limits apply.' })}
 ${viaChoice({ value: 'connect', title: 'Connect OpenRouter', text: 'Use your own OpenRouter account. Choose a paid model or check the current free models below.' })}
-${viaChoice({ value: 'key', title: 'My own API key', text: 'Bounty Operator, OpenRouter, Infron, OrcaRouter, Anthropic, OpenAI, Gemini, xAI, DeepSeek, Mistral, Groq, Novita AI or Nebius.' })}
+${viaChoice({ value: 'key', title: 'My own API key', text: 'OpenRouter, Infron, OrcaRouter, Anthropic, OpenAI, Gemini, xAI, DeepSeek, Mistral, Groq, Novita AI or Nebius.' })}
 </div>`;
 
   const model = html`<div class="wb-fields">
@@ -171,7 +175,7 @@ ${input({ id: 'wb-model', mono: true, attrs: { list: 'wb-models', spellcheck: 'f
 <details class="disclosure" id="wb-free-models" hidden>
 <summary class="disclosure__summary">Find a free OpenRouter model</summary>
 <div class="disclosure__body stack stack--12">
-<p class="help">Uses your OpenRouter account, not Bounty Operator credit. A free Bounty Operator account still covers one hosted review per UTC day. Free provider capacity and limits can change; there is no automatic switch to a paid model.</p>
+<p class="help">Uses your OpenRouter account. A free Bounty Operator account covers one hosted review per UTC day. Free provider capacity and limits can change; there is no automatic switch to a paid model.</p>
 <div>${button({ label: 'Check current free models', id: 'wb-load-free-models', size: 'sm' })}</div>
 ${field({ label: 'Free model', for: 'wb-free-model', control: select({ id: 'wb-free-model', options: [{ value: '', label: 'Check current models first' }], attrs: { disabled: true, 'aria-describedby': 'wb-free-status' } }) })}
 <p class="help" id="wb-free-status" role="status">The check fetches public model metadata only. It sends no files or API key.</p>
@@ -198,7 +202,7 @@ ${button({ label: 'Forget key', id: 'wb-key-forget', variant: 'quiet' })}
 <p class="help" id="wb-key-help">Held in memory for this tab and sent with the review request. Never stored. <a class="link" id="wb-key-link" target="_blank" rel="noopener noreferrer" href="https://openrouter.ai/settings/keys">Create a key</a></p>
 <div class="stack stack--12" id="wb-provider-signup" hidden>
 <p class="help">New to Novita? <a class="link" id="wb-provider-signup-link" target="_blank" rel="sponsored noopener noreferrer">Create a Novita account (affiliate link)</a>. We may earn a commission if you sign up and pay for Novita through this link. Commission does not determine our defaults or rankings.</p>
-<p class="help">Check Novita’s current model pricing and available credit, then create a key and paste it above. Novita bills model usage separately; Bounty Operator credit does not pay Novita. A Bounty Operator account is still required: Free covers one hosted review per UTC day. <a class="link" href="/docs/model-selection#novita">Novita setup and privacy</a>.</p>
+<p class="help">Check Novita’s current model pricing and available credit, then create a key and paste it above. Novita bills model usage separately. A Bounty Operator account is still required: Free covers one hosted review per UTC day. <a class="link" href="/docs/model-selection#novita">Novita setup and privacy</a>.</p>
 </div>
 <p class="help wb-hint" id="wb-key-hint" role="status" hidden></p>
 <p class="field-error" id="wb-key-error" role="alert" hidden></p>
@@ -206,7 +210,7 @@ ${button({ label: 'Forget key', id: 'wb-key-forget', variant: 'quiet' })}
 </div>`;
 
   const run = html`<div class="wb-run-warn" id="wb-run-warn"></div>
-<div class="wb-upgrade" id="wb-upgrade" hidden></div>
+<div class="wb-limit" id="wb-limit" hidden></div>
 <div class="wb-actions" id="wb-run-actions">
 ${button({ label: 'Run review', id: 'wb-run', variant: 'primary' })}
 <p class="fine wb-quota" id="wb-quota"></p>
@@ -221,7 +225,7 @@ ${button({ label: 'Cancel', id: 'wb-cancel', variant: 'quiet', size: 'sm', icon:
 <pre class="wb-live__text" id="wb-live-text" tabindex="0" role="log" aria-live="off" aria-label="The review as it is written"></pre>
 </div>`;
 
-  // The two Operator runs. app/gauntlet.mjs and app/panel.mjs fill and drive these rows.
+  // The two Operator runs. app/gauntlet.mjs and app/panel.mjs show, fill and drive these rows.
   const liveBox = (name, label) => html`<div class="wb-live" id="wb-${name}-live" hidden>
 <div class="wb-live__head">
 <span class="chip status" data-status="running">Running</span>
@@ -284,10 +288,10 @@ ${button({ label: 'Build the result', id: 'wb-reply-build', variant: 'primary' }
 <div class="wb-sheet">
 ${row({ label: 'Input', body: summary })}
 ${row({ label: 'Run with', labelId: 'wb-via-label', body: via })}
-${row({ label: 'Model', id: 'wb-row-model', body: model })}
+${row({ label: 'Model and key', id: 'wb-row-model', body: model })}
 ${row({ label: 'Run', id: 'wb-row-run', body: run })}
-${row({ label: 'Gauntlet', id: 'wb-row-gauntlet', body: gauntlet })}
-${row({ label: 'Panel', id: 'wb-row-panel', body: panel })}
+${row({ label: 'Gauntlet', id: 'wb-row-gauntlet', hidden: true, body: gauntlet })}
+${row({ label: 'Panel', id: 'wb-row-panel', hidden: true, body: panel })}
 ${row({ label: 'Prompt', id: 'wb-row-prompt', hidden: true, body: prompt })}
 ${row({ label: 'Reply', labelFor: 'wb-reply', id: 'wb-row-reply', hidden: true, body: reply })}
 </div>
@@ -321,6 +325,7 @@ export function workbench({ title = 'Run a review' } = {}) {
 ${button({ label: 'Load the example', id: 'wb-example', variant: 'quiet', size: 'sm', icon: 'play', attrs: { 'data-example': '' } })}
 ${button({ label: 'History', id: 'wb-history-open', variant: 'quiet', size: 'sm', icon: 'clock' })}
 ${button({ label: 'Clear', id: 'wb-clear', variant: 'quiet', size: 'sm', icon: 'trash' })}
+${accountButton}
 </div>
 </header>
 <div class="wb__bar no-print">

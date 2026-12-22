@@ -1,3 +1,3 @@
 """Bounty Operator Kit."""
 
-__version__ = "0.9.23"
+__version__ = "0.9.24"

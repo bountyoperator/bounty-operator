@@ -94,7 +94,7 @@
 
   .tpl-toc {
     position: sticky;
-    top: var(--sp-24);
+    top: calc(var(--header-h) + var(--sp-24));
     display: block;
     align-self: start;
     padding-bottom: 0;
@@ -230,8 +230,8 @@
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.5;
   letter-spacing: 0.07em;
 }
@@ -361,8 +361,8 @@
   color: var(--danger);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.9;
 }
 
@@ -554,7 +554,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
@@ -688,13 +688,13 @@
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 2;
 }
 
 .tpl-parts__name {
-  font-weight: 650;
+  font-weight: 560;
 }
 
 .tpl-parts__text {
@@ -770,8 +770,8 @@
   color: var(--accent);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.9;
 }
 

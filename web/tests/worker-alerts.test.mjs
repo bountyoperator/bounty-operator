@@ -1,6 +1,7 @@
-// The owner alert watch is wired into the scheduled handler: it runs on the
-// */15 cron and not on the daily one, stays a no-op when no binding is set,
-// and a failure inside it is logged with its message without stopping the run.
+// The owner alert watch is wired into the scheduled handler: while the Model
+// API is on it runs on the */15 cron and not on the daily one, stays a no-op
+// when no binding is set, and a failure inside it is logged with its message
+// without stopping the run. With the Model API off it does not run at all.
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -38,7 +39,7 @@ function fixture(t, overrides = {}) {
   setEmailMessageForTests(FakeEmailMessage);
   clearHostingState();
   t.after(() => setEmailMessageForTests(null));
-  const env = createEnv({ RUNPOD_API_KEY: 'read-only-key', RUNPOD_ALERT_USD: '10', ALERT_EMAIL_TO: 'owner@example.com', ...overrides });
+  const env = createEnv({ INFERENCE_ENABLED: 'true', RUNPOD_API_KEY: 'read-only-key', RUNPOD_ALERT_USD: '10', ALERT_EMAIL_TO: 'owner@example.com', ...overrides });
   const logged = t.mock.method(console, 'log', () => {});
   const errors = t.mock.method(console, 'error', () => {});
   const run = async (cron) => {
@@ -63,10 +64,24 @@ test('the */15 cron reads RunPod once and emails the owner when the balance is l
   });
 
   const result = await run(FREQUENT);
-  assert.deepEqual(result.alerts, { status: 'ok', runpod: 'read', balance: 1.25, sales: 'off', sent: ['runpod_balance_low'], held: [] });
-  assert.equal(alertEmail.sent.length, 1);
-  assert.equal(alertEmail.sent[0].to, 'owner@example.com');
+  // No model is configured here, so nothing can be sold either: that is its own message.
+  assert.deepEqual(result.alerts, { status: 'ok', runpod: 'read', balance: 1.25, sales: 'unavailable', sent: ['runpod_balance_low', 'model_sales_stopped'], held: [] });
+  assert.deepEqual(alertEmail.sent.map((message) => message.to), ['owner@example.com', 'owner@example.com']);
   assert.equal(fetched.mock.callCount(), 1);
+});
+
+test('with the Model API switched off the */15 cron reads no balance and emails nobody', async (t) => {
+  for (const INFERENCE_ENABLED of ['false', undefined]) {
+    const alertEmail = fakeBinding();
+    const { run } = fixture(t, { ALERT_EMAIL: alertEmail, INFERENCE_ENABLED });
+    const fetched = t.mock.method(globalThis, 'fetch', async () => { throw new Error('no RunPod read once the Model API is off'); });
+
+    const result = await run(FREQUENT);
+    assert.equal(result.alerts, undefined);
+    assert.equal(alertEmail.sent.length, 0);
+    assert.equal(fetched.mock.callCount(), 0);
+    t.mock.restoreAll();
+  }
 });
 
 test('the daily cron does not run the alert watch', async (t) => {
@@ -104,7 +119,7 @@ test('a refused send leaves the scheduled run standing, with the message in the 
 
   const result = await run(FREQUENT);
   assert.equal(result.alerts.status, 'error');
-  assert.deepEqual(result.alerts.failed, ['runpod_balance_low']);
+  assert.deepEqual(result.alerts.failed, ['runpod_balance_low', 'model_sales_stopped']);
   assert.equal(result.alerts.error, 'email to owner@example.com not allowed');
   assert.ok(errors.mock.calls.some((call) => call.arguments[1]?.message === 'email to owner@example.com not allowed'));
   // No slot is held, so the next run sends.

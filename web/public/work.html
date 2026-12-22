@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Competitions &amp; Published Findings | Bounty Operator</title>
+<meta name="description" content="Eight public audit contests and seventeen published findings by Tradi3, each linked to its source. 67th all-time on Immunefi on 14 December 2026.">
+<link rel="canonical" href="https://bountyoperator.com/work">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bounty Operator">
+<meta property="og:title" content="Past Competitions &amp; Published Findings | Bounty Operator">
+<meta property="og:description" content="Eight public audit contests and seventeen published findings by Tradi3, each linked to its source. 67th all-time on Immunefi on 14 December 2026.">
+<meta property="og:url" content="https://bountyoperator.com/work">
+<meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@BountyOperator">
+<meta name="twitter:creator" content="@Tradi3_">
+<meta name="twitter:title" content="Past Competitions &amp; Published Findings | Bounty Operator">
+<meta name="twitter:description" content="Eight public audit contests and seventeen published findings by Tradi3, each linked to its source. 67th all-time on Immunefi on 14 December 2026.">
+<meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
+<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
+<link rel="manifest" href="/site.webmanifest?v=bo-v5">
+<link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/firm.css">
+<script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
+<script type="module" src="/js/evidence.mjs" fetchpriority="low"></script>
+<script type="module" src="/js/work-filter.mjs" fetchpriority="low"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bounty Operator","item":"https://bountyoperator.com/"},{"@type":"ListItem","position":2,"name":"Track Record","item":"https://bountyoperator.com/work"}]}</script>
+</head>
+<body>
+<!--
+THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
+COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
+TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
+FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
+-->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header__shell">
+<div class="site-header__inner">
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work" aria-current="page">Track Record</a></li><li><a href="/systems">Systems</a></li><li><a href="/open-source">Open Source</a></li></ul></nav>
+<div class="site-header__actions">
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
+</div>
+</div>
+</div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="wrap">
+  <header class="page-head page-field">
+    <h1>Eight public contests, seventeen published findings</h1>
+    <p class="lede">Tradi3 was 67th on Immunefi’s all-time leaderboard on 14 December 2026, with 44 paid reports published there.</p>
+    <div class="cluster page-head__actions">
+      <a class="btn btn--primary btn--lg" href="/contact"><span class="btn__label">Request an audit</span></a>
+      <a class="btn btn--secondary btn--lg" href="#findings"><span class="btn__label">Read the findings</span></a>
+    </div>
+  </header>
+</div>
+
+<section class="section" id="contests" aria-labelledby="contests-heading">
+  <div class="wrap">
+    <div class="twin twin--head">
+      <h2 id="contests-heading">The contests</h2>
+      <div class="twin__text">
+        <p class="lede">Everyone reads the same code at the same time, and the platform decides what counts.</p>
+        <p class="reports-key"><span>1 square is 1 valid report:</span><span class="severity"><i class="is-critical" aria-hidden="true"></i>Critical</span><span class="severity"><i class="is-high" aria-hidden="true"></i>High</span><span class="severity"><i class="is-medium" aria-hidden="true"></i>Medium</span><span class="severity"><i class="is-low" aria-hidden="true"></i>Low</span><span class="severity"><i class="is-insight" aria-hidden="true"></i>Insight</span></p>
+      </div>
+    </div>
+    <ol class="rows rows--tight contests"><li class="twin">
+  <div>
+    <h3 id="plether">Plether</h3>
+    <p class="contest__when">Immunefi, November 2026</p>
+    <p>A perpetuals exchange with a shared deposit vault</p>
+  </div>
+  <div>
+    <p class="contest__head"><span class="place__n">24th place</span><span class="contest__links"><a class="link link--external" href="https://immunefi.com/audit-competition/plether/leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard<span class="visually-hidden">, Plether</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a><a class="link link--external" href="https://reports.immunefi.com/plether" target="_blank" rel="noopener noreferrer">15 reports<span class="visually-hidden">, Plether</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></span></p>
+    <div class="reports" data-cells="rows" aria-hidden="true"><span class="reports__run" data-cells-layer="15"><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-high"></i><i class="is-high"></i><i class="is-high"></i><i class="is-high"></i><i class="is-high"></i><i class="is-high"></i><i class="is-medium"></i><i class="is-low"></i><i class="is-low"></i><i class="is-low"></i><i class="is-insight"></i><i class="is-insight"></i></span></div>
+    <p>3 critical, 6 high, 1 medium, 3 low and 2 insights</p>
+  </div>
+</li><li class="twin">
+  <div>
+    <h3 id="ens">ENS</h3>
+    <p class="contest__when">Immunefi, August 2026</p>
+    <p>The ENS web apps, 137,845 lines of TypeScript</p>
+  </div>
+  <div>
+    <p class="contest__head"><span class="place__n">15th of 186</span><span class="contest__links"><a class="link link--external" href="https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/" target="_blank" rel="noopener noreferrer">Leaderboard<span class="visually-hidden">, ENS</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a><a class="link link--external" href="https://reports.immunefi.com/ens-or-audit-competition" target="_blank" rel="noopener noreferrer">20 reports<span class="visually-hidden">, ENS</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></span></p>
+    <div class="reports" data-cells="rows" aria-hidden="true"><span class="reports__run" data-cells-layer="24"><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-critical"></i><i class="is-high"></i><i class="is-medium"></i><i class="is-medium"></i><i class="is-medium"></i><i class="is-medium"></i><i class="is-low"></i><i class="is-insight"></i></span></div>
+    <p>17 critical, 1 high, 4 medium, 1 low and 1 insight</p>
+  </div>
+</li><li class="twin">
+  <div>
+    <h3 id="firelight">Firelight</h3>
+    <p class="contest__when">Immunefi, August 2026</p>
+    <p>Cover against DeFi losses, with claims approved by a multisig</p>
+  </div>
+  <div>
+    <p class="contest__head"><span class="place__n">2nd of 133</span><span class="contest__links"><a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-firelight-1/leaderboard/" target="_blank" rel="noopener noreferrer">Leaderboard<span class="visually-hidden">, Firelight</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></span></p>
+    <div class="reports" data-cells="rows" aria-hidden="true"><span class="reports__run" data-cells-layer="2"><i class="is-high"></i><i class="is-high"></i></span></div>
+    <p>2 high</p>
+  </div>
+</li><li class="twin">
+  <div>
+    <h3 id="quantus">Quantus</h3>
+    <p class="contest__when">Immunefi, August 2026</p>
+    <p>A blockchain written in Rust and its payment app</p>
+  </div>
+  <div>
+    <p class="contest__head"><span class="place__n">8th of 65</span><span class="contest__links"><a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-quantus/leaderboard/" target="_blank" rel="noopener noreferrer">Leaderboard<span class="visually-hidden">, Quantus</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></span></p>
+    <div class="reports" data-cells="rows" aria-hidden="true"><span class="reports__run" data-cells-layer="2"><i class="is-critical"></i><i class="is-high"></i></span></div>
+    <p>1 critical and 1 high</p>
+  </div>
+</li><li class="twin">
+  <div>
+    <h3 id="metric">Metric</h3>
+    <p class="contest__when">Sherlock, July 2026</p>
+    <p>A trading pool that takes its prices from oracles</p>
+  </div>
+  <div>
+    <p class="contest__head"><span class="place__n">24th place</span><span class="contest__links"><a class="link link--external" href="https://audits.sherlock.xyz/watson/Tradi3" target="_blank" rel="noopener noreferrer">Sherlock profile<span class="visually-hidden">, Metric</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></span></p>
+    <div class="reports" data-cells="rows" aria-hidden="true"><span class="reports__run" data-cells-layer="3"><i class="is-medium"></i><i class="is-medium"></i><i class="is-medium"></i></span></div>
+    <p>3 medium</p>
+  </div>
+</li><li class="twin">
+  <div>
+    <h3 id="morpho-midnight">Morpho Midnight</h3>
+    <p class="contest__when">Cantina, June 2026</p>
+    <p>A lending market with several actions in one transaction</p>
+  </div>
+  <div>
+    <p class="contest__head"><span class="place__n">1 valid report</span><span class="contest__links"><a class="link link--external" href="https://cantina.xyz/code/4679e0fa-85f7-4ea5-8827-ee6c70bdee6b/findings/652" target="_blank" rel="noopener noreferrer">Finding #652<span class="visually-hidden">, Morpho Midnight</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></span></p>
+    <div class="reports" data-cells="rows" aria-hidden="true"><span class="reports__run" data-cells-layer="1"><i class="is-low"></i></span></div>
+    <p>1 low</p>
+  </div>
+</li><li class="twin">
+  <div>
+    <h3 id="stableswap-hooks">StableSwap Hooks</h3>
+    <p class="contest__when">Cantina, May 2026</p>
+    <p>A stablecoin pool built on Uniswap v4</p>
+  </div>
+  <div>
+    <p class="contest__head"><span class="place__n">58th of 269</span><span class="contest__links"><a class="link link--external" href="https://cantina.xyz/competitions/e55ee7b9-6c99-42f8-8338-39f3dd134ef3/leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard<span class="visually-hidden">, StableSwap Hooks</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></span></p>
+    <div class="reports" data-cells="rows" aria-hidden="true"><span class="reports__run" data-cells-layer="2"><i class="is-high"></i><i class="is-medium"></i></span></div>
+    <p>1 high and 1 medium</p>
+  </div>
+</li><li class="twin">
+  <div>
+    <h3 id="base-azul">Base Azul</h3>
+    <p class="contest__when">Immunefi, April 2026</p>
+    <p>Zero-knowledge proofs for the Base chain</p>
+  </div>
+  <div>
+    <p class="contest__head"><span class="place__n">53rd place</span><span class="contest__links"><a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-base-azul/leaderboard/" target="_blank" rel="noopener noreferrer">Leaderboard<span class="visually-hidden">, Base Azul</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a><a class="link link--external" href="https://reports.immunefi.com/base/75354-bc-medium-hardcoded-10-block-zk-witness-interval-makes-30-block-challenge-proofs-unverifiable" target="_blank" rel="noopener noreferrer">Report<span class="visually-hidden">, Base Azul</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></span></p>
+    <div class="reports" data-cells="rows" aria-hidden="true"><span class="reports__run" data-cells-layer="1"><i class="is-medium"></i></span></div>
+    <p>1 medium</p>
+  </div>
+</li></ol>
+    <p class="fine places__note">Immunefi counts a paid duplicate as a valid report, and so do the squares. Places were read from the public leaderboards on 14 December 2026.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="findings" aria-labelledby="findings-heading" data-findings>
+  <div class="wrap">
+    <div class="twin twin--head">
+      <h2 id="findings-heading">The findings, in plain words</h2>
+      <p class="lede">The worst come first. Each one links to where it was published.</p>
+    </div>
+    <form class="filters" data-filters>
+      <div class="filters__group"><span class="filters__label" aria-hidden="true">Severity</span><div class="segmented" role="radiogroup" aria-label="Severity"><label class="segmented__option"><input type="radio" name="severity" value="all" checked><span>All</span></label><label class="segmented__option"><input type="radio" name="severity" value="critical"><span>Critical</span></label><label class="segmented__option"><input type="radio" name="severity" value="high"><span>High</span></label><label class="segmented__option"><input type="radio" name="severity" value="medium"><span>Medium</span></label><label class="segmented__option"><input type="radio" name="severity" value="low"><span>Low</span></label></div></div>
+      <div class="filters__group"><span class="filters__label" aria-hidden="true">Code</span><div class="segmented" role="radiogroup" aria-label="Code"><label class="segmented__option"><input type="radio" name="domain" value="all" checked><span>All</span></label><label class="segmented__option"><input type="radio" name="domain" value="defi-evm"><span>DeFi</span></label><label class="segmented__option"><input type="radio" name="domain" value="rust-chain"><span>Rust</span></label><label class="segmented__option"><input type="radio" name="domain" value="zk-l2"><span>ZK</span></label><label class="segmented__option"><input type="radio" name="domain" value="wallets-web"><span>Wallets</span></label></div></div>
+      <p class="filters__count" role="status" data-filter-count>Showing 17 of 17 published findings.</p>
+    </form>
+    <ol class="bugs"><li class="bug" id="t3-012" data-severity="critical" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-critical" aria-hidden="true"></i>Critical</span><span class="bug__ref">T3-012</span></p>
+  <div class="bug__name">
+    <h3>A rebate was left out of the share price</h3>
+    <p>Plether, November 2026</p>
+    <p>Solidity, vault accounting</p>
+  </div>
+  <p class="bug__impact">Shares were too cheap while a trade was open, so someone could join right before it closed and take value from the people already in. One round made 11,314.99 USDG. In a separate run, three rounds cost the existing depositor 72,731.20 USDG.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/plether/99526-sc-critical-vpi-rebate-reserve-is-left-out-of-junior-nav-although-its-clawback-is-guaranteed-so-an-lp-entry-timed-before-the-close-takes-the-incumbents-principal" target="_blank" rel="noopener noreferrer">Report #99526<span class="visually-hidden">, A rebate was left out of the share price</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-013" data-severity="critical" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-critical" aria-hidden="true"></i>Critical</span><span class="bug__ref">T3-013</span></p>
+  <div class="bug__name">
+    <h3>Small deposits froze the vault for good</h3>
+    <p>Plether, November 2026</p>
+    <p>Solidity, ERC-4626 vault</p>
+  </div>
+  <p class="bug__impact">The vault needs 1,000 spare shares for every conversion, and nothing stopped deposits from using them up. Deposits worth 112.78 USDG froze 271,748.73 USDG that belonged to someone else.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/plether/99499-sc-critical-successful-junior-mints-overflow-virtual-share-headroom-and-permanently-freeze-funds" target="_blank" rel="noopener noreferrer">Report #99499<span class="visually-hidden">, Small deposits froze the vault for good</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-014" data-severity="critical" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-critical" aria-hidden="true"></i>Critical</span><span class="bug__ref">T3-014</span></p>
+  <div class="bug__name">
+    <h3>A refundable charge was counted as income</h3>
+    <p>Plether, November 2026</p>
+    <p>Solidity, vault accounting</p>
+  </div>
+  <p class="bug__impact">Depositors who left early took a share of money that was due back to a trader, and the ones who stayed paid the refund. Eight rounds cost them 1,338.14 USDG.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/plether/97621-sc-critical-refundable-vpi-sits-in-junior-nav-so-an-lp-exit-settled-before-the-close-leaves-the-remaining-lps-funding-the-rebate" target="_blank" rel="noopener noreferrer">Report #97621<span class="visually-hidden">, A refundable charge was counted as income</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-011" data-severity="critical" data-domain="wallets-web">
+  <p class="bug__tag"><span class="severity"><i class="is-critical" aria-hidden="true"></i>Critical</span><span class="bug__ref">T3-011</span></p>
+  <div class="bug__name">
+    <h3>The page cleaned the name, the wallet didn’t</h3>
+    <p>ENS, August 2026</p>
+    <p>TypeScript, name handling</p>
+  </div>
+  <p class="bug__impact">A renewal page showed the clean name and its price, but the wallet signed the raw text from the link. An invisible character in that link sent the payment to an attacker’s copy of the name.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/ens-or-audit-competition/89456-w-a-critical-renewal-route-prices-and-displays-the-normalized-name-but-signs-the-raw-label-so" target="_blank" rel="noopener noreferrer">Report #89456<span class="visually-hidden">, The page cleaned the name, the wallet didn’t</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a><a class="link link--external" href="https://drive.google.com/file/d/1jP3gGeNncDjWeiL-HnY7_BVS2UDNZA7q/view" target="_blank" rel="noopener noreferrer">ENS report, pages 27 and 28<span class="visually-hidden">, The page cleaned the name, the wallet didn’t</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-007" data-severity="critical" data-domain="rust-chain">
+  <p class="bug__tag"><span class="severity"><i class="is-critical" aria-hidden="true"></i>Critical</span><span class="bug__ref">T3-007</span></p>
+  <div class="bug__name">
+    <h3>A locked account was emptied through the tip</h3>
+    <p>Quantus, August 2026</p>
+    <p>Rust, Substrate runtime</p>
+  </div>
+  <p class="bug__impact">High-security accounts delay their transfers so a guardian can stop a thief. The check read the call and ignored the tip, which left at once: 99% of the balance in one transaction. The contest report lists the same root cause as IMM-BC-CRITICAL-88609.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/quantus-or-audit-competition/89347-bc-critical-high-security-accounts-can-be-drained-immediately-via-an-unbounded-tip-on-a-whitel" target="_blank" rel="noopener noreferrer">Report #89347<span class="visually-hidden">, A locked account was emptied through the tip</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a><a class="link link--external" href="https://drive.google.com/file/d/1nkbbskKShIMSNZ7mJOL7cKLgKcGX3mf9/view" target="_blank" rel="noopener noreferrer">Quantus report, pages 18 and 19<span class="visually-hidden">, A locked account was emptied through the tip</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-017" data-severity="high" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-high" aria-hidden="true"></i>High</span><span class="bug__ref">T3-017</span></p>
+  <div class="bug__name">
+    <h3>An ordinary weekend blocked every exit for 33 hours</h3>
+    <p>Plether, November 2026</p>
+    <p>Solidity, price oracle</p>
+  </div>
+  <p class="bug__impact">A price last refreshed on Wednesday was too old by Saturday, and the refresh itself was refused as well. Closes, liquidations and pool settlement all failed. Bad debt ended 26.1 times higher than in the control run.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/plether/100034-sc-high-unpaid-mark-refresh-plus-a-frozen-regime-longer-than-fadmaxstaleness-hard-reverts-every-close-liquidation-lp-settlement-and-the-mark-refresh-itself-for-33-h-on-a-normal-weekend-with-no" target="_blank" rel="noopener noreferrer">Report #100034<span class="visually-hidden">, An ordinary weekend blocked every exit for 33 hours</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-015" data-severity="high" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-high" aria-hidden="true"></i>High</span><span class="bug__ref">T3-015</span></p>
+  <div class="bug__name">
+    <h3>A rescue payment stayed on the books after it was spent</h3>
+    <p>Plether, November 2026</p>
+    <p>Solidity, payout order</p>
+  </div>
+  <p class="bug__impact">The leftover entry was settled from later trading revenue. Senior depositors got 40,242,497.51 USDG more than in the control run, and Junior depositors were left with nothing.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/plether/99574-sc-high-a-leftover-recapitalization-intent-is-settled-against-later-trading-revenue-and-paid-to-senior-above-its-high-water-mark" target="_blank" rel="noopener noreferrer">Report #99574<span class="visually-hidden">, A rescue payment stayed on the books after it was spent</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-016" data-severity="high" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-high" aria-hidden="true"></i>High</span><span class="bug__ref">T3-016</span></p>
+  <div class="bug__name">
+    <h3>A closing fee that exploded just above zero</h3>
+    <p>Plether, November 2026</p>
+    <p>Solidity, fee formula</p>
+  </div>
+  <p class="bug__impact">The fee was waived at a depth of exactly zero and grew without limit right above it. From the same starting point, the first trader to close got 2,989.00 USDG back and the second got nothing.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/plether/99208-sc-high-close-vpi-is-waived-only-at-exactly-zero-net-depth-so-just-above-zero-an-ordinary-close-takes-the-trader-s-whole-collateral-and-the-order-of-closes-decides-who-loses-it" target="_blank" rel="noopener noreferrer">Report #99208<span class="visually-hidden">, A closing fee that exploded just above zero</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-008" data-severity="high" data-domain="rust-chain">
+  <p class="bug__tag"><span class="severity"><i class="is-high" aria-hidden="true"></i>High</span><span class="bug__ref">T3-008</span></p>
+  <div class="bug__name">
+    <h3>The till said paid before the payment was final</h3>
+    <p>Quantus, August 2026</p>
+    <p>Rust node and Flutter app</p>
+  </div>
+  <p class="bug__impact">The shop’s screen showed Payment Received as soon as a payment was queued. The payer replaced it with a different one, and the screen still said paid.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/quantus-or-audit-competition/90460-w-a-high-quantus-pos-accepts-a-replaceable-pool-transaction-as-payment-before-execution" target="_blank" rel="noopener noreferrer">Report #90460<span class="visually-hidden">, The till said paid before the payment was final</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a><a class="link link--external" href="https://drive.google.com/file/d/1nkbbskKShIMSNZ7mJOL7cKLgKcGX3mf9/view" target="_blank" rel="noopener noreferrer">Quantus report, pages 87 and 88<span class="visually-hidden">, The till said paid before the payment was final</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-010" data-severity="high" data-domain="wallets-web">
+  <p class="bug__tag"><span class="severity"><i class="is-high" aria-hidden="true"></i>High</span><span class="bug__ref">T3-010</span></p>
+  <div class="bug__name">
+    <h3>A signed approval that also fitted a bigger loss</h3>
+    <p>Firelight, August 2026</p>
+    <p>Solidity, Safe multisig</p>
+  </div>
+  <p class="bug__impact">The approval named the incident, not the version that was reviewed. Swap the 100-unit loss for a 900-unit one, and the same signature pays it.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/firelight-sep.2026-or-audit-competition/88618-sc-high-assessment-approval-can-execute-a-replacement-loss-schedule-the-risk-consortium-never" target="_blank" rel="noopener noreferrer">Report #88618<span class="visually-hidden">, A signed approval that also fitted a bigger loss</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a><a class="link link--external" href="https://gist.github.com/krutftw/cea459673576c9cc4f99d996057e3031" target="_blank" rel="noopener noreferrer">Test<span class="visually-hidden">, A signed approval that also fitted a bigger loss</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-009" data-severity="high" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-high" aria-hidden="true"></i>High</span><span class="bug__ref">T3-009</span></p>
+  <div class="bug__name">
+    <h3>The same collateral was promised twice</h3>
+    <p>Firelight, August 2026</p>
+    <p>Solidity, solvency</p>
+  </div>
+  <p class="bug__impact">New cover counted collateral that was still owed to last period’s claims. The shortfall was 100% with no first-loss buffer, and 90% with a buffer of 100 units.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/firelight-sep.2026-or-audit-competition/88281-sc-high-coverorderallocator-reuses-collateral-still-backing-previous-period-claims-leaving-new" target="_blank" rel="noopener noreferrer">Report #88281<span class="visually-hidden">, The same collateral was promised twice</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-006" data-severity="high" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-high" aria-hidden="true"></i>High</span><span class="bug__ref">T3-006</span></p>
+  <div class="bug__name">
+    <h3>ETH went out before the books were updated</h3>
+    <p>StableSwap Hooks, May 2026</p>
+    <p>Solidity, Uniswap v4 hook</p>
+  </div>
+  <p class="bug__impact">A withdrawal sent the ETH first and lowered the reserves after, so a swap in between used the old numbers. It bought 9,999 ETH for 10,002.99 tokens instead of 100,473.38.</p>
+  <p class="bug__links"><a class="link link--external" href="https://cantina.xyz/competitions/e55ee7b9-6c99-42f8-8338-39f3dd134ef3/leaderboard" target="_blank" rel="noopener noreferrer">Contest<span class="visually-hidden">, ETH went out before the books were updated</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a><a class="link link--external" href="https://github.com/krutftw/audit-portfolio/blob/main/findings/RemoveLiquidityReentrancyPoC.t.sol" target="_blank" rel="noopener noreferrer">Test<span class="visually-hidden">, ETH went out before the books were updated</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-002" data-severity="medium" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-medium" aria-hidden="true"></i>Medium</span><span class="bug__ref">T3-002</span></p>
+  <div class="bug__name">
+    <h3>A speed limit that reset on every swap</h3>
+    <p>Metric, July 2026</p>
+    <p>Solidity, price guard</p>
+  </div>
+  <p class="bug__impact">The pool limits how far a price moves in one block, but every swap started the count again. Ten small steps moved the price 9.37% under a 1% limit and took 10,340.88 tokens from the pool.</p>
+  <p class="bug__links"><a class="link link--external" href="https://audits.sherlock.xyz/watson/Tradi3" target="_blank" rel="noopener noreferrer">Sherlock profile<span class="visually-hidden">, A speed limit that reset on every swap</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-003" data-severity="medium" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-medium" aria-hidden="true"></i>Medium</span><span class="bug__ref">T3-003</span></p>
+  <div class="bug__name">
+    <h3>Rounding that cut a price almost in half</h3>
+    <p>Metric, July 2026</p>
+    <p>Solidity, price maths</p>
+  </div>
+  <p class="bug__impact">The price of one token in another was cut to eight decimals, which left a single digit. In one swap a trader took 47.83% of a depositor’s funds, worth $5,955.77.</p>
+  <p class="bug__links"><a class="link link--external" href="https://audits.sherlock.xyz/watson/Tradi3" target="_blank" rel="noopener noreferrer">Sherlock profile<span class="visually-hidden">, Rounding that cut a price almost in half</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-004" data-severity="medium" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-medium" aria-hidden="true"></i>Medium</span><span class="bug__ref">T3-004</span></p>
+  <div class="bug__name">
+    <h3>A very cheap token was priced 5.48% too low</h3>
+    <p>Metric, July 2026</p>
+    <p>Solidity, Pyth prices</p>
+  </div>
+  <p class="bug__impact">Oracle prices were cut to eight decimals, too few for a token worth a ten-millionth of a dollar. A trader bought 1,058 USDC worth of it for 1,002.10, and the depositor lost 5.28%.</p>
+  <p class="bug__links"><a class="link link--external" href="https://audits.sherlock.xyz/watson/Tradi3" target="_blank" rel="noopener noreferrer">Sherlock profile<span class="visually-hidden">, A very cheap token was priced 5.48% too low</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-005" data-severity="medium" data-domain="zk-l2">
+  <p class="bug__tag"><span class="severity"><i class="is-medium" aria-hidden="true"></i>Medium</span><span class="bug__ref">T3-005</span></p>
+  <div class="bug__name">
+    <h3>The prover and the contract counted differently</h3>
+    <p>Base Azul, April 2026</p>
+    <p>Rust prover and Solidity</p>
+  </div>
+  <p class="bug__impact">The contract checks one block root every 30 blocks, and the official prover sent one every 10. With the official tools, no challenge could be proved.</p>
+  <p class="bug__links"><a class="link link--external" href="https://reports.immunefi.com/base/75354-bc-medium-hardcoded-10-block-zk-witness-interval-makes-30-block-challenge-proofs-unverifiable" target="_blank" rel="noopener noreferrer">Report #75354<span class="visually-hidden">, The prover and the contract counted differently</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a><a class="link link--external" href="https://gist.github.com/krutftw/4cced8aa9a16f46c3253f4c82d70596e" target="_blank" rel="noopener noreferrer">Test<span class="visually-hidden">, The prover and the contract counted differently</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li><li class="bug" id="t3-001" data-severity="low" data-domain="defi-evm">
+  <p class="bug__tag"><span class="severity"><i class="is-low" aria-hidden="true"></i>Low</span><span class="bug__ref">T3-001</span></p>
+  <div class="bug__name">
+    <h3>A minimum that was checked too early</h3>
+    <p>Morpho Midnight, June 2026</p>
+    <p>Solidity, callbacks</p>
+  </div>
+  <p class="bug__impact">The buyer asked for at least 100 units, and the check ran before a loss in the same transaction was applied. The buyer ended up with 30.60.</p>
+  <p class="bug__links"><a class="link link--external" href="https://cantina.xyz/code/4679e0fa-85f7-4ea5-8827-ee6c70bdee6b/findings/652" target="_blank" rel="noopener noreferrer">Finding #652<span class="visually-hidden">, A minimum that was checked too early</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a><a class="link link--external" href="https://gist.github.com/krutftw/0545d4660a73f661cca91292ad56b5ed" target="_blank" rel="noopener noreferrer">Test<span class="visually-hidden">, A minimum that was checked too early</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+</li></ol>
+    <p class="bugs__none" data-filter-none hidden>None of the published findings is both. Pick another severity or kind of code.</p>
+  </div>
+</section>
+
+<section class="section" id="sources" aria-labelledby="sources-heading">
+  <div class="wrap twin">
+    <div class="twin__text">
+      <h2 id="sources-heading">Check it yourself</h2>
+      <p class="lede">The platforms keep the record. The two PDFs are Immunefi’s own reports of the ENS and Quantus contests, with every valid finding in them.</p>
+    </div>
+    <ul class="arrows"><li><a href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer"><span>Tradi3 on Immunefi</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://audits.sherlock.xyz/watson/Tradi3" target="_blank" rel="noopener noreferrer"><span>Tradi3 on Sherlock</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://cantina.xyz/u/Tradi3" target="_blank" rel="noopener noreferrer"><span>Tradi3 on Cantina</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://drive.google.com/file/d/1jP3gGeNncDjWeiL-HnY7_BVS2UDNZA7q/view" target="_blank" rel="noopener noreferrer"><span>ENS report, PDF</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://drive.google.com/file/d/1nkbbskKShIMSNZ7mJOL7cKLgKcGX3mf9/view" target="_blank" rel="noopener noreferrer"><span>Quantus report, PDF</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="closing-band" aria-labelledby="next-step">
+<div class="closing-band__text"><h2 class="closing-band__title" id="next-step">Find it before a contest does</h2><p class="closing-band__lede">Send the repository or a few lines about it. You get a fixed price within 24 hours.</p></div>
+<div class="closing-band__actions"><div class="cluster"><a class="btn btn--primary btn--lg" href="/contact"><span class="btn__label">Request an audit</span></a><a class="btn btn--secondary btn--lg" href="/services#pricing"><span class="btn__label">See what it costs</span></a></div></div>
+</section>
+</div>
+</main>
+<footer class="site-footer theme-dark">
+<div class="wrap site-footer__grid">
+<div class="site-footer__brand">
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<p class="site-footer__promise">Direct security audits, proved with code.</p>
+<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
+</div>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
+</div>
+<div class="wrap">
+<div class="site-footer__base">
+<p>Built by <a href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer">Tradi3</a></p>
+<p><button class="motion-toggle" type="button" data-motion-toggle hidden>Pause motion</button></p>
+<p><a href="mailto:audits@bountyoperator.com">audits@bountyoperator.com</a></p>
+</div>
+</div>
+</footer>
+<dialog id="cmdk-dialog" class="dialog cmdk" aria-labelledby="cmdk-title" closedby="any">
+<header class="cmdk__head">
+<span class="icon icon--search" aria-hidden="true"></span>
+<h2 id="cmdk-title" class="visually-hidden">Search the site</h2>
+<input id="cmdk-input" class="cmdk__input" type="search" autocomplete="off" spellcheck="false" placeholder="Find a page or a report" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-labelledby="cmdk-title">
+<button class="dialog__close" type="button" data-close-dialog aria-label="Close search"><span class="icon icon--x" aria-hidden="true"></span></button>
+</header>
+<div class="cmdk__body">
+<ul id="cmdk-list" class="cmdk__list" role="listbox" aria-label="Results"></ul>
+<p id="cmdk-empty" class="cmdk__empty" hidden>Nothing matches.</p>
+</div>
+<footer class="cmdk__foot">
+<p class="cmdk__hints"><span><kbd>↑</kbd><kbd>↓</kbd> Move</span><span><kbd>↵</kbd> Open</span><span><kbd>Esc</kbd> Close</span></p>
+<p id="cmdk-status" class="cmdk__status" role="status" aria-live="polite"></p>
+</footer>
+</dialog>
+</body>
+</html>

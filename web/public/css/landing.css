@@ -4,7 +4,7 @@
   Bounty Operator: method and landing pages
 
   /method, /gauntlet, /panel-review, the profile landing pages,
-  /your-model-your-key, /compare and /pricing. Page modules live in
+  /your-model-your-key and /compare. Page modules live in
   web/site/pages/method/. Everything here is built from the tokens in
   base.css; shared components are not restyled, only placed.
 
@@ -18,8 +18,7 @@
    8. Ledger card (claims, rejection reasons, overlap)
    9. Your model, your key: data path, providers
   10. Compare: table and sources
-  11. Pricing
-  12. Tables on a phone, links on a touch screen
+  11. Tables on a phone, links on a touch screen
 */
 
 /* ==========================================================================
@@ -30,19 +29,6 @@
    follows it, and the second column a landing page may put beside its text. */
 .lp-hero {
   margin-bottom: 0;
-}
-
-.pricing-page .lp-hero,
-.benchmark-page .lp-hero {
-  margin-bottom: 0;
-}
-
-/* Under the title: the Operator stamp, or the page's file line. */
-.lp-hero__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-8) var(--sp-12);
 }
 
 .lp-hero__grid {
@@ -69,7 +55,7 @@
   /* The text stays in view while a tall example scrolls past it. */
   .lp-hero__text--sticky {
     position: sticky;
-    top: var(--sp-24);
+    top: calc(var(--header-h) + var(--sp-24));
   }
 }
 
@@ -120,7 +106,7 @@
 /* Invented output is always framed and labelled, so nobody reads it as a real finding. */
 .example {
   border: 1px dashed var(--line-strong);
-  border-radius: var(--r-hero);
+  border-radius: var(--r-card);
   background: color-mix(in srgb, var(--surface-2) 45%, transparent);
 }
 
@@ -214,8 +200,8 @@
   color: var(--accent);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.4;
   letter-spacing: 0.07em;
 }
@@ -281,7 +267,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
   letter-spacing: 0;
   text-transform: none;
@@ -313,6 +299,7 @@
 
 .related__link {
   display: grid;
+  align-content: start;
   gap: var(--sp-4);
   height: 100%;
   min-height: var(--tap);
@@ -418,8 +405,8 @@
   color: var(--accent);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1;
   text-decoration: none;
   transition: border-color var(--t-fast);
@@ -461,7 +448,7 @@
 }
 
 .closures__reason {
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
 }
 
@@ -488,7 +475,7 @@
     font-family: var(--font-display);
     font-size: var(--fs-13);
     font-stretch: 100%;
-    font-weight: 650;
+    font-weight: 560;
     line-height: 1.5;
     letter-spacing: 0;
     text-transform: none;
@@ -538,8 +525,8 @@
   color: var(--accent);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1;
 }
 
@@ -552,7 +539,7 @@
 
   .toc {
     position: sticky;
-    top: var(--sp-24);
+    top: calc(var(--header-h) + var(--sp-24));
   }
 
   .toc__list {
@@ -743,8 +730,8 @@
   color: var(--text);
   font-family: var(--font-display);
   font-size: var(--fs-14);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1;
 }
 
@@ -906,8 +893,8 @@
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1;
 }
 
@@ -942,7 +929,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
   letter-spacing: 0;
   text-transform: none;
@@ -960,8 +947,8 @@
   margin-right: var(--sp-4);
   font-family: var(--font-display);
   font-size: var(--fs-13);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -1033,7 +1020,7 @@
 }
 
 .ledger-card__name {
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
 }
 
@@ -1229,7 +1216,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
@@ -1289,8 +1276,8 @@
   color: var(--accent);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -1330,8 +1317,8 @@
   color: var(--accent);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.9;
 }
 
@@ -1342,134 +1329,7 @@
 }
 
 /* ==========================================================================
-   11. Pricing
-   ========================================================================== */
-
-.plans {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--sp-24);
-}
-
-.plan {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-16);
-  padding: var(--sp-24);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-card);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-}
-
-/* Distinguish the paid plan without turning the whole panel into a button. */
-.plan--accent {
-  border-color: var(--accent);
-}
-
-.plan__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-12);
-}
-
-.plan__name {
-  font-size: var(--fs-22);
-}
-
-.plan__price {
-  display: flex;
-  align-items: baseline;
-  gap: var(--sp-8);
-}
-
-.plan__amount {
-  font-family: var(--font-display);
-  font-size: var(--fs-40);
-  font-weight: 650;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.plan__per {
-  color: var(--muted);
-}
-
-.plan__for {
-  color: var(--muted);
-}
-
-.plan .ticks {
-  flex: 1 1 auto;
-  align-content: start;
-  padding-top: var(--sp-16);
-  border-top: 1px solid var(--line);
-  text-wrap: pretty;
-}
-
-.plan__cta {
-  margin-top: var(--sp-8);
-}
-
-.plans__terms {
-  margin-top: var(--sp-16);
-}
-
-/* Where the account script writes "Checkout closed. Nothing was charged." */
-.plans__note:not(:empty) {
-  margin-bottom: var(--sp-16);
-}
-
-.plan-yes {
-  color: var(--ok);
-}
-
-.plans-table :is(th, td):not(:first-child) {
-  min-width: 9rem;
-}
-
-/* Three short columns fit a phone once the column minimums are lifted and the
-   header may wrap. */
-@media (max-width: 43.99em) {
-  .table.plans-table :is(th, td):not(.num),
-  .table.plans-table tbody th:not(.num),
-  .table.plans-table tbody td:not(.num, .mono):last-child {
-    min-width: 0;
-    padding-inline: var(--sp-8);
-  }
-
-  .table.plans-table tr > :first-child {
-    padding-left: var(--sp-12);
-  }
-
-  .table.plans-table thead th {
-    white-space: normal;
-  }
-}
-
-/* On the narrowest phones the chip may break after its first word. */
-@media (max-width: 22.49em) {
-  .plans-table .chip {
-    height: auto;
-    padding-block: 0.125rem;
-    white-space: normal;
-  }
-}
-
-@media (min-width: 48em) {
-  .plans {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .plan {
-    padding: var(--sp-32);
-  }
-}
-
-/* ==========================================================================
-   12. Tables on a phone, links on a touch screen
+   11. Tables on a phone, links on a touch screen
    ========================================================================== */
 
 /* The tables stack on a phone (.stack-table in base.css). The note under a

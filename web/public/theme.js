@@ -2,9 +2,12 @@
 // forbids inline script), so [data-js] and [data-motion] are on <html> before
 // the first paint.
 //
-// The site has one look, the charcoal page, so there is no theme to choose. A
+// The site has one look, ink on white, so there is no theme to choose. A
 // choice kept by an earlier version of the site (localStorage "bo-theme") is
 // removed here.
+//
+// Legacy hash routing. Visitors following old /#workspace or /#account* links
+// onto the firm homepage are forwarded to /workbench#... before first paint.
 //
 // Motion. Every animation on the site runs only while <html> carries
 // data-motion="on" (the rules are keyed on it in the stylesheets). It is on
@@ -16,23 +19,20 @@
 //
 // Account label. A browser that has signed in here before (localStorage
 // "bo:known", written by app/account.mjs) gets [data-known] on <html>, and the
-// header's account control reads Sign in instead of Sign up from the first paint.
+// account button on /workbench reads Sign in instead of Sign up from the first
+// paint.
 //
-// It also wires the behaviours the shared components promise on every page, so
-// static pages need no script of their own:
+// Shared interactions wired on every page:
 //   [data-copy]          copies the code block it sits in
 //   [data-close-dialog]  closes the dialog it sits in
-//   [data-menu-toggle]   the phone header's Menu button: opens and closes the
+//   [data-menu-toggle]   the mobile header's Menu button: opens and closes the
 //                        navigation its aria-controls names. The stylesheet folds
 //                        that navigation away only under [data-js], so without
 //                        this script every link stays on screen.
 //
 // Counting people. Once the page has loaded and is on screen, it reports the
 // name page_seen to POST /api/event, once per page load, with nothing else in
-// the request: no address, no cookie, nothing from the page. A script that
-// fetches the address never runs this, and a browser driven by automation says
-// so in navigator.webdriver and sends nothing. The server counts the name like
-// any other named action (CLIENT_EVENTS in web/src/funnel.ts).
+// the request: no address, no cookie, nothing from the page.
 (function () {
   'use strict';
 
@@ -41,13 +41,25 @@
   var KNOWN_KEY = 'bo:known';
   var MENU_OPEN = 'data-menu-open';
   var root = document.documentElement;
+
+  // Forward legacy workbench/account fragments on "/" to /workbench before paint.
+  if (window.location && window.location.pathname === '/') {
+    var legacyHash = window.location.hash || '';
+    if (legacyHash === '#workspace' || legacyHash.indexOf('#account') === 0) {
+      window.location.replace('/workbench' + (window.location.search || '') + legacyHash);
+      return;
+    }
+  }
+
   // Scripts run on this page. CSS reads [data-js] to lay out, from the first
-  // paint, what a script will arrange later (the /mcp client tabs, the phone
-  // header's menu), so the page does not jump when that script runs.
+  // paint, what a script will arrange later (the /mcp client tabs, the
+  // phone menu), so the page does not jump.
   root.setAttribute('data-js', '');
 
+  // Keys an earlier version of the site wrote and nothing reads any more.
   try {
     window.localStorage.removeItem('bo-theme');
+    window.localStorage.removeItem('bo-bench-hidden');
   } catch (error) {
     // Storage can be blocked. There is nothing to remove then.
   }
@@ -95,7 +107,8 @@
   }
 
   function toggleMotion() {
-    var next = currentMotion() === 'on' ? 'off' : 'on';
+    var active = root.getAttribute('data-motion') || currentMotion();
+    var next = active === 'on' ? 'off' : 'on';
     try {
       // Choosing what the system already asks for goes back to following it.
       if (next === systemMotion()) window.localStorage.removeItem(MOTION_KEY);
@@ -146,8 +159,13 @@
     var menu = menuOf(toggle);
     if (!menu) return null;
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) menu.setAttribute(MENU_OPEN, '');
-    else menu.removeAttribute(MENU_OPEN);
+    if (open) {
+      menu.setAttribute(MENU_OPEN, '');
+      if (root.setAttribute) root.setAttribute('data-nav-open', '');
+    } else {
+      menu.removeAttribute(MENU_OPEN);
+      if (root.removeAttribute) root.removeAttribute('data-nav-open');
+    }
     return menu;
   }
 
@@ -162,7 +180,7 @@
   }
 
   // The links come before the button in the page, so opening moves focus to
-  // the first one; Tab then runs through the links and on to the account control.
+  // the first one; Tab then runs through the links and on to the header actions.
   function toggleMenu(toggle) {
     var opening = toggle.getAttribute('aria-expanded') !== 'true';
     var menu = setMenu(toggle, opening);
@@ -207,16 +225,14 @@
 
   // The motion button is parsed after this script runs, so label it once the DOM is ready.
   document.addEventListener('DOMContentLoaded', function () {
-    syncMotionToggles(currentMotion());
+    syncMotionToggles(root.getAttribute('data-motion') || currentMotion());
   });
 
-  // Follow a system change while the visitor has made no choice of their own.
-  lessMotion.addEventListener('change', applyMotion);
-
-  // Keep other open tabs in step.
+  // Keep other open tabs in step, and follow the system when it changes.
   window.addEventListener('storage', function (event) {
     if (event.key === MOTION_KEY) applyMotion();
   });
+  lessMotion.addEventListener('change', applyMotion);
 
   var seenSent = false;
 

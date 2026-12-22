@@ -22,7 +22,7 @@
 
 /* The page opens on the shared head (.page-head in base.css); the tool starts a step under it. */
 .tool-head {
-  margin-bottom: var(--sp-16);
+  margin-bottom: var(--sp-32);
 }
 
 /* "Runs in your browser. Nothing is uploaded." */
@@ -34,7 +34,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
@@ -66,24 +66,23 @@
   align-items: center;
   gap: var(--sp-8) var(--sp-12);
   min-height: 2.75rem;
-  padding: var(--sp-8) var(--sp-16) var(--sp-8) var(--sp-24);
+  padding: var(--sp-8) var(--sp-24);
   border-bottom: var(--rule-w) solid var(--rule);
   background: var(--surface-2);
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
   letter-spacing: 0;
   text-transform: none;
 }
 
-
 .tool-panel__name {
   color: var(--text);
   font-size: var(--fs-14);
-  font-weight: 820;
+  font-weight: 640;
 }
 
 .tool-panel__tag {
@@ -99,7 +98,7 @@
 
 @media (max-width: 39.99em) {
   .tool-panel__bar {
-    padding-left: var(--sp-16);
+    padding-inline: var(--sp-16);
   }
 
   .tool-panel__body {
@@ -137,7 +136,7 @@
   /* The draft stays in view while the result list scrolls past it. */
   .tool-split__in {
     position: sticky;
-    top: var(--sp-24);
+    top: calc(var(--header-h) + var(--sp-24));
     align-self: start;
   }
 
@@ -293,8 +292,8 @@
   color: var(--accent);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1;
 }
 
@@ -384,7 +383,7 @@
 
 .drop__title {
   font-size: var(--fs-16);
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
 }
 
@@ -505,7 +504,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
@@ -580,7 +579,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-40);
   font-stretch: 100%;
-  font-weight: 700;
+  font-weight: 620;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -676,7 +675,7 @@
 
 .check__label {
   font-size: var(--fs-14);
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
   letter-spacing: 0;
 }
@@ -775,7 +774,7 @@
 
 .tool-summary__line {
   font-size: var(--fs-18);
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.35;
   letter-spacing: -0.01em;
 }
@@ -785,7 +784,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
@@ -868,7 +867,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.6;
   letter-spacing: 0;
   text-transform: none;
@@ -971,7 +970,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-28);
   font-stretch: 100%;
-  font-weight: 700;
+  font-weight: 620;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -1002,7 +1001,7 @@
 }
 
 .rates .rates__label {
-  font-weight: 650;
+  font-weight: 560;
 }
 
 .rates .rates__class:hover .rates__label {
@@ -1113,8 +1112,8 @@
   color: var(--accent);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.5;
   letter-spacing: 0.07em;
 }
@@ -1246,7 +1245,7 @@
   justify-content: space-between;
   gap: var(--sp-8);
   font-size: var(--fs-14);
-  font-weight: 650;
+  font-weight: 560;
 }
 
 .tool-related__name .icon {

@@ -1006,7 +1006,7 @@ model that was also run on it, each outcome can be re-scored from the raw output
     node bench/bench.mjs verify --results latest.json --archive paydirt-${release}-public.tar.gz
     node bench/bench.mjs verify --results practice/latest.json --archive paydirt-${release}-public.tar.gz
 
-(latest.json, practice/latest.json and the models/ folders next to them are downloaded from the results page.)
+(latest.json, practice/latest.json and the models/ folders next to them are in bench/results of the repository.)
 
 Run a model on the practice set yourself:
 
@@ -1018,7 +1018,7 @@ async function cmdPublish(flags) {
   const { protocol, hashes } = loadProtocol();
   const runId = String(flags['run-id'] ?? protocol.release);
   const release = String(flags.release ?? protocol.release);
-  const outDir = flags['out-dir'] ? path.resolve(String(flags['out-dir'])) : path.join(REPO, 'web', 'public', 'bench');
+  const outDir = flags['out-dir'] ? path.resolve(String(flags['out-dir'])) : path.join(REPO, 'bench', 'results');
   // A publication counts only the runs stored under the hash their arm has now. --any-protocol belongs to
   // `score`: here it would put runs made under an earlier text or core into the published numbers and the
   // download (and let a half re-run arm pass as complete), next to a protocol that does not describe them.
@@ -1135,7 +1135,7 @@ function firstDiff(a, b, at = '$') {
 }
 
 async function cmdVerify(flags) {
-  const file = path.resolve(String(flags.results ?? path.join(REPO, 'web', 'public', 'bench', 'latest.json')));
+  const file = path.resolve(String(flags.results ?? path.join(REPO, 'bench', 'results', 'latest.json')));
   const published = JSON.parse(fs.readFileSync(file, 'utf8'));
   const base = path.dirname(file);
   const details = published.models.map((m) => JSON.parse(fs.readFileSync(path.join(base, m.detail), 'utf8')));

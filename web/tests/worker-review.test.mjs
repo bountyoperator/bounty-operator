@@ -6,12 +6,10 @@ import { getEventListeners } from 'node:events';
 import test from 'node:test';
 
 import { ANTHROPIC_CYBER_NOTICE, ProviderError } from '../public/providers.mjs';
-import { createInferenceKey } from '../src/api-credits.ts';
 import { ApiError } from '../src/http.ts';
 import { reserveReview } from '../src/quota.mjs';
-import { STARTING_STATUS, collectHostedReview, failureReason, parseReviewRequest, reviewFailure, runHostedReview, streamHostedReview } from '../src/review.ts';
+import { failureReason, parseReviewRequest, reviewFailure, runHostedReview, streamHostedReview } from '../src/review.ts';
 import { SITE_ORIGIN, addAccount, addSubscription, createCall, createContext, createEnv, funnelCounts } from './worker-helpers.mjs';
-import { enableSupplierFixture } from './supplier-fixtures.mjs';
 
 const ACCOUNT = 'account-1';
 const KEY = 'sk-test-key-0123456789';
@@ -102,6 +100,9 @@ test('parseReviewRequest gives each mistake its own code', () => {
   assert.equal(codeOf({ provider: 'unsupported' }), 'bad_provider');
   assert.equal(codeOf({ provider: undefined }), 'bad_provider');
   assert.equal(codeOf({ provider: 'constructor' }), 'bad_provider');
+  // A package from before the Model API closed still names it.
+  assert.equal(codeOf({ provider: 'bountyoperator', apiKey: `bo_api_${'k'.repeat(43)}` }), 'bad_provider');
+  assert.throws(() => parseReviewRequest(body({ provider: 'bountyoperator' })), /Model API is closed\. Choose another provider/);
   assert.equal(codeOf({ model: 'has spaces' }), 'bad_model');
   assert.equal(codeOf({ model: 'x'.repeat(201) }), 'bad_model');
   assert.equal(codeOf({ apiKey: 'short' }), 'bad_key');
@@ -278,7 +279,7 @@ test('the free review of the day, then daily_used with the reset time', async (t
   assert.equal(error.status, 429);
   assert.equal(error.code, 'daily_used');
   assert.match(error.extra.resetsAt, /^\d{4}-\d{2}-\d{2}T00:00:00\.000Z$/);
-  assert.equal(error.extra.upgradeUrl, 'https://bountyoperator.com/pricing');
+  assert.deepEqual(Object.keys(error.extra), ['resetsAt'], 'nothing is offered for sale');
   assert.equal(calls.length, 1, 'the second review never reached the provider');
 
   await ctx.settled();
@@ -381,154 +382,6 @@ async function turns(count) {
   for (let turn = 0; turn < count; turn += 1) await new Promise((resolve) => setImmediate(resolve));
 }
 
-/** The Model API's streamed answer: the whole review, then the usage the gateway needs to settle. */
-function modelAnswer() {
-  const usage = `data: ${JSON.stringify({ choices: [], usage: { prompt_tokens: 1200, completion_tokens: 300 } })}\n\n`;
-  return new Response(chunk(REVIEW_TEXT) + chunk(null, 'stop') + usage + 'data: [DONE]\n\n', {
-    headers: { 'Content-Type': 'text/event-stream' },
-  });
-}
-
-/** Hold the in-process Model API at its health probe, without any real inference. */
-async function coldReview(t, fail = false) {
-  let started;
-  let warm;
-  let warmingSignal;
-  const warming = new Promise((resolve) => { started = resolve; });
-  const fixture = await hostedReview(t, (init) => {
-    if (!init.body) {
-      warmingSignal = init.signal;
-      return new Promise((resolve, reject) => {
-        const aborted = () => reject(init.signal.reason);
-        init.signal.addEventListener('abort', aborted, { once: true });
-        warm = () => {
-          init.signal.removeEventListener('abort', aborted);
-          resolve(new Response(null, { status: 200 }));
-        };
-        started();
-      });
-    }
-    if (fail) return new Response('Model unavailable', { status: 503 });
-    return modelAnswer();
-  });
-  return { ...fixture, warming, warm: () => warm(), warmingSignal: () => warmingSignal };
-}
-
-/**
- * A review on a Bounty Operator model through the in-process Model API.
- * `respond` stands in for the supplier: the health probe (no body) and the
- * generation call. `model` overrides the catalog entry, `env` the settings.
- */
-async function hostedReview(t, respond, { model: overrides = {}, env: settings = {} } = {}) {
-  const fixture = setup(t, respond);
-  const model = {
-    id: 'cyber-test', name: 'Cyber test', source: 'test/model', revision: 'fixture', license: 'Apache-2.0', quantization: 'AWQ',
-    endpoint: 'https://reviewtest.api.runpod.ai', upstreamModel: 'cyber-test',
-    inputRate: 2, outputRate: 8, minimumMicro: 10000, context: 32768, maxOutput: 8192,
-    ...overrides,
-  };
-  Object.assign(fixture.env, { INFERENCE_ENABLED: 'true', RUNPOD_API_KEY: 'review-test-vendor-key', INFERENCE_MODELS: JSON.stringify([model]), ...settings });
-  enableSupplierFixture(fixture.env);
-  fixture.env.DB.sqlite.prepare('INSERT INTO api_ledger(id, account_id, amount_micro, kind, reference, created_at) VALUES(?, ?, ?, ?, ?, ?)')
-    .run('review-test-credit', ACCOUNT, 20000000, 'topup', 'fixture', 1);
-  const created = await createInferenceKey(createCall(new Request(`${SITE_ORIGIN}/api/inference/keys/create`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ label: 'Review test', budget_usd: 20 }),
-  }), fixture.env), { account_id: ACCOUNT });
-  const credentials = await created.json();
-  const input = parseReviewRequest(body({ provider: 'bountyoperator', model: model.id, apiKey: credentials.key }));
-  let renewals = 0;
-  const prepare = fixture.env.DB.prepare;
-  t.mock.method(fixture.env.DB, 'prepare', (sql) => {
-    if (sql.startsWith('UPDATE reviews SET lease_until')) renewals += 1;
-    return prepare(sql);
-  });
-  return { ...fixture, input, renewals: () => renewals };
-}
-
-for (const [name, run] of [['JSON', runHostedReview], ['collected', collectHostedReview], ['SSE', streamHostedReview]]) {
-  for (const ending of ['success', 'failure', 'disconnect']) {
-    test(`a cold ${name} hosted review retains its lease and cleans up after ${ending}`, async (t) => {
-      t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now: Date.now() });
-      const { env, ctx, call, calls, disconnect, input, warming, warm, warmingSignal, renewals } = await coldReview(t, ending === 'failure');
-      const timeout = AbortSignal.timeout.bind(AbortSignal);
-      const deadlines = [];
-      t.mock.method(AbortSignal, 'timeout', (milliseconds) => {
-        deadlines.push(milliseconds);
-        return timeout(milliseconds);
-      });
-      const pending = run(call, ACCOUNT, input, 'web').then((value) => ({ value }), (error) => ({ error }));
-      t.after(() => disconnect.abort());
-      // The JSON routes answer at the end. The stream opens at once, before the model has started.
-      const opened = name === 'SSE' ? await pending : null;
-      if (opened) {
-        assert.equal(opened.error, undefined);
-        assert.match(opened.value.headers.get('content-type'), /^text\/event-stream/);
-        await warming;
-      } else {
-        await Promise.race([warming, pending.then((result) => { throw result.error ?? new Error('The review finished before warming'); })]);
-      }
-      // A startup outlasts the original five-minute review lease. The stream's
-      // pump waits for the model, so only the work queued around it is awaited.
-      for (let minute = 0; minute < 6; minute += 1) {
-        t.mock.timers.tick(60000);
-        await (opened ? turns(10) : ctx.settled());
-      }
-      const now = Math.floor(Date.now() / 1000);
-      const held = env.DB.sqlite.prepare('SELECT status, lease_until FROM reviews').get();
-      assert.equal(held.status, 'running');
-      assert(held.lease_until > now, 'the warming review still owns its reservation');
-      assert(renewals() > 0, 'the lease was renewed before provider headers arrived');
-      assert.equal(deadlines.includes(270000), false, 'a cold hosted model is not given the shorter single-answer deadline');
-      assert.equal((await rejection(run(call, ACCOUNT, input, 'web'))).code, 'review_running');
-      assert.equal(calls.length, 1, 'only the readiness probe ran while the model was cold');
-
-      if (ending === 'disconnect') disconnect.abort();
-      else warm();
-      if (opened) {
-        // Anything after the stream opened arrives in it: the status, the keep-alives, then the outcome.
-        const text = await opened.value.text();
-        const events = parseEvents(text);
-        assert.deepEqual(events[0], { event: 'status', data: STARTING_STATUS });
-        assert.equal(text.split(': keep-alive\n\n').length - 1, 24, 'one keep-alive every 15 seconds for six minutes');
-        const last = events.at(-1);
-        if (ending === 'success') {
-          assert.equal(last.event, 'done');
-          assert.equal(last.data.review, REVIEW_TEXT);
-        } else if (ending === 'failure') {
-          assert.equal(last.event, 'error');
-          assert.equal(last.data.code, 'provider');
-        } else {
-          assert.deepEqual(events.map((item) => item.event), ['status'], 'a reader that left is sent no outcome');
-        }
-      } else {
-        const result = await pending;
-        if (ending === 'success') {
-          assert.equal(result.error, undefined);
-          assert.equal(result.value.review, REVIEW_TEXT);
-        } else {
-          assert(result.error instanceof ApiError);
-        }
-      }
-      await ctx.settled();
-      assert.equal(reviews(env)[0].status, ending === 'success' ? 'completed' : 'failed');
-      assert.equal(getEventListeners(call.request.signal, 'abort').length, 0, 'the caller abort listener is removed');
-      if (ending !== 'success') {
-        assert.deepEqual(await reserveReview(env.DB, ACCOUNT, 'next-review', now), { ok: true }, 'the free review can be retried immediately');
-        assert.equal(env.DB.sqlite.prepare('SELECT charge_micro FROM inference_requests').get().charge_micro, 0);
-      }
-      if (ending === 'disconnect') {
-        assert.equal(warmingSignal().aborted, true, 'disconnect aborts the upstream readiness request');
-        assert.equal(funnelCounts(env.DB)['review_fail:client_gone'], 1);
-        assert.equal(calls.length, 1, 'disconnect never submits a generation');
-      }
-      const finishedRenewals = renewals();
-      t.mock.timers.tick(120000);
-      await ctx.settled();
-      assert.equal(renewals(), finishedRenewals, 'no lease timer survives the finished call');
-    });
-  }
-}
-
 /** Reads a response body in the background. Each write of the Worker is one entry. */
 function collect(response) {
   const reader = response.body.getReader();
@@ -546,70 +399,51 @@ function collect(response) {
 
 const KEEP_ALIVE_LINE = ': keep-alive\n\n';
 
-test('a cold Bounty Operator stream opens at once, says the model is starting, and writes a keep-alive every 15 seconds', async (t) => {
-  t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now: Date.now() });
-  const { ctx, call, disconnect, input, warming, warm } = await coldReview(t);
-  t.after(() => disconnect.abort());
-
-  const response = await streamHostedReview(call, ACCOUNT, input, 'web');
-  assert.equal(response.status, 200);
-  assert.equal(response.headers.get('Content-Type'), 'text/event-stream; charset=utf-8');
-  await warming;
-  const { received, finished } = collect(response);
-
-  t.mock.timers.tick(4999);
-  await turns(10);
-  assert.deepEqual(received, [], 'nothing is said in the first five seconds');
-
-  t.mock.timers.tick(1);
-  await turns(10);
-  const status = `event: status\ndata: ${JSON.stringify(STARTING_STATUS)}\n\n`;
-  assert.deepEqual(received, [status]);
-  assert.deepEqual(STARTING_STATUS, {
-    state: 'starting',
-    message: 'Starting the model. The first request after a quiet spell can take up to 10 minutes; you are not charged for the wait.',
-  });
-
-  t.mock.timers.tick(10000);
-  await turns(10);
-  assert.deepEqual(received, [status, KEEP_ALIVE_LINE], 'the first keep-alive at 15 seconds');
-  for (let beat = 0; beat < 3; beat += 1) {
-    t.mock.timers.tick(15000);
-    await turns(10);
-  }
-  assert.deepEqual(received, [status, ...Array(4).fill(KEEP_ALIVE_LINE)], 'one comment line every 15 seconds, and the status only once');
-
-  warm();
-  await finished;
-  const events = parseEvents(received.join(''));
-  assert.deepEqual(events.map((item) => item.event), ['status', 'delta', 'done']);
-  assert.equal(events[2].data.review, REVIEW_TEXT);
-  assert.equal(received.slice(5).some((part) => part === KEEP_ALIVE_LINE), false, 'the warm-up beat stops once the model answers');
-
-  t.mock.timers.tick(60000);
-  await ctx.settled();
-  assert.equal(received.length, 7, 'nothing is written after the stream closed');
-});
-
-test('another provider that is slow to accept a stream gets keep-alives and no status', async (t) => {
-  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
-  let provider;
-  let accept;
-  const { env, ctx, call } = setup(t, (init) => new Promise((resolve) => {
-    accept = () => {
-      provider = providerStream(init);
-      resolve(provider.response);
-    };
+/** A provider that takes the request and answers only when the test calls `accept()`. It fails when its request is aborted. */
+function slowProvider(t) {
+  let init;
+  let resolve;
+  const fixture = setup(t, (request) => new Promise((answer, reject) => {
+    init = request;
+    resolve = answer;
+    request.signal.addEventListener('abort', () => reject(request.signal.reason), { once: true });
   }));
+  return {
+    ...fixture,
+    signal: () => init.signal,
+    accept() {
+      const provider = providerStream(init);
+      resolve(provider.response);
+      return provider;
+    },
+  };
+}
+
+function lease(env) {
+  return { ...env.DB.sqlite.prepare('SELECT status, lease_until FROM reviews').get() };
+}
+
+test('a stream opens at once and writes a keep-alive every 15 seconds until the provider answers', async (t) => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now: Date.now() });
+  const { env, ctx, call, accept } = slowProvider(t);
 
   const response = await streamHostedReview(call, ACCOUNT, parseReviewRequest(body()), 'web');
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Content-Type'), 'text/event-stream; charset=utf-8');
+  assert.equal(response.headers.get('Cache-Control'), 'no-store, no-transform', 'no cache or proxy keeps or rewrites the stream');
   const { received, finished } = collect(response);
-  t.mock.timers.tick(30000);
+
+  t.mock.timers.tick(14999);
+  await turns(10);
+  assert.deepEqual(received, [], 'nothing is written in the first 15 seconds');
+  t.mock.timers.tick(1);
+  await turns(10);
+  assert.deepEqual(received, [KEEP_ALIVE_LINE]);
+  t.mock.timers.tick(15000);
   await turns(10);
   assert.deepEqual(received, [KEEP_ALIVE_LINE, KEEP_ALIVE_LINE]);
 
-  accept();
-  await turns(10);
+  const provider = accept();
   provider.push(chunk('# Review\n'));
   provider.push(chunk(null, 'stop'));
   provider.push('data: [DONE]\n\n');
@@ -617,17 +451,71 @@ test('another provider that is slow to accept a stream gets keep-alives and no s
   await finished;
   assert.deepEqual(parseEvents(received.join('')).map((item) => item.event), ['delta', 'done']);
 
+  const written = received.length;
+  t.mock.timers.tick(60000);
   await ctx.settled();
+  assert.equal(received.length, written, 'nothing is written after the stream closed');
   assert.deepEqual(reviews(env), [{ status: 'completed', profile: 'solidity', channel: 'web' }]);
 });
 
-test('a Bounty Operator model that takes eight minutes to start still reaches the browser client', async (t) => {
+test('a stream that waits for its provider keeps its reservation, and one that never starts gives it back', async (t) => {
   t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now: Date.now() });
-  const { env, ctx, call, disconnect, input, warming, warm } = await coldReview(t);
+  const { env, ctx, call, calls, signal } = slowProvider(t);
+
+  const response = await streamHostedReview(call, ACCOUNT, parseReviewRequest(body()), 'web');
+  const { received, finished } = collect(response);
+  const first = lease(env).lease_until;
+  for (let beat = 0; beat < 11; beat += 1) {
+    t.mock.timers.tick(15000);
+    await turns(10);
+  }
+  assert.equal(lease(env).status, 'running');
+  assert.ok(lease(env).lease_until > first, 'the lease was renewed before the provider answered');
+  assert.equal((await rejection(streamHostedReview(call, ACCOUNT, parseReviewRequest(body()), 'web'))).code, 'review_running');
+  assert.equal(calls.length, 1, 'the second review never reached the provider');
+
+  // Three minutes without a byte: the provider call is given up.
+  t.mock.timers.tick(15000);
+  await finished;
+  assert.equal(signal().aborted, true);
+  const [failure, ...rest] = parseEvents(received.join(''));
+  assert.deepEqual(rest, []);
+  assert.equal(failure.event, 'error');
+  assert.equal(failure.data.code, 'provider');
+  assert.equal(failure.data.kind, 'timeout');
+  await ctx.settled();
+  assert.deepEqual(reviews(env), [{ status: 'failed', profile: 'solidity', channel: 'web' }]);
+  const now = Math.floor(Date.now() / 1000);
+  assert.deepEqual(await reserveReview(env.DB, ACCOUNT, 'next-review', now), { ok: true }, 'the free review can be tried again at once');
+});
+
+test('a reader that leaves before the provider answers, with no abort signal, stops the call at the next write', async (t) => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now: Date.now() });
+  const { env, ctx, call, signal } = slowProvider(t);
+
+  const response = await streamHostedReview(call, ACCOUNT, parseReviewRequest(body()), 'web');
+  // The reader is gone. request.signal never fires, as behind some proxies.
+  await response.body.cancel();
+  t.mock.timers.tick(14999);
+  await turns(10);
+  assert.equal(signal().aborted, false, 'nothing is written yet, so nothing is known');
+
+  t.mock.timers.tick(1);
+  await turns(10);
+  assert.equal(signal().aborted, true, 'the failed keep-alive stops the provider call');
+  await ctx.settled();
+  assert.deepEqual(reviews(env), [{ status: 'failed', profile: 'solidity', channel: 'web' }]);
+  assert.equal(funnelCounts(env.DB)['review_fail:client_gone'], 1);
+  assert.equal(getEventListeners(call.request.signal, 'abort').length, 0, 'the caller abort listener is removed');
+});
+
+test('a model that writes for twelve minutes still reaches the browser client, and holds its reservation', async (t) => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now: Date.now() });
+  const { env, ctx, call, disconnect, accept } = slowProvider(t);
   t.after(() => disconnect.abort());
   const api = await import('../public/app/api.mjs');
 
-  // The browser's fetch reaches this Worker; everything else is the stubbed hosting API.
+  // The browser's fetch reaches this Worker; the provider is the stub under it.
   // The setup puts the real fetch back after the test.
   const upstream = globalThis.fetch;
   globalThis.fetch = async (url, init = {}) => {
@@ -641,137 +529,64 @@ test('a Bounty Operator model that takes eight minutes to start still reaches th
     return upstream(url, init);
   };
 
-  const statuses = [];
   const pieces = [];
-  const pending = api.streamReview(body({ provider: 'bountyoperator', model: input.model, apiKey: input.apiKey }), {
-    onStatus: (status) => statuses.push(status),
-    onDelta: (text) => pieces.push(text),
-  }).then((value) => ({ value }), (error) => ({ error }));
-  await warming;
-
-  // Eight minutes: longer than the browser's old five-minute wait, inside the
-  // Worker's ten-minute start allowance. Time moves in steps so that the
-  // client reads each keep-alive as it would.
   let outcome = null;
+  const pending = api.streamReview(body(), { onDelta: (text) => pieces.push(text) }).then((value) => ({ value }), (error) => ({ error }));
   void pending.then((value) => { outcome = value; });
-  for (let elapsed = 0; elapsed < 480000; elapsed += 5000) {
-    t.mock.timers.tick(5000);
-    await turns(5);
-  }
-  assert.equal(outcome, null, 'the client is still waiting');
-  assert.deepEqual(statuses, [STARTING_STATUS]);
-  assert.deepEqual(pieces, []);
+  await turns(20);
+  const provider = accept();
+  await turns(10);
 
-  warm();
+  // One line every two minutes. The provider may be silent for three, and the
+  // browser gives up after one without a byte: the keep-alives carry it.
+  // Time moves in steps so that the client reads each one as it would.
+  const lines = ['# Review\n', 'Verdict: no-blocking-issues\n', 'Mode: own-code\n', 'Counts: critical=0 high=0 medium=0 hardening=0 checked-safe=0\n', 'Headline: Nothing blocks.\n', 'Nothing else.\n'];
+  const start = Math.floor(Date.now() / 1000);
+  for (const line of lines) {
+    provider.push(chunk(line));
+    for (let step = 0; step < 24; step += 1) {
+      t.mock.timers.tick(5000);
+      await turns(5);
+    }
+  }
+  assert.equal(outcome, null, 'the client is still reading');
+  assert.deepEqual(pieces, lines);
+  assert.ok(lease(env).lease_until > start + 720, 'the lease follows the writing');
+
+  provider.push(chunk(null, 'stop'));
+  provider.push('data: [DONE]\n\n');
+  provider.close();
   const { value, error } = await pending;
   assert.equal(error, undefined);
-  assert.equal(value.review, REVIEW_TEXT);
-  assert.deepEqual(pieces, [REVIEW_TEXT]);
-  assert.deepEqual(statuses, [STARTING_STATUS, null], 'the status is withdrawn when the review starts');
-
+  assert.equal(value.review, lines.join(''));
   await ctx.settled();
-  assert.equal(reviews(env)[0].status, 'completed');
+  assert.deepEqual(reviews(env), [{ status: 'completed', profile: 'solidity', channel: 'web' }]);
 });
 
-const STATUS_EVENT = `event: status\ndata: ${JSON.stringify(STARTING_STATUS)}\n\n`;
-
-/** A supplier whose worker is up but whose generation call waits for `accept()`. It fails when its request is aborted. */
-function slowGeneration() {
-  const held = {};
-  held.reached = new Promise((resolve) => { held.reach = resolve; });
-  held.respond = (init) => {
-    if (!init.body) return new Response(null, { status: 200 });
-    held.signal = init.signal;
-    held.reach();
-    return new Promise((resolve, reject) => {
-      init.signal.addEventListener('abort', () => reject(init.signal.reason), { once: true });
-      held.accept = () => resolve(modelAnswer());
-    });
-  };
-  return held;
-}
-
-for (const [name, options] of [
-  ['a warm hosted worker', {}],
-  ['a Bounty Operator model behind a gateway', { model: { endpoint: 'https://api.infron.ai', upstreamModel: 'z-ai/glm-5.3-flash-cybersecurity' }, env: { INFRON_API_KEY: 'infron-test-key' } }],
-]) {
-  test(`${name} that is slow to accept the review gets keep-alives and no status`, async (t) => {
-    t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now: Date.now() });
-    const held = slowGeneration();
-    const { env, ctx, call, calls, input } = await hostedReview(t, held.respond, options);
-
-    const response = await streamHostedReview(call, ACCOUNT, input, 'web');
-    assert.equal(response.headers.get('Cache-Control'), 'no-store, no-transform', 'no cache or proxy keeps or rewrites the stream');
-    await held.reached;
-    const { received, finished } = collect(response);
-    t.mock.timers.tick(30000);
-    await turns(10);
-    assert.deepEqual(received, [KEEP_ALIVE_LINE, KEEP_ALIVE_LINE], 'a busy model is not said to be starting');
-
-    held.accept();
-    await finished;
-    assert.deepEqual(parseEvents(received.join('')).map((item) => item.event), ['delta', 'done']);
-    assert.equal(calls.filter((entry) => !entry.init.body).length, options.model ? 0 : 1, 'only a worker started on demand is probed');
-    await ctx.settled();
-    assert.equal(reviews(env)[0].status, 'completed');
-  });
-}
-
-test('a worker whose first probe says it is not ready is said to be starting at once', async (t) => {
-  t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now: Date.now() });
-  let probes = 0;
-  let probed;
-  const firstProbe = new Promise((resolve) => { probed = resolve; });
-  const { env, ctx, call, input } = await hostedReview(t, (init) => {
-    if (init.body) return modelAnswer();
-    probes += 1;
-    probed();
-    return new Response(null, { status: probes === 1 ? 503 : 200 });
+test('over MCP the stream says how much is written, and the review itself comes only with done', async (t) => {
+  let provider;
+  const { env, ctx, call } = setup(t, (init) => {
+    provider = providerStream(init);
+    return provider.response;
   });
 
-  const response = await streamHostedReview(call, ACCOUNT, input, 'web');
+  const response = await streamHostedReview(call, ACCOUNT, parseReviewRequest(body()), 'mcp');
   const { received, finished } = collect(response);
-  await firstProbe;
+  provider.push(chunk('# Review\n'));
+  provider.push(chunk('Verdict: no-blocking-issues\n'));
   await turns(10);
-  assert.deepEqual(received, [STATUS_EVENT], 'said on the first answer, before five seconds have passed');
+  // A caller that reads the stream itself and leaves here holds no line of the review.
+  assert.deepEqual(parseEvents(received.join('')), [{ event: 'progress', data: { chars: 9 } }, { event: 'progress', data: { chars: 37 } }]);
 
-  // The next probe, 15 seconds later, finds the worker up.
-  t.mock.timers.tick(15000);
+  provider.push(chunk(null, 'stop'));
+  provider.push('data: [DONE]\n\n');
+  provider.close();
   await finished;
-  assert.equal(probes, 2);
-  assert.deepEqual(parseEvents(received.join('')).map((item) => item.event), ['status', 'delta', 'done']);
+  const done = parseEvents(received.join('')).at(-1);
+  assert.equal(done.event, 'done');
+  assert.equal(done.data.review, '# Review\nVerdict: no-blocking-issues\n');
   await ctx.settled();
-  assert.equal(reviews(env)[0].status, 'completed');
-});
-
-test('a reader that leaves while the model starts, with no abort signal, stops the start at the next write', async (t) => {
-  for (const write of ['status', 'keep-alive']) {
-    await t.test(`the failed ${write} write`, async (t) => {
-      t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now: Date.now() });
-      // A cold worker writes the status at 5 seconds; a busy warm one only the keep-alive at 15.
-      const held = write === 'status' ? null : slowGeneration();
-      const fixture = held ? await hostedReview(t, held.respond) : await coldReview(t);
-      const { env, ctx, call, input } = fixture;
-      const signal = held ? () => held.signal : fixture.warmingSignal;
-
-      const response = await streamHostedReview(call, ACCOUNT, input, 'web');
-      await (held ? held.reached : fixture.warming);
-      // The reader is gone. request.signal never fires, as behind some proxies.
-      await response.body.cancel();
-      const due = write === 'status' ? 5000 : 15000;
-      t.mock.timers.tick(due - 1);
-      await turns(10);
-      assert.equal(signal().aborted, false, 'nothing is written yet, so nothing is known');
-
-      t.mock.timers.tick(1);
-      await turns(10);
-      assert.equal(signal().aborted, true, `the failed ${write} write stops the supplier call`);
-      await ctx.settled();
-      assert.deepEqual(reviews(env), [{ status: 'failed', profile: 'solidity', channel: 'web' }]);
-      assert.equal(funnelCounts(env.DB)['review_fail:client_gone'], 1);
-      assert.equal(getEventListeners(call.request.signal, 'abort').length, 0, 'the caller abort listener is removed');
-    });
-  }
+  assert.deepEqual(reviews(env), [{ status: 'completed', profile: 'solidity', channel: 'mcp' }]);
 });
 
 test('a streamed review sends deltas, then done with the whole review', async (t) => {
@@ -1034,7 +849,6 @@ test('a key the provider rejects is the only event of a stream that opened befor
   assert.equal(events[0].data.kind, 'auth');
   assert.match(events[0].data.error, /^Provider rejected the API key \(HTTP 401\)/);
   assert(!text.includes(KEY), 'the key is never echoed');
-  assert(!text.includes('event: status'), 'only a Bounty Operator model is said to be starting');
 
   await ctx.settled();
   assert.deepEqual(reviews(env), [{ status: 'failed', profile: 'solidity', channel: 'web' }]);

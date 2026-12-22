@@ -1,6 +1,8 @@
-// /panel-review: the Operator feature page. Two to four models review in
-// parallel on the user's own keys, then a cross-examination pass keeps what
-// the code proves. The example is invented. No performance claims.
+// /panel-review: two to four models review in parallel on the user's own keys,
+// then a cross-examination pass keeps what the code proves. A panel needs an
+// Operator subscription, and Operator takes no new subscribers: the page says so
+// and sends a new visitor to a review on one model. The example is invented. No
+// performance claims.
 //
 // Keys follow web/public/app/panel.mjs: one OpenRouter key covers a whole
 // panel, and a seat on another provider takes that provider's own key. Every
@@ -12,9 +14,8 @@
 
 import { button, chip, dossier, faq, findingCard, html, inline, refChip, sectionHeading, stackTable, statusChip } from '../../components.mjs';
 import { breadcrumbsLd, faqPageLd } from '../../layout.mjs';
-import { OPERATOR_LINE, RENEWAL } from '../../plans.mjs';
 import { PROVIDERS } from '../../../public/providers.mjs';
-import { LASTMOD, STYLES, ctaBand, exampleFrame, operatorActions, pageHero, points, relatedLinks, tickList } from './_shared.mjs';
+import { LASTMOD, STYLES, ctaBand, exampleFrame, pageHero, points, relatedLinks, tickList, workbenchLink } from './_shared.mjs';
 
 const PATH = '/panel-review';
 
@@ -165,7 +166,7 @@ const STEPS = [
 const FAQ_ITEMS = [
   {
     q: 'Which keys does a panel run on?',
-    a: 'One OpenRouter, Infron, OrcaRouter or Bounty Operator key reaches models from several labs, so a panel of different models runs on a single key. A panel model on Anthropic, OpenAI, Google Gemini, xAI, DeepSeek, Mistral or Groq takes that provider’s own key.',
+    a: 'One OpenRouter, Infron or OrcaRouter key reaches models from several labs, so a panel of different models runs on a single key. A panel model on any other provider takes that provider’s own key.',
   },
   {
     q: 'How many model calls is a panel?',
@@ -180,19 +181,19 @@ const FAQ_ITEMS = [
     a: 'No. Agreement is recorded as k of n and shown next to each finding. The cited lines decide. In the example on this page a finding one model reported is kept, and a finding all three reported is dropped.',
   },
   {
-    q: 'What does the free plan show?',
-    a: 'The example on this page. Panel review runs on Operator at US$10 per month, including US$2 Bounty Operator API credit per paid month.',
+    q: 'Who can run a panel?',
+    a: 'Existing Operator subscribers. Operator takes no new subscriptions. A free account runs 1 review a day on one model.',
   },
 ];
 
 const body = html`
 ${pageHero({
   trail: [{ label: 'Bounty Operator', href: '/' }, { label: 'Method', href: '/method' }, { label: 'Panel review' }],
-  stamp: statusChip('operator'),
+  chip: statusChip('operator', 'For existing subscribers'),
   title: 'Cross-check a finding with 2 to 4 models',
   lede: 'Each model reviews the same files on your own key. A final pass checks every finding against the lines it cites, keeps what the code proves and shows how many models reported it.',
-  actions: operatorActions({ secondary: button({ label: 'How it runs', href: '#how', size: 'lg' }) }),
-  note: 'US$10 per month. One OpenRouter key covers the whole panel. Model usage is billed by your provider to your key.',
+  actions: html`${button({ label: 'Start a free review', href: workbenchLink(), variant: 'primary', size: 'lg' })}${button({ label: 'How it runs', href: '#how', size: 'lg' })}`,
+  note: 'A panel needs an existing Operator subscription. A review on one model is free, once a day.',
   aside: heroAside,
 })}
 
@@ -266,20 +267,19 @@ ${pageHero({
 </section>
 
 ${ctaBand({
-  title: 'Put a panel on your next finding',
-  lede: OPERATOR_LINE,
+  title: 'Start with one model',
+  lede: 'A free account runs 1 review a day on the model and key you choose.',
   actions: [
-    { label: 'Get Operator', href: '/pricing' },
+    { label: 'Start a free review', href: workbenchLink() },
     { label: 'Your model, your key', href: '/your-model-your-key' },
   ],
-  note: RENEWAL,
 })}
 
 <section class="section section--tight wrap">
   ${relatedLinks([
     { label: 'Gauntlet', href: '/gauntlet', text: 'Eight stages on one finding, then a verdict.' },
     { label: 'Solidity review', href: '/solidity-review', text: 'The single-model review a panel fans out.' },
-    { label: 'Pricing', href: '/pricing', text: 'Free and Operator, side by side.' },
+    { label: 'Choose a model', href: '/docs/model-selection', text: 'Free routes, costs and what to test first.' },
   ])}
 </section>`;
 
@@ -288,7 +288,7 @@ export default {
   title: 'Panel review: multi-model AI review | Bounty Operator',
   description:
     'Run 2 to 4 models on the same code with your own key. A final cross-check keeps what the cited lines prove and shows how many models agreed.',
-  label: 'Panel review',
+  nav: 'open-source',
   styles: STYLES,
   jsonld: [breadcrumbsLd([{ name: 'Method', path: '/method' }, { name: 'Panel review', path: PATH }]), faqPageLd(FAQ_ITEMS)],
   lastmod: LASTMOD,

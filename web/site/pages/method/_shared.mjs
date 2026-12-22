@@ -10,7 +10,6 @@
 import {
   attrs,
   breadcrumbs,
-  button,
   chip,
   closingBand,
   cx,
@@ -21,13 +20,18 @@ import {
   statusChip,
   verdictChip,
 } from '../../components.mjs';
+import { PROVIDERS } from '../../../public/providers.mjs';
 
-export const LASTMOD = '2026-10-03';
+export const LASTMOD = '2026-12-22';
 export const STYLES = ['/css/landing.css'];
+
+const PROVIDER_LABELS = PROVIDERS.map((provider) => provider.label);
+/** Every provider a review runs on, as a sentence names them: "A, B or C". */
+export const PROVIDER_LIST = `${PROVIDER_LABELS.slice(0, -1).join(', ')} or ${PROVIDER_LABELS.at(-1)}`;
 
 /** Opens the workbench with a review profile selected. */
 export function workbenchLink(profileId) {
-  return profileId ? `/?profile=${profileId}#workspace` : '/#workspace';
+  return profileId ? `/workbench?profile=${profileId}#workspace` : '/workbench#workspace';
 }
 
 /**
@@ -51,11 +55,9 @@ export const LEADERBOARDS = {
 };
 
 /**
- * Tradi3's public Immunefi profile, read in a browser on 10 October 2026
+ * Tradi3's public Immunefi profile, read in a browser on 14 December 2026
  * (Immunefi's bot check stops a script): the badge reads "Top Ranked", the
- * all-time rank is 77th with a whitehat score of 24, and the profile counts
- * 28 audit-competition reports: 17 Critical, 4 High, 5 Medium, 1 Low and
- * 1 Insight.
+ * all-time rank is 67th, and the profile counts 44 published paid reports.
  *
  * The rank is recomputed daily, so every sentence that gives it gives the day
  * it was read. Re-read the profile before changing `rank` or `badge`, and
@@ -64,11 +66,11 @@ export const LEADERBOARDS = {
 export const IMMUNEFI = {
   profile: 'https://immunefi.com/profile/Tradi3/',
   badge: 'Top Ranked',
-  rank: '77th',
-  readOn: '10 October 2026',
+  rank: '67th',
+  readOn: '14 December 2026',
 };
 
-/** "77th on Immunefi's all-time leaderboard on 10 October 2026": the one wording of the rank. */
+/** "67th on Immunefi's all-time leaderboard on 14 December 2026": the one wording of the rank. */
 export const ALL_TIME_RANK = `${IMMUNEFI.rank} on Immunefi’s all-time leaderboard on ${IMMUNEFI.readOn}`;
 
 /**
@@ -295,17 +297,16 @@ export const GAUNTLET_EXAMPLE = {
 
 /**
  * The page head, printed on the field: breadcrumbs, the H1 with an optional
- * stamp (an Operator feature) or meta line under it, the lede, actions and
- * an optional aside. With an aside the hero is two columns from 64em.
+ * chip under it (an Operator feature), the lede, actions and an optional aside. With an aside the hero is two columns from 64em.
  */
-export function pageHero({ trail, stamp, meta, title, lede, actions, note, aside, after, stickyText = false } = {}) {
+export function pageHero({ trail, chip, title, lede, actions, note, aside, after, stickyText = false } = {}) {
   return html`
 <section class="${cx('page-head', 'page-field', 'lp-hero', 'wrap', aside && 'lp-hero--split')}">
   ${breadcrumbs(trail)}
   <div class="lp-hero__grid">
     <div class="${cx('page-head__text', 'lp-hero__text', stickyText && 'lp-hero__text--sticky')}">
       <h1>${title}</h1>
-      ${(stamp || meta) && html`<p class="lp-hero__meta">${stamp}${meta && html`<span class="meta">${meta}</span>`}</p>`}
+      ${chip && html`<p>${chip}</p>`}
       <p class="lede">${lede}</p>
       ${actions && html`<div class="cluster page-head__actions">${actions}</div>`}
       ${note && html`<p class="fine">${note}</p>`}
@@ -420,11 +421,6 @@ export function ctaBand({ title, lede, actions, note } = {}) {
 <div class="section wrap">
   ${closingBand({ title, text: lede, actions, note })}
 </div>`;
-}
-
-/** The two standard buttons of a paid feature page. */
-export function operatorActions({ secondary } = {}) {
-  return html`${button({ label: 'Get Operator', href: '/pricing', variant: 'primary', size: 'lg' })}${secondary}`;
 }
 
 /** A plain labelled chip used where no verdict word applies. */

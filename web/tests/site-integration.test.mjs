@@ -68,7 +68,7 @@ test('no page states a profile count or a stage count the engine does not have',
 test('every deep link into the workbench names a listed profile', () => {
   let links = 0;
   for (const [file, markup] of pages) {
-    for (const match of markup.matchAll(/href="\/\?(?:profile|start)=([a-z0-9-]+)#workspace"/g)) {
+    for (const match of markup.matchAll(/href="\/workbench\?(?:profile|start)=([a-z0-9-]+)#workspace"/g)) {
       links += 1;
       if (match[1] === 'example') continue;
       assert.equal(reviewProfile(match[1]).listed, true, `${file}: ${match[0]}`);
@@ -81,7 +81,7 @@ test('a page that names a profile in a workbench link uses the name the workbenc
   // The link text of a profile deep link is the profile's own name, or a call to action. A different profile's name is a mistake.
   const names = new Map(PROFILES.map((profile) => [profile.name.toLowerCase(), profile.id]));
   for (const [file, markup] of pages) {
-    for (const match of markup.matchAll(/<a[^>]*href="\/\?profile=([a-z0-9-]+)#workspace"[^>]*>([\s\S]*?)<\/a>/g)) {
+    for (const match of markup.matchAll(/<a[^>]*href="\/workbench\?profile=([a-z0-9-]+)#workspace"[^>]*>([\s\S]*?)<\/a>/g)) {
       const label = match[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
       for (const [name, id] of names) {
         if (label.startsWith(name)) assert.equal(id, match[1], `${file}: "${label}" links to ${match[1]}`);
@@ -92,27 +92,33 @@ test('a page that names a profile in a workbench link uses the name the workbenc
 });
 
 test('every control that starts an account action sits on a page that loads the account script', () => {
-  const handled = ['open', 'signin', 'checkout', 'billing'];
-  let controls = 0;
+  const handled = ['open', 'signin', 'billing'];
   for (const [file, markup] of pages) {
     const actions = [...markup.matchAll(/data-account-action="([^"]*)"/g)].map((match) => match[1]);
-    controls += actions.length;
     for (const action of actions) assert.ok(handled.includes(action), `${file}: ${action}`);
     if (actions.length) assert.match(markup, /<script type="module" src="\/app\/account\.mjs" fetchpriority="low"><\/script>/, file);
   }
-  assert.ok(controls >= 2, 'the home page and the pricing page each carry a checkout button');
+  // Existing passkey accounts keep full dialog access via /workbench#account without SaaS chrome in the firm shell.
+  const workbench = pages.get('workbench.html');
+  assert.match(workbench, /<script type="module" src="\/app\/account\.mjs" fetchpriority="low"><\/script>/);
+  assert.match(workbench, /<link rel="stylesheet" href="\/css\/account\.css">/);
+  for (const id of ['account-dialog', 'portal-dialog', 'reauth-dialog']) assert.match(workbench, new RegExp(`<dialog[^>]*id="${id}"`), id);
 });
 
-test('the pricing page starts checkout in place and shows the note a cancelled checkout comes back to', async () => {
+test('the pricing page prices the audits, and nothing on the site starts a subscription', async () => {
   const pricing = pages.get('pricing.html');
-  assert.match(pricing, /<button[^>]*id="upgrade"[^>]*data-account-action="checkout"|<button[^>]*data-account-action="checkout"[^>]*id="upgrade"/);
-  assert.match(pricing, /data-checkout-note/);
-  assert.match(pricing, /<link rel="stylesheet" href="\/css\/account\.css">/);
-  for (const id of ['account-dialog', 'portal-dialog', 'reauth-dialog']) assert.match(pricing, new RegExp(`<dialog[^>]*id="${id}"`), id);
-  // The Worker sends a cancelled checkout back to this page.
-  const billing = await readFile(path.join(WEB_DIR, 'src', 'billing.ts'), 'utf8');
-  assert.match(billing, /cancel_url: `\$\{origin\}\/pricing\?checkout=cancelled`/);
-  // Off the home page, "Get Operator" goes to the pricing page, never to a section that needs a second click.
+  assert.doesNotMatch(pricing, /id="upgrade"|data-account-action="checkout"|US\$10/);
+  for (const tier of ['From $4,500', 'From $9,500', 'From $18,000', 'From $6,500 / month']) {
+    assert.ok(pricing.includes(tier), tier);
+  }
+  assert.match(pricing, /href="\/contact"/);
+  assert.match(pricing, /href="\/services#pricing"/);
+  assert.ok(textOf(pricing).includes('Operator, the monthly plan for the review tool, takes no new subscribers.'));
+  for (const [file, markup] of pages) assert.doesNotMatch(markup, /data-account-action="checkout"/, file);
+  // The server refuses one too.
+  const worker = await readFile(path.join(WEB_DIR, 'src', 'worker.ts'), 'utf8');
+  assert.match(worker, /410, 'billing_closed'/);
+  // No page links to the retired home #pricing section.
   for (const [file, markup] of pages) {
     if (file === 'index.html') continue;
     assert.doesNotMatch(markup, /href="\/#pricing"/, file);
@@ -122,11 +128,11 @@ test('the pricing page starts checkout in place and shows the note a cancelled c
 test('the limits a page states are the engine limits, with the line total', () => {
   const lines = LIMITS.totalLines.toLocaleString('en-US');
   assert.equal(lines, '20,000');
-  for (const file of ['index.html', 'terms.html', 'mcp.html', 'your-model-your-key.html', 'challenge-report.html']) {
+  for (const file of ['workbench.html', 'terms.html', 'mcp.html', 'your-model-your-key.html', 'challenge-report.html']) {
     const text = textOf(pages.get(file));
     if (/\b120 KB\b/.test(text)) assert.ok(text.includes(`${lines} lines`), `${file} states the per-file limit and leaves the line total out`);
   }
-  assert.match(pages.get('index.html'), new RegExp(`id="wb-drop-limits">[^<]*${lines} lines`));
+  assert.match(pages.get('workbench.html'), new RegExp(`id="wb-drop-limits">[^<]*${lines} lines`));
 });
 
 test('the MCP page describes both servers: five tools remote, six local', async () => {
@@ -192,12 +198,11 @@ test('no leftover of the earlier release is deployed', async () => {
   assert.ok(!publicFiles.some((name) => name.endsWith('.zip')));
 });
 
-test('button labels have no dash and app prices match the monthly plan and included credit', async () => {
-  const prices = new Set();
+test('button labels have no dash, and the app prints no price of its own', async () => {
   for (const file of (await readdir(APP_DIR)).filter((name) => name.endsWith('.mjs'))) {
     const source = await readFile(path.join(APP_DIR, file), 'utf8');
     assert.doesNotMatch(source, /label: [`'"][^`'"\n]*—/, file);
-    for (const match of source.matchAll(/US\$\d+(?:\/| a | per )\w+/g)) prices.add(match[0]);
+    // A subscriber's price comes from their own subscription (billing-ui.mjs).
+    assert.doesNotMatch(source.replace(/\/\*[\s\S]*?\*\//g, ''), /US\$\d/, file);
   }
-  assert.deepEqual([...prices].sort(), ['US$10 a month', 'US$2 per paid']);
 });

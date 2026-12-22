@@ -5,7 +5,7 @@
  *   Reviews       recent hosted reviews: profile, channel, time, status
  *   Connections   tokens for AI clients; the secret is shown once with install commands
  *   Security      passkeys, the recovery code, sessions, the data export, account deletion
- *   Billing       Get Operator, Manage in Stripe, what Operator includes
+ *   Billing       the plan, Manage in Stripe for a subscriber, and credit left from the closed Model API
  *
  * Imports ./api.mjs, ./billing-ui.mjs, ./events.mjs, ./passkey.mjs and ./ui.mjs.
  * account.mjs opens it; other modules go through account.mjs.
@@ -28,15 +28,16 @@
  *     usageSummary(usage, now?)         -> { plan, today, running, period }
  *     reviewRows(portal)                -> [{ id, profile, channel, when, status, statusLabel }]
  *     connectionCommands(token)         -> [{ id, label, name, code, wrap, note }]
+ *     modelApiLeftovers(api)            -> { balance, autoTopup } | null   what the closed Model API left on the account
  *     MCP_ENDPOINT, MCP_PACKAGE, TOKEN_VAR
  *
  * DOM ids
  *   #portal-dialog  #portal-dialog-title  #portal-plan  #portal-tabs  #portal-status
  *   #portal-tab-<id> and #portal-panel-<id> for overview, reviews, connections, security, billing
- *   Overview     #overview-upgrade  #overview-triage  #overview-manage  #overview-update-card
+ *   Overview     #overview-triage  #overview-manage  #overview-update-card
  *   Connections  #connection-label  #connection-create  #connection-secret  #connection-token  #connection-done
  *   Security     #passkey-add  #recovery-rotate  #signout  #signout-all  #data-export  #account-delete
- *   Billing      #billing-checkout  #billing-manage
+ *   Billing      #billing-manage  #billing-credit  #auto-topup-off
  *
  * The sheet never stores a secret: a new connection token and a new recovery
  * code live in a module variable until the user dismisses them (Done, I saved
@@ -44,7 +45,7 @@
  */
 
 import { ApiError, currentAccount, planOf, request, subscribeAccount, track, withReauth } from './api.mjs';
-import { PRICE_LINE, billingMessage, goToAutoTopupSetup, goToBillingPortal, goToCheckout, planChip, planTable, subscriptionPriceLine } from './billing-ui.mjs';
+import { billingMessage, goToBillingPortal, planChip, planTable, subscriptionPriceLine } from './billing-ui.mjs';
 import { EVENTS } from './events.mjs';
 import { addPasskey, isCancelled } from './passkey.mjs';
 import {
@@ -69,7 +70,6 @@ export const TABS = Object.freeze([
   { id: 'overview', label: 'Overview', icon: 'user' },
   { id: 'reviews', label: 'Reviews', icon: 'clock' },
   { id: 'connections', label: 'Connections', icon: 'terminal' },
-  { id: 'api', label: 'Model API', icon: 'terminal' },
   { id: 'security', label: 'Security', icon: 'shield' },
   { id: 'billing', label: 'Billing', icon: 'file' },
 ]);
@@ -363,11 +363,6 @@ let loadError = null;
 let loads = 0;
 /** The connection token just created: memory only. */
 let secret = null;
-let apiSecret = null;
-let apiCheckoutRequest = null;
-let apiReturnChecked = false;
-let apiAutoTopupRequest = null;
-let apiAutoTopupDraft = null;
 let secretClient = 'claude-code';
 /** The recovery code just issued: memory only. */
 let freshRecovery = '';
@@ -404,10 +399,6 @@ function forgetAccount() {
   data = null;
   loadError = null;
   secret = null;
-  apiSecret = null;
-  apiCheckoutRequest = null;
-  apiAutoTopupRequest = null;
-  apiAutoTopupDraft = null;
   freshRecovery = '';
   draftLabel = '';
   confirming = '';
@@ -595,35 +586,10 @@ async function load() {
   loads += 1;
   const ticket = loads;
   try {
-    const params = new URLSearchParams(globalThis.location?.search ?? '');
-    const autoTopupReturn = params.get('api_autotopup');
-    if (autoTopupReturn === 'complete' || autoTopupReturn === 'cancelled') {
-      params.delete('api_autotopup');
-      const query = params.toString();
-      history.replaceState(history.state, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
-      apiAutoTopupRequest = null;
-      apiAutoTopupDraft = null;
-    }
-    if (!apiReturnChecked && params.get('api_checkout') === 'complete' && params.get('session_id')) {
-      apiReturnChecked = true;
-      await request('/api/inference/reconcile', { body: { sessionId: params.get('session_id') } });
-      params.delete('api_checkout');
-      params.delete('session_id');
-      const query = params.toString();
-      history.replaceState(history.state, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
-      showFlash({ tone: 'info', title: 'Payment checked. Credit appears below once Stripe confirms settlement.' }, 'api');
-    }
     const answer = await request('/api/portal');
     if (ticket !== loads) return;
     data = answer;
     loadError = null;
-    if (autoTopupReturn === 'complete') {
-      showFlash(answer.api?.auto_topup?.enabled
-        ? { tone: 'success', title: 'Automatic top-ups enabled.' }
-        : { tone: 'info', title: 'Waiting for Stripe to confirm your payment method.', body: 'Refresh the status below in a moment.' }, 'api');
-    } else if (autoTopupReturn === 'cancelled') {
-      showFlash({ tone: 'info', title: 'Payment method setup was cancelled.', body: 'Your current automatic top-up status is shown below.' }, 'api');
-    }
   } catch (error) {
     if (ticket !== loads) return;
     if (error instanceof ApiError && error.code === 'signin') {
@@ -635,12 +601,6 @@ async function load() {
   render();
 }
 
-async function checkout(control) {
-  track(EVENTS.UPGRADE_CLICKED);
-  await act(control, goToCheckout, { busy: 'Opening Stripe' });
-  render();
-}
-
 async function manage(control) {
   await act(control, goToBillingPortal, { busy: 'Opening Stripe' });
   render();
@@ -649,27 +609,6 @@ async function manage(control) {
 // ---------------------------------------------------------------------------
 // Overview
 // ---------------------------------------------------------------------------
-
-function upgradeButton(id) {
-  const live = currentAccount().billing === 'live';
-  return button({
-    label: `Get Operator. ${PRICE_LINE}`,
-    variant: 'primary',
-    id,
-    iconEnd: 'arrow-right',
-    attrs: live ? {} : { 'aria-disabled': 'true', 'aria-describedby': 'billing-closed' },
-    onClick: (event) => {
-      if (live) checkout(event.currentTarget);
-    },
-  });
-}
-
-function billingClosed() {
-  if (currentAccount().billing === 'live') return null;
-  const node = el('div', { class: 'notice notice--info', id: 'billing-closed' });
-  setStatus(node, { tone: 'info', title: 'Subscriptions are not open right now.', body: 'The free plan works as usual.' });
-  return node;
-}
 
 function pastDueNotice() {
   const node = el('div', { class: 'notice notice--error', id: 'past-due' });
@@ -693,7 +632,7 @@ function overviewStats(summary) {
     { class: 'stats', id: 'overview-stats' },
     stat(summary.plan === 'operator' ? 'Reviews today' : 'Free review today', summary.today, 'Free reviews used today'),
     stat('Running now', summary.running, 'Reviews running'),
-    summary.period ? stat('Paid through', summary.period) : stat('Operator', { value: PRICE_LINE, note: 'Unlimited reviews, gauntlet, panel.' }),
+    summary.period ? stat('Paid through', summary.period) : null,
   );
 }
 
@@ -714,7 +653,7 @@ function renderOverview() {
     const actions =
       summary.plan === 'operator'
         ? [button({ label: 'Manage or cancel', id: 'overview-manage', iconEnd: 'arrow-up-right', onClick: (event) => manage(event.currentTarget) })]
-        : [upgradeButton('overview-upgrade'), triageLink()];
+        : [triageLink()];
     top = el(
       'div',
       { class: 'portal-hero' },
@@ -725,7 +664,6 @@ function renderOverview() {
 
   return [
     top,
-    summary.plan === 'free' ? billingClosed() : null,
     overviewStats(summary),
     section(
       'Latest review',
@@ -749,14 +687,14 @@ function renderOverview() {
 }
 
 function workbenchLink() {
-  return el('a', { class: 'btn btn--secondary btn--sm', href: '/#workspace', onClick: () => closePortal() }, el('span', { class: 'btn__label', text: 'Open the workbench' }));
+  return el('a', { class: 'btn btn--secondary btn--sm', href: '/workbench#workspace', onClick: () => closePortal() }, el('span', { class: 'btn__label', text: 'Open the workbench' }));
 }
 
 /** A free account's first step: a check only an account runs, opened in the workbench. */
 function triageLink() {
   return el(
     'a',
-    { class: 'btn btn--secondary', id: 'overview-triage', href: '/?profile=triage#workspace', onClick: () => closePortal() },
+    { class: 'btn btn--primary', id: 'overview-triage', href: '/workbench?profile=triage#workspace', onClick: () => closePortal() },
     el('span', { class: 'btn__label', text: 'Run Triager simulation' }),
   );
 }
@@ -1184,7 +1122,7 @@ function renderBilling() {
   } else if (subscribed) {
     current = ['Free plan', 'A subscription exists on this account and is not active. Open Stripe to see its state.'];
   } else {
-    current = ['Free plan', `1 review a day, reset at 00:00 UTC. Operator is ${PRICE_LINE}, billed by Stripe until you cancel.`];
+    current = ['Free plan', '1 review a day, reset at 00:00 UTC. Nothing to pay: Operator, the paid plan, takes no new subscribers.'];
   }
 
   return [
@@ -1192,15 +1130,13 @@ function renderBilling() {
       'div',
       { class: 'portal-hero' },
       el('div', { class: 'portal-hero__text' }, el('h3', { class: 'portal-hero__title', text: current[0] }), el('p', { class: 'portal-hero__line', text: current[1] })),
-      el('div', { class: 'portal-hero__action' }, subscribed ? manageButton : upgradeButton('billing-checkout')),
+      subscribed ? el('div', { class: 'portal-hero__action' }, manageButton) : null,
     ),
-    subscribed ? null : billingClosed(),
     subscribed
       ? section('Payment method, invoices and cancellation', subscription?.cancel_at_period_end ? 'Cancellation is scheduled. Access ends after the paid period.' : 'Cancel in Stripe to stop the next renewal. Access continues through the paid period.')
       : null,
-    section('What Operator includes', subscription?.legacy
-      ? 'Your existing subscription keeps its billing terms. The monthly offer below includes API credit; legacy weekly subscriptions do not.'
-      : 'The monthly plan includes US$2 of Bounty Operator API credit per paid month. Other model providers bill their own usage separately.', planTable()),
+    subscribed ? section('What Operator includes', null, planTable()) : null,
+    modelApiCredit(modelApiLeftovers(data?.api)),
     el(
       'p',
       { class: 'help' },
@@ -1213,246 +1149,56 @@ function renderBilling() {
   ];
 }
 
-// ---------------------------------------------------------------------------
-// Rendering
-// ---------------------------------------------------------------------------
-
-const usd = (micro) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(Number(micro ?? 0) / 1000000);
-
-async function openApiTopup(control, amount) {
-  if (!apiCheckoutRequest || apiCheckoutRequest.amount !== amount) apiCheckoutRequest = { amount, id: crypto.randomUUID() };
-  await act(control, async () => {
-    const result = await request('/api/inference/topup', { body: { amount_usd: amount, request_id: apiCheckoutRequest.id } });
-    const target = new URL(result.url);
-    if (target.protocol !== 'https:' || target.hostname !== 'checkout.stripe.com') throw new Error('Invalid checkout destination');
-    location.assign(target.href);
-  }, { busy: 'Opening Stripe' });
-  render();
-}
-
-/** Validate the choices before asking the customer to authorize future charges. */
-export function autoTopupSettings(values) {
-  const amount_usd = Number(values.amount_usd);
-  const threshold_usd = Number(values.threshold_usd);
-  const monthly_cap_usd = Number(values.monthly_cap_usd);
-  if (![20, 50, 100].includes(amount_usd) || ![5, 10, 20].includes(threshold_usd) || ![20, 50, 100, 200, 500].includes(monthly_cap_usd)) throw new Error('Choose one of the listed amounts.');
-  if (threshold_usd >= amount_usd) throw new Error('The balance threshold must be lower than the top-up amount.');
-  if (monthly_cap_usd < amount_usd) throw new Error('The monthly cap must cover at least one top-up.');
-  return { amount_usd, threshold_usd, monthly_cap_usd };
-}
-
-export function autoTopupAuthorization(settings) {
-  const { amount_usd, threshold_usd, monthly_cap_usd } = autoTopupSettings(settings);
-  return `I authorize Bounty Operator to charge my saved payment method US$${amount_usd} when available API credit falls below US$${threshold_usd}, up to US$${monthly_cap_usd} per calendar month (UTC), until I disable automatic top-ups.`;
-}
+const usd = (micro) => `US${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(micro / 1000000)}`;
 
 /**
- * The line shown while automatic purchases are closed. A setting that is on
- * stays on and simply waits. `closure` says why: the model service ('paused',
- * 'unavailable', 'unknown') or configuration ('closed'), so the model service
- * is never blamed for a switch the operator turned off.
+ * What the closed Model API left on an account that still needs an action: a
+ * balance, above or below zero, or an automatic top-up that is still set up.
+ * The full history is in the data export.
+ *
+ * @param {{ balance_micro?: number, auto_topup?: { enabled?: boolean, status?: string } } | null | undefined} api
+ * @returns {{ balance: number, autoTopup: boolean } | null}
  */
-export function autoTopupUnavailableText(auto) {
-  if (auto.available) return '';
-  if (!auto.enabled) return 'Automatic top-up setup is currently unavailable.';
-  if (auto.closure === 'paused' || auto.closure === 'unavailable') return 'No automatic payment is made while the model service is unavailable. Automatic top-ups resume when it is available again.';
-  if (auto.closure === 'unknown') return 'No automatic payment is made while the model service status is being confirmed. Automatic top-ups resume on their own once it is.';
-  return 'No automatic payment is made while automatic top-ups are closed. They resume on their own when top-ups reopen.';
+export function modelApiLeftovers(api) {
+  const balance = Number(api?.balance_micro) || 0;
+  const autoTopup = Boolean(api?.auto_topup?.enabled) || ['setup_pending', 'paused'].includes(api?.auto_topup?.status);
+  return balance || autoTopup ? { balance, autoTopup } : null;
 }
-
-/**
- * The line shown while manual top-ups are closed. `topups_closure` says why:
- * the model service ('paused', 'unavailable', 'unknown') or our own
- * configuration ('disabled', 'billing_not_ready'), so an operator's switch and
- * an unfinished Stripe setup are never read as a model outage. An older server
- * sends no closure, so the status stands in and anything else reads neutrally.
- */
-export function topupsUnavailableText(api) {
-  if (api.topups_enabled) return '';
-  const tail = ' Existing credit stays available and is spent only on confirmed usage.';
-  const closure = api.topups_closure ?? (api.status === 'paused' ? 'paused' : null);
-  if (closure === 'paused') return `Top-ups are closed while model inference is paused.${tail}`;
-  if (closure === 'unknown') return `Top-ups are closed while the model service is being verified.${tail}`;
-  if (closure === 'unavailable') return `Top-ups are closed while the model service is unavailable.${tail}`;
-  return `Top-ups are closed right now.${tail}`;
-}
-
-/** The Model API panel's copy, and whether the Add credit buttons are live.
- * Every model can be at capacity while top-ups stay open, because the payment
- * itself restores the capacity; that state says so rather than reading as a
- * service that is closed. */
-export function apiPanelCopy(api) {
-  const topupsOpen = Boolean(api.topups_enabled);
-  return {
-    topupsOpen,
-    topupsNote: topupsOpen ? null : topupsUnavailableText(api),
-    modelsNote: api.enabled ? 'Choose a model in your harness. Fetch the full catalog with GET /v1/models; supported capabilities vary by model.'
-      : api.status === 'paused' ? 'Model inference is paused right now. Requests return 503 without a charge until it resumes.'
-        : topupsOpen ? 'Every model is at capacity right now, so requests return 503 without a charge. Top-ups stay open: new credit adds capacity.'
-          : 'Model inference is not available yet.',
-  };
-}
-
-const AUTO_TOPUP_PAUSES = {
-  payment_failed: 'The last payment failed. Update your payment method to resume.',
-  authentication_required: 'Your payment needs confirmation. Save your payment method in Stripe again.',
-  payment_method_unavailable: 'Save a payment method in Stripe to resume.',
-  reconciliation_required: 'A payment is being checked. Refresh the status before trying again.',
-};
 
 async function disableAutoTopup(control) {
-  const result = await act(control, () => request('/api/inference/autotopup/disable', { body: {} }), { busy: 'Disabling' });
+  const result = await act(control, () => request('/api/inference/autotopup/disable', { body: {} }), { busy: 'Turning off' });
   if (result?.auto_topup) {
-    data.api.auto_topup = result.auto_topup;
-    apiAutoTopupDraft = null;
-    apiAutoTopupRequest = null;
-    showFlash({ tone: 'success', title: 'Automatic top-ups disabled.', body: result.auto_topup.pending ? 'A payment already processing may still complete.' : '' }, 'api');
-    render();
+    showFlash({ tone: 'success', title: 'Automatic top-ups are off.', body: result.auto_topup.pending ? 'A payment already processing may still complete.' : '' }, 'billing');
     await load();
   } else render();
 }
 
-function autoTopupPanel(auto) {
-  if (!auto) return null;
-  const values = apiAutoTopupDraft ?? { amount_usd: auto.amount_usd ?? 20, threshold_usd: auto.threshold_usd ?? 5, monthly_cap_usd: auto.monthly_cap_usd ?? 100 };
-  const choice = (id, label, options, value) => {
-    const select = el('select', { class: 'input', id }, options.map((amount) => el('option', { value: String(amount), selected: Number(value) === amount, text: `US$${amount}` })));
-    return { select, field: el('div', { class: 'field' }, el('label', { class: 'label', for: id, text: label }), select) };
-  };
-  const amount = choice('api-auto-amount', 'Top-up amount', [20, 50, 100], values.amount_usd);
-  const threshold = choice('api-auto-threshold', 'When credit is below', [5, 10, 20], values.threshold_usd);
-  const cap = choice('api-auto-cap', 'Monthly cap', [20, 50, 100, 200, 500], values.monthly_cap_usd);
-  const consent = el('input', { id: 'api-auto-consent', type: 'checkbox', required: true });
-  const authorization = el('span');
-  const validation = el('p', { class: 'help', role: 'alert', hidden: true });
-  const hasMethod = Boolean(auto.payment_method);
-  const submit = button({ label: hasMethod ? (auto.enabled ? 'Save settings' : 'Enable automatic top-ups') : 'Save payment method in Stripe', variant: 'primary', id: 'api-auto-save', type: 'submit', disabled: true });
-  const selected = () => ({ amount_usd: Number(amount.select.value), threshold_usd: Number(threshold.select.value), monthly_cap_usd: Number(cap.select.value) });
-  const updateConsent = (reset = true) => {
-    if (reset) consent.checked = false;
-    try {
-      const settings = autoTopupSettings(selected());
-      authorization.textContent = autoTopupAuthorization(settings);
-      validation.textContent = '';
-      validation.hidden = true;
-      submit.disabled = !auto.available || !consent.checked;
-    } catch (error) {
-      authorization.textContent = 'Choose valid settings to authorize automatic top-ups.';
-      validation.textContent = error.message;
-      validation.hidden = false;
-      submit.disabled = true;
-    }
-  };
-  for (const select of [amount.select, threshold.select, cap.select]) on(select, 'change', () => { apiAutoTopupDraft = selected(); updateConsent(); });
-  on(consent, 'change', () => updateConsent(false));
-
-  const save = async (control, forceSetup = false) => {
-    if (!consent.checked || !auto.available) return;
-    let settings;
-    try { settings = autoTopupSettings(selected()); }
-    catch (error) { validation.textContent = error.message; validation.hidden = false; return; }
-    const setup = forceSetup || !hasMethod;
-    const fingerprint = JSON.stringify(settings);
-    if (!apiAutoTopupRequest || apiAutoTopupRequest.fingerprint !== fingerprint) apiAutoTopupRequest = { fingerprint, id: crypto.randomUUID() };
-    const body = { ...settings, consent: true };
-    const result = await act(control, () => withReauth(() => setup
-      ? goToAutoTopupSetup({ ...body, request_id: apiAutoTopupRequest.id })
-      : request('/api/inference/autotopup/update', { body })), { busy: setup ? 'Opening Stripe' : 'Saving' });
-    if (!setup && result?.auto_topup) {
-      data.api.auto_topup = result.auto_topup;
-      apiAutoTopupDraft = null;
-      apiAutoTopupRequest = null;
-      showFlash({ tone: 'success', title: result.auto_topup.enabled ? 'Automatic top-ups enabled.' : 'Automatic top-up settings saved.' }, 'api');
-      render();
-      await load();
-    } else render();
-  };
-  const form = el('form', { class: 'stack', onSubmit: async (event) => { event.preventDefault(); await save(submit); } },
-    el('div', { class: 'api-auto-fields' }, amount.field, threshold.field, cap.field),
-    validation,
-    el('label', { class: 'api-auto-consent', for: 'api-auto-consent' }, consent, authorization),
-    el('div', { class: 'portal-row__actions' }, submit,
-      hasMethod ? button({ label: 'Change payment method', variant: 'quiet', id: 'api-auto-payment', onClick: async (event) => {
-        if (!consent.checked) { consent.reportValidity(); return; }
-        await save(event.currentTarget, true);
-      } }) : null),
-    el('p', { class: 'help', text: 'You can disable this at any time. A payment already processing may still complete.' }),
+function modelApiCredit(left) {
+  if (!left) return null;
+  const { balance, autoTopup } = left;
+  const lines = ['The Model API is closed.'];
+  if (balance > 0) lines.push(`This account holds ${usd(balance)} in credit. Write to support, and the unused part you bought goes back to the original payment method.`);
+  else if (balance < 0) lines.push(`A payment reversal left ${usd(-balance)} outstanding. Write to support to settle it.`);
+  if (autoTopup) lines.push('Automatic top-ups are still set up here. They charge nothing.');
+  return section(
+    'Model API credit',
+    lines.join(' '),
+    el(
+      'div',
+      { class: 'portal-section__actions' },
+      balance
+        ? el('a', { class: 'btn btn--secondary', id: 'billing-credit', href: 'mailto:support@bountyoperator.com?subject=Model%20API%20credit' }, el('span', { class: 'btn__label', text: 'Write to support' }))
+        : null,
+      autoTopup ? button({ label: 'Turn off automatic top-ups', id: 'auto-topup-off', onClick: (event) => disableAutoTopup(event.currentTarget) }) : null,
+    ),
   );
-  const state = auto.enabled ? 'On' : auto.status === 'setup_pending' ? 'Waiting for Stripe' : auto.status === 'paused' ? 'Paused' : 'Off';
-  const method = auto.payment_method;
-  const methodText = method ? (method.last4 ? `${method.brand ?? 'Payment method'} ending ${method.last4}` : 'Saved payment method') : '';
-  const disable = auto.enabled || ['setup_pending', 'paused'].includes(auto.status);
-  const panel = el('div', { class: 'api-autotopup' },
-    el('div', { class: 'api-auto-heading' },
-      el('p', null, el('strong', { text: 'Automatic top-ups' }), ` · ${state}`),
-      disable ? button({ label: 'Disable automatic top-ups', variant: 'secondary', size: 'sm', id: 'api-auto-disable', onClick: (event) => disableAutoTopup(event.currentTarget) }) : null),
-    auto.enabled ? el('p', { class: 'help', text: `Add US$${auto.amount_usd} below US$${auto.threshold_usd}. US$${auto.spent_this_month_usd ?? 0} of US$${auto.monthly_cap_usd} used this UTC month.${methodText ? ` ${methodText}.` : ''}` }) : null,
-    !auto.available ? el('p', { class: 'help', text: autoTopupUnavailableText(auto) }) : null,
-    auto.status === 'paused' ? el('p', { class: 'help', text: AUTO_TOPUP_PAUSES[auto.pause_reason] ?? 'Automatic top-ups are paused. Review your settings to resume.' }) : null,
-    auto.cap_reached ? el('p', { class: 'help', text: 'The monthly cap has been reached. Add credit manually or authorize a higher cap.' }) : null,
-    auto.pending ? el('p', { class: 'help', text: 'A top-up is processing. Its charge may still settle if you disable automatic top-ups.' }) : null,
-    el('details', { class: 'api-auto-settings' }, el('summary', { text: auto.enabled ? 'Change settings' : 'Set up automatic top-ups' }), form),
-    auto.pending || auto.status === 'setup_pending' ? button({ label: 'Refresh status', variant: 'quiet', size: 'sm', onClick: () => load() }) : null,
-  );
-  updateConsent();
-  return panel;
 }
 
-function apiKeyForm() {
-  if (apiSecret) return el('div', { class: 'secret', id: 'api-key-secret' },
-    el('p', { text: 'Copy this API key now. It is shown only once.' }),
-    codeBlock({ name: 'API key', code: apiSecret.key, wrap: true, onCopy: () => copyText(apiSecret.key) }),
-    button({ label: 'Done, I saved it', variant: 'secondary', id: 'api-key-done', onClick: () => { apiSecret = null; render(); } }));
-  const label = el('input', { class: 'input', id: 'api-key-label', maxlength: '60', required: true, placeholder: 'My coding agent', autocomplete: 'off' });
-  const budget = el('input', { class: 'input', id: 'api-key-budget', type: 'number', value: '20', min: '1', max: '1000', step: '1', required: true });
-  const expiry = el('select', { class: 'input', id: 'api-key-expiry' }, [7, 30, 90, 365].map((days) => el('option', { value: String(days), selected: days === 90, text: `${days} days` })));
-  const submit = button({ label: 'Create API key', variant: 'primary', id: 'api-key-create', type: 'submit' });
-  return el('form', { class: 'stack', onSubmit: async (event) => {
-    event.preventDefault();
-    const result = await act(submit, () => withReauth(() => request('/api/inference/keys/create', { body: { label: label.value, budget_usd: Number(budget.value), expires_days: Number(expiry.value) } })), { busy: 'Creating key' });
-    if (result) { apiSecret = result; await load(); }
-    render();
-  } },
-  el('div', { class: 'field' }, el('label', { class: 'label', for: 'api-key-label', text: 'Key name' }), label),
-  el('div', { class: 'field' }, el('label', { class: 'label', for: 'api-key-budget', text: 'Lifetime spending limit (USD)' }), budget,
-    el('p', { class: 'help', text: 'This caps what the key can spend. It does not buy credit or reset each month.' })),
-  el('div', { class: 'field' }, el('label', { class: 'label', for: 'api-key-expiry', text: 'Expires after' }), expiry), submit);
-}
+// ---------------------------------------------------------------------------
+// Rendering
+// ---------------------------------------------------------------------------
 
-function renderApi() {
-  if (!data) return [skeleton()];
-  const api = data.api ?? {};
-  const keys = api.keys ?? [];
-  const models = api.models ?? [];
-  const copy = apiPanelCopy(api);
-  return [
-    section('Prepaid API credit', 'One balance for every model. Add credit manually or choose optional automatic top-ups.',
-      el('dl', { class: 'stats' }, stat('Available', { value: usd(api.available_micro), note: 'USD available for new requests' }), stat('Reserved', { value: usd(api.reserved_micro), note: 'Unused credit returns when a request ends' })),
-      el('div', { class: 'portal-row__actions' }, [20, 50, 100].map((amount) => button({ label: `Add $${amount}`, variant: 'secondary', disabled: !copy.topupsOpen, onClick: (event) => openApiTopup(event.currentTarget, amount) })),
-        button({ label: 'Refresh balance', variant: 'quiet', onClick: () => load() })),
-      copy.topupsNote ? el('p', { class: 'help', text: copy.topupsNote }) : null,
-      Number(api.balance_micro) < 0 ? el('p', { class: 'help', text: 'A payment reversal left an outstanding balance. Contact support before making more requests.' }) : null,
-      autoTopupPanel(api.auto_topup)),
-    section('Models and rates', copy.modelsNote,
-      models.length ? el('ul', { class: 'portal-list' }, models.map((model) => row({ title: model.name, meta: `${model.id} · ${(model.capabilities ?? ['text']).join(', ')} · ${model.context_length.toLocaleString()} context · $${model.pricing.input_per_million}/million input tokens · $${model.pricing.output_per_million}/million output tokens · ${usd(model.pricing.minimum_request * 1000000)} minimum per request`, actions: [button({ label: 'Copy model ID', variant: 'quiet', size: 'sm', onClick: async () => { announce(await copyText(model.id) ? 'Model ID copied.' : 'Copy the model ID shown above.'); } })] }))) : empty('Models will appear here after verification.'),
-      el('p', { class: 'help', text: 'Output tokens include reasoning. Interrupted streams are charged only for confirmed usage. A temporary reservation covers the model’s maximum input and your requested output limit.' }),
-      el('a', { class: 'link', href: '/docs/model-api', text: 'API reference and examples' })),
-    section('API keys', 'Keys spend this balance up to their individual limit. They cannot buy credit or manage your account.', apiKeyForm()),
-    section('Your keys', null, keys.length ? el('ul', { class: 'portal-list' }, keys.map((key) => row({
-      title: key.label,
-      meta: `${key.prefix}… · ${usd(key.spent_micro)} of ${usd(key.budget_micro)} · ${key.revoked_at ? 'Revoked' : `Expires ${formatDate(key.expires)}`}`,
-      actions: key.revoked_at ? [] : [button({ label: 'Revoke', variant: 'quiet', size: 'sm', onClick: async (event) => {
-        const result = await act(event.currentTarget, () => request('/api/inference/keys/revoke', { body: { id: key.id } }), { success: 'API key revoked.' });
-        if (result) { if (apiSecret?.id === key.id) apiSecret = null; await load(); }
-        render();
-      } })],
-    }))) : empty('No API keys yet.')),
-    section('Recent usage', 'Request metadata only. Prompts and responses are not stored.', (api.requests ?? []).length ? el('ul', { class: 'portal-list' }, api.requests.map((entry) => row({ title: `${entry.model} · ${usd(entry.charge_micro)}`, meta: `${formatDate(entry.created_at, { time: true })} · ${entry.status} · ${entry.input_tokens} input / ${entry.output_tokens} output tokens` }))) : empty('No API requests yet.')),
-    section('Credit history', null, (api.ledger ?? []).length ? el('ul', { class: 'portal-list' }, api.ledger.map((entry) => row({ title: `${entry.kind === 'topup' ? 'Credit added' : entry.kind === 'usage' ? 'Model usage' : entry.kind === 'operator_adjustment' && entry.reference?.startsWith('monthly:') ? 'Monthly Operator credit' : 'Payment adjustment'} · ${usd(entry.amount_micro)}`, meta: `${formatDate(entry.created_at, { time: true })} · ${entry.reference}` }))) : empty('No credit transactions yet.')),
-  ];
-}
-
-const RENDERERS = { overview: renderOverview, reviews: renderReviews, connections: renderConnections, api: renderApi, security: renderSecurity, billing: renderBilling };
+const RENDERERS = { overview: renderOverview, reviews: renderReviews, connections: renderConnections, security: renderSecurity, billing: renderBilling };
 
 function renderStatus() {
   if (!statusNode) return;
@@ -1463,8 +1209,6 @@ function renderStatus() {
   const actions = [];
   if (flash.action === 'manage') {
     actions.push(button({ label: 'Manage subscription', variant: 'primary', size: 'sm', id: 'flash-manage', onClick: (event) => manage(event.currentTarget) }));
-  } else if (flash.action === 'checkout') {
-    actions.push(button({ label: 'Get Operator', variant: 'primary', size: 'sm', id: 'flash-checkout', onClick: (event) => checkout(event.currentTarget) }));
   }
   setStatus(statusNode, { tone: flash.tone, title: flash.title, body: flash.body, actions });
 }

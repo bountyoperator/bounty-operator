@@ -15,7 +15,7 @@ import {
 import { ApiError } from '../src/http.ts';
 import { RENEWAL_GRACE_SECONDS } from '../src/quota.mjs';
 import worker from '../src/worker.ts';
-import { addAccount, addSubscription, createContext, createDatabase, createEnv, funnelCounts } from './worker-helpers.mjs';
+import { SITE_ORIGIN, addAccount, addSubscription, createContext, createDatabase, createEnv, funnelCounts } from './worker-helpers.mjs';
 
 const PRICE = 'price_operator';
 // 2026-10-02T00:00:00Z
@@ -481,7 +481,23 @@ test('every scheduled run reads the ending subscriptions and logs how many', asy
   await ctx.settled();
 
   assert.deepEqual(stored(env), { status: 'active', paid_until: nextEnd + RENEWAL_GRACE_SECONDS });
-  assert.deepEqual(logged.mock.calls[0].arguments, ['Scheduled cleanup', { cron: EVERY_15_MINUTES, reapedLeases: 0, reapedInference: 0, supplierBudgetsSwept: 0, supplierBudgetSharePpm: 900000, topupsResynced: 0, resynced: 1, alerts: { status: 'disabled' } }]);
+  assert.deepEqual(logged.mock.calls[0].arguments, ['Scheduled cleanup', { cron: EVERY_15_MINUTES, reapedLeases: 0, reapedInference: 0, supplierBudgetsSwept: 0, supplierBudgetSharePpm: 900000, topupsResynced: 0, resynced: 1 }]);
+});
+
+test('Operator takes no new subscribers: a checkout is refused before Stripe is asked', async (t) => {
+  // Billing stays live for the subscriptions that are running.
+  const env = createEnv(LIVE);
+  t.mock.method(globalThis, 'fetch', async () => assert.fail('no request may leave the Worker'));
+  const post = (path) => worker.fetch(new Request(`${SITE_ORIGIN}${path}`, { method: 'POST', headers: { Origin: SITE_ORIGIN, 'Content-Type': 'application/json' }, body: '{}' }), env, createContext());
+
+  const refused = await post('/api/billing/checkout');
+  assert.equal(refused.status, 410);
+  assert.deepEqual(await refused.json(), { error: 'Operator takes no new subscribers. The free plan works as usual.', code: 'billing_closed' });
+  // The return from a finished checkout went with it.
+  assert.equal((await post('/api/billing/reconcile')).status, 404);
+  // A subscriber still manages the plan: without a session the portal asks for a sign-in.
+  assert.equal((await post('/api/billing/portal')).status, 401);
+  assert.deepEqual(funnelCounts(env.DB), {});
 });
 
 test('a read of subscriptions that cannot start does not stop the daily purge', async (t) => {

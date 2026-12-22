@@ -231,8 +231,8 @@ try {
   db.prepare("UPDATE subscriptions SET status = 'canceled', paid_until = 0 WHERE id = 'sub_fixture_live'").run();
   assert.equal((await alice.call('/api/account')).hasSubscription, false, 'an abandoned or ended subscription does not block deletion');
 
-  // Billing is off in local development: the route answers with a coded error.
-  await alice.call('/api/billing/checkout', {}, { status: 503, code: 'billing_unavailable' });
+  // Operator takes no new subscribers, whatever the billing mode.
+  await alice.call('/api/billing/checkout', {}, { status: 410, code: 'billing_closed' });
 
   // --- Expiry, recovery and logout-all revoke tokens ---------------------------
   db.prepare('UPDATE api_tokens SET expires = 0 WHERE id = ?').run(aliceToken.id);

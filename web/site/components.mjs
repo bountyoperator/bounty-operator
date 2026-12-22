@@ -136,33 +136,35 @@ function slug(text) {
 // ---------------------------------------------------------------------------
 
 /**
- * Spec at icon size: coral shell, sceptical eyes, bent antennae and blue jacket.
- * The header and scripts/build-icons.mjs share this geometry and palette.
+ * The Bounty Operator monogram: `b/` on an ink tile, the slash in the finding's orange.
+ * The header, footer, social card and scripts/build-icons.mjs share this exact geometry.
+ * On the page base.css colours it with the --brand-* tokens.
  */
 export const BRAND_MARK = {
   viewBox: '0 0 64 64',
-  tileRadius: 14,
-  cream: '#f6e7cc',
-  coral: '#f16343',
-  ink: '#18232d',
-  blue: '#284b73',
+  tileRadius: 6,
+  tile: '#0a1730',
+  ring: '#0a1730',
+  rim: 'none',
+  glyph: '#ffffff',
+  slash: '#ff7a1a',
 };
 
-/** Trusted, code-native vector artwork; used unchanged by every icon renderer. */
-export function specMarkPaths() {
-  return html`<path d="M23 19 20 9 14 7M40 19 44 8 50 10" fill="none" stroke="${BRAND_MARK.ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 37c0-15 7-22 20-22s20 7 20 22v20H12Z" fill="${BRAND_MARK.coral}"/><path d="M32 16v12" fill="none" stroke="${BRAND_MARK.ink}" stroke-width="2"/><rect x="17" y="29" width="30" height="21" rx="9" fill="${BRAND_MARK.ink}"/><path d="M21 37h10c0 10-10 10-10 0Zm12 0h10c0 10-10 10-10 0Z" fill="${BRAND_MARK.cream}"/><path d="m20 33 10 1m4-1 8-3" fill="none" stroke="${BRAND_MARK.cream}" stroke-width="2.3" stroke-linecap="round"/><circle cx="27" cy="38" r="2.3" fill="${BRAND_MARK.ink}"/><circle cx="39" cy="38" r="2.3" fill="${BRAND_MARK.ink}"/><path d="m12 48 12 4v8H10Zm40 0-12 4v8h14Z" fill="${BRAND_MARK.blue}"/>`;
+/** Canonical vector paths for the `b/` geometric monogram; shared by HTML and icon builds. */
+export function brandMarkPaths() {
+  return html`<path class="brand__glyph" fill="${BRAND_MARK.glyph}" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="${BRAND_MARK.slash}" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/>`;
 }
 
 export function brandMark() {
-  return html`<svg class="brand__mark" viewBox="${BRAND_MARK.viewBox}" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="${BRAND_MARK.tileRadius}" fill="${BRAND_MARK.cream}"/>${specMarkPaths()}</svg>`;
+  return html`<svg class="brand__mark" viewBox="${BRAND_MARK.viewBox}" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="${BRAND_MARK.tile}" stroke="${BRAND_MARK.ring}" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="${BRAND_MARK.rim}" stroke-width="1" stroke-linecap="round"/>${brandMarkPaths()}</svg>`;
 }
 
 /** Names with a matching `.icon--<name>` rule in base.css. */
 export const ICONS = [
-  'check', 'x', 'plus', 'minus', 'arrow-right', 'arrow-left', 'arrow-up-right', 'chevron-down',
-  'chevron-right', 'copy', 'download', 'upload', 'file', 'search', 'lock', 'key', 'sun', 'moon',
-  'info', 'warn', 'error', 'ok', 'clock', 'play', 'refresh', 'terminal', 'shield', 'hash', 'eye',
-  'trash', 'user', 'menu', 'code', 'sort', 'sort-up', 'sort-down',
+  'check', 'x', 'plus', 'arrow-right', 'arrow-up-right', 'chevron-down', 'chevron-right', 'copy',
+  'download', 'upload', 'file', 'search', 'lock', 'key', 'info', 'warn', 'error', 'ok', 'clock',
+  'play', 'refresh', 'terminal', 'shield', 'hash', 'eye', 'trash', 'user', 'code', 'sort',
+  'sort-up', 'sort-down',
 ];
 
 /** A decorative icon. Pass `label` when the icon is the only content of its control. */
@@ -182,7 +184,7 @@ const BUTTON_SIZES = ['sm', 'md', 'lg'];
 
 /**
  * A button, or a link styled as one when `href` is given.
- * button({ label: 'Run review', variant: 'primary' })
+ * button({ label: 'Request an audit', href: '/contact', variant: 'primary', size: 'lg' })
  */
 export function button({
   label,
@@ -212,9 +214,10 @@ export function button({
     iconOnly && 'btn--icon',
     className,
   );
+  const trailing = iconEnd ? icon(iconEnd) : '';
   const content = iconOnly
     ? html`${icon(iconStart ?? iconEnd)}<span class="visually-hidden">${label}</span>`
-    : html`${iconStart && icon(iconStart)}<span class="btn__label">${label}</span>${iconEnd && icon(iconEnd)}`;
+    : html`${iconStart && icon(iconStart)}<span class="btn__label">${label}</span>${trailing}`;
 
   if (href) {
     const linkAttrs = attrs({
@@ -285,17 +288,17 @@ const BASIS_STATUS = {
 
 const TONES = ['observed', 'unproven', 'ok', 'danger', 'neutral'];
 
-/** A generic chip. Tones: observed (blue), unproven (amber), ok, danger, neutral. */
+/** A generic chip. Tones: observed, unproven, ok, danger, neutral. */
 export function chip(label, { tone = 'neutral', dashed = false, className } = {}) {
   if (!TONES.includes(tone)) throw new Error(`Unknown chip tone "${tone}"`);
   return html`<span class="${cx('chip', dashed && 'chip--dashed', className)}" data-tone="${tone}">${label}</span>`;
 }
 
-/** severityChip('high'). `{ stamp: true }` prints it as a hand-stamped impression (.sev--stamp). */
-export function severityChip(severity, label, { stamp = false } = {}) {
+/** severityChip('high') */
+export function severityChip(severity, label) {
   const key = String(severity ?? 'unrated').toLowerCase();
   const known = Object.hasOwn(SEVERITIES, key) ? key : 'unrated';
-  return html`<span class="${cx('chip', 'sev', stamp && 'sev--stamp')}" data-sev="${known}">${label ?? SEVERITIES[known]}</span>`;
+  return html`<span class="chip sev" data-sev="${known}">${label ?? SEVERITIES[known]}</span>`;
 }
 
 /** The printed name of a verdict. */
@@ -365,8 +368,8 @@ function lineSet(spec = []) {
  *
  * codeBlock({ code, name: 'input-1/TidalStaking.sol', start: 60, highlight: [64], copy: true })
  *
- * highlight  lines marked as observed (blue)
- * flag       lines marked as unproven (amber)
+ * highlight  the lines a finding stands on (--code-hl)
+ * flag       lines not proven (--code-flag)
  * dim        context lines to recede; `dimOthers` dims every unmarked line
  */
 export function codeBlock({
@@ -423,16 +426,12 @@ export function codeBlock({
 // Cards, notices, key/value lists
 // ---------------------------------------------------------------------------
 
-/**
- * card({ title: 'Manifest', body: html`…`, foot: html`…` })
- * variant: 'raised' (shadow) | 'inset' (recessed surface) | 'accent' (accent border)
- */
-export function card({ title, meta, body, foot, variant, tag = 'div', level = 3, id, className } = {}) {
+/** card({ title: 'Manifest', body: html`…`, foot: html`…` }) */
+export function card({ title, meta, body, foot, tag = 'div', level = 3, id, className } = {}) {
   const head = title
     ? html`<div class="card__head">${raw(`<h${level} class="card__title">`)}${title}${raw(`</h${level}>`)}${meta && html`<div class="card__meta">${meta}</div>`}</div>`
     : '';
-  const classes = cx('card', variant && `card--${variant}`, className);
-  return html`${raw(`<${tag}`)}${attrs({ class: classes, id })}>${head}<div class="card__body">${body}</div>${foot && html`<div class="card__foot">${foot}</div>`}${raw(`</${tag}>`)}`;
+  return html`${raw(`<${tag}`)}${attrs({ class: cx('card', className), id })}>${head}<div class="card__body">${body}</div>${foot && html`<div class="card__foot">${foot}</div>`}${raw(`</${tag}>`)}`;
 }
 
 const NOTICE_ICONS = { info: 'info', success: 'ok', warn: 'warn', error: 'error' };
@@ -564,15 +563,14 @@ export function faq(items, { id, exclusive, className } = {}) {
 
 /**
  * sectionHeading({ title: 'Free tools', lede: 'Run them without an account.', id: 'tools' })
- * `aside` renders to the right of the heading on wide screens. A part rule
- * prints above it; there is no label above the heading.
+ * `aside` renders to the right of the heading on wide screens. A rule prints
+ * above it; there is no label above the heading.
  */
 export function sectionHeading({ title, lede, aside, level = 2, id, className } = {}) {
   const headingId = id ?? slug(textOf(title));
   return html`<header class="${cx('section-head', className)}"><div class="section-head__text">${raw(`<h${level} id="${esc(headingId)}">`)}${title}${raw(`</h${level}>`)}${lede && html`<p class="lede">${lede}</p>`}</div>${aside && html`<div class="section-head__aside">${aside}</div>`}</header>`;
 }
 
-/** Visible breadcrumb trail: breadcrumbs([{ label: 'Tools', href: '/tools' }, { label: 'Report check' }]) */
 /**
  * breadcrumbs([{ label: 'Bounty Operator', href: '/' }, { label: 'Tools', href: '/tools' }, { label: 'Report check' }])
  * A trail of two (home and this page) prints nothing: the mark in the header
@@ -598,7 +596,7 @@ export function breadcrumbs(trail) {
  * closingBand({
  *   title: 'Now your own draft',
  *   text: 'Paste your draft into the report check, or run a review.',
- *   actions: [{ label: 'Review my report', href: '/#workspace' }, { label: 'Report guide', href: '/guide' }],
+ *   actions: [{ label: 'Review my report', href: '/workbench#workspace' }, { label: 'Report guide', href: '/guide' }],
  *   note: 'Free: 1 review a day.',
  * })
  */

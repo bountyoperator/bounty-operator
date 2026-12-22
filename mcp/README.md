@@ -93,7 +93,7 @@ For a hosted profile:
 
 - `list_profiles` returns it with `hosted: true`.
 - `prepare_review` fails with the code `hosted_profile` before any file is read.
-- `run_review` runs it and uses one hosted review. A review the provider blocks under its usage policy is not counted. The two profiles no list shows, `verdict` and `panel`, are the last step of the gauntlet and of a panel review: they run on Operator only.
+- `run_review` runs it and uses one hosted review. A review the provider blocks under its usage policy is not counted. The two profiles no list shows, `verdict` and `panel`, are the last step of the gauntlet and of a panel review: they run for Operator subscribers only.
 
 ```json
 {
@@ -134,11 +134,11 @@ In Claude Code: `/mcp__bounty-operator__gauntlet`.
 
 Eight stages, in the order that ends a weak report early: scope, provenance, prior art, proof, severity, triager, report, verdict. `run_gauntlet_plan` returns the plan and names the tool that runs each stage. Seven stages are hosted and run through `run_review`, so the run needs a connection token and a provider key. The report stage is a core profile: `prepare_review` returns its request and your agent's own model answers it. Each review is passed forward as `stage-<n>-<profile>.md`, and the run ends with `build_packet`. The verdict is one of `submit`, `rewrite-then-submit`, `prove-first`, `hold-duplicate`, `drop`.
 
-A run uses seven hosted reviews. Free covers one hosted review per UTC day, so a full run takes Operator. The plan carries the count under `hosted`, and `account` returns the allowance before the run starts.
+A run uses seven hosted reviews and its last stage runs for Operator subscribers only. Operator takes no new subscribers: a free account runs one hosted stage per UTC day, any stage but the last. The plan carries the count under `hosted`, and `account` returns the allowance before the run starts.
 
 ## Hosted reviews
 
-`run_review` runs any profile on a provider's model with your own API key and returns the review checked. It is the only way to run a hosted profile from an agent. It uses the same allowance as the website: one hosted review per UTC day on Free, any profile, and unlimited on Operator at US$10 per month.
+`run_review` runs any profile on a provider's model with your own API key and returns the review checked. It is the only way to run a hosted profile from an agent. It uses the same allowance as the website: one hosted review per UTC day on a free account. `prepare_review` has no limit.
 
 Three result fields say when the text is not a review. `truncated` is true when the provider cut the answer short. `refused` is true when the model or the provider declined. `blocked` is set when the review was blocked: `anthropic-cyber`, `anthropic-reasoning` or `openai-cyber` for that provider's safeguards, `guardrail` for a guardrail on the key or its account, `policy` for any other block under a usage policy. A blocked review is never counted. After a refusal or a block, do not call again with the same model: use another model or provider, or `prepare_review` for a core profile.
 
@@ -159,7 +159,7 @@ env_vars = ["BOUNTY_OPERATOR_TOKEN", "OPENROUTER_API_KEY"]
 tool_timeout_sec = 1200
 ```
 
-A hosted review ends within 270 seconds. On a Bounty Operator model it runs for up to 15 minutes: the first request after a quiet spell can wait up to 10 minutes for the model to start, and the progress message says so while it does. Codex stops a tool call after 60 seconds by default, so keep the `tool_timeout_sec` line.
+A hosted review runs until the model finishes, for up to 15 minutes, and the server reports progress while it waits. Codex stops a tool call after 60 seconds by default, so keep the `tool_timeout_sec` line.
 
 The token and the key are read from the environment. Neither is a tool argument, and both are removed from every result.
 
@@ -176,7 +176,7 @@ For Nebius Token Factory, set `NEBIUS_API_KEY` locally (and include it in Codex'
 | `BOUNTY_OPERATOR_TOKEN` | Connection token for `account` and `run_review` |
 | `BOUNTY_OPERATOR_MODEL` | Model id `run_review` uses when the call names none |
 | `BOUNTY_OPERATOR_ROOT` | Absolute path of the project folder that `paths` resolve under. Default: the working directory |
-| `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY`, `DEEPSEEK_API_KEY`, `MISTRAL_API_KEY`, `GROQ_API_KEY`, `NOVITA_API_KEY`, `NEBIUS_API_KEY`, `INFRON_API_KEY`, `ORCAROUTER_API_KEY`, `BOUNTYOPERATOR_API_KEY` | Provider key for `run_review`, one per provider |
+| `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY`, `DEEPSEEK_API_KEY`, `MISTRAL_API_KEY`, `GROQ_API_KEY`, `NOVITA_API_KEY`, `NEBIUS_API_KEY`, `INFRON_API_KEY`, `ORCAROUTER_API_KEY` | Provider key for `run_review`, one per provider |
 
 ## What the server reaches
 
@@ -201,16 +201,16 @@ A failed call returns `isError` with one JSON object: `error`, a sentence the ag
 | `provider_policy` | The provider blocked the request under its usage policy. The key is not the cause and the review is not counted. Call again with another model or provider, not the same one. |
 | `output_withheld` | The model repeated its instructions instead of reviewing, so the answer was stopped and the call used one review. Run it again or choose a stronger model. |
 | `bad_path`, `bad_root` | A path cannot be read under the working directory, or the working directory itself cannot be used. |
-| `network`, `timeout`, `cancelled` | The service was not reached or the connection closed before the answer, the service did not answer within 300 seconds (960 for a review on a Bounty Operator model), or the client cancelled the call. |
+| `network`, `timeout`, `cancelled` | The service was not reached or the connection closed before the answer, the service did not answer in time (960 seconds for a review, 300 for `account`), or the client cancelled the call. |
 
 ## Verify the download
 
 The tarball on the site is listed with its SHA-256 at `https://bountyoperator.com/dl/SHA256SUMS.txt`.
 
 ```bash
-curl -sO https://bountyoperator.com/dl/bounty-operator-mcp-0.9.18.tgz
+curl -sO https://bountyoperator.com/dl/bounty-operator-mcp.tgz
 curl -s https://bountyoperator.com/dl/SHA256SUMS.txt | sha256sum -c --ignore-missing
-npx -y file:$PWD/bounty-operator-mcp-0.9.18.tgz --version
+npx -y file:$PWD/bounty-operator-mcp.tgz --version
 ```
 
 Start a downloaded tarball with the `file:` prefix and its absolute path. npm reads a bare path as a command to run.

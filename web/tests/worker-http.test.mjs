@@ -13,6 +13,7 @@ import {
   aliasRedirect,
   canonicalRedirect,
   compressPage,
+  legacyWorkbenchRedirect,
   pageRedirect,
   errorResponse,
   finalize,
@@ -46,20 +47,46 @@ test('a POST is never redirected, so the Stripe webhook works on a legacy host',
   }
 });
 
-test('the top-level security.txt and favicon.png move to the files that exist', () => {
+test('the top-level security.txt, favicon.png and firm route aliases move to their destinations', () => {
   assert.equal(aliasRedirect('GET', new URL(`${SITE}/security.txt`)), `${SITE}/.well-known/security.txt`);
   assert.equal(aliasRedirect('HEAD', new URL(`${SITE}/favicon.png`)), `${SITE}/icon-192.png`);
+  assert.equal(aliasRedirect('GET', new URL(`${SITE}/skills`)), `${SITE}/open-source#skills`);
+  assert.equal(aliasRedirect('HEAD', new URL(`${SITE}/audits`)), `${SITE}/services`);
+  assert.equal(aliasRedirect('GET', new URL(`${SITE}/portfolio`)), `${SITE}/work`);
   assert.equal(aliasRedirect('POST', new URL(`${SITE}/security.txt`)), null);
+  assert.equal(aliasRedirect('POST', new URL(`${SITE}/skills`)), null);
   assert.equal(aliasRedirect('GET', new URL(`${SITE}/.well-known/security.txt`)), null);
   assert.equal(aliasRedirect('GET', new URL(`${SITE}/security.txt.bak`)), null);
   assert.equal(aliasRedirect('GET', new URL(`${SITE}/constructor`)), null, 'no inherited keys');
+});
+
+test('legacy workbench, OAuth and Stripe query links on / forward to /workbench with the same query', () => {
+  const move = (path, method = 'GET') => legacyWorkbenchRedirect(method, new URL(`${SITE}${path}`));
+
+  assert.equal(move('/?profile=report'), `${SITE}/workbench?profile=report`);
+  assert.equal(move('/?profile=solidity&via=export'), `${SITE}/workbench?profile=solidity&via=export`);
+  assert.equal(move('/?start=example'), `${SITE}/workbench?start=example`);
+  assert.equal(move('/?provider=infron&model=z-ai%2Fglm', 'HEAD'), `${SITE}/workbench?provider=infron&model=z-ai%2Fglm`);
+  assert.equal(move('/?example=halyard'), `${SITE}/workbench?example=halyard`);
+  assert.equal(move('/?checkout=complete&session_id=cs_live_1'), `${SITE}/workbench?checkout=complete&session_id=cs_live_1`);
+  assert.equal(move('/?api_checkout=complete&session_id=cs_live_2'), `${SITE}/workbench?api_checkout=complete&session_id=cs_live_2`);
+  assert.equal(move('/?api_autotopup=complete'), `${SITE}/workbench?api_autotopup=complete`);
+  assert.equal(move('/?code=oauth_code&state=abc'), `${SITE}/workbench?code=oauth_code&state=abc`);
+
+  // Normal homepage visits, referral links, other paths and non-GET/HEAD methods stay untouched.
+  for (const path of ['/', '/?ref=github', '/?utm_source=x', '/workbench?profile=report', '/pricing?checkout=cancelled']) {
+    assert.equal(move(path), null, path);
+  }
+  for (const method of ['POST', 'PUT', 'DELETE', 'PATCH']) {
+    assert.equal(move('/?profile=report', method), null, method);
+  }
 });
 
 test('a page asked for by its file name or with a trailing slash moves permanently to its one address', () => {
   const move = (path, method = 'GET') => pageRedirect(method, new URL(`${SITE}${path}`));
   assert.equal(move('/pricing.html'), `${SITE}/pricing`);
   assert.equal(move('/pricing/'), `${SITE}/pricing`);
-  assert.equal(move('/benchmark/method.html?x=1'), `${SITE}/benchmark/method?x=1`);
+  assert.equal(move('/docs/model-selection.html?x=1'), `${SITE}/docs/model-selection?x=1`);
   assert.equal(move('/templates/immunefi/'), `${SITE}/templates/immunefi`);
   assert.equal(move('/index.html'), `${SITE}/`);
   assert.equal(move('/404.html'), `${SITE}/404`);

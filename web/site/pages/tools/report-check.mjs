@@ -97,7 +97,7 @@ ${button({ label: 'Add file', id: 'evidence-add', variant: 'secondary', icon: 'p
 <p class="score__note" id="score-note">Paste a draft, or load the example, to see each check with the line it found.</p>
 </div>
 <div class="cluster tool-actions">
-${button({ label: 'Run the full challenge on your model', href: '/?profile=report#workspace', id: 'check-handoff', variant: 'primary' })}
+${button({ label: 'Run the full challenge on your model', href: '/workbench?profile=report#workspace', id: 'check-handoff', variant: 'primary' })}
 ${button({ label: 'Copy checklist as Markdown', id: 'check-copy', icon: 'copy', disabled: true })}
 ${button({ label: 'Save evidence packet', id: 'check-save', variant: 'quiet', icon: 'download', disabled: true })}
 </div>
@@ -136,7 +136,7 @@ ${panel}
 <p class="lede">Each result is one of three states. <strong>Pass</strong>: the expected text is on the page, with the line that carries it. <strong>Missing</strong>: no matching evidence is stated, or the draft says the check was not done. <strong>Flagged</strong>: a line was found that a triager closes on, quoted so you can fix it.</p>
 </div>
 ${checkTable}
-<p class="muted">CVSS arithmetic follows <a class="link" href="https://www.first.org/cvss/v3.1/specification-document">FIRST’s CVSS 3.1 specification</a>; the check does not validate the chosen metrics.</p>
+<p class="tool-table__foot">CVSS arithmetic follows <a class="link" href="https://www.first.org/cvss/v3.1/specification-document">FIRST’s CVSS 3.1 specification</a>; the check does not validate the chosen metrics.</p>
 </section>
 
 <section class="section section--tight wrap" aria-labelledby="phrases-heading">
@@ -170,7 +170,7 @@ ${faq(QUESTIONS, { className: 'tool-faq' })}
 ${nextAction({
   title: 'The text is in order. Now test the claim.',
   text: 'A review on your own model splits the draft into claims and marks each one confirmed, overstated, contradicted or unverifiable, with the line that decides it.',
-  primary: { label: 'Review my report', href: '/?profile=report#workspace' },
+  primary: { label: 'Review my report', href: '/workbench?profile=report#workspace' },
   secondary: { label: 'How the challenge works', href: '/challenge-report' },
 })}
 
@@ -180,9 +180,7 @@ export default {
   path: PATH,
   title: `Bug bounty report check: ${COUNT} checks | Bounty Operator`,
   description: `Paste a draft bug bounty report: ${COUNT} instant checks (pinned commit, impact row, inline proof, live-network testing, AI disclosure) and citation checks.`,
-  nav: 'tools',
-  label: 'Report check',
-  order: 1,
+  nav: 'open-source',
   styles: TOOL_STYLES,
   scripts: ['/tools/report-check.mjs'],
   jsonld: [toolCrumbsLd(PATH), faqPageLd(QUESTIONS)],

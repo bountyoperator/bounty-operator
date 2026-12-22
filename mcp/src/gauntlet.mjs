@@ -76,13 +76,13 @@ export function gauntletPlan(context) {
     hosted: {
       stages: hostedCount,
       needs: hostedCount
-        ? `${hostedCount} of the ${total} stages run on the Bounty Operator server through run_review: a connection token, a provider, a model and that provider's key in this server's environment. Each one uses a hosted review; call account for the allowance. The last stage runs on an Operator plan: a free account is refused there with code operator_only.`
+        ? `${hostedCount} of the ${total} stages run on the Bounty Operator server through run_review: a connection token, a provider, a model and that provider's key in this server's environment. Each one uses a hosted review; call account for the allowance. The last stage runs for Operator subscribers, and Operator takes no new ones: a free account is refused there with code operator_only.`
         : 'Every stage is answered by your own model.',
     },
     steps: [
       'Collect the draft report, the source files it cites and any proof. Name them as paths under the working directory and put the draft first.',
       'Build one context object from what the researcher has stated. The fields under "ask" are still empty: ask for them once, and leave out what the researcher does not have.',
-      ...(hostedCount ? ['Ask once which provider and model to run the hosted stages on, and call account to see how many reviews the plan allows today. On a free plan, say before stage 1 that the last stage runs on Operator.'] : []),
+      ...(hostedCount ? ['Ask once which provider and model to run the hosted stages on, and call account to see how many reviews the plan allows today. On a free plan, say before stage 1 that one hosted stage runs per UTC day and that the last stage runs for Operator subscribers only.'] : []),
       `Run the ${total} stages in order, each by its instruction. A stage whose tool is run_review returns the review. A stage whose tool is prepare_review returns a request you answer yourself.`,
       'Keep every review under its stage\'s saveAs name.',
       'From stage 2 on, pass every earlier review under files: its saveAs name as the name, the review text as the content.',

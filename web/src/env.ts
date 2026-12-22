@@ -1,8 +1,7 @@
 // Bindings and constants shared by every Worker module.
 
-export const VERSION = '0.9.23';
+export const VERSION = '0.9.24';
 export const SUPPORT_EMAIL = 'support@bountyoperator.com';
-export const PRICE = Object.freeze({ usd: 10, interval: 'month', included_api_credit_usd: 2 });
 
 /** The Workers Rate Limiting binding: a counter held at the edge, with no database write. */
 export interface EdgeLimiter {
@@ -55,12 +54,6 @@ export interface Call {
   env: Env;
   ctx: ExecutionContext;
   url: URL;
-  /**
-   * Set only on the in-process Model API call a hosted review makes: called
-   * once when the model's worker is found to be starting, so the review can
-   * tell its reader. See readyWorker in inference.ts.
-   */
-  onStarting?: () => void;
 }
 
 export function seconds(): number {

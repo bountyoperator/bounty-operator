@@ -91,17 +91,48 @@ export function canonicalRedirect(method: string, url: URL, siteOrigin: string):
   return `${siteOrigin}${url.pathname}${url.search}`;
 }
 
-// Addresses that tools and people try first, answered where the file lives.
+// Addresses that tools and people try first, answered where the file lives, and
+// pages that are gone, answered by the closest one that is still here.
 // RFC 9116 allows a redirect from the top-level security.txt.
 const ALIASES: Readonly<Record<string, string>> = Object.freeze({
   '/security.txt': '/.well-known/security.txt',
   '/favicon.png': '/icon-192.png',
+  '/skills': '/open-source#skills',
+  '/audits': '/services',
+  '/portfolio': '/work',
+  '/benchmark': '/open-source',
+  '/benchmark/method': '/open-source',
+  '/model-api': '/support#model-api',
+  '/docs/model-api': '/support#model-api',
 });
 
 /** The address a GET or HEAD for an alias moves to, or null. */
 export function aliasRedirect(method: string, url: URL): string | null {
   if (method !== 'GET' && method !== 'HEAD') return null;
   return Object.hasOwn(ALIASES, url.pathname) ? `${url.origin}${ALIASES[url.pathname]}` : null;
+}
+
+const LEGACY_WORKBENCH_PARAMS = [
+  'profile',
+  'start',
+  'provider',
+  'example',
+  'checkout',
+  'api_checkout',
+  'api_autotopup',
+  'code',
+] as const;
+
+/**
+ * Legacy workbench, OAuth and Stripe query links on `/` move temporarily (302)
+ * to `/workbench` with the same query string so external bookmarks and
+ * in-flight callbacks keep working after the homepage pivot.
+ */
+export function legacyWorkbenchRedirect(method: string, url: URL): string | null {
+  if (method !== 'GET' && method !== 'HEAD') return null;
+  if (url.pathname !== '/') return null;
+  if (!LEGACY_WORKBENCH_PARAMS.some((param) => url.searchParams.has(param))) return null;
+  return `${url.origin}/workbench${url.search}`;
 }
 
 /**

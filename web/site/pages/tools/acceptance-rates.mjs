@@ -174,7 +174,7 @@ ${ratesTable}
 ${nextAction({
   title: 'Find out which side of the rate your finding is on',
   text: 'The triager simulation reads your draft as the programme triager, ranks the three likeliest rejection reasons, quotes the sentence that triggers each and names the evidence that flips it.',
-  primary: { label: 'Simulate the triager', href: '/?profile=triage#workspace' },
+  primary: { label: 'Simulate the triager', href: '/workbench?profile=triage#workspace' },
   secondary: { label: 'How the simulation works', href: '/triager-simulation' },
 })}
 
@@ -184,9 +184,7 @@ export default {
   path: PATH,
   title: 'Acceptance rates by vulnerability class | Bounty Operator',
   description: `Acceptance rates for ${ROWS.length} smart-contract bug classes from ${number(DATASET.total_findings)} judged audit-contest findings, with the sample size on every row. Sortable.`,
-  nav: 'tools',
-  label: 'Acceptance rates',
-  order: 4,
+  nav: 'open-source',
   styles: TOOL_STYLES,
   scripts: ['/tools/acceptance-rates.mjs'],
   jsonld: [toolCrumbsLd(PATH), datasetLd],

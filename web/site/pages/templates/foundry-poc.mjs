@@ -194,7 +194,7 @@ const body = html`
 
       <section class="tpl-block" aria-labelledby="scaffold">
         <h2 id="scaffold">The scaffold</h2>
-        <p class="tpl-block__lede">Save it as ${plain(`\`test/${FILE}\``)} in the project’s repository. It compiles as it stands and fails until the path is filled in. Amber lines are yours to fill. Blue lines are the two assertions.</p>
+        <p class="tpl-block__lede">Save it as ${plain(`\`test/${FILE}\``)} in the project’s repository. It compiles as it stands and fails until the path is filled in. Lines marked TODO are yours to fill. The two orange lines are the assertions.</p>
         <div data-template-source>
           ${codeBlock({ code: scaffold, name: `test/${FILE}`, highlight: assertions, flag: todos, copy: true, className: 'tpl-scaffold' })}
         </div>
@@ -243,7 +243,7 @@ const body = html`
           note: `Proof written from the Foundry PoC template at bountyoperator.com/templates/foundry-poc.`,
           label: 'Your test file, then its output',
           placeholder: 'Paste the filled test and the output of both runs.',
-          primary: { label: 'Review this proof', href: '/?profile=poc#workspace' },
+          primary: { label: 'Review this proof', href: '/workbench?profile=poc#workspace' },
           intro: html`<p class="tpl-block__lede">Paste the filled test and its output. The button below opens a review with Proof review selected. It goes through the test step by step: executed, mocked or narrated, and whether the end state is the one the impact row names.</p>`,
         })}
       </section>
@@ -270,7 +270,7 @@ export default {
   title: 'Foundry PoC template | Bounty Operator',
   description:
     'Foundry fork-test scaffold for a bug bounty PoC: pinned block, named actors, concrete values, a control run and a final assertion on what the impact names.',
-  label: 'Foundry PoC template',
+  nav: 'open-source',
   styles: ['/css/templates.css'],
   scripts: ['/templates/template.mjs'],
   jsonld: [

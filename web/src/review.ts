@@ -10,7 +10,6 @@ import type { Call, Env } from './env.ts';
 import { count } from './funnel.ts';
 import { instructionsFor, outputScanner } from './hosted.ts';
 import { ApiError, errorBody } from './http.ts';
-import { STARTUP_MS, inferenceEndpoint } from './inference.ts';
 import { LEASE_SECONDS, extendLease, finishReview, paidAccess, reserveReview } from './quota.mjs';
 
 export type Channel = 'web' | 'mcp';
@@ -63,17 +62,9 @@ const LEASE_RENEW_SECONDS = 60;
 // learns that the reader has gone when no abort signal arrives.
 const KEEP_ALIVE_MS = 5000;
 // Until the provider accepts a streamed review, a comment line is written this
-// often. A hosted model can take ten minutes to start, far longer than a
-// browser or a proxy waits on a silent request.
-const WARMING_KEEP_ALIVE_MS = 15000;
-/**
- * The `status` event a streamed review sends once, when the Model API finds
- * that the model's worker is starting (Call.onStarting; see readyWorker).
- */
-export const STARTING_STATUS = Object.freeze({
-  state: 'starting',
-  message: `Starting the model. The first request after a quiet spell can take up to ${STARTUP_MS / 60000} minutes; you are not charged for the wait.`,
-});
+// often. A provider can take minutes to accept one, longer than a browser or a
+// proxy waits on a silent request.
+const OPENING_KEEP_ALIVE_MS = 15000;
 // A browser that disconnects after this much of a streamed review has had a
 // review: the text was on screen as it arrived.
 // The same length decides whether an answer the provider cut short counts.
@@ -127,6 +118,10 @@ export function resolveProfileId(value: unknown): string {
 export function parseReviewRequest(body: Record<string, unknown>, apiKey: unknown = body.apiKey): ReviewRequest {
   const profileId = resolveProfileId(body.profile);
 
+  // Packages up to 0.9.23 still list the closed Model API as a provider.
+  if (body.provider === 'bountyoperator') {
+    throw new ApiError('The Bounty Operator Model API is closed. Choose another provider and use its API key.', 400, 'bad_provider');
+  }
   let selected;
   try {
     selected = findProvider(body.provider as string);
@@ -191,10 +186,10 @@ export async function assertPlanCovers(env: Env, accountId: string, profileId: s
   const profile = reviewProfile(profileId);
   const part = OPERATOR_RUNS[profile.id] ?? 'part of an Operator run';
   throw new ApiError(
-    `${profile.name} is ${part}, which runs on Operator. Nothing was sent to the provider and today's review was not used.`,
+    `${profile.name} is ${part}, which runs for Operator subscribers. Nothing was sent to the provider and today's review was not used.`,
     403,
     'operator_only',
-    { profile: profile.id, upgradeUrl: `${env.SITE_ORIGIN}/pricing` },
+    { profile: profile.id },
   );
 }
 
@@ -276,10 +271,7 @@ async function reserve(env: Env, ctx: ExecutionContext, accountId: string, profi
   }
   count(env, ctx, 'quota_hit');
   const resetsAt = new Date((Math.floor(now / 86400) + 1) * 86400000).toISOString();
-  throw new ApiError("Today's free review is used. The next one opens at 00:00 UTC. Operator has no daily limit.", 429, 'daily_used', {
-    resetsAt,
-    upgradeUrl: `${env.SITE_ORIGIN}/pricing`,
-  });
+  throw new ApiError("Today's free review is used. The next one opens at 00:00 UTC. Copy-paste reviews in your chat app have no limit.", 429, 'daily_used', { resetsAt });
 }
 
 /**
@@ -383,36 +375,12 @@ function toResult(prepared: Prepared, review: string, answer: ProviderAnswer): R
   };
 }
 
-function providerCall(call: Call, input: ReviewRequest, prepared: Prepared, signal: AbortSignal) {
-  // call.onStarting goes with the in-process call: the Model API knows when a worker is starting.
-  const inProcess = input.provider === 'bountyoperator'
-    ? { fetch: (url: string, init?: RequestInit) => inferenceEndpoint({ request: new Request(url, init), env: call.env, ctx: call.ctx, url: new URL(url), onStarting: call.onStarting }) }
-    : {};
-  return { provider: input.provider, model: input.model, apiKey: input.apiKey, prepared, signal, ...inProcess };
-}
-
-/** Keep the reservation alive while a hosted model warms before sending headers. */
-async function openProviderStream(call: Call, input: ReviewRequest, prepared: Prepared, signal: AbortSignal, keepLease: () => void) {
-  let stop = (): void => {};
-  if (input.provider === 'bountyoperator' && !signal.aborted) {
-    const timer = setInterval(keepLease, LEASE_RENEW_SECONDS * 1000);
-    stop = () => clearInterval(timer);
-    signal.addEventListener('abort', stop, { once: true });
-  }
-  try {
-    return await providerStream(providerCall(call, input, prepared, signal));
-  } finally {
-    stop();
-    signal.removeEventListener('abort', stop);
-  }
+function providerCall(input: ReviewRequest, prepared: Prepared, signal: AbortSignal) {
+  return { provider: input.provider, model: input.model, apiKey: input.apiKey, prepared, signal };
 }
 
 /** Runs a hosted review and returns the whole answer. */
-export async function runHostedReview(call: Call, accountId: string, input: ReviewRequest, channel: Channel): Promise<ReviewResult> {
-  // A JSON response still needs the hosted model's cold-start allowance and
-  // renewable review lease. Collect its provider stream into the same result.
-  if (input.provider === 'bountyoperator') return collectHostedReview(call, accountId, input, channel);
-  const { env, ctx, request } = call;
+export async function runHostedReview({ env, ctx, request }: Call, accountId: string, input: ReviewRequest, channel: Channel): Promise<ReviewResult> {
   assertReviewsEnabled(env);
   await assertPlanCovers(env, accountId, input.profileId);
   const prepared = await prepareChecked(input);
@@ -422,7 +390,7 @@ export async function runHostedReview(call: Call, accountId: string, input: Revi
   // request.signal aborts when the client disconnects, which stops the provider call.
   const signal = AbortSignal.any([request.signal, AbortSignal.timeout(SINGLE_ANSWER_LIMIT_MS)]);
   try {
-    const { text, ...answer } = await providerReview(providerCall(call, input, prepared, signal));
+    const { text, ...answer } = await providerReview(providerCall(input, prepared, signal));
     const scanner = outputScanner(input.profileId);
     if (scanner) {
       scanner.push(text);
@@ -483,7 +451,7 @@ export async function collectHostedReview(
   };
 
   try {
-    const events = await openProviderStream({ env, ctx, request, url: new URL(request.url) }, input, prepared, abort.signal, keepLease);
+    const events = await providerStream(providerCall(input, prepared, abort.signal));
     const parts: string[] = [];
     let chars = 0;
     for await (const event of withKeepAlive(events, KEEP_ALIVE_MS)) {
@@ -551,13 +519,13 @@ async function* withKeepAlive<T>(source: AsyncIterable<T>, intervalMs: number): 
 
 /**
  * Waits for the provider to accept a streamed review. Until it does, `beat`
- * runs every WARMING_KEEP_ALIVE_MS. It never runs after the provider has
+ * runs every OPENING_KEEP_ALIVE_MS. It never runs after the provider has
  * answered or failed.
  */
 async function whileOpening<T>(opening: Promise<T>, beat: () => void): Promise<T> {
   // The timer stays inside this function, so its type is whatever setInterval
   // returns; see withKeepAlive.
-  const beats = setInterval(beat, WARMING_KEEP_ALIVE_MS);
+  const beats = setInterval(beat, OPENING_KEEP_ALIVE_MS);
   try {
     return await opening;
   } finally {
@@ -573,13 +541,9 @@ async function whileOpening<T>(opening: Promise<T>, beat: () => void): Promise<T
  * with code `provider_policy` when it came as an error; neither is counted.
  *
  * The stream opens as soon as the review is reserved, before the provider has
- * answered: a hosted model can take ten minutes to start. Until the provider
- * accepts the request a `: keep-alive` comment goes out every 15 seconds. A
- * Bounty Operator review whose model the Model API finds starting gets one
- * `status` event, STARTING_STATUS; a warm model and any other provider never
- * send one. An error the provider reports before its first token (bad key,
- * unknown model, rate limit, a model that did not start) is therefore an
- * `error` event too.
+ * answered. Until the provider accepts the request a `: keep-alive` comment
+ * goes out every 15 seconds. An error the provider reports before its first
+ * token (bad key, unknown model, rate limit) is therefore an `error` event too.
  *
  * Errors found before anything is reserved or sent (paused reviews, the plan,
  * the inputs, the allowance) are thrown, so the caller answers them as
@@ -627,19 +591,9 @@ export async function streamHostedReview({ env, ctx, request }: Call, accountId:
     void send(text).catch(() => {});
   };
 
-  // The Model API calls this when it finds the model's worker starting. It is
-  // said once, and only before the provider has accepted the review.
-  let opened = false;
-  let announced = false;
-  const onStarting = (): void => {
-    if (opened || announced) return;
-    announced = true;
-    sendNow(sseEvent('status', STARTING_STATUS));
-  };
-
   // The provider call starts now, and the response does not wait for it. The
   // pump reads the outcome; until then a failure is not an unhandled rejection.
-  const opening = openProviderStream({ env, ctx, request, url: new URL(request.url), onStarting }, input, prepared, abort.signal, keepLease);
+  const opening = providerStream(providerCall(input, prepared, abort.signal));
   opening.catch(() => {});
 
   // The answer of a hosted profile passes through the scanner, which holds
@@ -671,8 +625,6 @@ export async function streamHostedReview({ env, ctx, request }: Call, accountId:
       const events = await whileOpening(opening, () => {
         keepLease();
         sendNow(': keep-alive\n\n');
-      }).finally(() => {
-        opened = true;
       });
       for await (const event of withKeepAlive(events, KEEP_ALIVE_MS)) {
         keepLease();

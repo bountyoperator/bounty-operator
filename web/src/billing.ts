@@ -1,6 +1,7 @@
-// The Operator subscription: US$10 a week through Stripe Checkout. Access is
-// always recomputed from Stripe's current state, never taken from an event
-// payload, so a replayed or forged-looking event cannot grant anything.
+// Operator subscriptions, which take no new subscribers: this module keeps the
+// existing ones in step with Stripe. Access is always recomputed from Stripe's
+// current state, never taken from an event payload, so a replayed or
+// forged-looking event cannot grant anything.
 
 import Stripe from 'stripe';
 import { applyAutoTopupSetupEvent } from './api-autotopup.ts';
@@ -15,8 +16,6 @@ import type { InferenceBilling } from './inference.ts';
 import { RENEWAL_GRACE_SECONDS } from './quota.mjs';
 
 const PRICE_CENTS = 1000;
-const CHECKOUT_SECONDS = 3600;
-const PRICE_CHECK_SECONDS = 600;
 /** A renewal invoice older than this that is still unpaid no longer carries access. */
 const RENEWAL_WINDOW_SECONDS = 86400;
 /**
@@ -94,12 +93,8 @@ export function apiTopupsClosure({ open, reason }: TopupsDecision): TopupsClosur
   return 'unknown';
 }
 
-function unavailable(message = 'Subscriptions are not open right now. The free plan works as usual.'): ApiError {
-  return new ApiError(message, 503, 'billing_unavailable');
-}
-
-function alreadySubscribed(): ApiError {
-  return new ApiError('This account already has a subscription. Open Manage subscription.', 409, 'billing_exists');
+function unavailable(): ApiError {
+  return new ApiError('Billing is not available right now. The free plan works as usual.', 503, 'billing_unavailable');
 }
 
 export function stripeClient(env: Env): Stripe {
@@ -494,30 +489,8 @@ export async function subscriptionSummary(db: D1Database, accountId: string): Pr
 }
 
 // ---------------------------------------------------------------------------
-// Checkout and the customer portal
+// The Stripe customer and the customer portal
 // ---------------------------------------------------------------------------
-
-let priceVerified = { id: '', until: 0 };
-
-/** Confirms that the configured price is the live US$10 Operator plan before anyone is sent to pay it. */
-async function verifiedClient(env: Env): Promise<Stripe> {
-  const api = stripeClient(env);
-  const now = seconds();
-  if (priceVerified.id === env.STRIPE_PRICE_ID && priceVerified.until > now) return api;
-
-  const price = await api.prices.retrieve(env.STRIPE_PRICE_ID);
-  const valid =
-    price.active &&
-    price.livemode &&
-    price.currency === 'usd' &&
-    price.unit_amount === PRICE_CENTS &&
-    (price.recurring?.interval === 'month' || price.recurring?.interval === 'week') &&
-    price.recurring.interval_count === 1;
-  if (!valid) throw unavailable();
-
-  priceVerified = { id: env.STRIPE_PRICE_ID, until: now + PRICE_CHECK_SECONDS };
-  return api;
-}
 
 export async function customerFor(env: Env, api: Stripe, accountId: string): Promise<string> {
   const account = await env.DB.prepare('SELECT stripe_customer FROM accounts WHERE id = ?').bind(accountId).first<{ stripe_customer: string | null }>();
@@ -534,69 +507,6 @@ export async function customerFor(env: Env, api: Stripe, accountId: string): Pro
   return stored!.stripe_customer;
 }
 
-/**
- * Returns the Stripe Checkout URL for the Operator plan. `ownCheck` marks a
- * request from one of our own checks, whose checkout is not counted.
- */
-export async function createCheckout(env: Env, ctx: ExecutionContext, accountId: string, ownCheck = false): Promise<string> {
-  const api = await verifiedClient(env);
-
-  const active = await env.DB.prepare("SELECT 1 FROM subscriptions WHERE account_id = ? AND status = 'active' AND paid_until > ? LIMIT 1")
-    .bind(accountId, seconds())
-    .first();
-  if (active) throw alreadySubscribed();
-
-  const customer = await customerFor(env, api, accountId);
-
-  // A subscription paid for before its webhook arrived is found here and synced.
-  const storedPrices = await env.DB.prepare('SELECT price_id FROM subscriptions WHERE account_id = ? AND price_id IS NOT NULL').bind(accountId).all<{ price_id: string }>();
-  const allowedPrices = [env.STRIPE_PRICE_ID, ...storedPrices.results.map((r) => r.price_id)];
-  const subscriptions = await api.subscriptions.list({ customer, status: 'all', limit: 100 });
-  for (const subscription of subscriptions.data) {
-    const isOperator =
-      subscription.items.data.some((item) => allowedPrices.includes(item.price.id)) ||
-      isLegacyWeeklyOperator(subscription, false);
-    if (!isOperator || ENDED_STATUSES.includes(subscription.status)) continue;
-    await syncSubscription(env, ctx, subscription.id, accountId);
-    throw alreadySubscribed();
-  }
-
-  const open = await api.checkout.sessions.list({ customer, status: 'open', limit: 10 });
-  const pending = open.data.find((session) => session.metadata?.app === APP_TAG && session.mode === 'subscription');
-  if (pending?.url) return pending.url;
-
-  // Stripe requires at least 30 minutes between now and expiry, so the time is
-  // read here, after every slower call above.
-  const expiresAt = seconds() + CHECKOUT_SECONDS;
-  const origin = env.SITE_ORIGIN;
-  const session = await api.checkout.sessions.create(
-    {
-      mode: 'subscription',
-      customer,
-      client_reference_id: accountId,
-      line_items: [{ price: env.STRIPE_PRICE_ID, quantity: 1 }],
-      success_url: `${origin}/?checkout=complete&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/pricing?checkout=cancelled`,
-      metadata: { app: APP_TAG, account_id: accountId },
-      subscription_data: { metadata: { app: APP_TAG, account_id: accountId } },
-      expires_at: expiresAt,
-      // Carry the site's cream and charcoal brand colours into hosted checkout.
-      // Stripe chooses the contrasting text colour on each.
-      branding_settings: { display_name: 'Bounty Operator', background_color: '#f6e7cc', button_color: '#18232d' },
-      custom_text: {
-        submit: {
-          message: `US$10 every month until cancelled. Includes US$2 in Bounty Operator API credit per paid month. By subscribing, you agree to the [Bounty Operator terms](${origin}/terms). Other AI provider usage is billed separately.`,
-        },
-      },
-    },
-    { idempotencyKey: `bounty-checkout-${accountId}-${expiresAt}` },
-  );
-  if (!session.url) throw unavailable();
-
-  if (!ownCheck) count(env, ctx, 'checkout_created');
-  return session.url;
-}
-
 /** Returns the Stripe customer-portal URL, where a subscriber updates the card or cancels. */
 export async function createPortal(env: Env, accountId: string): Promise<string> {
   const api = stripeClient(env);
@@ -605,29 +515,10 @@ export async function createPortal(env: Env, accountId: string): Promise<string>
 
   const session = await api.billingPortal.sessions.create({
     customer: account.stripe_customer,
-    return_url: `${env.SITE_ORIGIN}/#account`,
+    return_url: `${env.SITE_ORIGIN}/workbench#account`,
     ...(env.STRIPE_PORTAL_CONFIGURATION ? { configuration: env.STRIPE_PORTAL_CONFIGURATION } : {}),
   });
   return session.url;
-}
-
-/** Called when the browser returns from Checkout: syncs the new subscription without waiting for the webhook. */
-export async function reconcileCheckout(env: Env, ctx: ExecutionContext, accountId: string, sessionId: unknown): Promise<void> {
-  if (typeof sessionId !== 'string' || !/^cs_live_[A-Za-z0-9]{1,200}$/.test(sessionId)) {
-    throw new ApiError('Checkout reference is not valid.', 400, 'bad_request');
-  }
-  const api = stripeClient(env);
-  const session = await api.checkout.sessions.retrieve(sessionId);
-  const account = await env.DB.prepare('SELECT stripe_customer FROM accounts WHERE id = ?').bind(accountId).first<{ stripe_customer: string | null }>();
-
-  const belongs =
-    session.client_reference_id === accountId && session.customer === account?.stripe_customer && session.metadata?.app === APP_TAG;
-  if (!belongs) throw new ApiError('This checkout belongs to another account.', 403, 'forbidden');
-
-  if (session.status === 'complete' && session.subscription) {
-    const subscriptionId = typeof session.subscription === 'string' ? session.subscription : session.subscription.id;
-    await syncSubscription(env, ctx, subscriptionId, accountId);
-  }
 }
 
 // ---------------------------------------------------------------------------

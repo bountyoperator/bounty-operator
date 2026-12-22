@@ -1,8 +1,8 @@
 /**
- * The account panel: sign-in, the signed-in sheet, checkout, and the header
- * control. This is the module other teams import.
+ * The account panel: sign-in, the signed-in sheet and the account button. This
+ * is the module the rest of the site imports.
  *
- *   import { requireSignIn, startCheckout, openAccount, onAccountChange } from './account.mjs';
+ *   import { requireSignIn, openAccount, onAccountChange } from './account.mjs';
  *
  *   if (!(await requireSignIn({ reason: 'review' }))) return;   // the visitor closed the dialog
  *   runTheReview();
@@ -13,15 +13,14 @@
  *                                                          false when they close the dialog. After a new account it
  *                                                          resolves when the recovery code has been saved.
  *   onAccountChange(fn, { immediate }?) -> unsubscribe()   fn(account, previous) on every change of the account
- *   startCheckout()                  -> Promise<boolean>   sign-in if needed, save the workbench, go to Stripe Checkout.
+ *   openBillingPortal()              -> Promise<boolean>   sign-in if needed, save the workbench, go to the Stripe customer portal.
  *                                                          false when nothing was opened; the reason is shown in Billing.
- *   openBillingPortal()              -> Promise<boolean>   the same for the Stripe customer portal
  *   initAccount()                    -> void               wires the page; runs by itself when the module loads in a browser
- *   REASONS                          the built-in reasons: 'review', 'operator', 'billing', 'account', 'token'
+ *   REASONS                          the built-in reasons: 'review', 'billing', 'account', 'signup', 'token'
  *   reasonText(reason, returning)    -> string             the line the dialog shows for a reason
  *   opensOnSignIn(reason, known?)    -> boolean            the dialog leads with Sign in, not Create account
  *   ACCOUNT_LINKS                    the account links besides /#account: { tab, reason? } for each
- *   headerControl(account, known?)   -> { label, chip, tone, name }    what the header button says for an account;
+ *   accountControl(account, known?)   -> { label, chip, tone, name }    what the account button says for an account;
  *                                                          known: this browser has signed in before
  *   inAppBrowser(userAgent)          -> '' | 'X' | 'Facebook' | 'Instagram' | 'LinkedIn' | 'TikTok'   the app whose in-app browser this is
  *   capabilityMessage(support, userAgent) -> { tone, title, body, copyLink } | null   what the dialog says about passkeys here
@@ -29,21 +28,18 @@
  * `reason` is one of the REASONS keys, or your own sentence. It is the first
  * line of the dialog:
  *   'review'    "Create a free account to run this review. One passkey prompt, no email."
- *   'operator'  "Operator is US$10 a month. Account first, then Stripe."
  * A new browser sees the create line and Create account first, whatever the
  * reason but 'billing'. A browser that has signed in before sees Sign in first.
  *
  * What the module wires without being asked
- *   #account-button                       the header control: "Sign up" in a new browser, "Sign in" in one
- *                                         that has signed in before, or the plan chip and "Account"
+ *   #account-button                       the button in the workbench's head: "Sign up" in a new browser, "Sign in"
+ *                                         in one that has signed in before, or the plan chip and "Account"
  *   a[href="/#account"], a[href="#account"]   open the panel in place
- *   [data-account-action="open|signin|checkout|billing"]   buttons on any page; data-account-reason names the reason
+ *   [data-account-action="open|signin|billing"]   buttons on any page; data-account-reason names the reason
  *   location.hash === '#account'          opens the panel on load
+ *   location.hash === '#account/billing'  the same with the reason 'billing', then the Billing tab
  *   location.hash === '#account/connections'   the same with the reason 'token', then the Connections tab
  *                                         (the "Create a free account and token" buttons on /mcp)
- *   ?checkout=complete                    confirms the payment (POST /api/billing/reconcile, up to five times),
- *                                         shows the bar at the top of the page and puts the visitor back where they were
- *   ?checkout=cancelled                   a quiet line in the pricing section
  *   the passkey re-check                  registered with api.mjs: a `reauth` answer opens "Confirm it's you"
  *
  * DOM ids
@@ -51,33 +47,20 @@
  *   #account-capability  #account-status  #account-recover  #account-recovery-input  #account-recover-submit
  *   #recovery-code  #recovery-copy  #recovery-download  #recovery-saved
  *   #reauth-dialog  #reauth-confirm  #reauth-cancel  #reauth-status
- *   #checkout-banner  #checkout-note
  *   The signed-in sheet's ids are listed in portal.mjs.
  *
  * Nothing sensitive is stored: localStorage["bo:known"] = "1" says only that
  * this browser has signed in before. It decides which button comes first and
- * whether the header control reads Sign in or Sign up; theme.js reads it too,
- * for the pages that do not load this module.
+ * whether the account button reads Sign in or Sign up; theme.js reads it too,
+ * so the button is right from the first paint.
  */
 
 import { ApiError, account as loadAccount, currentAccount, planOf, request, setReauthHandler, subscribeAccount, track } from './api.mjs';
-import {
-  OPERATOR_ACTIVE,
-  OPERATOR_ACTIVE_BODY,
-  OPERATOR_ACTIVE_TITLE,
-  cleanReturnUrl,
-  confirmCheckout,
-  goToBillingPortal,
-  goToCheckout,
-  readCheckoutReturn,
-  showBanner,
-  showCheckoutNote,
-  takePlace,
-} from './billing-ui.mjs';
+import { goToBillingPortal } from './billing-ui.mjs';
 import { EVENTS } from './events.mjs';
 import { PASSKEY_PROVIDERS, isCancelled, passkeySupport, registerPasskey, signInWithPasskey } from './passkey.mjs';
 import { clearStatus, closePortal, copyButton, dialogShell, isPortalOpen, onPortalSignedOut, openPortal, portalPasskeyIds, recoveryPanel, setStatus } from './portal.mjs';
-import { announce, button, dialogController, el, formatCountdown, icon, isBusy, on, setBusy } from './ui.mjs';
+import { button, dialogController, el, formatCountdown, icon, isBusy, on, setBusy } from './ui.mjs';
 
 const KNOWN_KEY = 'bo:known';
 const RECOVERY_CODE = /^[A-Za-z0-9_-]{43}$/;
@@ -97,11 +80,6 @@ export const REASONS = Object.freeze({
     signin: 'Sign in to run this review. One passkey prompt.',
     next: 'run the review',
   },
-  operator: {
-    create: 'Operator is US$10 a month. Account first, then Stripe.',
-    signin: 'Operator is US$10 a month. Sign in first, then Stripe.',
-    next: 'continue to Stripe',
-  },
   billing: {
     create: 'Sign in to manage billing. Stripe holds the card and the invoices.',
     signin: 'Sign in to manage billing. Stripe holds the card and the invoices.',
@@ -120,12 +98,6 @@ export const REASONS = Object.freeze({
       'A free account runs Triager simulation, Prior-art overlap and six more checks a chat app can’t, one a day on your own AI key, plus a token for your coding agent. One passkey prompt, no email, no card.',
     signin: 'Sign in with the passkey on this device. No password, no email.',
     next: '',
-  },
-  // The Model API's "Get an API key" (/#account/api).
-  api: {
-    create: 'Create a free account to get a Model API key. One passkey prompt, no email. Add credit when you are ready.',
-    signin: 'Sign in to open your Model API keys and credit. One passkey prompt.',
-    next: 'open Model API',
   },
   token: {
     create: 'Create a free account to get your MCP token. One passkey prompt, no email. The token is shown once, with the setup command for your client.',
@@ -150,8 +122,8 @@ export function reasonText(reason, returning = false) {
 /**
  * Whether the dialog leads with Sign in rather than Create account. A new
  * browser is offered an account first, whatever opened the dialog: the
- * header's Sign up, a first review, an upgrade or the /mcp token. Billing
- * exists only on an account, so it means sign in.
+ * account button, a first review or the /mcp token. Billing exists only on an
+ * account, so it means sign in.
  *
  * @param {string} [reason]  Why the dialog opened.
  * @param {boolean} [known]  This browser has signed in before.
@@ -166,14 +138,14 @@ function nextStep(reason) {
 }
 
 /**
- * What the header control shows for an account. Signed out, a new browser is
+ * What the account button shows for an account. Signed out, a new browser is
  * asked to sign up and one that has signed in before to sign in.
  *
  * @param {import('./api.mjs').Account} value
  * @param {boolean} [known]  This browser has signed in before.
  * @returns {{ label: string, chip: string, tone: 'neutral' | 'operator' | 'danger', name: string }}  `name` is the accessible name.
  */
-export function headerControl(value, known = false) {
+export function accountControl(value, known = false) {
   const plan = planOf(value);
   if (plan === 'anon') {
     const label = known ? 'Sign in' : 'Sign up';
@@ -688,7 +660,7 @@ async function loaded() {
 /**
  * Makes sure the visitor is signed in, opening the dialog when they are not.
  *
- * @param {{ reason?: string }} [options]  A REASONS key ('review', 'operator', 'billing', 'account') or your own sentence.
+ * @param {{ reason?: string }} [options]  A REASONS key ('review', 'token', 'billing', 'account') or your own sentence.
  * @returns {Promise<boolean>} true when signed in; false when the dialog was closed.
  */
 export async function requireSignIn({ reason: why } = {}) {
@@ -702,14 +674,14 @@ export async function requireSignIn({ reason: why } = {}) {
  * Opens the account panel: the sign-in dialog for a signed-out visitor (the
  * sheet follows once they are in), the sheet for a signed-in one.
  *
- * @param {{ tab?: 'overview' | 'reviews' | 'connections' | 'api' | 'security' | 'billing', reason?: string }} [options]
+ * @param {{ tab?: 'overview' | 'reviews' | 'connections' | 'security' | 'billing', reason?: string }} [options]
  *   `reason` is the dialog's first line for a signed-out visitor: a REASONS key or a sentence.
  * @returns {Promise<void>}
  */
 export async function openAccount({ tab, reason: why } = {}) {
   const current = await loaded();
   if (current.signedIn) {
-    // The header control always lands on Overview: the plan and today's usage.
+    // The account button always lands on Overview: the plan and today's usage.
     if (!isPortalOpen() || tab) openPortal({ tab: tab ?? 'overview' });
     return;
   }
@@ -718,7 +690,7 @@ export async function openAccount({ tab, reason: why } = {}) {
 
 /**
  * Subscribes to the account. `fn(account, previous)` runs on every change:
- * sign-in, sign-out, a finished review, an upgrade.
+ * sign-in, sign-out, a finished review, a plan that changed.
  *
  * @param {(account: import('./api.mjs').Account, previous: import('./api.mjs').Account) => void} fn
  * @param {{ immediate?: boolean }} [options]  Also call `fn` now with the current account.
@@ -726,36 +698,6 @@ export async function openAccount({ tab, reason: why } = {}) {
  */
 export function onAccountChange(fn, options) {
   return subscribeAccount(fn, options);
-}
-
-/**
- * Starts Operator checkout: signs the visitor in when needed, stores the
- * workbench for the tab, and leaves for Stripe. When checkout cannot open,
- * the Billing section says why and offers the next step.
- *
- * @returns {Promise<boolean>} true when the page is leaving for Stripe.
- */
-export async function startCheckout() {
-  track(EVENTS.UPGRADE_CLICKED);
-  if (!(await requireSignIn({ reason: 'operator' }))) return false;
-
-  // The account reloads after sign-in; wait for the plan before deciding.
-  const current = await loaded();
-  if (planOf(current) === 'operator') {
-    openPortal({ tab: 'billing', message: { tone: 'success', title: 'Operator is already active on this account.' } });
-    return false;
-  }
-  if (current.billing !== 'live') {
-    openPortal({ tab: 'billing' });
-    return false;
-  }
-  try {
-    await goToCheckout();
-    return true;
-  } catch (error) {
-    openPortal({ tab: 'billing', error });
-    return false;
-  }
 }
 
 /**
@@ -775,108 +717,21 @@ export async function openBillingPortal() {
 }
 
 // ---------------------------------------------------------------------------
-// The header control
+// The account button
 // ---------------------------------------------------------------------------
 
-/** The button on the home page, and the link that stands in for it on every other page. */
-function headerControls() {
-  return [...document.querySelectorAll('#account-button, .site-header__actions a[href="/#account"]')];
-}
-
-function renderHeader(value = currentAccount()) {
-  const model = headerControl(value, isKnown());
-  for (const control of headerControls()) {
-    control.classList.add('account-control');
-    control.dataset.plan = planOf(value);
-    const chip = model.chip
-      ? el('span', { class: ['chip', model.tone !== 'danger' && 'status'], dataset: { status: model.tone === 'operator' ? 'operator' : model.tone === 'neutral' ? 'free' : null, tone: model.tone === 'danger' ? 'danger' : null }, text: model.chip })
-      : null;
-    const person = model.chip ? icon('user') : null;
-    person?.classList.add('account-control__icon');
-    control.replaceChildren(...[person, chip, el('span', { class: 'btn__label', text: model.label })].filter(Boolean));
-    // The chip is short for the plan: the accessible name spells it out.
-    if (model.chip) control.setAttribute('aria-label', model.name);
-    else control.removeAttribute('aria-label');
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Coming back from Stripe
-// ---------------------------------------------------------------------------
-
-function restorePlace(place) {
-  if (!place || place.path !== location.pathname) return;
-  const target = place.hash ? document.getElementById(place.hash.slice(1)) : null;
-  // The workbench restores its own step first; scroll once it has laid out.
-  requestAnimationFrame(() => {
-    if (target) target.scrollIntoView({ block: 'start' });
-    else window.scrollTo(0, place.y);
-  });
-}
-
-async function confirmPayment(sessionId, { retried = false } = {}) {
-  showBanner({ tone: 'info', title: 'Confirming your payment with Stripe.', busy: true, dismissible: false });
-
-  const current = await loaded();
-  if (!current.signedIn) {
-    showBanner({
-      tone: 'info',
-      title: 'Sign in to finish activating Operator.',
-      actions: [
-        button({
-          label: 'Sign in',
-          variant: 'primary',
-          size: 'sm',
-          onClick: async () => {
-            if (await requireSignIn({ reason: 'Sign in to finish activating Operator.' })) confirmPayment(sessionId);
-          },
-        }),
-      ],
-    });
-    return;
-  }
-  if (planOf(current) === 'operator') {
-    showBanner({ tone: 'success', title: OPERATOR_ACTIVE_TITLE, body: OPERATOR_ACTIVE_BODY });
-    return;
-  }
-  if (current.billing !== 'live') {
-    showBanner({ tone: 'warn', title: 'Subscriptions are not open right now.', body: 'The free plan works as usual.' });
-    return;
-  }
-
-  const result = await confirmCheckout({ sessionId });
-  if (result.active) {
-    showBanner({ tone: 'success', title: OPERATOR_ACTIVE_TITLE, body: OPERATOR_ACTIVE_BODY });
-    announce(OPERATOR_ACTIVE);
-    return;
-  }
-  if (result.error?.code === 'signin' && !retried) {
-    // The session ended on the way back: this pass shows the Sign in bar.
-    confirmPayment(sessionId, { retried: true });
-    return;
-  }
-  const retry = button({ label: 'Check again', size: 'sm', onClick: () => confirmPayment(sessionId) });
-  if (result.error) {
-    showBanner({ tone: 'error', title: 'The payment could not be confirmed yet.', body: result.error.message, actions: [retry] });
-  } else {
-    showBanner({ tone: 'warn', title: 'Stripe has not confirmed the payment yet.', body: 'Check again in a minute. Nothing is charged twice.', actions: [retry] });
-  }
-}
-
-function handleCheckoutReturn() {
-  const returned = readCheckoutReturn();
-  if (!returned) return;
-  cleanReturnUrl();
-  const place = takePlace();
-
-  if (returned.state === 'cancelled') {
-    const text = 'Checkout closed. Nothing was charged.';
-    if (!showCheckoutNote(text)) showBanner({ tone: 'info', title: text });
-    restorePlace(place);
-    return;
-  }
-  restorePlace(place);
-  confirmPayment(returned.sessionId);
+function renderButton(value = currentAccount()) {
+  const control = document.querySelector('#account-button');
+  if (!control) return;
+  const model = accountControl(value, isKnown());
+  control.dataset.plan = planOf(value);
+  const chip = model.chip
+    ? el('span', { class: ['chip', model.tone !== 'danger' && 'status'], dataset: { status: model.tone === 'operator' ? 'operator' : model.tone === 'neutral' ? 'free' : null, tone: model.tone === 'danger' ? 'danger' : null }, text: model.chip })
+    : null;
+  control.replaceChildren(...[icon('user'), chip, el('span', { class: 'btn__label', text: model.label })].filter(Boolean));
+  // The chip is short for the plan: the accessible name spells it out.
+  if (model.chip) control.setAttribute('aria-label', model.name);
+  else control.removeAttribute('aria-label');
 }
 
 // ---------------------------------------------------------------------------
@@ -890,7 +745,10 @@ function ensureStyles() {
 
 /** The account links besides /#account: the tab each one lands on, and the dialog's reason on the way. */
 export const ACCOUNT_LINKS = Object.freeze({
-  '#account/api': Object.freeze({ tab: 'api', reason: 'api' }),
+  // From /terms and /support: where a subscription is cancelled.
+  '#account/billing': Object.freeze({ tab: 'billing', reason: 'billing' }),
+  // Bookmarks of the Model API tab: what is left of it is in Billing.
+  '#account/api': Object.freeze({ tab: 'billing', reason: 'billing' }),
   // From /mcp: an account, then the token. A new browser is offered Create account first.
   '#account/connections': Object.freeze({ tab: 'connections', reason: 'token' }),
 });
@@ -907,7 +765,6 @@ function openFromHash() {
 const ACTIONS = {
   open: () => openAccount(),
   signin: (control) => requireSignIn({ reason: control.dataset.accountReason }),
-  checkout: () => startCheckout(),
   billing: () => openBillingPortal(),
 };
 
@@ -939,17 +796,16 @@ export function initAccount() {
 
   // The page ships with "Sign up" and "Sign in" on the control; one label stays once the account is known.
   subscribeAccount((value, previous) => {
-    renderHeader(value);
+    renderButton(value);
     if (value.signedIn) markKnown();
     // Signed out in another tab while the sheet is open here.
     if (previous.signedIn && !value.signedIn && isPortalOpen()) closePortal();
   });
 
   loaded().then((value) => {
-    renderHeader(value);
+    renderButton(value);
     if (value.signedIn) markKnown();
     openFromHash();
-    handleCheckoutReturn();
   });
 }
 

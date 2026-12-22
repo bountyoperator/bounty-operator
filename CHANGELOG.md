@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.9.24 — 2026-12-22
+
+Website
+
+- The site now leads with private smart contract audits by Tradi3: what an
+  audit covers, fixed price ranges, and a form that asks for a quote.
+- Seventeen published findings, each with its severity, what the test measured
+  and a link to the report. A test holds every quoted line to the published
+  text.
+- New design: white pages, one typeface for text and one for code. The numbers
+  of a finding are drawn as pictures you can count. Motion follows the system
+  setting and can be paused on every page.
+- The review tool moved to /workbench. Old links to it still open it.
+- The three films are gone. /workbench opens two finished reviews instead, and
+  /mcp shows one review from the first request to the verdict.
+
+Closed
+
+- Paydirt, the model benchmark, is no longer updated, so its pages are gone.
+  The last results and the harness stay in the repository under `bench/`.
+- The Bounty Operator Model API is closed: no new keys, no top-ups, no
+  requests. Unused credit is refunded. The support page says how to ask.
+- Operator takes no new subscribers. Subscriptions that are running keep
+  every feature until they are cancelled.
+
+MCP
+
+- `run_review` on the local server reads every review as a stream, as the
+  website does. A slow model now has up to 15 minutes instead of 270 seconds,
+  and models that need it get the larger output allowance.
+- The provider `bountyoperator` is gone from the workbench and both MCP
+  servers. An older package that still names it is told to choose another.
+- The local MCP download is versioned 0.9.24; older release archives are
+  retained.
+
 ## 0.9.23 — 2026-11-12
 
 Bounty board

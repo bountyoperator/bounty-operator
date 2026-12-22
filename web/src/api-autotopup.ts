@@ -126,9 +126,10 @@ export async function createAutoTopupSetup(env: Env, api: Stripe, accountId: str
     mode: 'setup', currency: 'usd', customer, client_reference_id: accountId,
     metadata: { app: SETUP_TAG, setup_id: id, account_id: accountId },
     setup_intent_data: { metadata: { app: SETUP_TAG, setup_id: id, account_id: accountId }, description: 'Optional automatic API credit top-ups' },
-    success_url: `${env.SITE_ORIGIN}/?api_autotopup=complete#account/api`,
-    cancel_url: `${env.SITE_ORIGIN}/?api_autotopup=cancelled#account/api`,
+    success_url: `${env.SITE_ORIGIN}/model-api?api_autotopup=complete#account/api`,
+    cancel_url: `${env.SITE_ORIGIN}/model-api?api_autotopup=cancelled#account/api`,
     expires_at: row.created_at + 3600,
+    branding_settings: { display_name: 'Bounty Operator', background_color: '#ffffff', button_color: '#0b4bc2' },
     custom_text: { submit: { message: `Save this payment method for automatic US$${config.amount / MICRO_USD} API top-ups when available credit is below US$${config.threshold / MICRO_USD}, up to US$${config.cap / MICRO_USD} per UTC calendar month, until disabled in your account. [Terms](${env.SITE_ORIGIN}/terms).` } },
   }, { idempotencyKey: `api-auto-setup-${id}` });
   if (!session.url) throw new ApiError('Payment method setup could not be opened.', 503, 'billing_unavailable');

@@ -22,7 +22,7 @@ function needsList(items) {
  * One landing page for a review profile.
  *
  * profileId, profileName   the profile the call to action preselects
- * hero                     { meta, title, lede, example, exampleLabel }
+ * hero                     { title, lede, example, exampleLabel }
  * checks                   { title, lede, items: [{ title, text }], columns }
  *                          A core profile says what it checks. A hosted profile
  *                          says what it answers and outputs, and nothing of how.
@@ -40,7 +40,6 @@ export function profileLanding({ path, title, description, label, profileId, pro
   const body = html`
 ${pageHero({
   trail: [{ label: 'Bounty Operator', href: '/' }, { label: 'Method', href: '/method' }, { label: label ?? profileName }],
-  meta: hero.meta ?? profileName,
   title: hero.title,
   lede: hero.lede,
   actions: html`${open()}${button({ label: checksButton, href: '#checks', size: 'lg' })}`,
@@ -86,7 +85,7 @@ ${ctaBand({
     { label: cta.button, href: workbenchLink(profileId) },
     { label: 'Read the method', href: '/method' },
   ],
-  note: 'Free: 1 review a day. Operator: unlimited, US$10 per month with US$2 API credit per paid month.',
+  note: 'Free: 1 review a day, on your own model and key.',
 })}
 
 <section class="section section--tight wrap">
@@ -97,7 +96,7 @@ ${ctaBand({
     path,
     title,
     description,
-    label: label ?? profileName,
+    nav: 'open-source',
     styles: STYLES,
     jsonld: [breadcrumbsLd([{ name: 'Method', path: '/method' }, { name: label ?? profileName, path }]), faqPageLd(faqItems)],
     lastmod: LASTMOD,

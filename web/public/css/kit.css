@@ -56,7 +56,7 @@
 
   .kit__index {
     position: sticky;
-    top: var(--sp-24);
+    top: calc(var(--header-h) + var(--sp-24));
     align-self: start;
   }
 
@@ -147,6 +147,22 @@
 
 .swatch[data-token="observed"] {
   --swatch: var(--observed);
+}
+
+.swatch[data-token="flag"] {
+  --swatch: var(--flag);
+}
+
+.swatch[data-token="flag-ink"] {
+  --swatch: var(--flag-ink);
+}
+
+.swatch[data-token="scan-fill"] {
+  --swatch: var(--scan-fill);
+}
+
+.swatch[data-token="scan-line"] {
+  --swatch: var(--scan-line);
 }
 
 .swatch[data-token="rule"] {

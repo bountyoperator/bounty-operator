@@ -4,7 +4,7 @@
 //    then says where the filled draft goes next (data-template-copied) until
 //    the next copy.
 // 2. "Challenge the draft": hands a pasted draft to the workbench through
-//    sessionStorage key "bo:handoff" and opens /#workspace. Every
+//    sessionStorage key "bo:handoff" and opens /workbench#workspace. Every
 //    data-handoff-go button hands it over, each with its own
 //    data-handoff-profile and data-handoff-focus where it has them.
 //
@@ -16,7 +16,7 @@
 import { ping } from '../tools/ping.mjs';
 
 const HANDOFF_KEY = 'bo:handoff';
-const WORKBENCH = '/#workspace';
+const WORKBENCH = '/workbench#workspace';
 const FILE_LIMIT_BYTES = 120000; // LIMITS.fileBytes in review-core.mjs
 const COPIED_MS = 2000;
 

@@ -20,7 +20,8 @@
  *   runGauntlet({ force, restart })      -> Promise<void>   start, or resume, now
  *   Shared with ./panel.mjs
  *     preflight({ feature, showNote, checkKey }) -> Promise<{ state, request, acknowledge } | null>
- *     upgradeNote({ feature, plan, kept, retry }) -> HTMLElement
+ *     planNote({ feature, plan, kept, retry }) -> HTMLElement
+ *     runShown({ plan, stored, kept })   -> boolean   whether the Run step shows a run that Operator covers
  *     liveController(nodes), liveBox(label)
  *     effectiveMode(state)               -> 'bounty' | 'own-code'
  *   Pure helpers (tested; scripts/build-examples.mjs runs the same ones)
@@ -52,7 +53,7 @@ import {
 import { EVENTS } from './events.mjs';
 import { checkCredentials, chooseModel, credentials, markInvalid } from './providers-ui.mjs';
 import { sectionKey } from './results.mjs';
-import { ensureSignedIn, failureFor, openAccount, upgrade } from './run.mjs';
+import { ensureSignedIn, failureFor, openAccount } from './run.mjs';
 import { readSession, removeSession, workbench, writeSession } from './state.mjs';
 import { button, clear, el, formatElapsed, notice, on, qs, setBusy, startTimer } from './ui.mjs';
 import { maskLine, reportInputError, say, scan, setStep, view, warningsAccepted } from './workbench.mjs';
@@ -61,7 +62,6 @@ export { panelFileName, stageFileName };
 
 const RUN_KEY = 'bo:gauntlet:run';
 const TOTAL = GAUNTLET.length;
-const PRICE = 'US$10 a month';
 const CELL_CHARS = 400;
 const MASK_PASSES = 4;
 // The one model measured to stop at the proof stage: on 9 October 2026 OpenAI's
@@ -251,12 +251,10 @@ export function effectiveMode(state = workbench.get()) {
 }
 
 // ---------------------------------------------------------------------------
-// Shared with the panel: the live box, the plan check, the upgrade note
+// Shared with the panel: the live box, the plan check and its note
 // ---------------------------------------------------------------------------
 
 const LIVE_STATES = Object.freeze({ running: 'Running', done: 'Done', failed: 'Failed', queued: 'Stopped' });
-// Leads a live box's label while its hosted model starts.
-const STARTING_LABEL = 'Starting the model';
 
 /**
  * Drives one live box: the state chip, the clock, the label and the text as
@@ -267,7 +265,6 @@ const STARTING_LABEL = 'Starting the model';
 export function liveController({ box, chip, clock, what, text, cancel = null }) {
   let node = null;
   let stopClock = null;
-  let current = '';
   const setChip = (status, label) => {
     if (!chip) return;
     chip.dataset.status = status;
@@ -279,7 +276,6 @@ export function liveController({ box, chip, clock, what, text, cancel = null }) 
     start(label) {
       box.hidden = false;
       setChip('running');
-      current = label;
       if (what) what.textContent = label;
       node = document.createTextNode('');
       if (text) clear(text).append(node);
@@ -288,13 +284,6 @@ export function liveController({ box, chip, clock, what, text, cancel = null }) 
       stopClock = startTimer((elapsed) => {
         if (clock) clock.textContent = formatElapsed(elapsed);
       });
-    },
-    /**
-     * What the Worker said before the answer started (see streamReview's onStatus); null puts the label back.
-     * The state leads: the label is cut at its end on a narrow screen.
-     */
-    status(status) {
-      if (what) what.textContent = status?.state === 'starting' ? `${STARTING_LABEL} · ${current}` : current;
     },
     write(delta) {
       if (!node) return;
@@ -333,55 +322,62 @@ export function liveBox(label) {
 
 const FEATURES = Object.freeze({
   gauntlet: {
-    title: 'The gauntlet runs on Operator.',
-    text: 'Eight reviews on one finding, one after another. Operator has no daily limit. The free plan has 1 review a day.',
+    title: 'The gauntlet runs for Operator subscribers.',
+    text: 'Every stage but the last is also a review type of its own. A free account covers 1 review a day.',
     example: 'See the gauntlet on the example',
     unit: 'stage',
   },
   panel: {
-    title: 'The panel runs on Operator.',
-    text: 'Up to four reviews at once, then a cross-check. Operator runs four at a time with no daily limit. The free plan has 1 review a day.',
+    title: 'The panel runs for Operator subscribers.',
+    text: 'A free account covers 1 review a day, on one model.',
     example: 'See the panel on the example',
     unit: 'model review',
   },
 });
+
+/**
+ * Operator takes no new subscribers, so the Run step shows the gauntlet and
+ * the panel only to an account that has it, on an example that holds a
+ * finished run, and while finished parts are kept in this tab.
+ *
+ * @param {{ plan: string, stored: boolean, kept: number }} state
+ */
+export function runShown({ plan, stored, kept }) {
+  return plan === 'operator' || plan === 'past_due' || stored || kept > 0;
+}
 
 function count(number, noun) {
   return `${number} ${noun}${number === 1 ? '' : 's'}`;
 }
 
 /**
- * The panel that takes the place of the Run button when the plan does not
- * cover the run: what the run needs, the price, and the example.
+ * What takes the place of the Run button when the plan does not cover the run:
+ * why, what a free account runs instead, and the example.
  *
  * @param {{ feature: 'gauntlet' | 'panel', plan: string, kept?: number, used?: boolean, retry?: (() => void) | null }} options
  */
-export function upgradeNote({ feature, plan, kept = 0, used = false, retry = null }) {
+export function planNote({ feature, plan, kept = 0, used = false, retry = null }) {
   const copy = FEATURES[feature];
   const keptLine = kept > 0 ? ` ${count(kept, `finished ${copy.unit}`)} ${kept === 1 ? 'is' : 'are'} kept in this tab.` : '';
   const pastDue = plan === 'past_due';
   const title = pastDue ? 'The Operator payment failed.' : used ? "Today's free review is used." : copy.title;
   const text = pastDue ? `Update the card to run it.${keptLine}` : `${copy.text}${keptLine}`;
 
-  const actions = [
-    pastDue
-      ? button({ label: 'Update the card', variant: 'primary', attrs: { 'data-upgrade': 'card' }, onClick: openAccount })
-      : button({ label: `Get Operator. ${PRICE}`, variant: 'primary', iconEnd: 'arrow-right', attrs: { 'data-upgrade': 'go' }, onClick: upgrade }),
-  ];
+  const actions = [];
+  if (pastDue) actions.push(button({ label: 'Update the card', variant: 'primary', onClick: openAccount }));
   if (plan === 'anon' && retry) {
     actions.push(button({
       label: 'I have Operator: sign in',
-      attrs: { 'data-upgrade': 'signin' },
       onClick: async () => {
         if (await ensureSignedIn()) retry();
       },
     }));
   }
-  actions.push(button({ label: copy.example, variant: 'quiet', attrs: { 'data-upgrade': 'example' }, onClick: () => openExampleRun(feature) }));
+  actions.push(button({ label: copy.example, variant: actions.length ? 'quiet' : 'secondary', onClick: () => openExampleRun(feature) }));
 
-  return el('div', { class: 'wb-upgrade rn-upgrade', dataset: { feature } },
-    el('p', { class: 'wb-upgrade__title', text: title }),
-    el('p', { class: 'wb-upgrade__text', text }),
+  return el('div', { class: 'wb-limit', dataset: { feature } },
+    el('p', { class: 'wb-limit__title', text: title }),
+    el('p', { class: 'wb-limit__text', text }),
     el('div', { class: 'wb-actions' }, actions));
 }
 
@@ -411,9 +407,9 @@ export async function preflight({ feature, showNote, checkKey = true, retry = nu
   const current = await account().catch(() => currentAccount());
   const plan = planOf(current);
   if (plan !== 'operator') {
-    showNote(upgradeNote({ feature, plan, retry }));
+    showNote(planNote({ feature, plan, retry }));
     say(plan === 'past_due' ? 'The Operator payment failed.' : FEATURES[feature].title, { tone: 'warn' });
-    qs(`#wb-row-${feature} [data-upgrade]`)?.focus();
+    qs(`#wb-row-${feature} .wb-limit button`)?.focus();
     return null;
   }
 
@@ -501,7 +497,7 @@ function showNote(node) {
   clear(target);
   if (node) target.append(node);
   const actions = qs('#wb-gauntlet-actions');
-  if (actions) actions.hidden = Boolean(node?.classList?.contains('wb-upgrade')) && run.stages.length === 0;
+  if (actions) actions.hidden = Boolean(node?.classList?.contains('wb-limit')) && run.stages.length === 0;
 }
 
 function baseCount() {
@@ -555,7 +551,8 @@ function paint() {
   if (!row) return;
   const state = workbench.get();
   const { via, example } = view.get();
-  row.hidden = via === 'export';
+  const plan = planOf(currentAccount());
+  row.hidden = via === 'export' || !runShown({ plan, stored: Boolean(example) && exampleHasRun, kept: run.stages.length });
 
   const states = stageStates(run);
   const names = stageNames(run);
@@ -576,16 +573,15 @@ function paint() {
   const runButton = qs('#wb-gauntlet-run');
   const bounty = effectiveMode(state) === 'bounty';
   const done = run.stages.length;
-  const plan = planOf(currentAccount());
 
   let label = 'Run the gauntlet';
   let alt = null;
   let hint = plan === 'operator'
     ? `Eight reviews on the model chosen above, one after another.${PROOF_STAGE_BLOCKED.test(credentials().model) ? ` ${PROOF_STAGE_NOTE}` : ''}`
-    : 'An Operator run. The example shows a whole one without an account.';
-  if (example && run.status === 'idle') {
-    label = exampleHasRun ? 'Show the gauntlet on this example' : 'Run the gauntlet';
-    if (exampleHasRun) hint = 'Stored with the example: eight model answers, generated stage by stage. No account needed.';
+    : 'Update the card in your account to run it again.';
+  if (example && exampleHasRun && run.status === 'idle') {
+    label = 'Show the gauntlet on this example';
+    hint = 'Stored with the example: eight model answers, generated stage by stage. No account needed.';
   } else if (!bounty) {
     hint = 'The gauntlet tests a finding against a programme. Pick "A bounty target" on the Load step.';
   } else if (run.status === 'gate') {
@@ -610,10 +606,10 @@ function paint() {
   const hintNode = qs('#wb-gauntlet-hint');
   if (hintNode) hintNode.textContent = hint;
 
-  // The upgrade panel stands in for the button, until the plan covers the run or stages are waiting to resume.
-  if (plan === 'operator' && qs('#wb-gauntlet-note .wb-upgrade')) showNote(null);
+  // The plan note stands in for the button, until the plan covers the run or stages are waiting to resume.
+  if (plan === 'operator' && qs('#wb-gauntlet-note .wb-limit')) showNote(null);
   const actions = qs('#wb-gauntlet-actions');
-  if (actions) actions.hidden = Boolean(qs('#wb-gauntlet-note .wb-upgrade')) && done === 0;
+  if (actions) actions.hidden = Boolean(qs('#wb-gauntlet-note .wb-limit')) && done === 0;
 
   qs('#wb-gauntlet-alt')?.remove();
   if (alt && run.status !== 'running') {
@@ -760,14 +756,14 @@ async function reportStop(stop, request, options) {
       return;
     }
   }
-  if (failure.upgrade) {
+  if (failure.limit) {
     // The allowance ran out in the middle, or the server refused a stage the plan
     // does not cover: the plan lapsed, or the account is on the free plan after all.
     const current = await account().catch(() => currentAccount());
     const used = !failure.operatorOnly;
-    showNote(upgradeNote({ feature: 'gauntlet', plan: planOf(current) === 'operator' ? 'free' : planOf(current), kept: done, used, retry: () => runGauntlet() }));
+    showNote(planNote({ feature: 'gauntlet', plan: planOf(current) === 'operator' ? 'free' : planOf(current), kept: done, used, retry: () => runGauntlet() }));
     say(`${used ? "Today's free review is used." : FEATURES.gauntlet.title}${keptLine}`, { tone: 'warn', hold: true });
-    qs('#wb-row-gauntlet [data-upgrade]')?.focus();
+    qs('#wb-row-gauntlet .wb-limit button')?.focus();
     return;
   }
   if (failure.block || failure.warn) {
@@ -874,11 +870,6 @@ export async function runGauntlet(options = {}) {
         acknowledgeWarnings: acknowledge || inputs.warnings > 0,
       }, {
         signal: controller.signal,
-        // A hosted model that is starting can take minutes: the Worker says so until the stage starts arriving.
-        onStatus: (status) => {
-          live.status(status);
-          say(status ? `${running} ${status.message}` : running, { hold: true });
-        },
         onDelta: live.write,
       });
     } catch (error) {

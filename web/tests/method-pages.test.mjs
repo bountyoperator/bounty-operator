@@ -149,13 +149,13 @@ test('a landing page offers prompt export for a core profile and a hosted review
   let hosted = 0;
   for (const file of landings) {
     const markup = pages.get(file);
-    const profileId = /class="btn btn--primary btn--lg" href="\/\?profile=([a-z-]+)#workspace"/.exec(markup)?.[1];
+    const profileId = /class="btn btn--primary btn--lg" href="\/workbench\?profile=([a-z-]+)#workspace"/.exec(markup)?.[1];
     assert.ok(profileId, `${file}: the call to action names a profile`);
     const body = textOf(markup);
     if (reviewProfile(profileId).hosted) {
       hosted += 1;
       assert.equal(found(body, /export the prompt|copy the prompt/i), null, `${file}: a hosted profile has no prompt to copy`);
-      assert.match(body, /It counts as a review: 1 a day on Free, unlimited on Operator\./, file);
+      assert.match(body, /It counts as the review of the day on Free\./, file);
       assert.match(markup, />What it answers</, `${file}: says what it answers, not what it checks`);
     } else {
       core += 1;

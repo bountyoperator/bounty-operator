@@ -155,7 +155,7 @@ async function coreSkill(skill, e) {
   const profile = e.reviewProfile(skill.profile);
   const prompt = await enginePrompt(e, profile.id);
   const wrapper = (await readFile(join(PACK_DIR, skill.wrapper), 'utf8')).trim();
-  const hosted = `Bounty Operator runs the same check hosted, with an evidence packet that verifies at ${e.VERIFY_URL}, and Operator adds the eight-stage gauntlet: ${e.pack.SITE}`;
+  const hosted = `Bounty Operator runs the same check hosted, on your own provider key, with an evidence packet that verifies at ${e.VERIFY_URL}: ${e.pack.SITE}`;
   const body = [
     `# ${skill.title}`,
     wrapper,

@@ -115,7 +115,7 @@ ${faq(QUESTIONS, { className: 'tool-faq' })}
 ${nextAction({
   title: 'No packet yet',
   text: 'Run a review and download its packet. It carries the verdict, the evidence you gave and the hash of every file, ready to attach to a submission.',
-  primary: { label: 'Start a free review', href: '/#workspace' },
+  primary: { label: 'Start a free review', href: '/workbench#workspace' },
   secondary: { label: 'Connect over MCP', href: '/mcp' },
 })}
 
@@ -125,9 +125,7 @@ export default {
   path: PATH,
   title: 'Verify a review packet: SHA-256 check | Bounty Operator',
   description: 'Drop a review packet or manifest with its source files and see match, mismatch or missing for every SHA-256. The hashing runs in your browser.',
-  nav: 'tools',
-  label: 'Packet verifier',
-  order: 2,
+  nav: 'open-source',
   styles: TOOL_STYLES,
   scripts: ['/tools/verify.mjs'],
   jsonld: [toolCrumbsLd(PATH), faqPageLd(QUESTIONS)],

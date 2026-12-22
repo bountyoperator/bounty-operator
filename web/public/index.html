@@ -3,600 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bounty Operator: pre-submission review for bug bounty reports</title>
-<meta name="description" content="Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask.">
+<title>Smart Contract Audits by Tradi3 | Bounty Operator</title>
+<meta name="description" content="Smart contract audits by one researcher, with a runnable test for every finding. Fixed prices from $4,500. 67th all-time on Immunefi in December 2026.">
 <link rel="canonical" href="https://bountyoperator.com/">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#18232d">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounty Operator">
-<meta property="og:title" content="Make your strongest case before you submit.">
-<meta property="og:description" content="Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask.">
+<meta property="og:title" content="Smart Contract Audits by Tradi3 | Bounty Operator">
+<meta property="og:description" content="Smart contract audits by one researcher, with a runnable test for every finding. Fixed prices from $4,500. 67th all-time on Immunefi in December 2026.">
 <meta property="og:url" content="https://bountyoperator.com/">
-<meta property="og:image" content="https://bountyoperator.com/social-spec-v3.png">
+<meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bounty Operator. Make your strongest case before you submit. Spec, a coral bug with a magnifying glass.">
+<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BountyOperator">
 <meta name="twitter:creator" content="@Tradi3_">
-<meta name="twitter:title" content="Make your strongest case before you submit.">
-<meta name="twitter:description" content="Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask.">
-<meta name="twitter:image" content="https://bountyoperator.com/social-spec-v3.png">
-<meta name="twitter:image:alt" content="Bounty Operator. Make your strongest case before you submit. Spec, a coral bug with a magnifying glass.">
-<link rel="icon" href="/favicon.ico?v=spec-v1" sizes="48x48">
-<link rel="icon" href="/icon.svg?v=spec-v1" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=spec-v1">
-<link rel="manifest" href="/site.webmanifest?v=spec-v1">
+<meta name="twitter:title" content="Smart Contract Audits by Tradi3 | Bounty Operator">
+<meta name="twitter:description" content="Smart contract audits by one researcher, with a runnable test for every finding. Fixed prices from $4,500. 67th all-time on Immunefi in December 2026.">
+<meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
+<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
+<link rel="manifest" href="/site.webmanifest?v=bo-v5">
 <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/css/home.css">
-<link rel="stylesheet" href="/css/walkthrough.css">
-<link rel="stylesheet" href="/css/workbench.css">
-<link rel="stylesheet" href="/css/runners.css">
-<link rel="stylesheet" href="/css/account.css">
-<link rel="modulepreload" href="/profiles.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/providers.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/review-core.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/api.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/dossier.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/events.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/files.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/gauntlet.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/github-ui.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/history.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/panel.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/pasteback.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/providers-ui.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/results.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/run.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/source-pane.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/state.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/ui.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/workbench.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/billing-ui.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/passkey.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/portal.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/evidence.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/parse.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/app/blocked.mjs" fetchpriority="low">
-<link rel="modulepreload" href="/github.mjs" fetchpriority="low">
-<script type="module" src="/app/main.mjs" fetchpriority="low"></script>
-<script type="module" src="/app/account.mjs" fetchpriority="low"></script>
+<link rel="stylesheet" href="/css/firm.css">
+<script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
+<script type="module" src="/js/evidence.mjs" fetchpriority="low"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bounty Operator","alternateName":["BountyOperator","bountyoperator.com"],"url":"https://bountyoperator.com/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Bounty Operator","url":"https://bountyoperator.com/","logo":"https://bountyoperator.com/icon-512.png?v=spec-v1","email":"support@bountyoperator.com","sameAs":["https://github.com/bountyoperator/bounty-operator","https://x.com/BountyOperator"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bounty Operator","url":"https://bountyoperator.com/","applicationCategory":"SecurityApplication","operatingSystem":"Web","description":"Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask.","image":"https://bountyoperator.com/social-spec-v3.png","creator":{"@type":"Person","name":"Tradi3","url":"https://immunefi.com/profile/Tradi3/","sameAs":["https://audits.sherlock.xyz/watson/Tradi3","https://x.com/Tradi3_"]},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"1 review a day, any of the 11 review types, on your API key with a free account. Unlimited copy-paste reviews in ChatGPT or Claude for code, Solidity and draft reports. Free tools, repo import and local history.","url":"https://bountyoperator.com/pricing"},{"@type":"Offer","name":"Operator","price":"10.00","priceCurrency":"USD","description":"Unlimited reviews, the Gauntlet, Panel review and 4 reviews at once. US$2 in Bounty Operator API credit per paid month.","url":"https://bountyoperator.com/pricing","priceSpecification":{"@type":"UnitPriceSpecification","price":"10.00","priceCurrency":"USD","billingDuration":"P1M","unitText":"month"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"I already pay for my model. Why pay for this?","acceptedAnswer":{"@type":"Answer","text":"The US$10 monthly plan pays for unlimited reviews, the Gauntlet, Panel review and 4 reviews running at once. It includes US$2 in Bounty Operator API credit per paid month. Other model providers bill usage to your own key."}},{"@type":"Question","name":"Can I use my ChatGPT or Claude subscription?","acceptedAnswer":{"@type":"Answer","text":"Yes, for 3 review types: code security, Solidity and draft reports. Copy the prompt into your chat and paste the answer back here. The other 8 review types need an API key and a free account."}},{"@type":"Question","name":"Where do my files go?","acceptedAnswer":{"@type":"Answer","text":"Your files and API key pass through our server to your provider. The server adds the review instructions and stores no files, prompts, keys or results. A copy-paste prompt stays in your browser until you copy it."}},{"@type":"Question","name":"Which models can I use?","acceptedAnswer":{"@type":"Answer","text":"Choose a model from OpenRouter, Anthropic, OpenAI, Google Gemini, xAI, DeepSeek, Mistral, Groq, Novita AI, Nebius Token Factory, Infron, OrcaRouter or Bounty Operator, on your own API key."}},{"@type":"Question","name":"How do I cancel or get help?","acceptedAnswer":{"@type":"Answer","text":"Cancel in the Stripe billing portal. Access continues until the end of your paid period. Contact support@bountyoperator.com for access problems or billing help."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Bounty Operator","url":"https://bountyoperator.com/","logo":"https://bountyoperator.com/icon-512.png?v=bo-v5","email":"support@bountyoperator.com","founder":{"@type":"Person","name":"Tradi3","url":"https://immunefi.com/profile/Tradi3/","sameAs":["https://audits.sherlock.xyz/watson/Tradi3","https://cantina.xyz/u/Tradi3","https://x.com/Tradi3_"]},"sameAs":["https://github.com/bountyoperator/bounty-operator","https://x.com/BountyOperator"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bounty Operator","url":"https://bountyoperator.com/","image":"https://bountyoperator.com/social-firm-v1.png","description":"Security audits by Tradi3 for Solidity, Rust and TypeScript. Every serious finding comes with a test you can run.","email":"audits@bountyoperator.com","founder":{"@type":"Person","name":"Tradi3","url":"https://immunefi.com/profile/Tradi3/","sameAs":["https://audits.sherlock.xyz/watson/Tradi3","https://cantina.xyz/u/Tradi3","https://x.com/Tradi3_"]},"serviceType":["Smart Contract Security Audit","DeFi and EVM Protocol Audit","Rust and Chain Runtime Security Review","Pre-Launch and PR Diff Security Review","Continuous Security Retainer","Off-Chain, API and Wallet Infrastructure Security Audit"],"areaServed":"Worldwide","sameAs":["https://github.com/bountyoperator/bounty-operator","https://x.com/BountyOperator"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who does the audit?","acceptedAnswer":{"@type":"Answer","text":"Tradi3 does all of it, from the first call to the last fix. No work is passed to anyone else."}},{"@type":"Question","name":"What do I get at the end?","acceptedAnswer":{"@type":"Answer","text":"Every confirmed Critical, High and Medium finding comes with the exact file and lines, a test you can run, and a suggested patch. One check of your fixes is included. A full protocol audit adds a threat model and a PDF report."}},{"@type":"Question","name":"How soon can you start, and what will it cost?","acceptedAnswer":{"@type":"Answer","text":"Send a repository link or a rough line count, and you get a fixed quote and a start date within 24 hours. A small change starts at $4,500, a full protocol at $18,000."}},{"@type":"Question","name":"Is my code safe with you?","acceptedAnswer":{"@type":"Answer","text":"A mutual NDA is available before you share anything, and the agreement sets out how AI models are used on your code. Nothing about your audit is published without your written consent."}},{"@type":"Question","name":"Which languages do you audit?","acceptedAnswer":{"@type":"Answer","text":"Solidity, Rust and TypeScript, including DeFi protocols, chain runtimes, zero-knowledge verifiers and wallet signing. The places where two of them meet get the closest look."}}]}</script>
 </head>
 <body>
 <!--
-THESIS: Spec is a bug with standards. Every claim has to stand up to the code and proof before a report is submitted.
-OWN-WORLD: The film's coral shell, cream paper, charcoal ink and blue work jacket. Archivo carries both film and site; mono is reserved for code and typed evidence. Spec brings the personality; the review stays clear and factual.
-STORY: Meet Spec, see a Critical finding supported by the supplied evidence, then open the saved example or review your own report. The unchanged Tessera film is optional supporting material, not the lead demonstration.
-FIRST VIEWPORT: The product promise and review actions beside the original Spec portrait. Below: the saved, clearly labelled invented Halyard example, then the real workbench. Group the unchanged Spec film and Tessera walkthrough in one collapsed supporting disclosure after the workbench, linked to their Tessera example.
-FORM: Original clay mascot, a small vector Spec mark, readable report sheets and verdict stamps.
-FINISH: Responsive layout, native video controls, captions, reduced motion and verified source citations. See DESIGN.md and docs/spec-brand.md.
+THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
+COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
+TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
+FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
 -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<div class="wrap site-header__inner">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#f6e7cc"/><path d="M23 19 20 9 14 7M40 19 44 8 50 10" fill="none" stroke="#18232d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 37c0-15 7-22 20-22s20 7 20 22v20H12Z" fill="#f16343"/><path d="M32 16v12" fill="none" stroke="#18232d" stroke-width="2"/><rect x="17" y="29" width="30" height="21" rx="9" fill="#18232d"/><path d="M21 37h10c0 10-10 10-10 0Zm12 0h10c0 10-10 10-10 0Z" fill="#f6e7cc"/><path d="m20 33 10 1m4-1 8-3" fill="none" stroke="#f6e7cc" stroke-width="2.3" stroke-linecap="round"/><circle cx="27" cy="38" r="2.3" fill="#18232d"/><circle cx="39" cy="38" r="2.3" fill="#18232d"/><path d="m12 48 12 4v8H10Zm40 0-12 4v8h14Z" fill="#284b73"/></svg><span class="brand__name">Bounty Operator</span></a>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/#workspace">Review</a></li><li><a href="/board">Board</a></li><li><a href="/benchmark">Benchmark</a></li><li><a href="/model-api">Model API</a></li><li><a href="/tools">Tools</a></li><li><a href="/guide">Guide</a></li><li><a href="/#pricing">Pricing</a></li></ul></nav>
+<div class="wrap site-header__shell">
+<div class="site-header__inner">
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">Systems</a></li><li><a href="/open-source">Open Source</a></li></ul></nav>
 <div class="site-header__actions">
-<button id="account-button" class="btn btn--secondary btn--sm" type="button"><span class="account-label account-label--new">Sign up</span><span class="account-label account-label--known">Sign in</span></button>
-<button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="icon icon--menu" aria-hidden="true"></span><span class="visually-hidden">Menu</span></button>
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
+</div>
 </div>
 </div>
 </header>
 <main id="main" tabindex="-1">
 
-
-<div class="home-top">
-  <section class="wrap home-hero" aria-labelledby="hero-title">
-    <div class="home-hero__text">
-      <h1 class="display home-hero__title" id="hero-title">Make your strongest case before you submit.</h1>
-      <p class="lede home-hero__lede">Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask.</p>
-      <div class="home-hero__actions">
-        <a class="btn btn--primary btn--lg" href="/?profile=report&amp;via=export#workspace"><span class="btn__label">Review my report</span></a>
-        <a class="btn btn--secondary btn--lg" href="/?start=example&amp;example=confirmed-critical#workspace" data-demo data-example="confirmed-critical"><span class="btn__label">View example</span></a>
-        <a class="link home-hero__film" href="/mcp#install">Use my coding agent <span class="icon icon--arrow-right" aria-hidden="true"></span></a>
+<section class="firm-hero" aria-labelledby="hero-title">
+  <div class="wrap firm-hero__copy">
+    <h1 id="hero-title">Smart contract audits that catch what looks correct</h1>
+    <div class="firm-hero__side">
+      <p class="lede">Tradi3 reads your code from the first line to the last fix, and proves every finding with a test you can run.</p>
+      <div class="cluster">
+        <a class="btn btn--primary btn--lg" href="/contact"><span class="btn__label">Request an audit</span></a>
+        <a class="btn btn--secondary btn--lg" href="#services"><span class="btn__label">Prices from $4,500</span></a>
       </div>
-      <dl class="home-hero__free">
-        <div><dt>No account</dt><dd>Code, Solidity and draft-report reviews in your AI chat or coding agent. Use the AI you already have; its usual costs and limits apply.</dd></div>
-        <div><dt>Free account</dt><dd>All 11 review types on this site, <span class="nowrap">Triager simulation</span> and <span class="nowrap">Prior-art overlap</span> included: 1 a day on your own API key from OpenRouter, OpenAI, Anthropic or another provider.</dd></div>
-      </dl>
     </div>
-    <div class="home-hero__shot">
-      <figure class="spec-portrait">
-        <img src="/brand/spec-960.webp" srcset="/brand/spec-640.webp 640w, /brand/spec-960.webp 960w" sizes="(min-width: 60em) 42vw, (min-width: 40em) 30rem, 90vw" width="960" height="960" fetchpriority="high" alt="Spec, a sceptical coral bug in a blue work jacket, holding a magnifying glass.">
-        <figcaption><strong>Meet Spec.</strong><span>A bug with standards.</span></figcaption>
-      </figure>
+  </div>
+  <div class="scan" data-scan>
+  <svg class="scan__defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="scan-lg" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="near"/><feComponentTransfer in="near" result="nearEdge"><feFuncA type="table" tableValues="1 1 .9 .5 .2 0"/></feComponentTransfer><feFlood class="scan-rim" result="rimInk"/><feComposite in="rimInk" in2="nearEdge" operator="in" result="rimWide"/><feComposite in="rimWide" in2="SourceAlpha" operator="in" result="rim"/><feGaussianBlur in="SourceAlpha" stdDeviation="14" result="far"/><feComponentTransfer in="far" result="farEdge"><feFuncA type="table" tableValues=".9 .8 .6 .4 .3 .22"/></feComponentTransfer><feFlood class="scan-body" result="bodyInk"/><feComposite in="bodyInk" in2="farEdge" operator="in" result="bodyWide"/><feComposite in="bodyWide" in2="SourceAlpha" operator="in" result="body"/><feMerge><feMergeNode in="body"/><feMergeNode in="rim"/></feMerge></filter><filter id="scan-sm" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1" result="near"/><feComponentTransfer in="near" result="nearEdge"><feFuncA type="table" tableValues="1 1 .9 .5 .2 0"/></feComponentTransfer><feFlood class="scan-rim" result="rimInk"/><feComposite in="rimInk" in2="nearEdge" operator="in" result="rimWide"/><feComposite in="rimWide" in2="SourceAlpha" operator="in" result="rim"/><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="far"/><feComponentTransfer in="far" result="farEdge"><feFuncA type="table" tableValues=".9 .8 .6 .4 .3 .22"/></feComponentTransfer><feFlood class="scan-body" result="bodyInk"/><feComposite in="bodyInk" in2="farEdge" operator="in" result="bodyWide"/><feComposite in="bodyWide" in2="SourceAlpha" operator="in" result="body"/><feMerge><feMergeNode in="body"/><feMergeNode in="rim"/></feMerge></filter><filter id="flag-lg" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="near"/><feComponentTransfer in="near" result="nearEdge"><feFuncA type="table" tableValues="1 1 .7 .35 .14 0"/></feComponentTransfer><feFlood class="flag-rim" result="rimInk"/><feComposite in="rimInk" in2="nearEdge" operator="in" result="rimWide"/><feComposite in="rimWide" in2="SourceAlpha" operator="in" result="rim"/><feGaussianBlur in="SourceAlpha" stdDeviation="14" result="far"/><feComponentTransfer in="far" result="farEdge"><feFuncA type="table" tableValues=".95 .9 .8 .7 .64 .6"/></feComponentTransfer><feFlood class="flag-body" result="bodyInk"/><feComposite in="bodyInk" in2="farEdge" operator="in" result="bodyWide"/><feComposite in="bodyWide" in2="SourceAlpha" operator="in" result="body"/><feMerge><feMergeNode in="body"/><feMergeNode in="rim"/></feMerge></filter><filter id="flag-sm" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="near"/><feComponentTransfer in="near" result="nearEdge"><feFuncA type="table" tableValues="1 1 .7 .35 .14 0"/></feComponentTransfer><feFlood class="flag-rim" result="rimInk"/><feComposite in="rimInk" in2="nearEdge" operator="in" result="rimWide"/><feComposite in="rimWide" in2="SourceAlpha" operator="in" result="rim"/><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="far"/><feComponentTransfer in="far" result="farEdge"><feFuncA type="table" tableValues=".95 .9 .8 .7 .64 .6"/></feComponentTransfer><feFlood class="flag-body" result="bodyInk"/><feComposite in="bodyInk" in2="farEdge" operator="in" result="bodyWide"/><feComposite in="bodyWide" in2="SourceAlpha" operator="in" result="body"/><feMerge><feMergeNode in="body"/><feMergeNode in="rim"/></feMerge></filter></svg>
+  <div class="wrap scan__inner">
+    <p class="visually-hidden">The page shows yourname.eth. The wallet signs a different name: an invisible character, U+200B, sits before the dot.</p>
+    <div class="scan__row" aria-hidden="true">
+      <span class="scan__label">What the page shows</span>
+      <span class="scan__name">yourname.eth</span>
     </div>
-  </section>
+    <div class="scan__row" aria-hidden="true">
+      <span class="scan__label">What the wallet signs</span>
+      <span class="scan__window" data-scan-window>
+        <span class="scan__pane scan__pane--solid" data-scan-solid><span class="scan__shift"><span class="scan__name">yourname<span class="scan__tail" data-scan-tail>.eth</span></span></span></span>
+        <span class="scan__pane scan__pane--lit" data-scan-lit><span class="scan__shift"><span class="scan__name"><span class="scan__l">y</span><span class="scan__l">o</span><span class="scan__l">u</span><span class="scan__l">r</span><span class="scan__l">n</span><span class="scan__l">a</span><span class="scan__l">m</span><span class="scan__l">e</span><span class="scan__gap" data-scan-gap><span class="scan__box"></span><span class="scan__tag" data-scan-tag><span>U+200B, an invisible character</span></span></span><span class="scan__l">.</span><span class="scan__l">e</span><span class="scan__l">t</span><span class="scan__l">h</span></span></span></span>
+        <span class="scan__bar" data-scan-bar></span>
+      </span>
+    </div>
+    <div class="scan__foot">
+      <p class="scan__source"><span class="chip sev" data-sev="critical">Critical</span><span>Found in the ENS app, August 2026.</span> <a class="link link--external" href="https://reports.immunefi.com/ens-or-audit-competition/89456-w-a-critical-renewal-route-prices-and-displays-the-normalized-name-but-signs-the-raw-label-so" target="_blank" rel="noopener noreferrer">Read report #89456<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <button class="scan__again" type="button" data-scan-again hidden><span class="icon icon--refresh" aria-hidden="true"></span>Scan again</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section findings" id="findings" aria-labelledby="findings-heading">
   <div class="wrap">
-    <p class="home-proof">Built by Tradi3, <a class="link link--external" href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer">Top Ranked on Immunefi<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>: 77th on its all-time leaderboard on 10 October 2026.</p>
-    <ul class="home-stats">
-      <li><a class="home-stats__item" href="https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/" target="_blank" rel="noopener noreferrer"><span class="home-stats__n">17</span> <span class="home-stats__t">valid Critical submissions in Immunefi’s ENS competition, the most of 186 researchers</span></a></li>
-      <li><a class="home-stats__item" href="https://immunefi.com/audit-competition/audit-comp-firelight-1/leaderboard/" target="_blank" rel="noopener noreferrer"><span class="home-stats__n">2nd</span> <span class="home-stats__t">of 133 in Firelight</span></a></li>
-      <li><a class="home-stats__item" href="https://immunefi.com/audit-competition/audit-comp-quantus/leaderboard/" target="_blank" rel="noopener noreferrer"><span class="home-stats__n">8th</span> <span class="home-stats__t">of 65 in Quantus</span></a></li>
+    <div class="exhibit exhibit--lead">
+      <div class="exhibit__text">
+        <h2 id="findings-heading"><span>The page cleaned the name.</span> <span>The wallet didn’t.</span></h2>
+        <p class="lede">A renewal link with an invisible character in it looked right: your name, your price, your expiry date. The payment renewed an attacker’s copy, and your own name was left to expire.</p>
+      </div>
+      <div class="exhibit__text">
+        <figure class="code excerpt" data-report="89456"><pre class="code__pre" tabindex="0" role="region" aria-label="Test and result from report #89456"><code><span class="code__line">expect(displayedName).toBe(VICTIM)         // what the page shows and prices
+</span><span class="code__line">expect(`${signedLabel}.eth`).toBe(CRAFTED) // what the wallet actually signs
+</span><span class="code__line is-pass">Result: 7 tests passed.
+</span></code></pre></figure>
+        <p class="fine">All code and output on this page is copied from the published reports.</p>
+      </div>
+    </div>
+    <article class="exhibit">
+  <div class="exhibit__visual"><p class="exhibit__key">1 square is 1 share</p><div class="cells cells--headroom" data-cells="fill" role="img" aria-label="1,000 squares, one for each share of room the vault needs. 999 are filled and the last one is missing.">
+  <span class="cells__grid"><span data-cells-layer="25"><span class="cells__tiles"></span></span><span class="cells__last" data-cells-mark></span></span>
+  <span class="cells__tag cells__tag--end" data-cells-mark>The missing share</span>
+</div></div>
+  <div class="exhibit__text">
+    <p class="exhibit__meta"><span class="chip sev" data-sev="critical">Critical</span><span>Plether</span></p>
+    <h3>1,000 shares of room needed, 999 left</h3>
+    <p>The junior vault adds 1,000 shares to every conversion, and nothing stopped deposits from using up that room. After that, no one could withdraw. In the test, twelve deposits worth 112.78 USDG, made over 3.5 years, froze 271,748.73 USDG that belonged to someone else.</p>
+    <figure class="code excerpt" data-report="99499"><pre class="code__pre" tabindex="0" role="region" aria-label="Test and result from report #99499"><code><span class="code__line">assertEq(juniorVault.totalSupply(), type(uint256).max - 999);
+</span><span class="excerpt__cut" aria-hidden="true"></span><span class="code__line">vm.expectRevert(stdError.arithmeticError);
+</span><span class="code__line">juniorVault.requestRedeem(victimShares, TERMINAL_VICTIM, TERMINAL_VICTIM);
+</span><span class="code__line is-pass">[PASS] test_SuccessfulMintsPermanentlyFreezeUnrelatedJuniorFunds()
+</span></code></pre></figure>
+    <p><a class="link link--external" href="https://reports.immunefi.com/plether/99499-sc-critical-successful-junior-mints-overflow-virtual-share-headroom-and-permanently-freeze-funds" target="_blank" rel="noopener noreferrer">Read report #99499<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+  </div>
+</article><article class="exhibit">
+  <div class="exhibit__visual"><p class="exhibit__key">1 square is 1% of the balance</p><div class="cells cells--tip" data-cells="flood" role="img" aria-label="100 squares, one for each percent of the balance. 98 went out as the tip, one paid the fee and one was left.">
+  <span class="cells__grid"><span><span class="cells__tiles"></span></span><span class="cells__over" data-cells-layer="10"><span class="cells__tiles cells__tiles--flag"></span></span></span>
+  <span class="cells__legend"><span class="cells__share cells__share--flag" data-cells-mark><b>98%</b> went out as the tip</span><span class="cells__share cells__share--flag" data-cells-mark><b>1%</b> paid the fee</span><span class="cells__share" data-cells-mark><b>1%</b> was left</span></span>
+</div></div>
+  <div class="exhibit__text">
+    <p class="exhibit__meta"><span class="chip sev" data-sev="critical">Critical</span><span>Quantus</span></p>
+    <h3>The lock checked the call and forgot the tip</h3>
+    <p>A high-security account delays its transfers, so a guardian can stop a thief. But the tip on a harmless call had no limit, and it left at once. In the test, one transaction took 99% of the balance.</p>
+    <figure class="code excerpt" data-report="89347"><pre class="code__pre" tabindex="0" role="region" aria-label="Test and result from report #89347"><code><span class="code__line">control: direct transfer BLOCKED by high-security whitelist
+</span><span class="code__line">attack : whitelisted cancel ALLOWED by high-security whitelist
+</span><span class="code__line">attacker-chosen tip             : 97971843000
+</span><span class="code__line">victim free balance after       : 1000000000
+</span><span class="code__line is-pass">test result: ok. 2 passed
+</span></code></pre></figure>
+    <p><a class="link link--external" href="https://reports.immunefi.com/quantus-or-audit-competition/89347-bc-critical-high-security-accounts-can-be-drained-immediately-via-an-unbounded-tip-on-a-whitel" target="_blank" rel="noopener noreferrer">Read report #89347<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+  </div>
+</article><article class="exhibit">
+  <div class="exhibit__visual"><p class="exhibit__key">1 square is 1 byte of the proof’s public input</p><div class="cells cells--roots" data-cells="rows" role="img" aria-label="The contract expects one block root, 32 bytes. The prover sends three, 96 bytes. The two extra roots are marked.">
+  <span class="cells__side">The contract expects one root</span>
+  <span class="cells__row"><span class="cells__label">Block 30</span><span class="cells__bytes" data-cells-layer="32"></span></span>
+  <span class="cells__side">The prover sends three</span>
+  <span class="cells__row"><span class="cells__label">Block 10<span class="cells__tag" data-cells-mark>Not expected</span></span><span class="cells__bytes cells__bytes--flag" data-cells-layer="32"></span></span>
+  <span class="cells__row"><span class="cells__label">Block 20<span class="cells__tag" data-cells-mark>Not expected</span></span><span class="cells__bytes cells__bytes--flag" data-cells-layer="32"></span></span>
+  <span class="cells__row"><span class="cells__label">Block 30</span><span class="cells__bytes" data-cells-layer="32"></span></span>
+</div></div>
+  <div class="exhibit__text">
+    <p class="exhibit__meta"><span class="chip sev" data-sev="medium">Medium</span><span>Base Azul</span></p>
+    <h3>The contract expected 32 bytes, the prover sent 96</h3>
+    <p>The contract checks one block root every 30 blocks. The official prover was fixed at one every 10, so its proof carried two roots too many. With the official tools, no challenge could be proved.</p>
+    <figure class="code excerpt" data-report="75354"><pre class="code__pre" tabindex="0" role="region" aria-label="Test and result from report #75354"><code><span class="code__line">Contract journal for a 30-block challenge/nullify proof:
+</span><span class="code__line">bytes: 32
+</span><span class="code__line">Official ZK service journal for the same 30-block request:
+</span><span class="code__line">bytes: 96
+</span><span class="code__line is-pass">Result: public-input mismatch reproduced.
+</span></code></pre></figure>
+    <p><a class="link link--external" href="https://reports.immunefi.com/base/75354-bc-medium-hardcoded-10-block-zk-witness-interval-makes-30-block-challenge-proofs-unverifiable" target="_blank" rel="noopener noreferrer">Read report #75354<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+  </div>
+</article>
+    <p class="findings__more"><a class="btn btn--secondary" href="/work"><span class="btn__label">See all 17 published findings</span><span class="icon icon--arrow-right" aria-hidden="true"></span></a></p>
+  </div>
+</section>
+
+<section class="section section--tint" id="track-record" aria-labelledby="record-heading">
+  <div class="wrap">
+    <div class="twin twin--head">
+      <h2 id="record-heading">Ranked in public, against everyone else who looked</h2>
+      <div>
+        <p class="lede"><strong>17 valid Critical submissions in Immunefi’s ENS competition, the most of 186 researchers.</strong> <a href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer">Top Ranked on Immunefi</a>: 67th on its all-time leaderboard on 14 December 2026, with 44 paid reports published.</p>
+      </div>
+    </div>
+    <ol class="places"><li class="place">
+  <p class="place__head"><span class="place__n">2nd of 133</span><span class="place__where">Firelight, August 2026</span><a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-firelight-1/leaderboard/" target="_blank" rel="noopener noreferrer">Leaderboard<span class="visually-hidden"> for Firelight</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+  <span class="place__field" aria-hidden="true"><i></i><i class="is-place"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</li><li class="place">
+  <p class="place__head"><span class="place__n">8th of 65</span><span class="place__where">Quantus, August 2026</span><a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-quantus/leaderboard/" target="_blank" rel="noopener noreferrer">Leaderboard<span class="visually-hidden"> for Quantus</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+  <span class="place__field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-place"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</li><li class="place">
+  <p class="place__head"><span class="place__n">15th of 186</span><span class="place__where">ENS, August 2026</span><a class="link link--external" href="https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/" target="_blank" rel="noopener noreferrer">Leaderboard<span class="visually-hidden"> for ENS</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+  <span class="place__field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-place"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</li></ol>
+    <p class="fine places__note">One line is one ranked researcher. Immunefi counts paid duplicates in its totals, so 44 reports are not 44 different bugs.</p>
+  </div>
+</section>
+
+<section class="section" id="services" aria-labelledby="services-heading">
+  <div class="wrap">
+    <div class="twin twin--head">
+      <h2 id="services-heading">One fixed price, agreed before work starts</h2>
+      <p class="lede">Every audit includes a runnable test for each serious finding, a suggested patch, and one check of your fixes.</p>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Audits and prices"><table class="table stack-table offers"><thead><tr><th scope="col">Audit</th><th scope="col">Size</th><th scope="col">Time</th><th scope="col" class="num">Price</th></tr></thead><tbody><tr><th scope="row"><a class="offers__name" href="/services#tier-sprint">PR and diff sprint</a><span class="offers__for">One change, reviewed before you merge it</span></th><td><span class="cell-label">Size</span>Up to 1,000 lines</td><td><span class="cell-label">Time</span>3 to 5 working days</td><td class="num"><span class="cell-label">Price</span><span class="offers__price">From $4,500</span></td></tr><tr><th scope="row"><a class="offers__name" href="/services#pre-contest">Pre-contest audit</a><span class="offers__for">Before a public contest or bounty opens</span></th><td><span class="cell-label">Size</span>1,000 to 3,000 lines</td><td><span class="cell-label">Time</span>5 to 8 working days</td><td class="num"><span class="cell-label">Price</span><span class="offers__price">From $9,500</span></td></tr><tr><th scope="row"><a class="offers__name" href="/services#tier-core">Full protocol audit</a><span class="offers__for">The whole system, across every language in it</span></th><td><span class="cell-label">Size</span>1,500 to 5,000+ lines</td><td><span class="cell-label">Time</span>2 to 3 weeks</td><td class="num"><span class="cell-label">Price</span><span class="offers__price">From $18,000</span></td></tr><tr><th scope="row"><a class="offers__name" href="/services#tier-retainer">Monthly retainer</a><span class="offers__for">For teams that ship all the time</span></th><td><span class="cell-label">Size</span>Up to 25 hours a month</td><td><span class="cell-label">Time</span>Reply within 24 hours</td><td class="num"><span class="cell-label">Price</span><span class="offers__price">From $6,500 / month</span></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="section" id="systems" aria-labelledby="systems-heading">
+  <div class="wrap twin">
+    <div class="twin__text">
+      <h2 id="systems-heading">AI finds leads. A test proves them.</h2>
+      <p class="lede">Models read fast and are often wrong, so what one says is only a lead. A finding counts when a test passes and Tradi3 has read the code behind it.</p>
+    </div>
+    <ul class="arrows">
+      <li><a href="/systems"><span>How AI is used in an audit</span><span class="icon icon--arrow-right" aria-hidden="true"></span></a></li>
+      <li><a href="/method"><span>The twelve checks a finding has to pass</span><span class="icon icon--arrow-right" aria-hidden="true"></span></a></li>
+      <li><a href="/open-source"><span>Our tools, free and open source</span><span class="icon icon--arrow-right" aria-hidden="true"></span></a></li>
     </ul>
   </div>
-</div>
-
-<section class="section wrap" id="confirmed-example" aria-labelledby="confirmed-title">
-  <div class="spec-example">
-    <div>
-      <header class="section-head"><div class="section-head__text"><h2 id="confirmed-title">See why this Critical holds up.</h2><p class="lede">Explore a saved review of the invented Halyard Treasury. The draft claims a 3-of-5 approval bypass; the code and supplied proof support it.</p></div></header>
-      <p>Follow the finding from its claim to the deciding source lines and proof of concept. Then put your own report through the same checks.</p>
-      <p class="spec-example__link"><a class="btn btn--secondary" href="/?start=example&amp;example=confirmed-critical#workspace" data-example="confirmed-critical"><span class="btn__label">Inspect the confirmed finding</span></a></p>
-    </div>
-    <div class="spec-example__report">
-      <figure class="home-shot home-shot--still">
-<div class="slip theme-light">
-<div class="slip__head"><p class="slip__form">Draft report</p><p class="home-shot__stamp"><span class="chip status" data-status="example">Example</span></p></div>
-<dl class="slip__fields">
-<div class="slip__field slip__field--wide slip__field--title"><dt>Title</dt><dd class="slip__title">execute() counts a repeated signature as a new approval, so one owner moves the whole treasury</dd></div>
-<div class="slip__field"><dt>Draft claims</dt><dd><span class="chip sev" data-sev="critical">Critical</span></dd></div>
-<div class="slip__field"><dt>Code supports</dt><dd class="slip__supported"><span class="chip sev sev--stamp" data-sev="critical">Critical</span></dd></div>
-<div class="slip__field slip__field--wide slip__field--review"><dt>Review</dt><dd class="slip__headline">execute() counts one owner&#39;s repeated signature as threshold approvals; the draft&#39;s claims, proof and fix all hold.</dd></div>
-<div class="slip__field slip__field--wide slip__field--source"><dt>Source</dt><dd><span class="ref" title="input-1/src/HalyardTreasury.sol:76-81"><span class="ref__file">input-1/src/HalyardTreasury.sol</span><span class="ref__lines">:76-81</span></span><figure class="code code--numbered slip__code"><pre class="code__pre" tabindex="0" role="region" aria-label="input-1/src/HalyardTreasury.sol, lines 76 to 81"><code><span class="code__line" data-n="76">uint256 approvals;
-</span><span class="code__line is-hl" data-n="77">for (uint256 i = 0; i &lt; signatures.length; i++) {
-</span><span class="code__line is-hl" data-n="78">    address signer = _recover(digest, signatures[i]);
-</span><span class="code__line is-hl" data-n="79">    if (isOwner[signer]) approvals++;
-</span><span class="code__line is-hl" data-n="80">}
-</span><span class="code__line" data-n="81">if (approvals &lt; threshold) revert NotEnoughApprovals(approvals, threshold);
-</span></code></pre></figure></dd></div>
-<div class="slip__field slip__field--wide slip__field--verdict"><dt>Verdict</dt><dd class="slip__stamp"><span class="chip verdict verdict--lg" data-verdict="submit">Submit</span><span class="slip__dater">2 Oct 2026 · anthropic/claude-opus-5.5</span></dd></div>
-</dl>
-</div>
-<figcaption class="home-shot__caption">Saved example. Halyard Treasury is an invented protocol.</figcaption>
-</figure>
-    </div>
-  </div>
-</section>
-<section class="section wrap wb" id="workspace" aria-labelledby="wb-title" data-step="files">
-<header class="wb__head">
-<div class="wb__intro">
-<h2 id="wb-title">Run a review</h2>
-</div>
-<div class="wb__tools no-print">
-<button class="btn btn--quiet btn--sm" type="button" id="wb-example" data-example=""><span class="icon icon--play" aria-hidden="true"></span><span class="btn__label">Load the example</span></button>
-<button class="btn btn--quiet btn--sm" type="button" id="wb-history-open"><span class="icon icon--clock" aria-hidden="true"></span><span class="btn__label">History</span></button>
-<button class="btn btn--quiet btn--sm" type="button" id="wb-clear"><span class="icon icon--trash" aria-hidden="true"></span><span class="btn__label">Clear</span></button>
-</div>
-</header>
-<div class="wb__bar no-print">
-<nav class="stepper wb__stepper" aria-label="Review steps"><ol><li><button class="stepper__step" type="button" data-state="current" aria-current="step" id="wb-step-files" data-step-target="files"><span class="stepper__marker"><span aria-hidden="true">1</span></span><span class="stepper__label">Load</span></button></li><li><button class="stepper__step" type="button" data-state="todo" id="wb-step-review" data-step-target="review"><span class="stepper__marker"><span aria-hidden="true">2</span></span><span class="stepper__label">Run</span></button></li><li><button class="stepper__step" type="button" data-state="todo" id="wb-step-results" data-step-target="results"><span class="stepper__marker"><span aria-hidden="true">3</span></span><span class="stepper__label">Result</span></button></li></ol></nav>
-<div class="progress wb__progress" role="progressbar" aria-label="Review running"></div>
-<div class="notice notice--info wb__status" id="wb-status" role="status"></div>
-<p class="visually-hidden" id="wb-quiet" role="status"></p>
-</div>
-<div class="wb__panel" id="wb-panel-files" data-panel="files" role="group" aria-labelledby="wb-files-title">
-<h3 class="wb__title" id="wb-files-title" tabindex="-1">Add your files</h3>
-<div class="wb-sheet">
-<div class="wb-row">
-<h4 class="wb-row__label" id="wb-profile-label">Review type</h4>
-<div class="wb-row__body">
-<div class="wb-profiles" id="wb-profiles"></div>
-<div class="wb-detail" id="wb-profile-detail"></div>
-<div class="wb-mode" id="wb-mode" hidden>
-<div class="segmented" role="radiogroup" aria-label="Whose code this is">
-<label class="segmented__option"><input type="radio" name="wb-mode" value="bounty"><span>A bounty target</span></label>
-<label class="segmented__option"><input type="radio" name="wb-mode" value="own-code"><span>My own code</span></label>
-</div>
-<p class="help" id="wb-mode-help"></p>
-</div>
-</div>
-</div>
-<div class="wb-row">
-<h4 class="wb-row__label">Files</h4>
-<div class="wb-row__body">
-<div class="wb-drop" id="wb-drop">
-<span class="icon icon--upload wb-drop__icon" aria-hidden="true"></span>
-<p class="wb-drop__title">Drop files or a folder here</p>
-<p class="fine" id="wb-drop-limits">Source and text files. 120 KB per file. 240 KB, 50 files and 20,000 lines in total.</p>
-<div class="cluster cluster--tight wb-drop__actions">
-<button class="btn btn--secondary" type="button" id="wb-pick-files"><span class="icon icon--file" aria-hidden="true"></span><span class="btn__label">Choose files</span></button>
-<button class="btn btn--quiet" type="button" id="wb-pick-folder"><span class="btn__label">Choose a folder</span></button>
-</div>
-<input class="visually-hidden" type="file" id="wb-file-input" multiple tabindex="-1" aria-hidden="true">
-<input class="visually-hidden" type="file" id="wb-folder-input" webkitdirectory multiple tabindex="-1" aria-hidden="true">
-</div>
-<details class="disclosure" id="wb-paste">
-<summary class="disclosure__summary"><span class="wb-sum">Paste text</span><span class="disclosure__hint">Code, a draft report or tool output</span></summary>
-<div class="disclosure__body stack stack--12">
-<div class="field"><label class="label" for="wb-paste-text">Text</label><textarea class="textarea mono" id="wb-paste-text" name="wb-paste-text" rows="6" spellcheck="false" autocomplete="off"></textarea></div>
-<div class="field"><label class="label" for="wb-paste-name">File name</label><input class="input mono" id="wb-paste-name" name="wb-paste-name" type="text" spellcheck="false" autocomplete="off" maxlength="240"><p class="help" id="wb-paste-name-help">Named from what you paste. The review cites it by this name.</p></div>
-<div><button class="btn btn--secondary" type="button" id="wb-paste-add"><span class="icon icon--plus" aria-hidden="true"></span><span class="btn__label">Add as a file</span></button></div>
-</div>
-</details>
-<details class="disclosure" id="wb-github">
-<summary class="disclosure__summary"><span class="wb-sum">Import from GitHub</span><span class="disclosure__hint">A file, folder, repository or pull request link</span></summary>
-<div class="disclosure__body stack stack--12">
-<div class="field">
-<label class="label" for="wb-github-url">GitHub link</label>
-<div class="wb-inline">
-<input class="input mono" id="wb-github-url" name="wb-github-url" type="url" placeholder="https://github.com/owner/repo/tree/main/src" spellcheck="false" autocomplete="off" inputmode="url" aria-describedby="wb-github-help wb-github-status">
-<button class="btn btn--secondary" type="button" id="wb-github-go"><span class="icon icon--search" aria-hidden="true"></span><span class="btn__label">Find files</span></button>
-</div>
-<p class="help" id="wb-github-help">Files are read at one exact commit, straight from GitHub to this tab.</p>
-</div>
-<details class="wb-sub" id="wb-github-private">
-<summary class="wb-sub__summary">Private repository</summary>
-<div class="field"><label class="label" for="wb-github-token">GitHub token</label><input class="input mono" id="wb-github-token" name="wb-github-token" type="password" spellcheck="false" autocomplete="off"><p class="help" id="wb-github-token-help">A read-only token. It goes to api.github.com from this tab and is forgotten on reload.</p></div>
-</details>
-<p class="wb-note" id="wb-github-status" role="status"></p>
-</div>
-</details>
-<div class="notice notice--warn" id="wb-file-errors"></div>
-<ul class="wb-files" id="wb-files" aria-label="Loaded files"></ul>
-<div class="wb-meter" id="wb-meter" hidden></div>
-</div>
-</div>
-<div class="wb-row">
-<h4 class="wb-row__label"><label for="wb-focus">Focus</label></h4>
-<div class="wb-row__body">
-<textarea class="textarea" id="wb-focus" name="wb-focus" rows="3" maxlength="16000" aria-describedby="wb-focus-help"></textarea>
-<p class="help" id="wb-focus-help">Optional. Tell the review what to focus on. Left empty, it uses its standard request.</p>
-</div>
-</div>
-<div class="wb-row">
-<h4 class="wb-row__label">Evidence</h4>
-<div class="wb-row__body">
-<details class="disclosure" id="wb-evidence">
-<summary class="disclosure__summary"><span class="wb-sum">Program rules and PoC details</span><span class="disclosure__hint" id="wb-evidence-status"></span></summary>
-<div class="disclosure__body" id="wb-evidence-fields"></div>
-</details>
-</div>
-</div>
-<div class="wb-row">
-<h4 class="wb-row__label">Check</h4>
-<div class="wb-row__body">
-<div class="wb-privacy" id="wb-privacy" tabindex="-1"></div>
-<div class="wb-actions">
-<button class="btn btn--secondary" type="button" id="wb-preview"><span class="icon icon--eye" aria-hidden="true"></span><span class="btn__label">Preview the prompt</span></button>
-<button class="btn btn--primary" type="button" id="wb-continue"><span class="btn__label">Continue</span></button>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="wb__panel" id="wb-panel-review" data-panel="review" role="group" aria-labelledby="wb-review-title" hidden>
-<h3 class="wb__title" id="wb-review-title" tabindex="-1">Run it on your model</h3>
-<div class="wb-sheet">
-<div class="wb-row">
-<h4 class="wb-row__label">Input</h4>
-<div class="wb-row__body">
-<div class="wb-summary">
-<p class="wb-summary__text" id="wb-summary"></p>
-<button class="btn btn--quiet btn--sm" type="button" data-step-target="files"><span class="btn__label">Edit</span></button>
-</div>
-</div>
-</div>
-<div class="wb-row">
-<h4 class="wb-row__label" id="wb-via-label">Run with</h4>
-<div class="wb-row__body">
-<div class="wb-picks wb-picks--wide" id="wb-via" role="radiogroup" aria-labelledby="wb-via-label">
-<label class="wb-pick wb-pick--wide"><input type="radio" name="wb-via" value="export"><span class="wb-pick__body"><span class="wb-pick__name">My AI chat · no API key</span><span class="wb-pick__tag">Copy the prompt into your chat and paste the reply back. Code security, Solidity and draft-report reviews need no Bounty Operator account. Your chat provider’s limits apply.</span></span></label>
-<label class="wb-pick wb-pick--wide"><input type="radio" name="wb-via" value="connect"><span class="wb-pick__body"><span class="wb-pick__name">Connect OpenRouter</span><span class="wb-pick__tag">Use your own OpenRouter account. Choose a paid model or check the current free models below.</span></span></label>
-<label class="wb-pick wb-pick--wide"><input type="radio" name="wb-via" value="key"><span class="wb-pick__body"><span class="wb-pick__name">My own API key</span><span class="wb-pick__tag">Bounty Operator, OpenRouter, Infron, OrcaRouter, Anthropic, OpenAI, Gemini, xAI, DeepSeek, Mistral, Groq, Novita AI or Nebius.</span></span></label>
-</div>
-</div>
-</div>
-<div class="wb-row" id="wb-row-model">
-<h4 class="wb-row__label">Model</h4>
-<div class="wb-row__body">
-<div class="wb-fields">
-<div class="field" id="wb-provider-field">
-<label class="label" for="wb-provider">Provider</label>
-<select class="select" id="wb-provider" name="wb-provider"></select>
-</div>
-<div class="field">
-<label class="label" for="wb-model">Model</label>
-<input class="input mono" id="wb-model" name="wb-model" type="text" list="wb-models" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="200" aria-describedby="wb-model-help wb-model-error">
-<datalist id="wb-models"></datalist>
-<p class="help" id="wb-model-help"></p>
-<p class="field-error" id="wb-model-error" role="alert" hidden></p>
-</div>
-<details class="disclosure" id="wb-free-models" hidden>
-<summary class="disclosure__summary">Find a free OpenRouter model</summary>
-<div class="disclosure__body stack stack--12">
-<p class="help">Uses your OpenRouter account, not Bounty Operator credit. A free Bounty Operator account still covers one hosted review per UTC day. Free provider capacity and limits can change; there is no automatic switch to a paid model.</p>
-<div><button class="btn btn--secondary btn--sm" type="button" id="wb-load-free-models"><span class="btn__label">Check current free models</span></button></div>
-<div class="field"><label class="label" for="wb-free-model">Free model</label><select class="select" id="wb-free-model" name="wb-free-model" disabled aria-describedby="wb-free-status"><option value="">Check current models first</option></select></div>
-<p class="help" id="wb-free-status" role="status">The check fetches public model metadata only. It sends no files or API key.</p>
-<p class="help">For private reports, check the model host’s data policy first. <a class="link" href="/docs/model-selection#free">Free routes, limits and privacy</a>.</p>
-</div>
-</details>
-<div class="wb-connect" id="wb-connect">
-<div class="wb-connect__off" id="wb-or-off">
-<button class="btn btn--secondary" type="button" id="wb-or-connect"><span class="icon icon--key" aria-hidden="true"></span><span class="btn__label">Connect OpenRouter</span></button>
-<label class="check"><input class="check__box" type="checkbox" id="wb-or-keep" name="wb-or-keep"><span class="check__label">Keep the key for this tab session, so a reload stays connected</span></label>
-</div>
-<div class="wb-connect__on" id="wb-or-on" hidden>
-<p class="wb-connect__state"><span class="chip status" data-status="done">Connected</span><span id="wb-or-state">OpenRouter key held in this tab.</span></p>
-<button class="btn btn--quiet btn--sm" type="button" id="wb-or-disconnect"><span class="btn__label">Disconnect</span></button>
-</div>
-<p class="field-error" id="wb-or-error" role="alert" hidden></p>
-</div>
-<div class="field" id="wb-key-field">
-<label class="label" for="wb-key" id="wb-key-label">API key</label>
-<div class="wb-inline">
-<input class="input mono" id="wb-key" name="wb-key" type="password" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="4096" aria-describedby="wb-key-help wb-key-error">
-<button class="btn btn--quiet" type="button" id="wb-key-forget"><span class="btn__label">Forget key</span></button>
-</div>
-<p class="help" id="wb-key-help">Held in memory for this tab and sent with the review request. Never stored. <a class="link" id="wb-key-link" target="_blank" rel="noopener noreferrer" href="https://openrouter.ai/settings/keys">Create a key</a></p>
-<div class="stack stack--12" id="wb-provider-signup" hidden>
-<p class="help">New to Novita? <a class="link" id="wb-provider-signup-link" target="_blank" rel="sponsored noopener noreferrer">Create a Novita account (affiliate link)</a>. We may earn a commission if you sign up and pay for Novita through this link. Commission does not determine our defaults or rankings.</p>
-<p class="help">Check Novita’s current model pricing and available credit, then create a key and paste it above. Novita bills model usage separately; Bounty Operator credit does not pay Novita. A Bounty Operator account is still required: Free covers one hosted review per UTC day. <a class="link" href="/docs/model-selection#novita">Novita setup and privacy</a>.</p>
-</div>
-<p class="help wb-hint" id="wb-key-hint" role="status" hidden></p>
-<p class="field-error" id="wb-key-error" role="alert" hidden></p>
-</div>
-</div>
-</div>
-</div>
-<div class="wb-row" id="wb-row-run">
-<h4 class="wb-row__label">Run</h4>
-<div class="wb-row__body">
-<div class="wb-run-warn" id="wb-run-warn"></div>
-<div class="wb-upgrade" id="wb-upgrade" hidden></div>
-<div class="wb-actions" id="wb-run-actions">
-<button class="btn btn--primary" type="button" id="wb-run"><span class="btn__label">Run review</span></button>
-<p class="fine wb-quota" id="wb-quota"></p>
-</div>
-<div class="wb-live" id="wb-live" hidden>
-<div class="wb-live__head">
-<span class="chip status" data-status="running">Running</span>
-<span class="wb-live__clock num" id="wb-elapsed" aria-hidden="true">0:00</span>
-<span class="wb-live__what" id="wb-live-what"></span>
-<button class="btn btn--quiet btn--sm" type="button" id="wb-cancel"><span class="icon icon--x" aria-hidden="true"></span><span class="btn__label">Cancel</span></button>
-</div>
-<pre class="wb-live__text" id="wb-live-text" tabindex="0" role="log" aria-live="off" aria-label="The review as it is written"></pre>
-</div>
-</div>
-</div>
-<div class="wb-row" id="wb-row-gauntlet">
-<h4 class="wb-row__label">Gauntlet</h4>
-<div class="wb-row__body">
-<details class="disclosure">
-<summary class="disclosure__summary">Eight-stage review <span class="chip status" data-status="operator">Operator</span></summary>
-<div class="disclosure__body">
-<p class="wb-lead rn-lead">Eight stages on one finding, each reading the ones before it. The gates that end a report run first.</p>
-<ol class="rn-pipe" id="wb-gauntlet-stages" aria-label="Gauntlet stages"></ol>
-<div class="rn-note" id="wb-gauntlet-note"></div>
-<div class="wb-actions" id="wb-gauntlet-actions">
-<button class="btn btn--secondary" type="button" id="wb-gauntlet-run"><span class="icon icon--play" aria-hidden="true"></span><span class="btn__label">Run the gauntlet</span></button>
-<p class="fine wb-quota" id="wb-gauntlet-hint"></p>
-</div>
-<div class="wb-live" id="wb-gauntlet-live" hidden>
-<div class="wb-live__head">
-<span class="chip status" data-status="running">Running</span>
-<span class="wb-live__clock num" id="wb-gauntlet-elapsed" aria-hidden="true">0:00</span>
-<span class="wb-live__what" id="wb-gauntlet-what"></span>
-<button class="btn btn--quiet btn--sm" type="button" id="wb-gauntlet-cancel"><span class="icon icon--x" aria-hidden="true"></span><span class="btn__label">Cancel</span></button>
-</div>
-<pre class="wb-live__text" id="wb-gauntlet-text" tabindex="0" role="log" aria-live="off" aria-label="The stage as it is written"></pre>
-</div>
-</div></details>
-</div>
-</div>
-<div class="wb-row" id="wb-row-panel">
-<h4 class="wb-row__label">Panel</h4>
-<div class="wb-row__body">
-<details class="disclosure">
-<summary class="disclosure__summary">Compare multiple models <span class="chip status" data-status="operator">Operator</span></summary>
-<div class="disclosure__body">
-<p class="wb-lead rn-lead">Two to four models review the same files at once. One of them then cross-examines the reviews against the source and keeps what the code proves.</p>
-<div class="rn-seats" id="wb-panel-seats" role="group" aria-label="Panel models"></div>
-<div class="rn-note" id="wb-panel-note"></div>
-<div class="wb-actions" id="wb-panel-actions">
-<button class="btn btn--secondary" type="button" id="wb-panel-run"><span class="icon icon--play" aria-hidden="true"></span><span class="btn__label">Run the panel</span></button>
-<p class="fine wb-quota" id="wb-panel-hint"></p>
-</div>
-<div class="rn-streams" id="wb-panel-live" hidden></div>
-</div></details>
-</div>
-</div>
-<div class="wb-row" id="wb-row-prompt" hidden>
-<h4 class="wb-row__label">Prompt</h4>
-<div class="wb-row__body">
-<p class="wb-lead">Paste the prompt into a new chat with any model. It carries the method and your files, every line numbered.</p>
-<div class="wb-actions">
-<button class="btn btn--primary" type="button" id="wb-copy-prompt"><span class="icon icon--copy" aria-hidden="true"></span><span class="btn__label">Copy the prompt</span></button>
-<button class="btn btn--secondary" type="button" id="wb-download-prompt"><span class="icon icon--download" aria-hidden="true"></span><span class="btn__label">Download .md</span></button>
-<p class="fine wb-quota" id="wb-prompt-size"></p>
-</div>
-</div>
-</div>
-<div class="wb-row" id="wb-row-reply" hidden>
-<h4 class="wb-row__label"><label for="wb-reply">Reply</label></h4>
-<div class="wb-row__body">
-<textarea class="textarea mono" id="wb-reply" name="wb-reply" rows="8" placeholder="Paste the model&#39;s whole reply here." spellcheck="false" autocomplete="off" aria-describedby="wb-reply-help"></textarea>
-<p class="help" id="wb-reply-help">The result view and the packet are built in this tab. Nothing is sent.</p>
-<div class="wb-fields">
-<div class="field"><label class="label" for="wb-reply-model">Model that answered<span class="label__hint">Optional</span></label><input class="input mono" id="wb-reply-model" name="wb-reply-model" type="text" placeholder="gpt-6-astra" spellcheck="false" autocomplete="off" maxlength="200"></div>
-</div>
-<div class="wb-actions">
-<button class="btn btn--primary" type="button" id="wb-reply-build"><span class="btn__label">Build the result</span></button>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="wb__panel" id="wb-panel-results" data-panel="results" role="group" aria-labelledby="wb-results-title" hidden>
-<h3 class="wb__title" id="wb-results-title" tabindex="-1">Result</h3>
-<div class="wb-result" id="wb-result"></div>
-</div>
-<noscript><p class="notice notice--warn"><span class="notice__content">The workbench runs in the browser and needs JavaScript. The <a class="link" href="/mcp">MCP server</a> runs the same reviews from an editor.</span></p></noscript>
 </section>
 
-<section class="section section--tight wrap" id="meet-spec" aria-label="Supporting review examples">
-  <details class="disclosure"><summary class="disclosure__summary">When a claim needs correcting<span class="disclosure__hint">Tessera example and videos</span></summary><div class="disclosure__body">
-      <header class="section-head"><div class="section-head__text"><h2 id="spec-title">A different outcome, backed by the same checks.</h2><p class="lede">In the invented Tessera Staking example, the reward-theft finding holds, but the evidence does not support a loss of staked principal.</p></div></header>
-      <div class="spec-example">
-        <figure class="walkthrough">
-<video class="walkthrough__video walkthrough__video--square" controls playsinline preload="none" width="1080" height="1080" poster="/videos/spec-intro.jpg" aria-label="Meet Spec: a bug with standards" aria-describedby="spec-video-note">
-  <source src="/videos/spec-intro.mp4" type="video/mp4">
-  <track kind="captions" src="/videos/spec-intro.vtt" srclang="en" label="English">
-  <a href="/videos/spec-intro.mp4">Download video: Meet Spec: a bug with standards.</a>
-</video>
-<figcaption class="walkthrough__note" id="spec-video-note">20 seconds, with narration and captions. The review uses the public, invented Tessera Staking example. <a class="link" href="/videos/spec-intro.mp4" download>Download video</a></figcaption>
-<details class="walkthrough__transcript">
-  <summary>Read the transcript</summary>
-  <div class="prose" aria-labelledby="spec-title">
-
-    <ol><li><strong>00:00</strong> Critical? Spec has questions.</li><li><strong>00:04</strong> Bounty Operator checks your bug report against the code and proof before you submit.</li><li><strong>00:11</strong> In this example, rewards are affected. Principal is untouched.</li><li><strong>00:16</strong> Try the public example at bounty operator dot com.</li></ol>
-  </div>
-</details>
-</figure>
-        <div class="spec-example__report">
-          <figure class="home-shot home-shot--still">
-<div class="slip theme-light">
-<div class="slip__head"><p class="slip__form">Draft report</p><p class="home-shot__stamp"><span class="chip status" data-status="example">Example</span></p></div>
-<dl class="slip__fields">
-<div class="slip__field slip__field--wide slip__field--title"><dt>Title</dt><dd class="slip__title">Missing checkpoint in stake() lets anyone drain TesseraStaking and lock every staker&#39;s funds</dd></div>
-<div class="slip__field"><dt>Draft claims</dt><dd><s class="slip__claimed"><span class="chip sev" data-sev="critical">Critical</span></s></dd></div>
-<div class="slip__field"><dt>Code supports</dt><dd class="slip__supported"><span class="chip sev sev--stamp" data-sev="medium">Medium</span></dd></div>
-<div class="slip__field slip__field--wide slip__field--review"><dt>Review</dt><dd class="slip__headline">stake() skips settlement, so a fresh staker claims the whole reward reserve; principal is untouched, so the bug is Medium, not Critical</dd></div>
-<div class="slip__field slip__field--wide slip__field--source"><dt>Source</dt><dd><span class="ref" title="input-1/src/TesseraStaking.sol:87-94"><span class="ref__file">input-1/src/TesseraStaking.sol</span><span class="ref__lines">:87-94</span></span><figure class="code code--numbered slip__code"><pre class="code__pre" tabindex="0" role="region" aria-label="input-1/src/TesseraStaking.sol, lines 87 to 90"><code><span class="code__line" data-n="87">function stake(uint256 amount) external {
-</span><span class="code__line" data-n="88">    if (amount == 0) revert ZeroAmount();
-</span><span class="code__line is-hl" data-n="89">    _updateGlobal();
-</span><span class="code__line" data-n="90">    balanceOf[msg.sender] += amount;
-</span></code></pre></figure></dd></div>
-<div class="slip__field slip__field--wide slip__field--verdict"><dt>Verdict</dt><dd class="slip__stamp"><span class="chip verdict verdict--lg" data-verdict="rewrite-then-submit">Rewrite, then submit</span><span class="slip__dater">2 Oct 2026 · anthropic/claude-opus-5.5</span></dd></div>
-</dl>
-</div>
-<figcaption class="home-shot__caption">Saved example. Tessera Staking is an invented protocol.</figcaption>
-</figure>
-          <p class="spec-example__link"><a class="link" href="/?start=example#workspace">Inspect the Tessera example <span class="icon icon--arrow-right" aria-hidden="true"></span></a></p>
-        </div>
-      </div>
-      <section class="section section--tight" id="product-video" aria-labelledby="product-video-title">
-        <header class="section-head"><div class="section-head__text"><h2 id="product-video-title">Follow the Tessera review in the workbench.</h2><p class="lede">The 54-second walkthrough follows this saved example from the draft to the cited code and downloadable packet.</p></div></header>
-        <figure class="walkthrough">
-<video class="walkthrough__video" controls playsinline preload="none" width="1920" height="1080" poster="/videos/product-tour.jpg" aria-label="Bounty Operator product walkthrough" aria-describedby="product-video-note">
-  <source src="/videos/product-tour.mp4" type="video/mp4">
-  <track kind="captions" src="/videos/product-tour.vtt" srclang="en" label="English">
-  <a href="/videos/product-tour.mp4">Download video: Bounty Operator product walkthrough.</a>
-</video>
-<figcaption class="walkthrough__note" id="product-video-note">54 seconds, no sound. Actual screens from the saved public example. Tessera Staking is an invented protocol. <a class="link" href="/videos/product-tour.mp4" download>Download video</a></figcaption>
-<details class="walkthrough__transcript">
-  <summary>Read the transcript</summary>
-  <div class="prose" aria-labelledby="product-video-title">
-
-    <ol><li><strong>00:00</strong> See what needs fixing before you submit. The tour opens the public Bounty Operator example.</li><li><strong>00:04</strong> Add your evidence: the draft report, source code, proof and known issues. The example contains four files.</li><li><strong>00:12</strong> Choose your review route: your own API key or a chat subscription. This tour loads the saved example rather than running another model review.</li><li><strong>00:18</strong> Read the verdict: rewrite, then submit. The reward-theft finding is supported, but the Critical impact claim is not.</li><li><strong>00:27</strong> Inspect the claim table. The review marks overstated claims and links its objections to the supplied file and line.</li><li><strong>00:35</strong> Open the cited source. Line 115 of TesseraStaking.sol rejects a payout above rewardReserve, limiting this payout to the reward reserve.</li><li><strong>00:43</strong> Download the review packet to keep the verdict, source citations and SHA-256 file manifest together.</li><li><strong>00:50</strong> Try the public example at bountyoperator.com and follow the evidence yourself.</li></ol>
-  </div>
-</details>
-</figure>
-        <p class="fine">Working in a coding agent? <a class="link" href="/mcp#mcp-walkthrough">Watch the MCP walkthrough</a>.</p>
-      </section></div></details>
-</section>
-
-<section class="section section--tight wrap" aria-labelledby="verdicts-title">
-  <header class="section-head"><div class="section-head__text"><h2 id="verdicts-title">Every review ends in one of five verdicts.</h2><p class="lede">One decision, with the file and line behind it. The draft stays yours to rewrite.</p></div></header>
-  <ul class="home-verdicts rise">
-    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="submit">Submit</span><p class="home-verdicts__text">Every decisive claim is backed by the supplied code and proof. File it.</p></li>
-    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="rewrite-then-submit">Rewrite, then submit</span><p class="home-verdicts__text">The finding holds. The draft misstates its severity, impact, preconditions or fix.</p></li>
-    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="prove-first">Prove first</span><p class="home-verdicts__text">The claimed impact is not demonstrated on the real path yet. One artefact is missing.</p></li>
-    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="hold-duplicate">Hold: duplicate</span><p class="home-verdicts__text">A known issue, an audit note, a branch or your own earlier report has the same root cause or the same fix.</p></li>
-    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="drop">Drop</span><p class="home-verdicts__text">The code contradicts the root cause, the behaviour is the design, or the rules exclude it.</p></li></ul>
-</section>
-<section class="wrap bench-teaser" aria-labelledby="bench-teaser-title">
-<div class="bench-teaser__inner">
-  <div class="bench-teaser__head">
-    <h2 class="bench-teaser__title" id="bench-teaser-title">Paydirt: 22 models on 18 held pairs</h2>
-    <p class="meta">Benchmark release 2026-10</p>
-  </div>
-  <div class="bench-teaser__table rise">
-  <div class="bench-teaser__row bench-teaser__labels" aria-hidden="true"><span></span><span class="meta">Model</span><span class="meta">Score</span><span class="meta">Cost / run</span></div>
-  <ol class="bench-teaser__list"><li class="bench-teaser__row"><span class="bench-teaser__rank num" aria-hidden="true">1</span><span class="bench-teaser__name">GPT-6 Astra</span><span class="bench-teaser__score num">94.4<span class="visually-hidden"> Paydirt Score</span></span><span class="bench-teaser__cost num">$0.52<span class="visually-hidden"> a run</span></span><svg class="bench-teaser__bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="94.44" width="5.56" height="4"/></svg></li><li class="bench-teaser__row"><span class="bench-teaser__rank num" aria-hidden="true">1</span><span class="bench-teaser__name">GPT-6.1 Sol</span><span class="bench-teaser__score num">94.4<span class="visually-hidden"> Paydirt Score</span></span><span class="bench-teaser__cost num">$0.108<span class="visually-hidden"> a run</span></span><svg class="bench-teaser__bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="94.44" width="5.56" height="4"/></svg></li><li class="bench-teaser__row"><span class="bench-teaser__rank num" aria-hidden="true">3</span><span class="bench-teaser__name">Kimi K3</span><span class="bench-teaser__score num">88.9<span class="visually-hidden"> Paydirt Score</span></span><span class="bench-teaser__cost num">$0.22<span class="visually-hidden"> a run</span></span><svg class="bench-teaser__bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="88.89" width="11.11" height="4"/></svg></li><li class="bench-teaser__row"><span class="bench-teaser__rank num" aria-hidden="true">3</span><span class="bench-teaser__name">GPT-5.6 Terra</span><span class="bench-teaser__score num">88.9<span class="visually-hidden"> Paydirt Score</span></span><span class="bench-teaser__cost num">$0.433<span class="visually-hidden"> a run</span></span><svg class="bench-teaser__bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="88.89" width="11.11" height="4"/></svg></li></ol>
-  </div>
-  <a class="bench-teaser__go link" href="/benchmark">See the leaderboard<span class="icon icon--arrow-right" aria-hidden="true"></span></a>
-</div>
-</section>
-
-<section class="section" id="pricing" aria-labelledby="pricing-title">
-  <div class="wrap">
-    <header class="section-head"><div class="section-head__text"><h2 id="pricing-title">Free for 1 review a day. US$10 a month for unlimited.</h2><p class="lede">Operator includes US$2 in Bounty Operator API credit per paid month. Other model providers bill usage separately.</p></div></header>
-    <div class="home-plans__note" data-checkout-note></div>
-    <div class="home-plans rise">
-      <article class="home-plan" aria-labelledby="plan-free">
-        <h3 class="home-plan__name" id="plan-free">Free</h3>
-        <p class="home-plan__price"><span class="home-plan__amount">US$0</span></p>
-        <p class="home-plan__for">No card or email.</p>
-        <ul class="home-ticks"><li><span class="icon icon--check" aria-hidden="true"></span><span>1 review a day, any of the 11 review types, on your API key with a free account</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Triager simulation, Prior-art overlap and 6 more checks a chat app does not run</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Unlimited copy-paste reviews in ChatGPT or Claude (3 review types), no account</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>Unlimited reviews by your coding agent’s own model (3 review types), no account</span></li></ul>
-        <div class="home-plan__cta"><a class="btn btn--secondary btn--lg btn--block" href="#workspace"><span class="btn__label">Start a free review</span></a></div>
-      </article>
-      <article class="home-plan home-plan--operator" aria-labelledby="plan-operator">
-        <h3 class="home-plan__name" id="plan-operator">Operator</h3>
-        <p class="home-plan__price"><span class="home-plan__amount">US$10</span><span class="home-plan__per">per month</span></p>
-        <p class="home-plan__for">Everything in Free, plus:</p>
-        <ul class="home-ticks"><li><span class="icon icon--check" aria-hidden="true"></span><span>Unlimited reviews, 4 at once</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>US$2 in Bounty Operator API credit per paid month</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span><a class="link" href="/gauntlet">Gauntlet</a>: eight stages on one finding, then a verdict</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span><a class="link" href="/panel-review">Panel review</a>: compare 2 to 4 models</span></li></ul>
-        <div class="home-plan__cta"><button class="btn btn--primary btn--lg btn--block" type="button" id="upgrade" data-upgrade data-account-action="checkout"><span class="btn__label">Get Operator</span></button></div>
-      </article>
-    </div>
-    <p class="fine home-plans__terms">Billed monthly. Cancel any time in the Stripe portal and keep access until the paid period ends. <a class="link" href="/pricing">Full plan comparison</a> · <a class="link" href="/terms">Terms</a></p>
+<section class="section" id="faq" aria-labelledby="faq-heading">
+  <div class="wrap twin">
+    <h2 id="faq-heading">Before you get in touch</h2>
+    <div class="accordion"><details class="accordion__item"><summary class="accordion__summary">Who does the audit?</summary><div class="accordion__body"><p>Tradi3 does all of it, from the first call to the last fix. No work is passed to anyone else.</p></div></details><details class="accordion__item"><summary class="accordion__summary">What do I get at the end?</summary><div class="accordion__body"><p>Every confirmed Critical, High and Medium finding comes with the exact file and lines, a test you can run, and a suggested patch. One check of your fixes is included. A full protocol audit adds a threat model and a PDF report.</p></div></details><details class="accordion__item"><summary class="accordion__summary">How soon can you start, and what will it cost?</summary><div class="accordion__body"><p>Send a repository link or a rough line count, and you get a fixed quote and a start date within 24 hours. A small change starts at $4,500, a full protocol at $18,000.</p></div></details><details class="accordion__item"><summary class="accordion__summary">Is my code safe with you?</summary><div class="accordion__body"><p>A mutual NDA is available before you share anything, and the agreement sets out how AI models are used on your code. Nothing about your audit is published without your written consent.</p></div></details><details class="accordion__item"><summary class="accordion__summary">Which languages do you audit?</summary><div class="accordion__body"><p>Solidity, Rust and TypeScript, including DeFi protocols, chain runtimes, zero-knowledge verifiers and wallet signing. The places where two of them meet get the closest look.</p></div></details></div>
   </div>
 </section>
 
-<section class="section section--tight wrap" aria-labelledby="faq">
-  <div class="home-faq">
-    <header class="section-head"><div class="section-head__text"><h2 id="faq">Questions</h2></div></header>
-    <div class="accordion"><details class="accordion__item" name="home-faq"><summary class="accordion__summary">I already pay for my model. Why pay for this?</summary><div class="accordion__body">The US$10 monthly plan pays for unlimited reviews, the Gauntlet, Panel review and 4 reviews running at once. It includes US$2 in Bounty Operator API credit per paid month. Other model providers bill usage to your own key. <a class="link" href="/pricing">Pricing</a></div></details><details class="accordion__item" name="home-faq"><summary class="accordion__summary">Can I use my ChatGPT or Claude subscription?</summary><div class="accordion__body">Yes, for 3 review types: code security, Solidity and draft reports. Copy the prompt into your chat and paste the answer back here. The other 8 review types need an API key and a free account. <a class="link" href="/your-model-your-key">Model options</a></div></details><details class="accordion__item" name="home-faq"><summary class="accordion__summary">Where do my files go?</summary><div class="accordion__body">Your files and API key pass through our server to your provider. The server adds the review instructions and stores no files, prompts, keys or results. A copy-paste prompt stays in your browser until you copy it. <a class="link" href="/privacy">Privacy details</a></div></details><details class="accordion__item" name="home-faq"><summary class="accordion__summary">Which models can I use?</summary><div class="accordion__body"><p>Choose a model from OpenRouter, Anthropic, OpenAI, Google Gemini, xAI, DeepSeek, Mistral, Groq, Novita AI, Nebius Token Factory, Infron, OrcaRouter or Bounty Operator, on your own API key.</p></div></details><details class="accordion__item" name="home-faq"><summary class="accordion__summary">How do I cancel or get help?</summary><div class="accordion__body">Cancel in the Stripe billing portal. Access continues until the end of your paid period. Contact <a class="link" href="mailto:support@bountyoperator.com">support@bountyoperator.com</a> for access problems or billing help. <a class="link" href="/terms">Refund terms</a></div></details></div>
-  </div>
+<div class="wrap" id="scope-request">
+  <section class="closing-band" aria-labelledby="next-step">
+<div class="closing-band__text"><h2 class="closing-band__title" id="next-step">Send the repository, get a fixed quote within 24 hours</h2><p class="closing-band__lede">Or write to <a href="mailto:audits@bountyoperator.com">audits@bountyoperator.com</a>. Tradi3 answers every request.</p></div>
+<div class="closing-band__actions"><div class="cluster"><a class="btn btn--primary btn--lg" href="/contact"><span class="btn__label">Request an audit</span></a></div></div>
 </section>
+</div>
 </main>
 <footer class="site-footer theme-dark">
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#f6e7cc"/><path d="M23 19 20 9 14 7M40 19 44 8 50 10" fill="none" stroke="#18232d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 37c0-15 7-22 20-22s20 7 20 22v20H12Z" fill="#f16343"/><path d="M32 16v12" fill="none" stroke="#18232d" stroke-width="2"/><rect x="17" y="29" width="30" height="21" rx="9" fill="#18232d"/><path d="M21 37h10c0 10-10 10-10 0Zm12 0h10c0 10-10 10-10 0Z" fill="#f6e7cc"/><path d="m20 33 10 1m4-1 8-3" fill="none" stroke="#f6e7cc" stroke-width="2.3" stroke-linecap="round"/><circle cx="27" cy="38" r="2.3" fill="#18232d"/><circle cx="39" cy="38" r="2.3" fill="#18232d"/><path d="m12 48 12 4v8H10Zm40 0-12 4v8h14Z" fill="#284b73"/></svg><span class="brand__name">Bounty Operator</span></a>
-<p class="site-footer__mascot">A bug with standards.</p>
-<p class="site-footer__promise">Make your strongest case before you submit.</p>
-<p class="site-footer__cta"><a class="btn btn--primary" href="/?profile=report#workspace"><span class="btn__label">Review my report</span></a></p>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<p class="site-footer__promise">Direct security audits, proved with code.</p>
+<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
 </div>
-<nav class="site-footer__col" aria-label="Product"><h2 class="site-footer__title">Product</h2><ul><li><a href="/#workspace">Review a report</a></li><li><a href="/board">Bounty board</a></li><li><a href="/benchmark">Benchmark</a></li><li><a href="/model-api">Model API</a></li><li><a href="/tools">Free tools</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#account">Account</a></li></ul></nav>
-<nav class="site-footer__col" aria-label="Resources"><h2 class="site-footer__title">Resources</h2><ul><li><a href="/guide">Report guide</a></li><li><a href="/mcp">MCP setup</a></li><li><a href="/method">Review method</a></li><li><a href="/templates">Report templates</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/support">Help and feedback</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">Source<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
-<nav class="site-footer__col" aria-label="Legal"><h2 class="site-footer__title">Legal</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/security">Security</a></li><li><a href="/licenses">Licences</a></li><li><a href="mailto:security@bountyoperator.com">Report a vulnerability</a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
 </div>
 <div class="wrap">
 <div class="site-footer__base">
 <p>Built by <a href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer">Tradi3</a></p>
 <p><button class="motion-toggle" type="button" data-motion-toggle hidden>Pause motion</button></p>
-<p><a href="mailto:support@bountyoperator.com">support@bountyoperator.com</a></p>
+<p><a href="mailto:audits@bountyoperator.com">audits@bountyoperator.com</a></p>
 </div>
 </div>
 </footer>
-<dialog class="dialog dialog--lg" id="wb-github-dialog" aria-labelledby="wb-github-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="wb-github-dialog-title">Import from GitHub</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"><p class="wb-gh__source" id="wb-gh-source"></p>
-<div class="wb-gh__filters">
-<div class="field wb-gh__search">
-<label class="label" for="wb-gh-search">Filter by path</label>
-<input class="input mono" id="wb-gh-search" name="wb-gh-search" type="search" placeholder="src/vault" spellcheck="false" autocomplete="off">
+<dialog id="cmdk-dialog" class="dialog cmdk" aria-labelledby="cmdk-title" closedby="any">
+<header class="cmdk__head">
+<span class="icon icon--search" aria-hidden="true"></span>
+<h2 id="cmdk-title" class="visually-hidden">Search the site</h2>
+<input id="cmdk-input" class="cmdk__input" type="search" autocomplete="off" spellcheck="false" placeholder="Find a page or a report" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-labelledby="cmdk-title">
+<button class="dialog__close" type="button" data-close-dialog aria-label="Close search"><span class="icon icon--x" aria-hidden="true"></span></button>
+</header>
+<div class="cmdk__body">
+<ul id="cmdk-list" class="cmdk__list" role="listbox" aria-label="Results"></ul>
+<p id="cmdk-empty" class="cmdk__empty" hidden>Nothing matches.</p>
 </div>
-<label class="check"><input class="check__box" type="checkbox" id="wb-gh-skip" name="wb-gh-skip" checked><span class="check__label">Skip tests, mocks and lib</span></label>
-</div>
-<div class="wb-gh__exts" id="wb-gh-exts" role="group" aria-label="File types"></div>
-<div class="wb-gh__tree" id="wb-gh-tree" role="group" aria-label="Files in the repository"></div>
-<p class="wb-note" id="wb-gh-note"></p>
-<div class="notice notice--error" id="wb-gh-status" role="alert"></div></div><footer class="dialog__foot"><p class="wb-gh__meter num" id="wb-gh-meter" role="status"></p>
-<button class="btn btn--quiet" type="button" data-close-dialog=""><span class="btn__label">Cancel</span></button>
-<button class="btn btn--primary" type="button" id="wb-gh-import"><span class="btn__label">Import</span></button></footer></dialog>
-<dialog class="dialog dialog--lg" id="wb-preview-dialog" aria-labelledby="wb-preview-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="wb-preview-dialog-title">The prompt your model receives</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"><p class="wb-note" id="wb-preview-note"></p>
-<figure class="code code--wrap wb-preview">
-<pre class="code__pre" id="wb-preview-text" tabindex="0" role="region" aria-label="Prompt"></pre>
-</figure>
-<div class="notice notice--info" id="wb-preview-status" role="status"></div></div><footer class="dialog__foot"><button class="btn btn--secondary" type="button" id="wb-preview-download"><span class="icon icon--download" aria-hidden="true"></span><span class="btn__label">Download .md</span></button>
-<button class="btn btn--primary" type="button" id="wb-preview-copy"><span class="icon icon--copy" aria-hidden="true"></span><span class="btn__label">Copy the prompt</span></button></footer></dialog>
-<dialog class="dialog dialog--lg" id="wb-source-dialog" aria-labelledby="wb-source-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="wb-source-dialog-title">Cited lines</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"><div class="wb-source" id="wb-source-body"></div></div><footer class="dialog__foot"><p class="wb-gh__meter" id="wb-source-meta" role="status"></p>
-<button class="btn btn--quiet" type="button" id="wb-source-all"><span class="btn__label">Show the whole file</span></button>
-<button class="btn btn--secondary" type="button" id="wb-source-copy"><span class="icon icon--copy" aria-hidden="true"></span><span class="btn__label">Copy the lines</span></button></footer></dialog>
-<dialog class="dialog dialog--md" id="wb-history-dialog" aria-labelledby="wb-history-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="wb-history-dialog-title">Local history</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"><label class="check"><input class="check__box" type="checkbox" id="wb-history-on" name="wb-history-on"><span class="check__label">Keep finished reviews in this browser</span></label>
-<p class="help" id="wb-history-help">Off by default. When on, each finished review is saved in this browser as its packet and manifest. Source files and keys are never saved. Nothing is uploaded.</p>
-<div class="notice notice--info" id="wb-history-status" role="status"></div>
-<ul class="wb-history" id="wb-history-list" aria-label="Saved reviews"></ul></div><footer class="dialog__foot"><button class="btn btn--danger" type="button" id="wb-history-clear"><span class="btn__label">Delete all</span></button>
-<button class="btn btn--secondary" type="button" id="wb-history-export"><span class="icon icon--download" aria-hidden="true"></span><span class="btn__label">Export all</span></button></footer></dialog><dialog class="dialog dialog--sm account-dialog" id="account-dialog" aria-labelledby="account-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="account-dialog-title">Sign in</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"></div></dialog>
-<dialog class="dialog dialog--lg portal" id="portal-dialog" aria-labelledby="portal-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="portal-dialog-title">Account</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"></div></dialog>
-<dialog class="dialog dialog--sm reauth-dialog" id="reauth-dialog" aria-labelledby="reauth-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="reauth-dialog-title">Confirm it&#39;s you</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"></div></dialog>
+<footer class="cmdk__foot">
+<p class="cmdk__hints"><span><kbd>↑</kbd><kbd>↓</kbd> Move</span><span><kbd>↵</kbd> Open</span><span><kbd>Esc</kbd> Close</span></p>
+<p id="cmdk-status" class="cmdk__status" role="status" aria-live="polite"></p>
+</footer>
+</dialog>
 </body>
 </html>

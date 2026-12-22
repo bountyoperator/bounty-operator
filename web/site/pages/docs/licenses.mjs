@@ -2,12 +2,12 @@
 //
 // Built from the files that decide the answer, read when the site is generated:
 //   LICENSE                           the product licence
-//   web/public/fonts/ARCHIVO-OFL.txt  the licence of the one typeface the site serves
+//   web/public/fonts/*-OFL.txt        the licences of the two typefaces the site serves
 //   web/package-lock.json             packages bundled into the Worker
 //   mcp/package-lock.json             packages the MCP server depends on
 //
 // The pages a browser loads contain no third-party code: no framework, no icon
-// set, no analytics. The one third-party file is the Archivo typeface, served
+// set, no analytics. The only third-party files are the two typefaces, served
 // from this site. That is stated once, below.
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 import { chip, codeBlock, html, inline } from '../../components.mjs';
 import { SITE, breadcrumbsLd } from '../../layout.mjs';
-import { DOCS_STYLES, UPDATED, docPage, ext } from './_shared.mjs';
+import { DOCS_STYLES, docPage, ext } from './_shared.mjs';
 
 const PATH = '/licenses';
 const ROOT = new URL('../../../../', import.meta.url);
@@ -85,9 +85,10 @@ ${codeBlock({ code: unwrap(readText('LICENSE')), name: 'LICENSE', numbers: false
 
 const browser = html`
 <div class="prose">
-<p>Every script, stylesheet and icon this site sends to your browser was written for it. No framework, no icon set and no analytics library comes from a third party. The one third-party file is the typeface: Archivo by Omnibus-Type sets the headings, labels and stamps. It is served from this site, not from a font service, under the SIL Open Font License 1.1. Running text is set in the fonts already on your device.</p>
+<p>Every script, stylesheet and icon comes from this site. There is no framework, icon set or analytics library. The two typefaces are Archivo, by the Archivo Project Authors, and Red Hat Mono, by the Red Hat Project Authors. Both are under the SIL Open Font License 1.1.</p>
 </div>
-${codeBlock({ code: readText('web/public/fonts/ARCHIVO-OFL.txt'), name: 'fonts/ARCHIVO-OFL.txt', numbers: false, wrap: true, copy: true })}`;
+${codeBlock({ code: readText('web/public/fonts/ARCHIVO-OFL.txt'), name: 'fonts/ARCHIVO-OFL.txt', numbers: false, wrap: true, copy: true })}
+${codeBlock({ code: readText('web/public/fonts/RED-HAT-OFL.txt'), name: 'fonts/RED-HAT-OFL.txt', numbers: false, wrap: true, copy: true })}`;
 
 const workerSection =
   worker &&
@@ -132,7 +133,7 @@ const body = docPage({
   head: {
     crumbs: [{ label: 'Bounty Operator', href: '/' }, { label: 'Licences' }],
     title: 'Open-source licences and third-party notices',
-    lede: `The open core of Bounty Operator is MIT-licensed. The pages your browser loads contain no third-party code, and one typeface under the SIL Open Font License. ${
+    lede: `The open core of Bounty Operator is MIT-licensed. Your browser loads nothing from other sites, and the only third-party files it gets are two typefaces. ${
       mcpHasPackages ? 'The Worker and the MCP server use the open-source packages listed here.' : 'The Worker uses the open-source packages listed here. The MCP server has no dependencies.'
     }`,
   },
@@ -142,12 +143,11 @@ const body = docPage({
 export default {
   path: PATH,
   title: 'Licences and third-party notices | Bounty Operator',
-  label: 'Licences',
   description: mcpHasPackages
     ? 'The MIT licence Bounty Operator is released under, and the open-source packages its Worker and MCP server depend on, grouped by licence.'
     : 'The MIT licence Bounty Operator is released under, and the open-source packages its Worker depends on, grouped by licence.',
   styles: DOCS_STYLES,
   jsonld: [breadcrumbsLd([{ name: 'Licences', path: PATH }])],
-  lastmod: UPDATED,
+  lastmod: '2026-12-22',
   body,
 };

@@ -3,7 +3,7 @@
   "name": "io.github.bountyoperator/bounty-operator",
   "title": "Bounty Operator",
   "description": "Argues against a security finding or a draft bug bounty report before you submit it.",
-  "version": "0.9.23",
+  "version": "0.9.24",
   "websiteUrl": "https://bountyoperator.com/mcp",
   "repository": {
     "url": "https://github.com/bountyoperator/bounty-operator",
@@ -15,7 +15,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "bounty-operator-mcp",
-      "version": "0.9.23",
+      "version": "0.9.24",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
@@ -122,13 +122,6 @@
         {
           "name": "ORCAROUTER_API_KEY",
           "description": "OrcaRouter API key, for run_review with provider orcarouter.",
-          "format": "string",
-          "isRequired": false,
-          "isSecret": true
-        },
-        {
-          "name": "BOUNTYOPERATOR_API_KEY",
-          "description": "Bounty Operator Model API key (bo_api_...), for run_review with provider bountyoperator.",
           "format": "string",
           "isRequired": false,
           "isSecret": true

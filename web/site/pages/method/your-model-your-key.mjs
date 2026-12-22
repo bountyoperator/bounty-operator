@@ -6,7 +6,6 @@
 
 import { button, card, faq, html, icon, inline, kv, link, sectionHeading, stackTable, statusChip } from '../../components.mjs';
 import { breadcrumbsLd, faqPageLd } from '../../layout.mjs';
-import { WHY_PAY } from '../../plans.mjs';
 import { PROVIDERS } from '../../../public/providers.mjs';
 import { LIMITS_LINE } from './_landing.mjs';
 import { CLAUDE_CREDITS_FAQ, STYLES, ctaBand, pageHero, relatedLinks, tickList, workbenchLink } from './_shared.mjs';
@@ -78,7 +77,7 @@ const providerTable = stackTable({
     provider.affiliateUrl ? html`<div class="stack stack--12">
       <p><a class="link" href="${provider.affiliateUrl}" target="_blank" rel="sponsored noopener noreferrer">Create a ${provider.label} account (affiliate link)</a>. We may earn a commission if you sign up and pay through this link.</p>
       <p>${link({ label: 'Create or manage an API key', href: provider.docsUrl, external: true })}</p>
-      <p><a class="link" href="/docs/model-selection#novita">Novita setup, costs and privacy</a> · <a class="link" href="/?provider=novita#workspace">Select Novita</a></p>
+      <p><a class="link" href="/docs/model-selection#novita">Novita setup, costs and privacy</a> · <a class="link" href="/workbench?provider=novita#workspace">Select Novita</a></p>
     </div>` : link({ label: new URL(provider.docsUrl).hostname, href: provider.docsUrl, external: true }),
   ]),
   className: 'providers',
@@ -103,8 +102,8 @@ const FAQ_ITEMS = [
     a: 'The review instructions: the output format every review shares, and the method of the profile you picked. The three core profiles carry their method in the open, so their preview is the whole prompt. Every other profile is hosted: the preview shows the request that leaves your tab, with your focus, your context and the files, and the server adds the method before it goes to your provider.',
   },
   {
-    q: 'Who bills the model usage, and what does the US$10 pay for?',
-    a: WHY_PAY,
+    q: 'Who bills the model usage?',
+    a: 'Your provider, to the account that owns the key. Bounty Operator adds no charge: a free account covers 1 review a day.',
   },
   {
     q: 'What does the provider keep?',
@@ -116,7 +115,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Which key does Panel review use?',
-    a: 'One OpenRouter, Infron, OrcaRouter or Bounty Operator key covers a whole panel: it reaches models from several labs, so two to four different models review the same files. A panel model on another provider takes that provider’s own key.',
+    a: 'One OpenRouter, Infron or OrcaRouter key covers a whole panel: it reaches models from several labs, so two to four different models review the same files. A panel model on another provider takes that provider’s own key.',
   },
 ];
 
@@ -164,7 +163,7 @@ ${pageHero({
       meta: icon('key'),
       body: html`<div class="stack stack--12">
         <p>Paste a key from one of ${PROVIDERS.length} providers and run the review on this site. It goes through our server to your provider, and the answer streams into finding cards.</p>
-        ${tickList(['All 11 review types, the Gauntlet and Panel review', 'Free: 1 review a day, any review type', 'Operator: unlimited, 4 at once', 'The key is used for that request only'])}
+        ${tickList(['All 11 review types', 'Free: 1 review a day, any review type', 'The key is used for that request only'])}
       </div>`,
       foot: html`<a class="link" href="${workbenchLink()}">Start a free review</a>`,
     })}
@@ -200,7 +199,7 @@ ${pageHero({
       <div class="prose">
         <p>You create the key in your provider’s console and paste it in when you run a review. It travels with that request to our server, goes on to the provider’s endpoint, and is gone when the request ends.</p>
         <p>Each provider is called at one fixed endpoint. A redirect is refused. An error message from the provider is shown to you with the key removed.</p>
-        <p>Operator is US$10 per month for unlimited reviews, including US$2 in Bounty Operator API credit per paid month. Other model providers bill usage to the account that owns the key.</p>
+        <p>The provider bills the usage to the account that owns the key. Bounty Operator adds no charge.</p>
       </div>
     </div>
     <div>
@@ -249,7 +248,7 @@ ${pageHero({
     lede: 'One key from any of these runs every review type. The default model is preselected and the others are suggestions in the model list.',
   })}
   ${providerTable}
-  <p class="fine">Affiliate commission does not determine defaults or benchmark rankings. Novita signup is optional; existing users can go straight to key management. Check Novita’s pricing and credit before a review. Its usage is billed separately, and Bounty Operator’s account and hosted-review limits still apply. <a class="link" href="/docs/model-selection#novita">Setup and cost details</a>.</p>
+  <p class="fine">Affiliate commission does not decide our defaults. Novita signup is optional; existing users can go straight to key management. Check Novita’s pricing and credit before a review. Its usage is billed separately, and Bounty Operator’s account and hosted-review limits still apply. <a class="link" href="/docs/model-selection#novita">Setup and cost details</a>.</p>
 </section>
 
 <section class="section wrap wrap--narrow" aria-labelledby="faq">
@@ -271,7 +270,7 @@ ${ctaBand({
   ${relatedLinks([
     { label: 'Compare', href: '/compare', text: 'Bounty Operator next to a chat app, an audit skill and platform pre-checks.' },
     { label: 'Panel review', href: '/panel-review', text: 'Two to four models on one OpenRouter key.' },
-    { label: 'Pricing', href: '/pricing', text: 'Free and Operator, side by side.' },
+    { label: 'Choose a model', href: '/docs/model-selection', text: 'Free routes, costs and what to test first.' },
   ])}
 </section>`;
 
@@ -280,9 +279,9 @@ export default {
   title: 'Your model, your key: where your code goes | Bounty Operator',
   description:
     'Where your code goes, who holds the key and what is stored. Use your provider key, export prompts to your chat subscription, or connect an agent over MCP.',
-  label: 'Your model, your key',
+  nav: 'open-source',
   styles: STYLES,
   jsonld: [breadcrumbsLd([{ name: 'Your model, your key', path: PATH }]), faqPageLd(FAQ_ITEMS)],
-  lastmod: '2026-10-20',
+  lastmod: '2026-12-22',
   body,
 };

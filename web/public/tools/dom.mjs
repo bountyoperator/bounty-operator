@@ -287,6 +287,6 @@ export function sendToWorkbench(payload) {
   } catch {
     return false;
   }
-  window.location.assign('/#workspace');
+  window.location.assign('/workbench#workspace');
   return true;
 }

@@ -75,7 +75,7 @@ ${button({ label: 'Clear', id: 'slither-clear', variant: 'quiet' })}
 <div id="slither-table"></div>
 ${codeBlock({ code: '', name: 'slither-focus.md', numbers: false, copy: true, wrap: true, label: 'Triage queue as Markdown', className: 'tool-output' })}
 <div class="cluster tool-actions">
-${button({ label: 'Triage this queue', href: '/?profile=scanner#workspace', id: 'slither-handoff', variant: 'primary' })}
+${button({ label: 'Triage this queue', href: '/workbench?profile=scanner#workspace', id: 'slither-handoff', variant: 'primary' })}
 ${button({ label: 'Download .md', id: 'slither-download', icon: 'download' })}
 </div>
 </div>`,
@@ -129,7 +129,7 @@ ${faq(QUESTIONS, { className: 'tool-faq' })}
 ${nextAction({
   title: 'A queue is a list of leads',
   text: 'Scanner triage groups the leads by root cause, ranks them by what each could cost, and gives every queued lead one next check.',
-  primary: { label: 'Open scanner triage', href: '/?profile=scanner#workspace' },
+  primary: { label: 'Open scanner triage', href: '/workbench?profile=scanner#workspace' },
   secondary: { label: 'Solidity review', href: '/solidity-review' },
 })}
 
@@ -139,9 +139,7 @@ export default {
   path: PATH,
   title: `Slither triage queue: ${DEFAULT_CHECKS.length} detectors | Bounty Operator`,
   description: `Drop Slither’s JSON output and get a ranked Markdown queue of the ${DEFAULT_CHECKS.length} detectors worth a manual pass, with file and line. Runs in your browser.`,
-  nav: 'tools',
-  label: 'Slither triage queue',
-  order: 5,
+  nav: 'open-source',
   styles: TOOL_STYLES,
   scripts: ['/tools/slither-focus.mjs'],
   jsonld: [toolCrumbsLd(PATH), faqPageLd(QUESTIONS)],

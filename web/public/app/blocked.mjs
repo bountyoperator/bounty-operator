@@ -62,7 +62,6 @@ const AFTER_BLOCK = Object.freeze({
   openrouter: Object.freeze(['anthropic/claude-sonnet-5.5', 'deepseek/deepseek-v4.1-flash']),
   infron: Object.freeze(['z-ai/glm-5.3-flash-cybersecurity', 'deepseek/deepseek-v4-flash-vision-exp-cybersecurity']),
   orcarouter: Object.freeze(['orca/orcacyber-zero-1.5', 'deepseek/deepseek-v4.1-flash']),
-  bountyoperator: Object.freeze(['cyber-qwen-27b-awq', 'glm-5.3-flash-cyber', 'deepseek-v4-flash-cyber']),
 });
 const vendorOf = (modelId) => {
   const text = String(modelId);

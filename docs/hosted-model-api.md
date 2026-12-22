@@ -1,5 +1,24 @@
 # Hosted model API operations
 
+**The Model API is closed.** The website no longer offers it, `/v1` answers 410
+`model_api_closed`, and nobody can create a key, top up or subscribe. The code
+stays because customers may hold credit, and refunds, disputes and account
+deletion depend on its records. This page describes that code. Keep these values
+`"false"` in the production configuration: `INFERENCE_ENABLED`,
+`API_TOPUPS_ENABLED`, `API_AUTOTOPUPS_ENABLED`.
+
+While it is closed:
+
+- A customer's balance and history stay readable in the account panel. Unused
+  credit is refunded on request, from the Stripe dashboard. The webhook then
+  removes it from the balance.
+- Every 15 minutes the Worker still clears expired holds and settles payments
+  that had already started. The daily task still reads RunPod's bill, so a cost
+  after the closing shows up.
+- No owner alert is sent.
+
+The rest of this page is the operations guide from when it was open.
+
 The hosted API uses the existing passkey accounts, Cloudflare Worker and D1
 database. The `/v1/` endpoints accept inference keys, which cannot change an
 account or buy credit. Review connection tokens and inference keys are separate.
@@ -25,7 +44,7 @@ Wrangler's secret store. Do not put it in a tracked config or browser asset.
 | `capabilities` | Verified `text`, `tools`, `streaming`, `structured_output`, or `reasoning` support |
 | `reasoningParameter` | Hybrid model control: `thinking`, `enable_thinking`, or `reasoning_effort`; defaults to direct answers |
 
-Up to 32 validated entries share the catalog used by the public page, account,
+Up to 32 validated entries share the catalog used by the account,
 `GET /v1/models`, and `GET /v1/models/{id}`. Discovery does not start a worker.
 The gateway rejects unsupported capabilities before reserving credit. For Nex,
 it keeps the reasoning template setting and the Qwen parser setting in sync.
@@ -260,8 +279,8 @@ current RunPod balance.
 
 An unreadable RunPod answer (an error status, a timeout, GraphQL errors, or a
 missing or non-boolean `underBalance`) changes nothing. It never sends a paused
-or a recovery email. With `INFERENCE_ENABLED` not `true`, only the three RunPod
-alerts run (low, out of funds, cannot be read). Bookkeeping lives in the `operator_alerts` table. A send
+or a recovery email. With `INFERENCE_ENABLED` not `true`, no alert runs.
+Bookkeeping lives in the `operator_alerts` table. A send
 that fails is logged with Cloudflare's message, and the next run tries again.
 
 To turn the alerts on in production:

@@ -270,15 +270,14 @@ test('page_seen is counted from a browser, and not from a headless one or one of
 });
 
 /**
- * Sends every fetch a test makes to the Worker, and Stripe's to `stripe`, so
- * the cookie-keeping client of the smoke scripts runs against an env in memory.
+ * Sends every fetch a test makes to the Worker, so the cookie-keeping client of
+ * the smoke scripts runs against an env in memory.
  */
-function routeFetch(t, stripe = () => assert.fail('No Stripe request was expected')) {
+function routeFetch(t) {
   const target = { env: createEnv(), ctx: createContext() };
   t.mock.method(globalThis, 'fetch', async (input, init) => {
     const url = new URL(typeof input === 'string' ? input : input.url);
     if (url.origin === SITE_ORIGIN) return worker.fetch(new Request(input, init), target.env, target.ctx);
-    if (url.host === 'api.stripe.com') return stripe(url, init);
     return assert.fail(`Unexpected request to ${url.origin}`);
   });
   return target;
@@ -306,36 +305,4 @@ test('sign-ups and sign-ins are counted, and those of our own checks are not', a
     // The account is made either way: the check changes the count, nothing else.
     assert.equal(target.env.DB.sqlite.prepare('SELECT COUNT(*) AS n FROM accounts').get().n, 1, agent);
   }
-});
-
-test('a checkout started is counted, and one our own check starts is not', async (t) => {
-  const created = [];
-  const stripe = async (url, init) => {
-    const route = `${init?.method ?? 'GET'} ${url.pathname}`;
-    if (route === 'GET /v1/prices/price_monthly') {
-      return Response.json({ id: 'price_monthly', object: 'price', active: true, livemode: true, currency: 'usd', unit_amount: 1000, recurring: { interval: 'month', interval_count: 1 } });
-    }
-    if (route === 'POST /v1/customers') return Response.json({ id: 'cus_fixture', object: 'customer' });
-    if (route === 'GET /v1/subscriptions' || route === 'GET /v1/checkout/sessions') return Response.json({ object: 'list', data: [], has_more: false, url: url.pathname });
-    if (route === 'POST /v1/checkout/sessions') {
-      created.push(String(init.body));
-      return Response.json({ id: 'cs_live_fixture', object: 'checkout.session', url: 'https://checkout.stripe.com/c/pay/cs_live_fixture' });
-    }
-    return assert.fail(`Unexpected Stripe request: ${route}`);
-  };
-  const target = routeFetch(t, stripe);
-  const billing = { BILLING_MODE: 'live', STRIPE_SECRET_KEY: 'rk_live_fixture', STRIPE_WEBHOOK_SECRET: 'whsec_fixture', STRIPE_PRICE_ID: 'price_monthly' };
-  for (const [agent, expected] of [[CHROME, 1], [CHECK_AGENT, undefined]]) {
-    target.env = createEnv(billing);
-    target.ctx = createContext();
-    const { browser, headers } = await signUpAndIn(agent);
-    const checkout = await browser.call('/api/billing/checkout', {}, { headers });
-    assert.equal(checkout.url, 'https://checkout.stripe.com/c/pay/cs_live_fixture', agent);
-    await target.ctx.settled();
-    assert.equal(funnelCounts(target.env.DB).checkout_created, expected, agent);
-  }
-  // Both checkouts asked Stripe for the same thing: the account and the expiry aside, the requests are identical.
-  const same = (body) => body.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, 'ACCOUNT').replace(/expires_at=\d+/, 'expires_at=T');
-  assert.equal(created.length, 2);
-  assert.equal(same(created[1]), same(created[0]));
 });

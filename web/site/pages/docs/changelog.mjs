@@ -109,7 +109,7 @@ const body = docPage({
     title: 'Read the open-source code',
     text: 'The site, the review engine with its three core profiles, the free tools, the MCP server and the command-line kit are in one public repository. The gauntlet stages and the panel cross-examination run on the hosted service.',
     actions: [
-      { label: 'Start a free review', href: '/#workspace' },
+      { label: 'Start a free review', href: '/workbench#workspace' },
       { label: 'Source on GitHub', href: SITE.source, external: true, iconEnd: 'arrow-up-right' },
     ],
   }),
@@ -118,7 +118,6 @@ const body = docPage({
 export default {
   path: PATH,
   title: 'Changelog | Bounty Operator',
-  label: 'Changelog',
   description: 'Every Bounty Operator release with its date: what changed in reviews, the site, the MCP server and the command-line kit.',
   styles: DOCS_STYLES,
   jsonld: [breadcrumbsLd([{ name: 'Changelog', path: PATH }])],

@@ -6,51 +6,55 @@
 <title>Help and feedback | Bounty Operator</title>
 <meta name="description" content="Where to ask a question about Bounty Operator, suggest a change, report a bug, get help with an account or a payment, and report a vulnerability.">
 <link rel="canonical" href="https://bountyoperator.com/support">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#18232d">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounty Operator">
 <meta property="og:title" content="Help and feedback | Bounty Operator">
 <meta property="og:description" content="Where to ask a question about Bounty Operator, suggest a change, report a bug, get help with an account or a payment, and report a vulnerability.">
 <meta property="og:url" content="https://bountyoperator.com/support">
-<meta property="og:image" content="https://bountyoperator.com/social-spec-v3.png">
+<meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bounty Operator. Make your strongest case before you submit. Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask. Spec, our coral bug mascot, holds a magnifying glass.">
+<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BountyOperator">
 <meta name="twitter:creator" content="@Tradi3_">
 <meta name="twitter:title" content="Help and feedback | Bounty Operator">
 <meta name="twitter:description" content="Where to ask a question about Bounty Operator, suggest a change, report a bug, get help with an account or a payment, and report a vulnerability.">
-<meta name="twitter:image" content="https://bountyoperator.com/social-spec-v3.png">
-<meta name="twitter:image:alt" content="Bounty Operator. Make your strongest case before you submit. Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask. Spec, our coral bug mascot, holds a magnifying glass.">
-<link rel="icon" href="/favicon.ico?v=spec-v1" sizes="48x48">
-<link rel="icon" href="/icon.svg?v=spec-v1" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=spec-v1">
-<link rel="manifest" href="/site.webmanifest?v=spec-v1">
+<meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
+<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
+<link rel="manifest" href="/site.webmanifest?v=bo-v5">
 <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/docs.css">
+<script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bounty Operator","item":"https://bountyoperator.com/"},{"@type":"ListItem","position":2,"name":"Help and feedback","item":"https://bountyoperator.com/support"}]}</script>
 </head>
 <body>
 <!--
-THESIS: Spec is a bug with standards. Every claim has to stand up to the code and proof before a report is submitted.
-OWN-WORLD: The film's coral shell, cream paper, charcoal ink and blue work jacket. Archivo carries both film and site; mono is reserved for code and typed evidence. Spec brings the personality; the review stays clear and factual.
-STORY: Meet Spec, see a Critical finding supported by the supplied evidence, then open the saved example or review your own report. The unchanged Tessera film is optional supporting material, not the lead demonstration.
-FIRST VIEWPORT: The product promise and review actions beside the original Spec portrait. Below: the saved, clearly labelled invented Halyard example, then the real workbench. Group the unchanged Spec film and Tessera walkthrough in one collapsed supporting disclosure after the workbench, linked to their Tessera example.
-FORM: Original clay mascot, a small vector Spec mark, readable report sheets and verdict stamps.
-FINISH: Responsive layout, native video controls, captions, reduced motion and verified source citations. See DESIGN.md and docs/spec-brand.md.
+THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
+COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
+TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
+FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
 -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<div class="wrap site-header__inner">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#f6e7cc"/><path d="M23 19 20 9 14 7M40 19 44 8 50 10" fill="none" stroke="#18232d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 37c0-15 7-22 20-22s20 7 20 22v20H12Z" fill="#f16343"/><path d="M32 16v12" fill="none" stroke="#18232d" stroke-width="2"/><rect x="17" y="29" width="30" height="21" rx="9" fill="#18232d"/><path d="M21 37h10c0 10-10 10-10 0Zm12 0h10c0 10-10 10-10 0Z" fill="#f6e7cc"/><path d="m20 33 10 1m4-1 8-3" fill="none" stroke="#f6e7cc" stroke-width="2.3" stroke-linecap="round"/><circle cx="27" cy="38" r="2.3" fill="#18232d"/><circle cx="39" cy="38" r="2.3" fill="#18232d"/><path d="m12 48 12 4v8H10Zm40 0-12 4v8h14Z" fill="#284b73"/></svg><span class="brand__name">Bounty Operator</span></a>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/#workspace">Review</a></li><li><a href="/board">Board</a></li><li><a href="/benchmark">Benchmark</a></li><li><a href="/model-api">Model API</a></li><li><a href="/tools">Tools</a></li><li><a href="/guide">Guide</a></li><li><a href="/pricing">Pricing</a></li></ul></nav>
+<div class="wrap site-header__shell">
+<div class="site-header__inner">
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">Systems</a></li><li><a href="/open-source">Open Source</a></li></ul></nav>
 <div class="site-header__actions">
-<a class="btn btn--secondary btn--sm" href="/#account"><span class="account-label account-label--new">Sign up</span><span class="account-label account-label--known">Sign in</span></a>
-<button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="icon icon--menu" aria-hidden="true"></span><span class="visually-hidden">Menu</span></button>
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
+</div>
 </div>
 </div>
 </header>
@@ -60,7 +64,7 @@ FINISH: Responsive layout, native video controls, captions, reduced motion and v
 
 <h1>Help and feedback</h1>
 <p class="lede">Ask a question, suggest a change, report a bug or reach us in private. Each has its own place.</p>
-<p class="meta">Last updated <time datetime="2026-10-09">9 October 2026</time></p>
+<p class="meta">Last updated <time datetime="2026-12-22">22 December 2026</time></p>
 <div class="cluster page-head__actions"><a class="btn btn--primary btn--lg" href="https://github.com/bountyoperator/bounty-operator/discussions" target="_blank" rel="noopener noreferrer"><span class="btn__label">Open the forum</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a><a class="btn btn--secondary btn--lg" href="mailto:support@bountyoperator.com"><span class="btn__label">Email support</span></a></div>
 </header>
 <div class="docs-lead"><div class="notice notice--warn"><span class="icon icon--warn" aria-hidden="true"></span><div class="notice__content"><p class="notice__title">The forum and the bug tracker are public</p><div class="notice__body"><p>Never post an unreported finding, a report draft, an API key, a connection token or a recovery code. To ask about a verdict, describe what happened and leave out the target and the bug.</p></div></div></div>
@@ -68,7 +72,7 @@ FINISH: Responsive layout, native video controls, captions, reduced motion and v
 <div class="docs-body">
 <nav class="docs-toc" aria-label="On this page">
 <p class="meta">On this page</p>
-<ul><li><a href="#ask">Ask a question</a></li><li><a href="#suggest">Suggest a change</a></li><li><a href="#bug">Report a bug</a></li><li><a href="#account">Account and payment</a></li><li><a href="#security">Vulnerabilities</a></li><li><a href="#wins">Share a win</a></li></ul>
+<ul><li><a href="#ask">Ask a question</a></li><li><a href="#suggest">Suggest a change</a></li><li><a href="#bug">Report a bug</a></li><li><a href="#account">Account and payment</a></li><li><a href="#model-api">Model API credit</a></li><li><a href="#security">Vulnerabilities</a></li><li><a href="#wins">Share a win</a></li></ul>
 </nav>
 <div class="docs-content">
 
@@ -90,9 +94,13 @@ FINISH: Responsive layout, native video controls, captions, reduced motion and v
 <div class="prose"><p>Write to <a href="mailto:support@bountyoperator.com">support@bountyoperator.com</a> about sign-in, a lost passkey, a charge or a refund. Email is private; the forum is not.</p>
 <ul>
 <li><strong>A payment or a refund:</strong> give the receipt reference, so the subscription can be found. Leave out card numbers, API keys, recovery codes and private reports. The <a href="/terms">terms</a> say when a refund is due.</li>
-<li><strong>Cancelling:</strong> open <a href="/#account">Account</a> and go to the billing portal. Access runs to the end of the paid period.</li>
+<li><strong>Cancelling:</strong> open <a href="/workbench#account/billing">Billing in your account</a> and go to the billing portal. Access runs to the end of the paid period.</li>
 <li><strong>A lost passkey:</strong> sign in with your recovery code and add a new passkey. We keep only a hash of the code, so we cannot read it back to you.</li>
 </ul></div>
+</section><section class="docs-section" aria-labelledby="model-api">
+<h2 class="docs-section__title" id="model-api">Model API credit</h2>
+<div class="prose"><p>The Model API is closed: it takes no requests, no new keys and no payments. Reviews on your own provider key work as before.</p>
+<p>If you still hold credit you bought, write to <a href="mailto:support@bountyoperator.com">support@bountyoperator.com</a> with the receipt reference. We refund the unused amount to the original payment method. Unused credit does not expire.</p></div>
 </section><section class="docs-section" aria-labelledby="security">
 <h2 class="docs-section__title" id="security">A vulnerability in Bounty Operator</h2>
 <div class="prose"><p>A vulnerability in Bounty Operator itself is reported in private: through <a href="https://github.com/bountyoperator/bounty-operator/security/advisories/new" target="_blank" rel="noopener noreferrer">the report form on GitHub</a> or to <a href="mailto:security@bountyoperator.com">security@bountyoperator.com</a>. <a href="/security#report">The security page</a> says what is in scope and how testing is to be done.</p></div>
@@ -104,29 +112,43 @@ FINISH: Responsive layout, native video controls, captions, reduced motion and v
 </div>
 <section class="closing-band" aria-labelledby="next-step">
 <div class="closing-band__text"><h2 class="closing-band__title" id="next-step">Not sure the report is ready?</h2><p class="closing-band__lede">The guide covers what a triager checks first. A review checks your draft against the evidence, confirms supported claims and identifies what still needs proof.</p></div>
-<div class="closing-band__actions"><div class="cluster"><a class="btn btn--primary btn--lg" href="/?profile=report#workspace"><span class="btn__label">Review my report</span></a><a class="btn btn--secondary btn--lg" href="/guide"><span class="btn__label">Report guide</span></a></div></div>
+<div class="closing-band__actions"><div class="cluster"><a class="btn btn--primary btn--lg" href="/workbench?profile=report#workspace"><span class="btn__label">Review my report</span></a><a class="btn btn--secondary btn--lg" href="/guide"><span class="btn__label">Report guide</span></a></div></div>
 </section>
 </article>
 </main>
 <footer class="site-footer theme-dark">
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#f6e7cc"/><path d="M23 19 20 9 14 7M40 19 44 8 50 10" fill="none" stroke="#18232d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 37c0-15 7-22 20-22s20 7 20 22v20H12Z" fill="#f16343"/><path d="M32 16v12" fill="none" stroke="#18232d" stroke-width="2"/><rect x="17" y="29" width="30" height="21" rx="9" fill="#18232d"/><path d="M21 37h10c0 10-10 10-10 0Zm12 0h10c0 10-10 10-10 0Z" fill="#f6e7cc"/><path d="m20 33 10 1m4-1 8-3" fill="none" stroke="#f6e7cc" stroke-width="2.3" stroke-linecap="round"/><circle cx="27" cy="38" r="2.3" fill="#18232d"/><circle cx="39" cy="38" r="2.3" fill="#18232d"/><path d="m12 48 12 4v8H10Zm40 0-12 4v8h14Z" fill="#284b73"/></svg><span class="brand__name">Bounty Operator</span></a>
-<p class="site-footer__mascot">A bug with standards.</p>
-<p class="site-footer__promise">Make your strongest case before you submit.</p>
-<p class="site-footer__cta"><a class="btn btn--primary" href="/?profile=report#workspace"><span class="btn__label">Review my report</span></a></p>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<p class="site-footer__promise">Direct security audits, proved with code.</p>
+<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
 </div>
-<nav class="site-footer__col" aria-label="Product"><h2 class="site-footer__title">Product</h2><ul><li><a href="/#workspace">Review a report</a></li><li><a href="/board">Bounty board</a></li><li><a href="/benchmark">Benchmark</a></li><li><a href="/model-api">Model API</a></li><li><a href="/tools">Free tools</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/#account">Account</a></li></ul></nav>
-<nav class="site-footer__col" aria-label="Resources"><h2 class="site-footer__title">Resources</h2><ul><li><a href="/guide">Report guide</a></li><li><a href="/mcp">MCP setup</a></li><li><a href="/method">Review method</a></li><li><a href="/templates">Report templates</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/support">Help and feedback</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">Source<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
-<nav class="site-footer__col" aria-label="Legal"><h2 class="site-footer__title">Legal</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/security">Security</a></li><li><a href="/licenses">Licences</a></li><li><a href="mailto:security@bountyoperator.com">Report a vulnerability</a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
 </div>
 <div class="wrap">
 <div class="site-footer__base">
 <p>Built by <a href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer">Tradi3</a></p>
 <p><button class="motion-toggle" type="button" data-motion-toggle hidden>Pause motion</button></p>
-<p><a href="mailto:support@bountyoperator.com">support@bountyoperator.com</a></p>
+<p><a href="mailto:audits@bountyoperator.com">audits@bountyoperator.com</a></p>
 </div>
 </div>
 </footer>
+<dialog id="cmdk-dialog" class="dialog cmdk" aria-labelledby="cmdk-title" closedby="any">
+<header class="cmdk__head">
+<span class="icon icon--search" aria-hidden="true"></span>
+<h2 id="cmdk-title" class="visually-hidden">Search the site</h2>
+<input id="cmdk-input" class="cmdk__input" type="search" autocomplete="off" spellcheck="false" placeholder="Find a page or a report" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-labelledby="cmdk-title">
+<button class="dialog__close" type="button" data-close-dialog aria-label="Close search"><span class="icon icon--x" aria-hidden="true"></span></button>
+</header>
+<div class="cmdk__body">
+<ul id="cmdk-list" class="cmdk__list" role="listbox" aria-label="Results"></ul>
+<p id="cmdk-empty" class="cmdk__empty" hidden>Nothing matches.</p>
+</div>
+<footer class="cmdk__foot">
+<p class="cmdk__hints"><span><kbd>↑</kbd><kbd>↓</kbd> Move</span><span><kbd>↵</kbd> Open</span><span><kbd>Esc</kbd> Close</span></p>
+<p id="cmdk-status" class="cmdk__status" role="status" aria-live="polite"></p>
+</footer>
+</dialog>
 </body>
 </html>

@@ -1,0 +1,1968 @@
+@charset "UTF-8";
+
+/*
+  The firm's pages: home, services, track record, systems, open source,
+  contact and pricing. Tokens, type, buttons, tables, the header, page heads
+  and the closing band come from base.css.
+
+   1. Shared layout
+   2. The scan (first screen)
+   3. Exhibits: findings you can count
+   4. Places on public leaderboards
+   5. Offers and prices
+   6. Lists
+   7. Track record
+   8. Systems
+   9. Open source
+  10. The request form
+*/
+
+/* ==========================================================================
+   1. Shared layout
+   ========================================================================== */
+
+/* A pale band across the window; its content keeps to the wrap. */
+.section--tint {
+  background: var(--scan-ground);
+}
+
+/* As the last part of a page it runs into the footer, with no white between. */
+.section--tint:last-child {
+  margin-bottom: calc(-1 * var(--sp-96));
+}
+
+/* A heading on the left, what it is about on the right. Every two-column part
+   of these pages keeps this split, so the columns line up down the page. */
+.twin,
+.exhibit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-24) var(--sp-72);
+}
+
+.twin__text > * + * {
+  margin-top: var(--sp-16);
+}
+
+.twin--head {
+  margin-bottom: var(--sp-32);
+}
+
+@media (min-width: 60em) {
+  .twin,
+  .exhibit {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: start;
+  }
+
+  .twin--head {
+    margin-bottom: var(--sp-48);
+  }
+}
+
+/* Entries under one heading: each a .twin, with a line above it. */
+.rows > .twin {
+  padding-block: clamp(2rem, 1.5rem + 1.6vw, 3.25rem);
+  border-top: 1px solid var(--line-strong);
+}
+
+.rows > .twin:last-child {
+  padding-bottom: 0;
+}
+
+.rows--tight > .twin {
+  padding-block: var(--sp-32);
+}
+
+.rows h3,
+.exhibit__text h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  font-stretch: var(--wide);
+  font-weight: 560;
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+}
+
+.lede > strong {
+  color: var(--text);
+  font-weight: 560;
+}
+
+.lede > a {
+  color: var(--text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* ==========================================================================
+   2. The scan
+   ========================================================================== */
+
+/* The first screen is one screen: the exhibit takes what the headline leaves,
+   and short windows get smaller type before they lose the picture. */
+.firm-hero {
+  display: flex;
+  flex-direction: column;
+}
+
+.firm-hero__copy {
+  padding-block: clamp(2rem, 1.5rem + 1.4vw, 2.75rem) clamp(1.75rem, 1.25rem + 1.2vw, 2.25rem);
+}
+
+.firm-hero h1 {
+  max-width: 13.6em;
+  font-size: clamp(2.375rem, min(1.2rem + 4.6vw, 9.4svh), 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.036em;
+}
+
+.firm-hero__side {
+  display: grid;
+  gap: var(--sp-24);
+  margin-top: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+}
+
+.firm-hero .lede {
+  max-width: 46ch;
+}
+
+/* On a phone the two actions share one line. */
+@media (max-width: 35.99em) {
+  .firm-hero .btn {
+    flex: 1 1 auto;
+    padding-inline: var(--sp-12);
+  }
+}
+
+@media (min-width: 60em) {
+  .firm-hero {
+    min-height: min(100svh - var(--header-h) - 1px, 66rem);
+  }
+
+  .firm-hero__side {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+.scan {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background: var(--scan-ground);
+}
+
+.scan__defs {
+  position: absolute;
+}
+
+/* The material: --scan-* for the shape, --flag-* for the finding. */
+.scan-rim {
+  flood-color: var(--scan-edge);
+}
+
+.scan-body {
+  flood-color: var(--scan-fill);
+}
+
+.flag-rim {
+  flood-color: var(--flag-edge);
+}
+
+.flag-body {
+  flood-color: var(--flag);
+}
+
+/* The name is sized by the column, and by the window when that is short. */
+.scan__inner {
+  container-type: inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-block: clamp(1.25rem, 1rem + 0.8vw, 1.75rem) var(--sp-12);
+}
+
+.scan__row {
+  display: block;
+  font-size: 12.1cqi;
+}
+
+.scan__row:first-of-type {
+  margin-top: auto;
+}
+
+.scan__row + .scan__row {
+  margin-top: clamp(1rem, 0.5rem + 1.4vw, 1.75rem);
+}
+
+/* The name starts on x-height letters, so its label can sit down into the line. */
+.scan__label + * {
+  margin-top: -0.07em;
+}
+
+.scan__label {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(var(--fs-14), 0.8rem + 0.3vw, var(--fs-18));
+  font-weight: 560;
+  line-height: 1.4;
+}
+
+.scan__name {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-stretch: var(--widest);
+  font-weight: 680;
+  font-kerning: none;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+@media (min-width: 60em) {
+  .scan__row {
+    font-size: min(12.1cqi, 17svh);
+  }
+}
+
+.scan__l {
+  display: inline-block;
+  color: var(--scan-fill);
+  filter: url("#scan-sm");
+  mix-blend-mode: multiply;
+}
+
+.scan__gap {
+  position: relative;
+  display: inline-block;
+  width: 0.54em;
+  height: 0;
+}
+
+/* The character that is there and does not print: a whole cell of the line,
+   from the top of the "h" to the tail of the "y". */
+.scan__box {
+  position: absolute;
+  bottom: -0.195em;
+  left: 0.1em;
+  width: 0.4em;
+  height: 0.92em;
+  border-radius: 0.03em;
+  background: var(--flag);
+  filter: url("#flag-sm");
+}
+
+.scan__tag {
+  position: absolute;
+  top: 0.195em;
+  left: 0.3em;
+  line-height: 0;
+}
+
+.scan__tag > span {
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  color: var(--flag-ink);
+  font-family: var(--font-sans);
+  font-size: clamp(var(--fs-13), 0.75rem + 0.3vw, var(--fs-16));
+  font-stretch: 100%;
+  font-weight: 620;
+  line-height: 1.3;
+  letter-spacing: 0;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 48em) {
+  .scan__l {
+    filter: url("#scan-lg");
+  }
+
+  .scan__box {
+    filter: url("#flag-lg");
+  }
+}
+
+/* The lower row is two panes in one window: the name in ink, and the name
+   scanned. At rest only the scanned one shows. While the scan runs each pane
+   slides against its own content, so the bar uncovers one and covers the other. */
+.scan__window {
+  position: relative;
+  display: block;
+  padding-bottom: 2.375rem;
+  overflow: hidden;
+}
+
+.scan__pane,
+.scan__shift {
+  display: block;
+}
+
+.scan__pane {
+  overflow: hidden;
+  margin-bottom: -2.375rem;
+  padding-bottom: 2.375rem;
+}
+
+.scan__pane--solid,
+.scan__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+.scan__pane--solid {
+  width: 100%;
+}
+
+.scan__tail {
+  display: inline-block;
+}
+
+.scan__bar {
+  top: 0.05em;
+  bottom: 1.75rem;
+  width: 3px;
+  background: var(--scan-edge);
+}
+
+.scan__bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 100%;
+  bottom: 0;
+  width: clamp(2rem, 12vw, 9rem);
+  background: linear-gradient(to left, color-mix(in srgb, var(--scan-fill) 26%, transparent), transparent);
+}
+
+.scan[data-scan-state="running"] .scan__pane--solid,
+.scan[data-scan-state="running"] .scan__bar {
+  visibility: visible;
+}
+
+.scan[data-scan-state="running"] .scan__pane,
+.scan[data-scan-state="running"] .scan__shift,
+.scan[data-scan-state="running"] .scan__tail,
+.scan[data-scan-state="running"] .scan__bar {
+  will-change: transform;
+}
+
+/* Until the script takes over, a page that will play the scan shows the name
+   in ink. If the script never arrives, the scanned name shows by itself. */
+:root[data-motion="on"][data-js] .scan:not([data-scan-state]) .scan__pane--solid {
+  visibility: visible;
+  animation: scan-hide 1ms linear 5s forwards;
+}
+
+:root[data-motion="on"][data-js] .scan:not([data-scan-state]) .scan__pane--lit {
+  visibility: hidden;
+  animation: scan-show 1ms linear 5s forwards;
+}
+
+@keyframes scan-show {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes scan-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+.scan__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8) var(--sp-24);
+  min-height: var(--tap);
+  margin-top: auto;
+  font-size: 0.9375rem;
+}
+
+.scan__source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4) var(--sp-12);
+}
+
+.scan__again {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  min-height: var(--tap);
+  font-size: 0.9375rem;
+  font-weight: 560;
+}
+
+.scan__again[hidden] {
+  display: none;
+}
+
+.scan__again .icon {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  transition: transform var(--t-panel) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scan__again:hover .icon {
+    transform: rotate(180deg);
+  }
+}
+
+@media (forced-colors: active) {
+  .scan__l {
+    color: CanvasText;
+    filter: none;
+    mix-blend-mode: normal;
+  }
+
+  .scan__box {
+    border: 2px solid CanvasText;
+    filter: none;
+  }
+}
+
+/* ==========================================================================
+   3. Exhibits
+   ========================================================================== */
+
+.exhibit {
+  row-gap: var(--sp-32);
+  padding-block: clamp(2.5rem, 1.75rem + 2.6vw, 4rem);
+  border-top: 1px solid var(--line-strong);
+}
+
+.exhibit--lead {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Two sentences, each on lines of its own. */
+.exhibit--lead h2 > span {
+  display: block;
+}
+
+.exhibit__text > * + * {
+  margin-top: var(--sp-16);
+}
+
+.exhibit__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  font-weight: 560;
+}
+
+.exhibit__key {
+  margin-bottom: var(--sp-12);
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+.findings__more {
+  padding-top: var(--sp-8);
+}
+
+/* Lines from a published report. The last ones are what the test printed. */
+.excerpt .code__pre {
+  padding-block: var(--sp-16);
+}
+
+.excerpt .is-pass {
+  color: var(--code-ok);
+  font-weight: 560;
+}
+
+.excerpt .is-pass:first-of-type,
+.excerpt .code__line:not(.is-pass) + .is-pass {
+  margin-top: var(--sp-8);
+}
+
+.excerpt__cut {
+  display: block;
+  height: 0;
+  margin: 0.5rem var(--sp-16);
+  border-top: 1px dashed var(--code-line);
+}
+
+/* A grid of squares is one element tiled with a square, so a thousand cost
+   no more than ten. --u is the pitch in whole pixels: every square lands on
+   the pixel grid. */
+.cells {
+  --u: 8px;
+  max-width: 100%;
+}
+
+.cells__grid,
+.cells__grid > span,
+.cells__tiles,
+.cells__bytes,
+.cells__row {
+  display: block;
+}
+
+.cells__grid {
+  position: relative;
+  width: calc(var(--n) * var(--u));
+}
+
+.cells__tiles,
+.cells__bytes {
+  background: var(--cell) 0 0 / var(--u) var(--u);
+}
+
+.cells__tiles--flag,
+.cells__bytes--flag {
+  background-image: var(--cell-flag);
+}
+
+.cells__tiles--open {
+  background-image: var(--cell-open);
+}
+
+.cells__over {
+  position: absolute;
+  inset: 0;
+}
+
+/* What is wrong, named in the same orange as in the first scan. */
+.cells__tag {
+  color: var(--flag-ink);
+  font-size: 0.9375rem;
+  font-weight: 620;
+}
+
+.cells--headroom {
+  --n: 40;
+  width: calc(var(--n) * var(--u));
+}
+
+.cells--headroom .cells__tiles {
+  height: calc(25 * var(--u));
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 97.5% 96%, 97.5% 100%, 0 100%);
+}
+
+.cells__last {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--u);
+  height: var(--u);
+  border: 2px solid var(--flag-edge);
+  border-radius: 3px;
+}
+
+.cells__tag--end {
+  display: block;
+  margin-top: var(--sp-8);
+  text-align: right;
+}
+
+.cells--tip {
+  --n: 10;
+  --u: 21px;
+  display: flex;
+  align-items: end;
+  gap: var(--sp-24);
+}
+
+.cells--tip .cells__tiles {
+  height: calc(10 * var(--u));
+}
+
+.cells--tip .cells__tiles--flag {
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 90%, 90% 100%, 0 100%);
+}
+
+.cells__legend {
+  display: grid;
+  gap: var(--sp-12);
+}
+
+.cells__share {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.cells__share > b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  font-stretch: var(--wide);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.cells__share--flag > b {
+  color: var(--flag-ink);
+}
+
+.cells--roots {
+  --n: 32;
+  --u: 10px;
+  width: calc(var(--n) * var(--u));
+}
+
+/* 107 squares claimed: six rows of 18, without the last one. Seven are real. */
+.cells--claim {
+  --n: 18;
+  --u: 15px;
+}
+
+.cells--claim .cells__tiles--open {
+  height: calc(6 * var(--u));
+  clip-path: polygon(0 0, 100% 0, 100% 83.333%, 94.444% 83.333%, 94.444% 100%, 0 100%);
+}
+
+.cells--claim .cells__tiles--flag {
+  width: calc(7 * var(--u));
+  height: var(--u);
+}
+
+.cells--claim .cells__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12) var(--sp-48);
+  margin-top: var(--sp-24);
+}
+
+.cells__side {
+  display: block;
+  margin-block: var(--sp-32) var(--sp-8);
+  font-weight: 560;
+}
+
+.cells__side:first-child {
+  margin-top: 0;
+}
+
+.cells__row + .cells__row {
+  margin-top: var(--sp-12);
+}
+
+.cells__label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: var(--fs-14);
+  line-height: 1.6;
+}
+
+.cells__label .cells__tag {
+  font-size: inherit;
+}
+
+.cells__bytes {
+  height: var(--u);
+}
+
+@media (min-width: 23.5em) {
+  .cells--claim {
+    --u: 18px;
+  }
+}
+
+@media (max-width: 22.49em) {
+  .cells--headroom {
+    --u: 7px;
+  }
+
+  .cells--roots {
+    --u: 8px;
+  }
+}
+
+@media (min-width: 40em) {
+  .cells--claim {
+    --u: 30px;
+  }
+
+  .cells--headroom {
+    --u: 14px;
+  }
+
+  .cells--tip {
+    --u: 34px;
+  }
+
+  .cells--roots {
+    --u: 17px;
+  }
+}
+
+@media (min-width: 60em) {
+  .cells--claim {
+    --u: 22px;
+  }
+
+  .cells--headroom {
+    --u: 9px;
+  }
+
+  .cells--tip {
+    --u: 24px;
+  }
+
+  .cells--roots {
+    --u: 12px;
+  }
+}
+
+@media (min-width: 72em) {
+  .cells--claim {
+    --u: 28px;
+  }
+
+  .cells--headroom {
+    --u: 12px;
+  }
+
+  .cells--tip {
+    --u: 30px;
+  }
+
+  .cells--roots {
+    --u: 15px;
+  }
+}
+
+@media (min-width: 84em) {
+  .cells--claim {
+    --u: 34px;
+  }
+
+  .cells--headroom {
+    --u: 14px;
+  }
+
+  .cells--tip {
+    --u: 34px;
+  }
+
+  .cells--roots {
+    --u: 17px;
+  }
+}
+
+/* ==========================================================================
+   4. Places on public leaderboards
+   ========================================================================== */
+
+.places {
+  display: grid;
+  gap: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-4) var(--sp-16);
+}
+
+.place__n {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  font-stretch: var(--wide);
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.place__where {
+  color: var(--muted);
+}
+
+.place__head .link {
+  margin-left: auto;
+}
+
+@media (max-width: 35.99em) {
+  .place__n {
+    flex-basis: 100%;
+  }
+}
+
+/* One tick for each person on the board. */
+.place__field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 2px;
+  margin-top: var(--sp-8);
+}
+
+.place__field > i {
+  width: 3px;
+  height: 1rem;
+  border-radius: 1px;
+  background: var(--scan-line);
+}
+
+.place__field > .is-place {
+  width: 7px;
+  background: var(--text);
+}
+
+@media (min-width: 48em) {
+  .place__field > i {
+    height: 2rem;
+  }
+}
+
+@media (min-width: 84em) {
+  .place__field {
+    column-gap: 3px;
+  }
+}
+
+.places__note {
+  margin-top: var(--sp-32);
+}
+
+/* ==========================================================================
+   5. Offers and prices
+   ========================================================================== */
+
+.table.offers {
+  font-size: var(--fs-16);
+}
+
+.offers thead th {
+  color: var(--muted);
+}
+
+.offers tbody th,
+.offers tbody td {
+  padding-block: var(--sp-24);
+  vertical-align: baseline;
+}
+
+.offers tbody tr {
+  position: relative;
+  transition: background-color var(--t-ui) var(--ease);
+}
+
+.offers__name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .offers tbody tr:hover {
+    background: var(--surface-2);
+  }
+
+  .offers tbody tr:hover .offers__name {
+    text-decoration-color: var(--accent);
+  }
+}
+
+.offers__name {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  font-stretch: var(--wide);
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--t-ui) var(--ease);
+}
+
+.offers__for {
+  display: block;
+  margin-top: var(--sp-4);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.offers__price {
+  font-size: var(--fs-18);
+  font-weight: 620;
+  white-space: nowrap;
+}
+
+/* On a phone the size and the time share a line. */
+@media (max-width: 43.99em) {
+  .table-wrap > .table.offers tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-12) var(--sp-16);
+    padding-block: var(--sp-16);
+  }
+
+  .table-wrap > .table.offers tbody tr > * {
+    margin-top: 0;
+  }
+
+  .table-wrap > .table.offers tbody tr > :first-child,
+  .table-wrap > .table.offers tbody tr > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The same four offers in full, on /services. */
+.offer__price {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  font-stretch: var(--wide);
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.offer__price + .fine {
+  margin-top: var(--sp-4);
+}
+
+.offer__side {
+  display: grid;
+  gap: var(--sp-16);
+}
+
+.offer__time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4) var(--sp-24);
+  line-height: 1.3;
+}
+
+.offer__time > strong {
+  font-size: var(--fs-18);
+  font-weight: 620;
+}
+
+.offer__time > span {
+  color: var(--muted);
+}
+
+/* One square is one working day, on the same scale for every offer, so the
+   rows compare by eye. */
+.time {
+  --u: 21px;
+  --gap: 3px;
+  display: flex;
+  column-gap: calc(var(--u) / 2);
+}
+
+.time--hours {
+  --u: 13px;
+  --gap: 2px;
+}
+
+.time__run {
+  display: flex;
+  gap: var(--gap);
+}
+
+.time i,
+.time-key i {
+  flex: none;
+  width: calc(var(--u) - var(--gap));
+  height: calc(var(--u) - var(--gap));
+  border: 1px solid var(--scan-fill);
+  border-radius: 2px;
+  background: var(--scan-fill);
+}
+
+.time .is-open,
+.time-key .is-open {
+  border-color: var(--scan-line);
+  background: var(--scan-ground);
+}
+
+.time-key {
+  --u: 15px;
+  --gap: 1px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4) var(--sp-24);
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+.time-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+@media (max-width: 22.49em) {
+  .time {
+    --u: 17px;
+  }
+
+  .time--hours {
+    --u: 11px;
+  }
+}
+
+@media (min-width: 40em) {
+  .time {
+    --u: 34px;
+    --gap: 4px;
+  }
+
+  .time--hours {
+    --u: 22px;
+    --gap: 3px;
+  }
+}
+
+@media (min-width: 60em) {
+  .time {
+    --u: 25px;
+  }
+
+  .time--hours {
+    --u: 17px;
+  }
+}
+
+@media (min-width: 72em) {
+  .time {
+    --u: 31px;
+  }
+
+  .time--hours {
+    --u: 20px;
+  }
+}
+
+@media (min-width: 84em) {
+  .time {
+    --u: 38px;
+  }
+
+  .time--hours {
+    --u: 25px;
+  }
+}
+
+/* ==========================================================================
+   6. Lists
+   ========================================================================== */
+
+/* Plain statements, one to a line. */
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lines > li {
+  padding-block: var(--sp-12);
+  border-top: 1px solid var(--line);
+}
+
+.lines > li:last-child {
+  padding-bottom: 0;
+}
+
+/* Steps in order. The number stands in the margin of the text. */
+.phases {
+  counter-reset: phase;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phases > li {
+  counter-increment: phase;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  row-gap: var(--sp-8);
+  padding-block: var(--sp-24);
+  border-top: 1px solid var(--line-strong);
+}
+
+.phases > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.phases > li:last-child {
+  padding-bottom: 0;
+}
+
+.phases > li::before {
+  content: counter(phase);
+  grid-row: 1 / span 2;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  font-stretch: var(--wide);
+  font-weight: 560;
+  line-height: 1.2;
+}
+
+.phases__text > * + * {
+  margin-top: var(--sp-8);
+}
+
+.phases h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  font-stretch: var(--wide);
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* One finding taken apart: what each part is for on the left, the part itself
+   on one sheet of paper that runs down the right. */
+.sheet {
+  border-top: 1px solid var(--line-strong);
+}
+
+.sheet__part {
+  row-gap: 0;
+}
+
+.sheet__note {
+  padding-block: var(--sp-24) var(--sp-16);
+}
+
+.sheet__note h3 {
+  font-size: var(--fs-18);
+}
+
+.sheet__note p {
+  margin-top: var(--sp-4);
+  color: var(--muted);
+}
+
+.sheet__body {
+  padding: var(--sp-24);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctl);
+  background: var(--bg);
+}
+
+.sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-8) var(--sp-12);
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+.sheet__title {
+  margin-top: var(--sp-12);
+  font-size: var(--fs-18);
+  font-weight: 620;
+  line-height: 1.35;
+}
+
+.sheet__files {
+  margin: 0;
+  padding: 0;
+  font-size: var(--fs-14);
+  list-style: none;
+}
+
+.sheet__files > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--sp-24);
+  overflow-wrap: anywhere;
+}
+
+.sheet__files > li + li {
+  margin-top: var(--sp-8);
+}
+
+.sheet__files > li > :last-child {
+  color: var(--muted);
+}
+
+.sheet__run {
+  margin: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  font-size: var(--fs-13);
+  line-height: 1.8;
+}
+
+.sheet__run .is-command {
+  color: var(--muted);
+}
+
+.sheet__run .is-pass {
+  color: var(--ok);
+  font-weight: 560;
+}
+
+@media (min-width: 60em) {
+  .sheet {
+    border-top: 0;
+  }
+
+  .sheet__part {
+    align-items: stretch;
+  }
+
+  .sheet__note {
+    padding-block: var(--sp-24);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .sheet__body {
+    padding: var(--sp-24) var(--sp-32);
+    border-block: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+
+  .sheet__part:first-child .sheet__body {
+    padding-top: var(--sp-32);
+    border-top-color: var(--line-strong);
+    border-radius: var(--r-card) var(--r-card) 0 0;
+  }
+
+  .sheet__part:last-child .sheet__body {
+    padding-bottom: var(--sp-32);
+    border-bottom: 1px solid var(--line-strong);
+    border-radius: 0 0 var(--r-card) var(--r-card);
+  }
+}
+
+/* Links as rows: the arrow steps right under the pointer. */
+.arrows {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line-strong);
+  list-style: none;
+}
+
+.arrows > li {
+  border-top: 1px solid var(--line-strong);
+}
+
+.arrows a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+  min-height: 4rem;
+  padding-block: var(--sp-12);
+  color: var(--text);
+  font-size: var(--fs-18);
+  font-weight: 560;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.arrows .icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform var(--t-ui) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrows a:hover {
+    color: var(--accent);
+  }
+
+  .arrows a:hover .icon {
+    transform: translateX(0.25rem);
+  }
+}
+
+.arrows__note {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-16);
+  font-weight: 400;
+}
+
+@media (min-width: 40em) {
+  .arrows:not(.arrows--notes) .arrows__note {
+    display: inline;
+    margin-left: var(--sp-12);
+  }
+}
+
+/* ==========================================================================
+   7. Track record
+   ========================================================================== */
+
+.contests {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contests > .twin {
+  row-gap: var(--sp-16);
+}
+
+.contest__when {
+  margin-top: var(--sp-4);
+  color: var(--muted);
+}
+
+.contest__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4) var(--sp-24);
+}
+
+.contest__head .place__n {
+  flex-basis: auto;
+}
+
+.contest__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4) var(--sp-24);
+}
+
+/* One square for each valid report, darker the worse it is. An insight is
+   advice and not a bug, so its square is empty. The findings carry the same
+   squares. */
+.reports,
+.severity {
+  --u: 14px;
+  --gap: 2px;
+}
+
+.reports {
+  margin-block: var(--sp-12);
+}
+
+.reports__run {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.reports i,
+.severity i {
+  --shade: var(--count-crit);
+  flex: none;
+  width: calc(var(--u) - var(--gap));
+  height: calc(var(--u) - var(--gap));
+  border: 1px solid var(--shade);
+  border-radius: 2px;
+  background: var(--shade);
+}
+
+.reports .is-high,
+.severity .is-high {
+  --shade: var(--count-high);
+}
+
+.reports .is-medium,
+.severity .is-medium {
+  --shade: var(--count-med);
+}
+
+.reports .is-low,
+.severity .is-low {
+  --shade: var(--count-low);
+}
+
+.reports .is-insight,
+.severity .is-insight {
+  --shade: var(--count-high);
+  background: none;
+}
+
+.severity {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.reports-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4) var(--sp-24);
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+@media (min-width: 40em) {
+  .reports {
+    --u: 21px;
+    --gap: 3px;
+  }
+}
+
+@media (min-width: 60em) and (max-width: 74.99em) {
+  .reports {
+    --u: 17px;
+  }
+}
+
+/* One severity and one kind of code. Hidden until the script can filter. */
+.filters {
+  display: none;
+}
+
+:root[data-js] .filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-16) var(--sp-32);
+  padding-block: var(--sp-16);
+  border-top: 1px solid var(--line-strong);
+}
+
+.filters__group {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+}
+
+.filters__label {
+  font-size: var(--fs-14);
+  font-weight: 620;
+}
+
+.filters__count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+.filters .segmented {
+  background: var(--bg);
+}
+
+.bugs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bug {
+  display: grid;
+  gap: var(--sp-12);
+  padding-block: var(--sp-24);
+  border-top: 1px solid var(--line-strong);
+}
+
+/* The finding a link points at. */
+.bug:target {
+  background: var(--flag-soft);
+  box-shadow:
+    -1rem 0 0 var(--flag-soft),
+    1rem 0 0 var(--flag-soft);
+}
+
+.bug__tag {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+}
+
+.bug .severity {
+  font-weight: 620;
+}
+
+.bug__ref {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+}
+
+.bug h3 {
+  font-size: var(--fs-18);
+  font-stretch: 100%;
+  line-height: 1.35;
+}
+
+.bug__name > p {
+  color: var(--muted);
+}
+
+.bug__name > h3 + p {
+  margin-top: var(--sp-4);
+}
+
+.bug__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4) var(--sp-24);
+}
+
+.bugs__none {
+  padding-block: var(--sp-32);
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (max-width: 39.99em) {
+  .filters__group {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: var(--sp-8);
+  }
+
+  .filters__label,
+  .filters .segmented {
+    flex: 1 1 100%;
+  }
+
+  .filters .segmented__option span {
+    padding-inline: var(--sp-8);
+  }
+
+  .filters__count {
+    margin-left: 0;
+  }
+}
+
+/* The columns keep the split of the .twin above them. */
+@media (min-width: 60em) {
+  .bug {
+    grid-template-columns: 5.75rem minmax(0, 1fr) minmax(0, 1.12fr) 8.5rem;
+    column-gap: var(--sp-32);
+    align-items: start;
+  }
+
+  .bug__tag {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-4);
+  }
+
+  .bug__links {
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   8. Systems
+   ========================================================================== */
+
+/* Twelve short questions, read across. */
+.questions {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.questions a {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: var(--sp-16);
+  border-top: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: var(--fs-18);
+  font-weight: 560;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.questions__n {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .questions a:hover {
+    color: var(--accent);
+  }
+}
+
+@media (min-width: 40em) {
+  .questions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-32);
+  }
+
+  .questions > li,
+  .questions a {
+    height: 100%;
+  }
+}
+
+@media (min-width: 60em) {
+  .questions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .questions a {
+    min-height: 5.5rem;
+  }
+}
+
+.handling {
+  display: grid;
+  gap: var(--sp-32);
+}
+
+.handling dt {
+  font-size: var(--fs-18);
+  font-weight: 620;
+}
+
+.handling dd > p {
+  margin-top: var(--sp-8);
+}
+
+@media (min-width: 40em) {
+  .handling {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60em) {
+  .handling {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   9. Open source and the price table
+   ========================================================================== */
+
+/* Commands, one under the other. */
+.install {
+  min-width: 0;
+}
+
+.install > .code + .code {
+  margin-top: var(--sp-12);
+}
+
+.install > .lede + .code {
+  margin-top: var(--sp-32);
+}
+
+.arrows__code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-16);
+  font-weight: 560;
+}
+
+.table.prices {
+  font-size: var(--fs-16);
+}
+
+.prices :is(th, td) {
+  padding-block: var(--sp-16);
+}
+
+.prices__name,
+.prices__from {
+  display: block;
+  color: var(--text);
+  font-size: var(--fs-18);
+  font-weight: 620;
+}
+
+.prices__name {
+  text-decoration: underline;
+  text-decoration-color: var(--line-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.prices__note {
+  display: block;
+  max-width: 34ch;
+  margin-top: var(--sp-4);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   10. The request form
+   ========================================================================== */
+
+.request {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-48) var(--sp-72);
+}
+
+.request__form {
+  display: grid;
+  gap: var(--sp-32);
+}
+
+.request__pair,
+.request__trio {
+  display: grid;
+  gap: var(--sp-24) var(--sp-16);
+}
+
+.request .label {
+  font-size: var(--fs-16);
+}
+
+.request .input,
+.request .select,
+.request .textarea {
+  min-height: 3rem;
+  background-color: var(--bg);
+  font-size: var(--fs-16);
+}
+
+/* The offers, as one question with prices. */
+.choices {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices > .label {
+  padding: 0;
+}
+
+.choices__list {
+  margin-top: var(--sp-12);
+  border: 1px solid var(--line-control);
+  border-radius: var(--r-card);
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--sp-12);
+  align-items: center;
+  padding: var(--sp-12) var(--sp-16);
+  cursor: pointer;
+}
+
+.choice + .choice {
+  border-top: 1px solid var(--line);
+}
+
+.choice:first-child {
+  border-radius: calc(var(--r-card) - 1px) calc(var(--r-card) - 1px) 0 0;
+}
+
+.choice:last-child {
+  border-radius: 0 0 calc(var(--r-card) - 1px) calc(var(--r-card) - 1px);
+}
+
+.choice:hover {
+  background: var(--surface);
+}
+
+.choice:has(:checked) {
+  z-index: 1;
+  background: var(--scan-ground);
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+.choice:has(:focus-visible) {
+  z-index: 2;
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.choice__mark {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border: 1.5px solid var(--line-control);
+  border-radius: 50%;
+  background: var(--bg);
+  appearance: none;
+  cursor: pointer;
+}
+
+.choice__mark:checked {
+  border: 6px solid var(--text);
+}
+
+.choice__mark:focus-visible {
+  outline: none;
+}
+
+.choice__name {
+  font-weight: 620;
+}
+
+.choice__price {
+  grid-column: 2;
+  color: var(--muted);
+}
+
+.request__more {
+  background: none;
+}
+
+.request__more .disclosure__summary {
+  min-height: 3rem;
+  padding-inline: var(--sp-16);
+  font-size: var(--fs-16);
+}
+
+.request__more .disclosure__body {
+  padding: var(--sp-8) var(--sp-16) var(--sp-24);
+}
+
+.request .check {
+  padding-block: 0;
+  font-size: var(--fs-16);
+}
+
+.request .check__box {
+  background-color: var(--bg);
+}
+
+.request .check__box:checked {
+  background-color: var(--accent-solid);
+}
+
+.request__send .fine {
+  margin-top: var(--sp-16);
+}
+
+/* Off the screen, not display: none, so a script that fills in forms finds it.
+   The form's script also hides the text it copies this way. */
+.scope-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.request__aside {
+  display: grid;
+  gap: var(--sp-32);
+  align-content: start;
+}
+
+.request__aside > section {
+  padding-top: var(--sp-24);
+  border-top: 1px solid var(--line);
+}
+
+.request__aside h3 {
+  font-size: var(--fs-18);
+  font-stretch: 100%;
+}
+
+.request__aside h3 + * {
+  margin-top: var(--sp-8);
+}
+
+.request__aside .time {
+  --u: 13px;
+  --gap: 2px;
+  margin-block: var(--sp-12);
+}
+
+.request__aside p,
+.request__aside li {
+  color: var(--muted);
+}
+
+/* The accounts a message can come from. */
+.accounts > div {
+  padding-block: var(--sp-16);
+  border-top: 1px solid var(--rule);
+}
+
+.accounts > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.accounts dt {
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+.accounts dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-24);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 40em) {
+  .request__pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .request__trio {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .choice {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    min-height: 3.25rem;
+    padding-block: var(--sp-8);
+  }
+
+  .choice__price {
+    grid-column: 3;
+  }
+}
+
+@media (min-width: 60em) {
+  .request {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 29.99em) {
+  .request__send .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 22.49em) {
+  .request__aside .time {
+    --u: 11px;
+  }
+}
+
+@media (min-width: 80em) {
+  .request__aside .time {
+    --u: 18px;
+    --gap: 3px;
+  }
+}
+
+/* Forced colours drop the ring that marks the chosen offer. */
+@media (forced-colors: active) {
+  .choice:has(:checked) {
+    outline: 2px solid Highlight;
+  }
+}

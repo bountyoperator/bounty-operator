@@ -435,7 +435,7 @@ test('the built page carries the bundled day’s figures, and its script asks th
   assert.ok(built.includes(`${SNAPSHOT.totals.programs.toLocaleString('en-US')} programs on HackerOne, Bugcrowd, Intigriti, YesWeHack, Immunefi, Cantina, Sherlock and Code4rena`));
   assert.equal(built.split('class="board-row"').length - 1, Math.min(FIRST_ROWS, PROGRAMS.filter((entry) => entry.kind !== 'contest').length));
   for (const id of ['board-tiles', 'board-platforms', 'board-cost', 'board-fresh', 'board-contests', 'board-programs', 'board-count', 'board-more', 'board-q', 'board-platform', 'board-sort', 'board-updated', 'board-since']) assert.ok(built.includes(`id="${id}"`), id);
-  assert.ok(built.includes('<a href="/board" aria-current="page">Board</a>') || /href="\/board"[^>]*aria-current="page"/.test(built), 'the header marks the board as the current page');
+  assert.ok(built.includes('<a href="/open-source" aria-current="page">Open Source</a>') || /href="\/open-source"[^>]*aria-current="page"/.test(built), 'the header marks open source as the current section');
   // Every link out goes to one of the platforms, the data set or a page of ours.
   const hosts = new Set([...built.matchAll(/href="https:\/\/([^/"]+)/g)].map((match) => match[1]));
   const allowed = new Set([...PLATFORMS.flatMap((entry) => entry.hosts), 'github.com', 'x.com', 'bountyoperator.com', 'immunefi.com']);

@@ -125,7 +125,7 @@ test('the pages render without anything the CSP would block', () => {
     assert.match(markup, /data-template-copy/, `${page.path}: copy button`);
     assert.match(markup, /href="\/templates\/[a-z-]+\.md" download="/, `${page.path}: download link`);
     assert.match(markup, /href="\/tools\/report-check"/, `${page.path}: report check link`);
-    assert.match(markup, /href="\/\?profile=report#workspace"/, `${page.path}: workbench link`);
+    assert.match(markup, /href="\/workbench\?profile=report#workspace"/, `${page.path}: workbench link`);
     assert.match(markup, /data-handoff-profile="report"/);
   }
 });
@@ -151,7 +151,7 @@ test('every template page hands the visitor to a review near the top, after a co
     assert.match(head, /Free in ChatGPT or Claude with no account, or once a day on your own AI key with a free account\./, `${page.path}: the head says what is free`);
     // The second hand-off sends the same draft to Triager simulation, and says it needs an account.
     const check = markup.slice(markup.indexOf('<h2 id="check">'), markup.indexOf('<h2 id="sources">'));
-    assert.match(check, /<a class="btn btn--secondary" href="\/\?profile=triage#workspace" data-handoff-go data-handoff-profile="triage" data-handoff-focus="[^"]+"><span class="btn__label">Run the Triager simulation<\/span><\/a>/, `${page.path}: the Triager simulation hand-off`);
+    assert.match(check, /<a class="btn btn--secondary" href="\/workbench\?profile=triage#workspace" data-handoff-go data-handoff-profile="triage" data-handoff-focus="[^"]+"><span class="btn__label">Run the Triager simulation<\/span><\/a>/, `${page.path}: the Triager simulation hand-off`);
     assert.match(check, /It needs a free account: one passkey prompt, no email, no card\./, `${page.path}: the account it needs`);
     assert.equal((check.match(/data-handoff-go/g) ?? []).length, 2, `${page.path}: two hand-offs of one draft`);
     // The page ends on the shared closing band, which leads back to the check.

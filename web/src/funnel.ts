@@ -13,7 +13,6 @@ export const CLIENT_EVENTS: ReadonlySet<string> = new Set([
   'packet_saved',
   'repo_imported',
   'signin_opened',
-  'upgrade_clicked',
   'gauntlet_started',
   'gauntlet_finished',
   'panel_started',

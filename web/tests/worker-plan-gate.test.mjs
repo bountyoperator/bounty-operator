@@ -100,10 +100,9 @@ function refusal(profileId) {
   const profile = PROFILES.find((entry) => entry.id === profileId);
   const part = profileId === 'verdict' ? 'the last stage of the gauntlet' : 'the cross-examination of a panel review';
   return {
-    error: `${profile.name} is ${part}, which runs on Operator. Nothing was sent to the provider and today's review was not used.`,
+    error: `${profile.name} is ${part}, which runs for Operator subscribers. Nothing was sent to the provider and today's review was not used.`,
     code: 'operator_only',
     profile: profileId,
-    upgradeUrl: `${SITE_ORIGIN}/pricing`,
   };
 }
 
@@ -170,7 +169,7 @@ test('POST /api/client/review refuses verdict and panel for a free account and r
   assert.equal(paid.providerCalls.length, 2);
 });
 
-test('POST /api/client/review streams only on a Bounty Operator model; on the caller’s own key it answers JSON, still gated and counted as an MCP review', async (t) => {
+test('POST /api/client/review streams when asked, still gated, and sends no line of the review before done', async (t) => {
   const free = await setup(t, 'free');
   // The gate comes before the reservation, so its refusal is still JSON with its status.
   for (const profile of GATED) {
@@ -181,15 +180,24 @@ test('POST /api/client/review streams only on a Bounty Operator model; on the ca
   }
   assert.equal(free.providerCalls.length, 0);
 
-  // A review on the caller's own key has no cold start to wait out, so `stream`
-  // is ignored there: a reader cannot take the text as deltas and leave uncounted.
   const answer = await free.client('scope', { stream: true });
   assert.equal(answer.status, 200);
-  assert.match(answer.type, /^application\/json/);
-  const body = JSON.parse(answer.text);
-  assert.equal(body.review, REVIEW);
-  assert.equal(body.profile.id, 'scope');
+  assert.match(answer.type, /^text\/event-stream/);
+  // The text comes with `done`, which is also what uses the review: a caller
+  // that reads the stream itself cannot take the text and leave uncounted.
+  const [before, done] = answer.text.split('event: done\n');
+  assert.match(before, /event: progress/);
+  assert.doesNotMatch(before, /event: delta|Verdict|Headline/);
+  const outcome = JSON.parse(done.trim().slice('data: '.length));
+  assert.equal(outcome.review, REVIEW);
+  assert.equal(outcome.profile.id, 'scope');
   assert.deepEqual(free.reviews(), [{ status: 'completed', profile: 'scope', channel: 'mcp' }]);
+
+  // Without `stream` the route answers JSON, as the packages up to 0.9.23 expect.
+  const paid = await setup(t, 'operator');
+  const single = await paid.client('scope');
+  assert.match(single.type, /^application\/json/);
+  assert.equal(JSON.parse(single.text).review, REVIEW);
 });
 
 test('MCP run_review refuses verdict and panel for a free account and runs them on Operator', async (t) => {
@@ -200,7 +208,7 @@ test('MCP run_review refuses verdict and panel for a free account and runs them 
     const { result } = JSON.parse(answer.text);
     assert.equal(result.isError, true, profile);
     assert.equal(result.structuredContent, undefined);
-    assert.deepEqual(JSON.parse(result.content[0].text), { profile, upgradeUrl: `${SITE_ORIGIN}/pricing`, error: refusal(profile).error, code: 'operator_only' });
+    assert.deepEqual(JSON.parse(result.content[0].text), refusal(profile));
   }
   assert.equal(free.providerCalls.length, 0);
   assert.deepEqual(free.reviews(), []);

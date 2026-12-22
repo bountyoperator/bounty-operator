@@ -2,139 +2,76 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Written 2026-10-08 for the bountyoperator.com redesign. The owner delegated every
-decision and skipped the interview, so facts marked *(inferred)* come from the
-repository, the live site and the owner's standing instructions, not from an
-answer round.
+Updated 22 December 2026.
 
 ## Platform
 
-web
+Web: a static site built from `web/site` by `scripts/build-site.mjs` and served by a Cloudflare Worker with a D1 database.
 
 ## Users
 
-- **Bug bounty hunters and smart-contract auditors** with a finding written up and
-  not yet submitted: a draft report, the source files it cites at the scoped
-  revision, often a Foundry PoC, and the programme's rules. They submit to
-  Immunefi, Cantina, Sherlock, HackerOne and similar platforms, where
-  an invalid or overstated report costs reputation, signal and time.
-- **Developers checking their own code** before shipping (the own-code mode of
-  the code security and Solidity reviews). *(inferred: secondary audience)*
-- **Coding agents acting for either**: Claude Code, Codex and Cursor reach the
-  product over MCP and the agent pack, so agent-readable pages (llms.txt, /mcp)
-  are part of the audience.
+- **Teams about to ship code that holds money**: Solidity protocols, Rust and Substrate chains, zero-knowledge provers and their verifiers, and TypeScript that asks a wallet to sign. They want one person who reads the code, a fixed price and a date.
+- **Engineers** who run the free skills, the CLI and the MCP server on their own pull requests.
+- **Security researchers** who use the free workbench, the browser tools, the report templates and the bounty board.
 
-## Product Purpose
+## Product purpose
 
-Pre-submission review for a defensible, evidence-backed report. The hunter adds
-the draft and its files; the review checks claims and counterarguments against
-the supplied code and proof, confirms supported claims and identifies gaps. It
-returns one verdict (submit, rewrite then submit, prove first, hold as a duplicate,
-or drop) with file-and-line citations and what to fix. The hunter writes the
-report; the AI never does. Success is stronger evidence and explicit impact in
-the reports that go out, without unsupported claims.
+Bounty Operator is a security audit firm of one person, Tradi3. Tradi3 reads the code, writes the tests and answers the messages. Tools do the repeatable part: they check each claim against the lines it cites.
 
-Promise: "Make your strongest case before you submit."
+The promise on the site: "Direct security audits, proved with code."
 
-Supporting copy: "Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask."
+The money comes from private audits. The free tools show how the work is done.
 
-## Positioning
+## What is sold
 
-- The review is adversarial by design: it tests the finding against the evidence,
-  including counterarguments a triager could raise. Supported findings can be
-  confirmed at their claimed severity; gaps and overstated impact are called out
-  honestly, and the verdict can be "drop". This positioning does not change the
-  review instructions or guarantee acceptance, severity or a payout.
-- Bring your own model: the visitor's own API key (OpenRouter, Anthropic, OpenAI,
-  Google Gemini, xAI, DeepSeek, Mistral, Groq), a copy-paste prompt in their
-  ChatGPT or Claude chat, or their coding agent's own model over MCP.
-- Every claim in a result cites `label:line` in the supplied files; the parser
-  marks citations that do not resolve.
-- Paydirt, the product's own published benchmark, scores models on held
-  report/code pairs with frozen results.
-- Built by a working hunter (Tradi3) with public leaderboard results.
+`web/site/offers.mjs` is the source. The home page, `/services`, `/pricing` and the request form print it.
 
-## Operating Context
+| Offer | Size | Time | Price |
+| --- | --- | --- | --- |
+| PR and diff sprint | Up to 1,000 lines | 3 to 5 working days | $4,500 to $7,500 |
+| Pre-contest audit | 1,000 to 3,000 lines | 5 to 8 working days | $9,500 to $16,000 |
+| Full protocol audit | 1,500 to 5,000+ lines | 2 to 3 weeks | $18,000 to $36,000 |
+| Monthly retainer | Up to 25 hours a month | Reply within 24 hours | $6,500 to $10,000 a month |
 
-The visitor arrives with a report in progress, usually late in the cycle, often
-from a coding agent or a terminal. They paste text, drop files or a folder, or
-import from GitHub; pick a review type and a model; read a result that shows the
-verdict, findings with severity, cited locations and fixes; and export a review
-packet. Free tools (report check, secret check, Slither focus, packet verify,
-acceptance rates) and report templates (write-up, Foundry PoC, per-platform)
-serve the same moment. Pricing is read by someone deciding whether US$10 a week
-beats their current workflow.
+Every price is fixed before work starts. Every audit includes a check of the fixes.
 
-## Capabilities and Constraints
+## How a client starts
 
-- Free: 1 review a day on the visitor's API key, any of the 11 review types;
-  resets 00:00 UTC. Unlimited copy-paste chat reviews and coding-agent reviews
-  for the three core types (code security, Solidity, draft report).
-- Operator: US$10 per week, billed weekly through Stripe, cancel any time.
-  Unlimited reviews, 4 at once, the Gauntlet (eight stages on one finding, then
-  a verdict) and Panel review (2 to 4 models compared).
-- File limits: 120 KB per file; 240 KB, 50 files and 20,000 lines per review.
-- The server passes files and keys to the provider and stores no files, prompts,
-  keys or results. Copy-paste prompts never leave the browser.
-- MCP server (remote endpoint and npm package), agent pack and skills.
-  Works alongside Immunefi Studio's own MCP server.
-- Static site generated from `web/site` by `scripts/build-site.mjs`; a Cloudflare
-  Worker serves it. Strict CSP: no inline styles or scripts, fonts and images
-  from self only. One look: a black page.
-- Open-core: only the general, Solidity and report profiles are public. Gauntlet
-  stage and panel instructions never appear in public pages or code.
+- The form on `/contact` posts to `POST /api/audit-request`. The Worker stores the request in D1 and emails it. Requests are deleted after 180 days.
+- `audits@bountyoperator.com` for audits, `security@bountyoperator.com` for a vulnerability in the service, `support@bountyoperator.com` for accounts and billing.
 
-## Brand Commitments
+## Closed
 
-- Name: Bounty Operator. Public identity of the builder: Tradi3, never a personal
-  name.
-- Voice: plain, direct, confident; no hedging, no hype, no "AI slop". Claims are
-  checkable or they are cut.
-- No third-party method or skill names in UI or marketing; legally required
-  notices live on /licenses only.
-- The "b/" mark (tile with a slash) is the existing brand mark. *(inferred: kept
-  as the identity anchor; its rendering may change)*
+- **The benchmark** (Paydirt): no longer updated, so it is off the site. The last results and the harness stay under `bench/`. `/benchmark` redirects to `/open-source`.
+- **The Model API** (hosted models sold by prepaid credit): no new keys, no top-ups, no requests. `/support#model-api` says how unused credit is refunded. The server keeps the credit records, the refund code and the Stripe webhook.
+- **Operator** (US$10 a month): no new subscribers. A running subscription keeps every feature until it is cancelled, and the account panel on `/workbench` is where to cancel it.
 
-## Evidence on Hand
+## Free and staying free
 
-- Leaderboards, read 2026-10-08 (ENS and Firelight again 2026-10-09): 2nd of
-  133 in Immunefi's Firelight competition (133 is the last rank; the board
-  lists two more rows as disqualified); 8th of 65 in Quantus; 15th of 186 in
-  ENS.
-  ENS credits 23 valid submissions: 1 Chief and 22 duplicates, plus 1 separate
-  Insight. 17 of the 23 are rated Critical (1 High, 4 Medium, 1 Low), the
-  most Critical submissions on that board. Short proof lines say "17 valid
-  Critical submissions in Immunefi's ENS competition, the most of 186
-  researchers"; this fuller sentence stays here and in the README. Links in
-  `web/site/pages/method/_shared.mjs`. These are the builder's results, not
-  results of the tool.
-- Paydirt benchmark release 2026-10: 22 models on 18 held pairs
-  (`web/public/bench/2026-10.json`). Frozen; never regraded. /benchmark ranks
-  the models on the raw arm, the model alone. The release's profile arms stay
-  in the results file and are not shown as a comparison on the site.
-- Saved examples: `web/public/example.mjs`. Lead with Halyard, an explicitly
-  invented protocol with a confirmed Critical finding and file-and-line
-  citations, linked as `/?start=example&example=confirmed-critical#workspace`.
-  Put the real workbench next. Tessera Staking, also invented, shows a Critical
-  claim reduced to Medium. The unchanged Spec film and 54-second Tessera
-  walkthrough belong together in one collapsed supporting disclosure after
-  the workbench. The published film and `/?start=example#workspace` must
-  continue to open Tessera. Do not rewrite either saved review. Render through
-  `web/site/social/example.mjs`.
-- No testimonials, customer names, logos, user counts or revenue figures exist.
-  Never invent them.
+The MIT skills, the Python CLI, the local and remote MCP servers, the workbench (prompt export, or one hosted review a day on the visitor's own provider key), five browser tools, the report templates and the bounty board.
 
-## Product Principles
+## Constraints
 
-1. Prove, don't claim: show a real result, a real citation, a real number.
-2. The hunter stays the author; the product tests the report's claims so the
-   submission is backed by evidence. It does not promise a triage outcome.
-3. The visitor's model, key and files stay theirs; say exactly where data goes.
-4. One verdict, stated plainly, beats a hedge.
-5. Free must be genuinely useful; Operator is for volume and depth.
+- Strict CSP: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://openrouter.ai; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`. No inline style or script.
+- Open core: the methods of `general`, `solidity` and `report` are public. The method of every hosted profile, the Gauntlet stages and the Panel never appear in a public page or in the source.
+- The look is in `DESIGN.md`: white ground, ink text, scanner blue, orange for the finding only.
 
-## Accessibility & Inclusion
+## Brand commitments
 
-WCAG 2.2 AA contrast on the page and on paper, 44 px touch targets, full keyboard paths
-through the workbench, visible focus, `prefers-reduced-motion` honoured, no text
-below 12 px, source code shown in a face that keeps every character distinct.
+- The name is Bounty Operator. The person is Tradi3, never a legal name. The legal operator is named on `/terms` and `/privacy` only.
+- The voice is plain and short: no hype, no hedges, no exclamation marks, no em dashes in running text. A claim links to its public source or is cut.
+- No third-party method or skill names in the interface or in marketing. The notices the licences require are on `/licenses`.
+- The mark is `b/`.
+
+## Evidence on hand
+
+- Immunefi profile (`https://immunefi.com/profile/Tradi3/`), read 14 December 2026: 67th on the all-time leaderboard, 56th in 2026, Top Ranked, 44 paid reports. Paid duplicates count in that total. Do not headline total earnings.
+- Competitions: 2nd of 133 in Firelight, 8th of 65 in Quantus, 15th of 186 in ENS with 17 valid Critical submissions, the most of any researcher there, 24th in Plether.
+- Seventeen published findings in `web/site/findings.mjs`, each linked to its report. The tests hold every quote to the published text.
+- Agent Hub (`https://github.com/ichikuruma22-star/agent-hub`), read 22 December 2026: 249 stars, 31 forks, MIT.
+- Two saved reviews in `web/public/example.mjs`: Halyard Treasury, a Critical that holds, and Tessera Staking, a Critical that becomes a Medium. Both protocols are invented and labelled so.
+- No testimonials, customer logos, user counts or revenue figures are invented or implied.
+
+## Accessibility
+
+WCAG 2.2 AA contrast, 44px touch targets, full keyboard use, a visible focus ring, and motion that follows the system setting with a pause button in the footer.

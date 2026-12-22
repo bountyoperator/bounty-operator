@@ -7,10 +7,11 @@
  * OpenRouter connection or a Stripe return in progress.
  *
  * Deep links
- *   /?profile=<id>#workspace     preselect a listed profile and open the Load step
- *   /?start=<id>#workspace       the same, for hero buttons (`?start=report`)
- *   /?start=example#workspace    load the original Tessera example
- *   /?start=example&example=confirmed-critical#workspace    load Halyard
+ *   /workbench?profile=<id>#workspace     preselect a listed profile and open the Load step
+ *   /workbench?start=<id>#workspace       the same (`?start=report`)
+ *   /workbench?start=example#workspace    load the original Tessera example
+ *   /workbench?start=example&example=confirmed-critical#workspace    load Halyard
+ *   Old links to the home page with these queries are sent on by the Worker.
  *   sessionStorage["bo:handoff"] files, profile, focus and context from a tool or template page
  *
  * Any element with a `data-example` attribute loads an example when clicked;
@@ -450,13 +451,13 @@ export function boot() {
     loadExample(control.dataset.example ?? '');
   });
 
-  // 5. The account, and a connection or a checkout that is on its way back.
+  // 5. The account, and a connection that is on its way back.
   account().catch(() => {});
   resumeOpenRouter().then((connected) => {
     if (!connected) return;
     setStep(workbench.get().files.length ? 'review' : 'files');
   }).catch(() => {});
-  // The account panel (sign-in, the account sheet, checkout and its return)
+  // The account panel (sign-in and the account sheet)
   // wires itself on import. The workbench works on a page without it.
   import('./account.mjs').catch(() => {});
   return true;

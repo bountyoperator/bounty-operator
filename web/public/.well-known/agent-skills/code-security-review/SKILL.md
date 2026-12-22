@@ -4,7 +4,7 @@ description: "Security review of any codebase that is not Solidity. Traces each 
 license: MIT
 metadata:
   author: "Tradi3"
-  version: "0.9.23"
+  version: "0.9.24"
   homepage: "https://bountyoperator.com"
   profile: "general"
   profile-sha256: "d698c5eeadebf78e0c02fb34030b03379d9ef9bb4d5e09c0ec2d3e59ff65f97c"
@@ -148,4 +148,4 @@ Not supplied: <code or documents the conclusions depend on, or none>
 
 ## Hosted run
 
-Bounty Operator runs the same check hosted, with an evidence packet that verifies at https://bountyoperator.com/tools/verify, and Operator adds the eight-stage gauntlet: https://bountyoperator.com
+Bounty Operator runs the same check hosted, on your own provider key, with an evidence packet that verifies at https://bountyoperator.com/tools/verify: https://bountyoperator.com

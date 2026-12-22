@@ -172,7 +172,7 @@ export default {
   path: PATH,
   title: 'What an invalid bug bounty report costs | Bounty Operator',
   description: 'What an invalid, N/A or spam bug bounty report costs on HackerOne, Bugcrowd, Intigriti, YesWeHack, Immunefi, Cantina and Sherlock, from their rules.',
-  label: 'Invalid report costs',
+  nav: 'open-source',
   styles: STYLES,
   jsonld: [breadcrumbsLd([{ name: 'Invalid report costs', path: PATH }])],
   lastmod: '2026-10-09',

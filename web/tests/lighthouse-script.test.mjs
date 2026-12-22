@@ -200,7 +200,7 @@ test('through the API: the key goes in the request and never into what is printe
   ];
   const results = await runLighthouse({
     baseUrl: 'https://bountyoperator.com',
-    paths: ['/', '/pricing', '/benchmark', '/guide'],
+    paths: ['/', '/pricing', '/services', '/guide'],
     strategies: ['mobile'],
     engine: 'psi',
     key: KEY,

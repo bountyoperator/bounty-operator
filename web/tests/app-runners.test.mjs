@@ -39,7 +39,7 @@ import {
   stopsRun,
   sumUsage,
 } from '../public/app/dossier.mjs';
-import { compactStage, effectiveMode, extraInputs, liveController, signatureOf, stageInputs, stageStates } from '../public/app/gauntlet.mjs';
+import { compactStage, effectiveMode, extraInputs, runShown, signatureOf, stageInputs, stageStates } from '../public/app/gauntlet.mjs';
 import { historyRecord } from '../public/app/history.mjs';
 import { exampleList } from '../public/app/main.mjs';
 import { MAX_SEATS, MIN_SEATS, cleanSeats, defaultSeats, pickJudge, runPool, seatKey, seatProblems } from '../public/app/panel.mjs';
@@ -763,7 +763,7 @@ describe('rules', () => {
     assert.ok(!/font-size:\s*(?:0\.[0-6]\d*rem|[0-9]px|1[01]px)/.test(rules));
   });
 
-  test('the copy keeps the voice and the price', async () => {
+  test('the copy keeps the voice and offers no plan for sale', async () => {
     const banned = /\b(?:simply|powerful|seamless|not a guarantee|can help|we cannot|free trial|discount)\b|!['"`]\s*[,)]/i;
     const sources = [rows];
     for (const name of RUNNER_MODULES) sources.push(await readFile(new URL(name, APP_DIR), 'utf8'));
@@ -772,51 +772,23 @@ describe('rules', () => {
       const hit = source.match(banned);
       assert.equal(hit, null, hit ? `banned wording: ${hit[0]}` : '');
     }
-    const gauntlet = await readFile(new URL('gauntlet.mjs', APP_DIR), 'utf8');
-    // One price, in the words the account panel uses. No dash in a button label.
-    assert.deepEqual([...new Set(gauntlet.match(/US\$\d+(?:\/| a | per )\w+/g))], ['US$10 a month']);
-    for (const source of sources) assert.doesNotMatch(source, /label: [`'"][^`'"\n]*—/);
-  });
-
-  test('a live box says its model is starting until the Worker withdraws the status', () => {
-    const previous = globalThis.document;
-    globalThis.document = { createTextNode: (data) => ({ data, appendData(more) { this.data += more; } }) };
-    const what = { textContent: '' };
-    const live = liveController({ box: { hidden: true }, chip: null, clock: null, what, text: null });
-    try {
-      live.start('Stage 1 of 8 · Scope · cyber-qwen-27b-awq');
-      live.status({ state: 'starting', message: 'Starting the model.' });
-      // The state leads: a narrow screen cuts the label at its end.
-      assert.equal(what.textContent, 'Starting the model · Stage 1 of 8 · Scope · cyber-qwen-27b-awq');
-      live.status(null);
-      assert.equal(what.textContent, 'Stage 1 of 8 · Scope · cyber-qwen-27b-awq');
-      live.status({ state: 'something new', message: 'Not known here.' });
-      assert.equal(what.textContent, 'Stage 1 of 8 · Scope · cyber-qwen-27b-awq', 'an unknown state leaves the label alone');
-    } finally {
-      live.hide();
-      if (previous === undefined) delete globalThis.document;
-      else globalThis.document = previous;
+    // Operator takes no new subscribers: no price and no way to buy it. No dash in a button label.
+    for (const source of sources) {
+      assert.doesNotMatch(source, /US\$\d|[Uu]pgrade|Get Operator|Subscribe/);
+      assert.doesNotMatch(source, /label: [`'"][^`'"\n]*—/);
     }
   });
 
-  test('every review a runner starts shows what the Worker says while a hosted model starts', async () => {
-    const sources = {
-      'run.mjs': await readFile(new URL('run.mjs', APP_DIR), 'utf8'),
-      'gauntlet.mjs': await readFile(new URL('gauntlet.mjs', APP_DIR), 'utf8'),
-      'panel.mjs': await readFile(new URL('panel.mjs', APP_DIR), 'utf8'),
-    };
-    for (const [name, source] of Object.entries(sources)) {
-      const calls = source.split('streamReview({').slice(1);
-      assert.ok(calls.length > 0, name);
-      for (const call of calls) {
-        // The handlers follow the body: the status line is set from status.message and put back on null.
-        const handlers = call.slice(call.indexOf('}, {'), call.indexOf('onDelta'));
-        assert.match(handlers, /onStatus: \(status\) => \{/, `${name}: a streamReview call without onStatus`);
-        assert.match(handlers, /status\.message|onStatus\?\.\(status\)/, `${name}: the status message is not shown`);
-      }
-    }
-    // A panel seat that fails while its model starts takes the status off the shared line.
-    assert.match(sources['panel.mjs'], /\} catch \(error\) \{\n\s+onStatus\?\.\(null\);/);
+  test('the gauntlet and the panel show only to a subscriber, on a finished run, or while parts are kept', () => {
+    const shown = (state) => runShown({ plan: 'free', stored: false, kept: 0, ...state });
+    assert.equal(shown({}), false, 'a free account is not shown a button it cannot use');
+    assert.equal(shown({ plan: 'anon' }), false);
+    assert.equal(shown({ plan: 'operator' }), true);
+    assert.equal(shown({ plan: 'past_due' }), true, 'a subscriber whose card failed is told so');
+    assert.equal(shown({ stored: true }), true, 'an example that holds a finished run');
+    assert.equal(shown({ kept: 1 }), true, 'finished stages are never hidden');
+    // The page ships both rows hidden, so neither flashes before the plan is known.
+    for (const id of ['wb-row-gauntlet', 'wb-row-panel']) assert.match(rows, new RegExp(`<[^>]*id="${id}"[^>]* hidden[ >]`), id);
   });
 
   test('the two unlisted profiles are the ones the runs end with', () => {
@@ -833,7 +805,7 @@ describe('rules', () => {
     // Nothing that asks for a key, signs in or reads the files comes before it.
     for (const later of ['checkCredentials()', 'credentials()', 'scan(state)']) assert.ok(preflight.indexOf(later) > plan, later);
     assert.equal(preflight.slice(0, plan).includes('ensureSignedIn'), false);
-    assert.match(preflight.slice(plan), /showNote\(upgradeNote\(\{ feature, plan, retry \}\)\);[\s\S]*?return null;/);
+    assert.match(preflight.slice(plan), /showNote\(planNote\(\{ feature, plan, retry \}\)\);[\s\S]*?return null;/);
 
     // Both runs go through it before their first request.
     const panel = await readFile(new URL('panel.mjs', APP_DIR), 'utf8');
@@ -846,7 +818,7 @@ describe('rules', () => {
 
   test('a stage or a cross-examination the server refuses for the plan shows the Operator panel, not the daily one', async () => {
     const gauntlet = await readFile(new URL('gauntlet.mjs', APP_DIR), 'utf8');
-    assert.match(gauntlet, /const used = !failure\.operatorOnly;\s+showNote\(upgradeNote\(\{ feature: 'gauntlet', plan: [^}]+, kept: done, used, retry: \(\) => runGauntlet\(\) \}\)\);/);
+    assert.match(gauntlet, /const used = !failure\.operatorOnly;\s+showNote\(planNote\(\{ feature: 'gauntlet', plan: [^}]+, kept: done, used, retry: \(\) => runGauntlet\(\) \}\)\);/);
     // The refused stage never started, so it is not painted as failed.
     assert.match(gauntlet, /!\['daily_used', 'operator_only', 'signin'\]\.includes\(stop\.error\?\.code\)/);
 

@@ -10,7 +10,7 @@
 
 import { chip, codeBlock, dossier, findingCard, html, inline, kv, refChip, stackTable, statusChip } from '../../components.mjs';
 import { ledgerCard, profileLanding } from './_landing.mjs';
-import { workbenchLink } from './_shared.mjs';
+import { PROVIDER_LIST, workbenchLink } from './_shared.mjs';
 
 const RELATED = {
   solidity: { label: 'Solidity review', href: '/solidity-review', text: 'Entry points, invariants and value flow in Solidity contracts.' },
@@ -28,14 +28,14 @@ const RELATED = {
 // A core profile runs three ways: hosted, as an exported prompt, or prepared over MCP.
 const MODEL_FAQ = {
   q: 'Which model runs the review?',
-  a: 'The one you choose, on your own key: OpenRouter, Anthropic, OpenAI, Google Gemini, xAI, DeepSeek, Mistral, Groq, Infron, OrcaRouter or Bounty Operator. That is the review of the day on Free. Or copy the prompt into ChatGPT or Claude and paste the answer back. From a coding agent, `prepare_review` hands the same request to the agent’s own model over MCP. Those two routes need no account and are not counted.',
+  a: `The one you choose, on your own key: ${PROVIDER_LIST}. That is the review of the day on Free. Or copy the prompt into ChatGPT or Claude and paste the answer back. From a coding agent, \`prepare_review\` hands the same request to the agent’s own model over MCP. Those two routes need no account and are not counted.`,
 };
 
 // A hosted profile runs through bountyoperator.com on the user's key, in the
 // workbench or through run_review. It has no prompt to take away.
 const HOSTED_MODEL_FAQ = {
   q: 'Which model runs the review?',
-  a: 'The one you choose, on your own key: OpenRouter, Anthropic, OpenAI, Google Gemini, xAI, DeepSeek, Mistral, Groq, Infron, OrcaRouter or Bounty Operator. It counts as a review: 1 a day on Free, unlimited on Operator. From a coding agent it runs through `run_review` over MCP, on the same allowance.',
+  a: `The one you choose, on your own key: ${PROVIDER_LIST}. It counts as the review of the day on Free. From a coding agent it runs through \`run_review\` over MCP, on the same allowance.`,
 };
 
 const STORED_FAQ = {
@@ -117,7 +117,6 @@ const solidity = profileLanding({
   profileId: 'solidity',
   profileName: 'Solidity review',
   hero: {
-    meta: '',
     title: 'Solidity review on\u00a0your own model',
     lede: 'Paste the contracts. Your model maps who can call what, compares sibling functions, checks every write site of each accounting invariant, and reports each way value or control is taken, with the lines that prove it and the strongest argument against it.',
     exampleLabel: 'Example output · invented contract',
@@ -610,7 +609,6 @@ const general = profileLanding({
   profileId: 'general',
   profileName: 'Code security review',
   hero: {
-    meta: '',
     title: 'Code security review that cites file and line',
     lede: 'Paste the handlers, routes and middleware. Your model reads them as an attacker who controls every input, traces each entry point from input to effect, and reports what the code proves, with the file and line for every claim.',
     exampleLabel: 'Example output · invented codebase',

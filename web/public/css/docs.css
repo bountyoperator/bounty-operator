@@ -94,12 +94,19 @@
     padding-top: var(--sp-48);
   }
 
+  /* The changelog's list is longer than the screen, so it scrolls on its own.
+     The padding leaves room for a focus ring inside the scroll box. */
   .docs-toc {
     position: sticky;
-    top: var(--sp-24);
+    top: calc(var(--header-h) + var(--sp-24));
     align-self: start;
-    padding-bottom: 0;
+    max-height: calc(100dvh - var(--header-h) - var(--sp-48));
+    margin: calc(-1 * var(--sp-4));
+    padding: var(--sp-4);
     border-bottom: 0;
+    overflow-y: auto;
+    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-width: thin;
   }
 
   .docs-toc ul {
@@ -121,6 +128,20 @@
 .docs-section + .docs-section {
   padding-top: var(--sp-48);
   border-top: 1px solid var(--line);
+}
+
+/* A table takes the whole column; the text around it keeps its measure. */
+.docs-section > .prose:has(> .table-wrap) {
+  max-width: none;
+}
+
+.docs-section > .prose:has(> .table-wrap) > :not(.table-wrap) {
+  max-width: 65ch;
+}
+
+/* A name in a table's first column stays in one piece. */
+.docs-section th code {
+  white-space: nowrap;
 }
 
 /* Blocks inside a section that lays itself out. */
@@ -169,7 +190,7 @@
 }
 
 .facts__title {
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
 }
 
@@ -212,7 +233,7 @@
 }
 
 .checklist strong {
-  font-weight: 650;
+  font-weight: 560;
 }
 
 /* Two columns that fill top to bottom, so uneven items do not leave holes. */
@@ -345,7 +366,7 @@
 }
 
 .ba__text strong {
-  font-weight: 650;
+  font-weight: 560;
 }
 
 .ba__empty {
@@ -380,7 +401,7 @@
 }
 
 .guide-try__title {
-  font-weight: 650;
+  font-weight: 560;
 }
 
 /* The twelve checks: number, name, the question it asks, the verdict it leads to. */
@@ -401,8 +422,8 @@
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.4;
   letter-spacing: 0.07em;
 }
@@ -461,14 +482,14 @@
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.4;
   letter-spacing: 0.07em;
 }
 
 .stages__name {
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
 }
 
@@ -680,6 +701,11 @@
 }
 
 /* The longest command is 39 characters; 12px keeps it on one line at 360px. */
+.tool-list--commands .tool-list__name {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 .tool-list--commands .tool-list__name code {
   font-size: var(--fs-12);
 }
@@ -784,7 +810,7 @@
 .flow__title {
   margin-top: var(--sp-12);
   font-size: var(--fs-18);
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.35;
   letter-spacing: -0.01em;
 }
@@ -871,7 +897,7 @@
 
 .report-box__lead {
   font-size: var(--fs-18);
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
 }
 
@@ -893,7 +919,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
   letter-spacing: 0;
   text-transform: none;
@@ -912,7 +938,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
   letter-spacing: 0;
   text-transform: none;

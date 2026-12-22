@@ -100,8 +100,8 @@ export function spark(points, label) {
 
 // --- The top figures ---------------------------------------------------------
 
-function tile(figure, label, note, tone = null) {
-  return h('li', { class: 'board-tile', 'data-tone': tone }, [
+function tile(figure, label, note) {
+  return h('li', { class: 'board-tile' }, [
     h('span', { class: 'board-tile__n num' }, [figure]),
     h('span', { class: 'board-tile__label meta' }, [label]),
     note && h('span', { class: 'board-tile__note fine' }, [note]),
@@ -114,7 +114,7 @@ export function tiles(snapshot) {
     tile(count(totals.programs), 'Programs open', `${count(totals.paying)} pay a bounty, ${count(totals.vdps)} take reports without one`),
     tile(count(totals.assets), 'Assets in scope', `${count(totals.wildcards)} of them wildcards`),
     tile(count(totals.launched30), `Launched in ${snapshot.newDays} days`, `${plural(totals.new30, 'asset')} added to scope in the same time`),
-    tile(count(totals.withCost), 'Charge to file', 'a fee or a stake with every report', 'accent'),
+    tile(count(totals.withCost), 'Charge to file', 'a fee or a stake with every report'),
     tile(count(totals.kyc), 'Ask for KYC', 'an identity check to join or be paid'),
     totals.top && tile(money(totals.top.max, totals.top.cur), 'Highest reward', totals.top.name),
   ]);
@@ -260,8 +260,8 @@ export function unseenCounts(snapshot, since) {
 
 export function contestList(snapshot) {
   const quiet = PLATFORMS.filter((known) => ['sherlock', 'code4rena', 'cantina', 'immunefi'].includes(known.id) && !snapshot.contests.some((contest) => contest.p === known.id)).map((known) => known.name);
-  const none = quiet.length ? h('p', { class: 'fine board-contests__quiet' }, [`No public audit contest is open on ${quiet.join(', ').replace(/, ([^,]+)$/, ' or $1')} today.`]) : null;
-  if (!snapshot.contests.length) return h('div', {}, [h('p', { class: 'muted' }, ['No public audit contest is open today on the platforms the board reads.']), none]);
+  const none = quiet.length ? `No public audit contest is open on ${quiet.join(', ').replace(/, ([^,]+)$/, ' or $1')} today.` : null;
+  if (!snapshot.contests.length) return h('p', { class: 'muted' }, [none]);
   return h('div', {}, [
     h('ul', { class: 'board-contests' }, snapshot.contests.map((contest) => {
       const left = daysBetween(snapshot.day, contest.ends);
@@ -272,7 +272,7 @@ export function contestList(snapshot) {
         h('p', { class: 'board-contest__chips' }, [contest.cost && chip(costLabel(contest.cost), 'unproven'), contest.kyc === 1 && chip('KYC', 'neutral'), contest.poc === 1 && chip('PoC required', 'neutral')]),
       ]);
     })),
-    none,
+    none && h('p', { class: 'fine board-contests__quiet' }, [none]),
   ]);
 }
 

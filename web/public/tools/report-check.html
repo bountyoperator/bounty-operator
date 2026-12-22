@@ -6,29 +6,30 @@
 <title>Bug bounty report check: 17 checks | Bounty Operator</title>
 <meta name="description" content="Paste a draft bug bounty report: 17 instant checks (pinned commit, impact row, inline proof, live-network testing, AI disclosure) and citation checks.">
 <link rel="canonical" href="https://bountyoperator.com/tools/report-check">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#18232d">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounty Operator">
 <meta property="og:title" content="Bug bounty report check: 17 checks | Bounty Operator">
 <meta property="og:description" content="Paste a draft bug bounty report: 17 instant checks (pinned commit, impact row, inline proof, live-network testing, AI disclosure) and citation checks.">
 <meta property="og:url" content="https://bountyoperator.com/tools/report-check">
-<meta property="og:image" content="https://bountyoperator.com/social-spec-v3.png">
+<meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bounty Operator. Make your strongest case before you submit. Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask. Spec, our coral bug mascot, holds a magnifying glass.">
+<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BountyOperator">
 <meta name="twitter:creator" content="@Tradi3_">
 <meta name="twitter:title" content="Bug bounty report check: 17 checks | Bounty Operator">
 <meta name="twitter:description" content="Paste a draft bug bounty report: 17 instant checks (pinned commit, impact row, inline proof, live-network testing, AI disclosure) and citation checks.">
-<meta name="twitter:image" content="https://bountyoperator.com/social-spec-v3.png">
-<meta name="twitter:image:alt" content="Bounty Operator. Make your strongest case before you submit. Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask. Spec, our coral bug mascot, holds a magnifying glass.">
-<link rel="icon" href="/favicon.ico?v=spec-v1" sizes="48x48">
-<link rel="icon" href="/icon.svg?v=spec-v1" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=spec-v1">
-<link rel="manifest" href="/site.webmanifest?v=spec-v1">
+<meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
+<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
+<link rel="manifest" href="/site.webmanifest?v=bo-v5">
 <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/tools.css">
@@ -42,27 +43,30 @@
 <link rel="modulepreload" href="/profiles.mjs" fetchpriority="low">
 <link rel="modulepreload" href="/evidence.mjs" fetchpriority="low">
 <link rel="modulepreload" href="/parse.mjs" fetchpriority="low">
+<script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
 <script type="module" src="/tools/report-check.mjs" fetchpriority="low"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bounty Operator","item":"https://bountyoperator.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://bountyoperator.com/tools"},{"@type":"ListItem","position":3,"name":"Report check","item":"https://bountyoperator.com/tools/report-check"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does my draft go?","acceptedAnswer":{"@type":"Answer","text":"Nowhere. The seventeen checks and the citation check are JavaScript that runs in this tab, and the page sends no request with your text or your files. After the page has loaded it sends two counters at most, with nothing of yours in either: one says the page was seen, the other that the tool was used. Pressing “Run the full challenge on your model” opens a review with the draft and its files loaded, through this browser’s session storage. A model sees them only when you run that review."}},{"@type":"Question","name":"What does 17 of 17 tell me?","acceptedAnswer":{"@type":"Answer","text":"That the draft contains the text these checks look for: a commit, a quoted impact row, one severity, an inline proof with its output, a prior-art reference or search result, and a line on AI use. The check does not verify comparison quality or duplicate status. The full challenge reviews the claims against the evidence you supply."}},{"@type":"Question","name":"How does the citation check work?","acceptedAnswer":{"@type":"Answer","text":"Attach the files your draft cites. Every citation such as src/Vault.sol:42-48, Vault.sol#L42 or input-1/src/Vault.sol:42 is matched to an attached file, and the cited lines open in place. A citation to a file you did not attach, a line past the end of the file, or a short name that matches two files is listed so you can fix it before a triager finds it. Links to websites are counted, never opened."}},{"@type":"Question","name":"What is the evidence packet?","acceptedAnswer":{"@type":"Answer","text":"One JSON file with the draft, the attached files and a SHA-256 checksum of each. Open it here later to carry on with the same files; a file that changed since it was saved is refused. It holds your full draft and files, so keep it private."}},{"@type":"Question","name":"Which report formats does it read?","acceptedAnswer":{"@type":"Answer","text":"Markdown and plain text. Immunefi, Cantina, Sherlock and HackerOne reports all carry these parts, under different headings. The checks look for the content, so the heading names do not matter."}},{"@type":"Question","name":"Does it check CVSS scores?","acceptedAnswer":{"@type":"Answer","text":"The severity check compares an explicit CVSS:3.1 base vector with a labelled score on the same line, for example “CVSS score: 9.8 (CVSS:3.1/…)” or “CVSS:3.1/… = 9.8”. It uses FIRST’s CVSS 3.1 formula. It checks the arithmetic, not whether the metrics describe the finding. A report does not need CVSS. Other versions and Temporal or Environmental scores are left for manual review."}}]}</script>
 </head>
 <body>
 <!--
-THESIS: Spec is a bug with standards. Every claim has to stand up to the code and proof before a report is submitted.
-OWN-WORLD: The film's coral shell, cream paper, charcoal ink and blue work jacket. Archivo carries both film and site; mono is reserved for code and typed evidence. Spec brings the personality; the review stays clear and factual.
-STORY: Meet Spec, see a Critical finding supported by the supplied evidence, then open the saved example or review your own report. The unchanged Tessera film is optional supporting material, not the lead demonstration.
-FIRST VIEWPORT: The product promise and review actions beside the original Spec portrait. Below: the saved, clearly labelled invented Halyard example, then the real workbench. Group the unchanged Spec film and Tessera walkthrough in one collapsed supporting disclosure after the workbench, linked to their Tessera example.
-FORM: Original clay mascot, a small vector Spec mark, readable report sheets and verdict stamps.
-FINISH: Responsive layout, native video controls, captions, reduced motion and verified source citations. See DESIGN.md and docs/spec-brand.md.
+THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
+COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
+TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
+FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
 -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<div class="wrap site-header__inner">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#f6e7cc"/><path d="M23 19 20 9 14 7M40 19 44 8 50 10" fill="none" stroke="#18232d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 37c0-15 7-22 20-22s20 7 20 22v20H12Z" fill="#f16343"/><path d="M32 16v12" fill="none" stroke="#18232d" stroke-width="2"/><rect x="17" y="29" width="30" height="21" rx="9" fill="#18232d"/><path d="M21 37h10c0 10-10 10-10 0Zm12 0h10c0 10-10 10-10 0Z" fill="#f6e7cc"/><path d="m20 33 10 1m4-1 8-3" fill="none" stroke="#f6e7cc" stroke-width="2.3" stroke-linecap="round"/><circle cx="27" cy="38" r="2.3" fill="#18232d"/><circle cx="39" cy="38" r="2.3" fill="#18232d"/><path d="m12 48 12 4v8H10Zm40 0-12 4v8h14Z" fill="#284b73"/></svg><span class="brand__name">Bounty Operator</span></a>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/#workspace">Review</a></li><li><a href="/board">Board</a></li><li><a href="/benchmark">Benchmark</a></li><li><a href="/model-api">Model API</a></li><li><a href="/tools" aria-current="page">Tools</a></li><li><a href="/guide">Guide</a></li><li><a href="/pricing">Pricing</a></li></ul></nav>
+<div class="wrap site-header__shell">
+<div class="site-header__inner">
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">Systems</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
 <div class="site-header__actions">
-<a class="btn btn--secondary btn--sm" href="/#account"><span class="account-label account-label--new">Sign up</span><span class="account-label account-label--known">Sign in</span></a>
-<button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="icon icon--menu" aria-hidden="true"></span><span class="visually-hidden">Menu</span></button>
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
+</div>
 </div>
 </div>
 </header>
@@ -121,7 +125,7 @@ Severity: High
 <p class="score__note" id="score-note">Paste a draft, or load the example, to see each check with the line it found.</p>
 </div>
 <div class="cluster tool-actions">
-<a class="btn btn--primary" href="/?profile=report#workspace" id="check-handoff"><span class="btn__label">Run the full challenge on your model</span></a>
+<a class="btn btn--primary" href="/workbench?profile=report#workspace" id="check-handoff"><span class="btn__label">Run the full challenge on your model</span></a>
 <button class="btn btn--secondary" type="button" id="check-copy" disabled><span class="icon icon--copy" aria-hidden="true"></span><span class="btn__label">Copy checklist as Markdown</span></button>
 <button class="btn btn--quiet" type="button" id="check-save" disabled><span class="icon icon--download" aria-hidden="true"></span><span class="btn__label">Save evidence packet</span></button>
 </div>
@@ -143,7 +147,7 @@ Severity: High
 <p class="lede">Each result is one of three states. <strong>Pass</strong>: the expected text is on the page, with the line that carries it. <strong>Missing</strong>: no matching evidence is stated, or the draft says the check was not done. <strong>Flagged</strong>: a line was found that a triager closes on, quoted so you can fix it.</p>
 </div>
 <div class="table-wrap" tabindex="0" role="region" aria-label="What each check looks for"><table class="table stack-table tool-table"><caption>What each check looks for</caption><thead><tr><th scope="col">Check</th><th scope="col">What it looks for</th><th scope="col">Fix when it is open</th></tr></thead><tbody><tr><th scope="row">Title states mechanism and consequence</th><td><span class="cell-label">What it looks for</span>The first heading or Title line names what the code does wrong and what is lost, locked, read, bypassed or blocked.</td><td><span class="cell-label">Fix when it is open</span>Write the title as one sentence: what the code does wrong, then what the attacker gains or the user loses.</td></tr><tr><th scope="row">Scoped asset named</th><td><span class="cell-label">What it looks for</span>A scope, asset or target line carries an address, a repository link or a file.</td><td><span class="cell-label">Fix when it is open</span>Name the asset exactly as the programme lists it: the contract address or the repository path.</td></tr><tr><th scope="row">Pinned revision</th><td><span class="cell-label">What it looks for</span>A commit hash, or a code link that contains one. A link to a branch is flagged.</td><td><span class="cell-label">Fix when it is open</span>State the commit the finding was reproduced on and link every code reference at that commit.</td></tr><tr><th scope="row">Impact row quoted verbatim</th><td><span class="cell-label">What it looks for</span>An impact line with the programme’s row in quotation marks or in a quote block.</td><td><span class="cell-label">Fix when it is open</span>Copy the impact row from the programme page word for word and put it in quotation marks.</td></tr><tr><th scope="row">Severity stated once and consistent</th><td><span class="cell-label">What it looks for</span>One severity level. A range or conflicting levels are flagged. An explicit CVSS 3.1 base vector is checked against a labelled score on the same line; metric choices are not verified.</td><td><span class="cell-label">Fix when it is open</span>State one severity at the row the body argues, and check the number and chosen metrics when a CVSS score differs from its vector.</td></tr><tr><th scope="row">Trusted roles in the attack path</th><td><span class="cell-label">What it looks for</span>Numbered attack steps that name owner, admin, keeper, operator or governance.</td><td><span class="cell-label">Fix when it is open</span>Label who performs each step; a decisive step by a trusted role ends the report.</td></tr><tr><th scope="row">Proof inline with command and output</th><td><span class="cell-label">What it looks for</span>A run command and the output it printed, in the report body. A link alone is flagged.</td><td><span class="cell-label">Fix when it is open</span>Paste the exact command and the output it printed into the report body.</td></tr><tr><th scope="row">Final assertion on a balance, owner or stored record</th><td><span class="cell-label">What it looks for</span>An assertion in the proof that reads a balance, an owner or a stored value.</td><td><span class="cell-label">Fix when it is open</span>End the proof with an assertion that reads the object the impact row names.</td></tr><tr><th scope="row">Mocks and pranks of privileged roles</th><td><span class="cell-label">What it looks for</span>A prank of a role-named address, a mock, or a forced state write in the proof.</td><td><span class="cell-label">Fix when it is open</span>Reach each state through public calls from live state, or name the mocked step and its route.</td></tr><tr><th scope="row">Transactions sent to a live network</th><td><span class="cell-label">What it looks for</span>A cast send or forge script --broadcast aimed at a remote node, a Hardhat run on a named network, or a link to a transaction the report says you sent.</td><td><span class="cell-label">Fix when it is open</span>Reproduce on a local fork with anvil or forge test --fork-url and send nothing to a live network, since Immunefi bans testing on mainnet or a public testnet.</td></tr><tr><th scope="row">Prior-art reference stated</th><td><span class="cell-label">What it looks for</span>A known issue, audit note, earlier report or search result, beyond a heading or an explicit not-checked statement.</td><td><span class="cell-label">Fix when it is open</span>Name the nearest known issue or audit note, compare the root cause and whether the same fix applies, or record the completed search and its result.</td></tr><tr><th scope="row">Limits and non-claims stated</th><td><span class="cell-label">What it looks for</span>A limits section, or a sentence that says what the report does not claim.</td><td><span class="cell-label">Fix when it is open</span>Add two or three lines that say what the proof does not show and what you are not claiming.</td></tr><tr><th scope="row">AI use disclosed</th><td><span class="cell-label">What it looks for</span>A line that says which AI tools helped find or write up the finding and what they did, or that none did.</td><td><span class="cell-label">Fix when it is open</span>Add one line that names the AI tools you used and what they did, or says you used none, since Intigriti requires it and GitHub’s report form asks.</td></tr><tr><th scope="row">Self-negating phrases</th><td><span class="cell-label">What it looks for</span>Sentences that contain: closest impact, if compromised, assuming, could potentially, currently zero, can be avoided by, does not establish.</td><td><span class="cell-label">Fix when it is open</span>Prove the condition each sentence concedes, or cut the claim that depends on it.</td></tr><tr><th scope="row">Placeholders and assistant leftovers</th><td><span class="cell-label">What it looks for</span>Placeholders such as [insert …], &lt;your …&gt;, TBD or TODO:, and sentences an assistant wrote to you, such as “As an AI” or “I hope this helps”.</td><td><span class="cell-label">Fix when it is open</span>Fill in or delete every placeholder and cut every sentence the assistant wrote to you.</td></tr><tr><th scope="row">Secrets and private report links</th><td><span class="cell-label">What it looks for</span>Keys, tokens, seed phrases, private platform links, email addresses and public IP addresses.</td><td><span class="cell-label">Fix when it is open</span>Remove each listed line and rotate any key that was pasted anywhere.</td></tr><tr><th scope="row">Local paths</th><td><span class="cell-label">What it looks for</span>Home-directory paths such as /home/name/ or C:\Users\name\.</td><td><span class="cell-label">Fix when it is open</span>Replace each local path with a repository-relative path.</td></tr></tbody></table></div>
-<p class="muted">CVSS arithmetic follows <a class="link" href="https://www.first.org/cvss/v3.1/specification-document">FIRST’s CVSS 3.1 specification</a>; the check does not validate the chosen metrics.</p>
+<p class="tool-table__foot">CVSS arithmetic follows <a class="link" href="https://www.first.org/cvss/v3.1/specification-document">FIRST’s CVSS 3.1 specification</a>; the check does not validate the chosen metrics.</p>
 </section>
 
 <section class="section section--tight wrap" aria-labelledby="phrases-heading">
@@ -177,7 +181,7 @@ Severity: High
 <div class="section section--tight wrap">
 <section class="closing-band" aria-labelledby="next-step">
 <div class="closing-band__text"><h2 class="closing-band__title" id="next-step">The text is in order. Now test the claim.</h2><p class="closing-band__lede">A review on your own model splits the draft into claims and marks each one confirmed, overstated, contradicted or unverifiable, with the line that decides it.</p></div>
-<div class="closing-band__actions"><div class="cluster"><a class="btn btn--primary btn--lg" href="/?profile=report#workspace"><span class="btn__label">Review my report</span></a><a class="btn btn--secondary btn--lg" href="/challenge-report"><span class="btn__label">How the challenge works</span></a></div></div>
+<div class="closing-band__actions"><div class="cluster"><a class="btn btn--primary btn--lg" href="/workbench?profile=report#workspace"><span class="btn__label">Review my report</span></a><a class="btn btn--secondary btn--lg" href="/challenge-report"><span class="btn__label">How the challenge works</span></a></div></div>
 </section>
 </div>
 
@@ -189,22 +193,36 @@ Severity: High
 <footer class="site-footer theme-dark">
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#f6e7cc"/><path d="M23 19 20 9 14 7M40 19 44 8 50 10" fill="none" stroke="#18232d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 37c0-15 7-22 20-22s20 7 20 22v20H12Z" fill="#f16343"/><path d="M32 16v12" fill="none" stroke="#18232d" stroke-width="2"/><rect x="17" y="29" width="30" height="21" rx="9" fill="#18232d"/><path d="M21 37h10c0 10-10 10-10 0Zm12 0h10c0 10-10 10-10 0Z" fill="#f6e7cc"/><path d="m20 33 10 1m4-1 8-3" fill="none" stroke="#f6e7cc" stroke-width="2.3" stroke-linecap="round"/><circle cx="27" cy="38" r="2.3" fill="#18232d"/><circle cx="39" cy="38" r="2.3" fill="#18232d"/><path d="m12 48 12 4v8H10Zm40 0-12 4v8h14Z" fill="#284b73"/></svg><span class="brand__name">Bounty Operator</span></a>
-<p class="site-footer__mascot">A bug with standards.</p>
-<p class="site-footer__promise">Make your strongest case before you submit.</p>
-<p class="site-footer__cta"><a class="btn btn--primary" href="/?profile=report#workspace"><span class="btn__label">Review my report</span></a></p>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<p class="site-footer__promise">Direct security audits, proved with code.</p>
+<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
 </div>
-<nav class="site-footer__col" aria-label="Product"><h2 class="site-footer__title">Product</h2><ul><li><a href="/#workspace">Review a report</a></li><li><a href="/board">Bounty board</a></li><li><a href="/benchmark">Benchmark</a></li><li><a href="/model-api">Model API</a></li><li><a href="/tools">Free tools</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/#account">Account</a></li></ul></nav>
-<nav class="site-footer__col" aria-label="Resources"><h2 class="site-footer__title">Resources</h2><ul><li><a href="/guide">Report guide</a></li><li><a href="/mcp">MCP setup</a></li><li><a href="/method">Review method</a></li><li><a href="/templates">Report templates</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/support">Help and feedback</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">Source<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
-<nav class="site-footer__col" aria-label="Legal"><h2 class="site-footer__title">Legal</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/security">Security</a></li><li><a href="/licenses">Licences</a></li><li><a href="mailto:security@bountyoperator.com">Report a vulnerability</a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
 </div>
 <div class="wrap">
 <div class="site-footer__base">
 <p>Built by <a href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer">Tradi3</a></p>
 <p><button class="motion-toggle" type="button" data-motion-toggle hidden>Pause motion</button></p>
-<p><a href="mailto:support@bountyoperator.com">support@bountyoperator.com</a></p>
+<p><a href="mailto:audits@bountyoperator.com">audits@bountyoperator.com</a></p>
 </div>
 </div>
 </footer>
+<dialog id="cmdk-dialog" class="dialog cmdk" aria-labelledby="cmdk-title" closedby="any">
+<header class="cmdk__head">
+<span class="icon icon--search" aria-hidden="true"></span>
+<h2 id="cmdk-title" class="visually-hidden">Search the site</h2>
+<input id="cmdk-input" class="cmdk__input" type="search" autocomplete="off" spellcheck="false" placeholder="Find a page or a report" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-labelledby="cmdk-title">
+<button class="dialog__close" type="button" data-close-dialog aria-label="Close search"><span class="icon icon--x" aria-hidden="true"></span></button>
+</header>
+<div class="cmdk__body">
+<ul id="cmdk-list" class="cmdk__list" role="listbox" aria-label="Results"></ul>
+<p id="cmdk-empty" class="cmdk__empty" hidden>Nothing matches.</p>
+</div>
+<footer class="cmdk__foot">
+<p class="cmdk__hints"><span><kbd>↑</kbd><kbd>↓</kbd> Move</span><span><kbd>↵</kbd> Open</span><span><kbd>Esc</kbd> Close</span></p>
+<p id="cmdk-status" class="cmdk__status" role="status" aria-live="polite"></p>
+</footer>
+</dialog>
 </body>
 </html>

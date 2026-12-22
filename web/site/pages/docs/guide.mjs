@@ -10,7 +10,7 @@
 import { button, chip, closingBand, codeBlock, disclosure, html, inline, link, verdictChip } from '../../components.mjs';
 import { SITE, absoluteUrl, breadcrumbsLd, faqPageLd } from '../../layout.mjs';
 import { ALL_TIME_RANK, CHECKS, IMMUNEFI, RECORD_CLAIM, checksRunLine } from '../method/_shared.mjs';
-import { DOCS_STYLES, UPDATED, checklist, docPage, ext } from './_shared.mjs';
+import { DOCS_STYLES, checklist, docPage, ext } from './_shared.mjs';
 
 const PATH = '/guide';
 const TITLE = 'Bug bounty report guide';
@@ -21,8 +21,8 @@ const FIRELIGHT = 'https://immunefi.com/audit-competition/audit-comp-firelight-1
 const QUANTUS = 'https://immunefi.com/audit-competition/audit-comp-quantus/leaderboard/';
 const ENS = 'https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/';
 
-/** The day this page's own text last changed. UPDATED is the legal pages' date and stays the publication date. */
-const GUIDE_UPDATED = '2026-10-09';
+const PUBLISHED = '2026-10-07';
+const UPDATED = '2026-12-22';
 
 // ---------------------------------------------------------------------------
 // The worked example
@@ -234,7 +234,7 @@ ${disclosure({ summary: 'The rewritten report in full', hint: 'report.md', body:
 </div>
 ${button({
   label: 'Challenge this draft',
-  href: '/?profile=report#workspace',
+  href: '/workbench?profile=report#workspace',
   variant: 'primary',
   attrs: { 'data-handoff': 'guide-example' },
 })}
@@ -314,12 +314,12 @@ ${STAGES.map(
 <p class="stages__name">${stage.name}</p>
 <p class="stages__q">${stage.question}</p>
 </div>
-${stage.profile && html`<a class="stages__link" href="/?profile=${stage.profile}#workspace">Run this stage<span class="visually-hidden">: ${stage.name}</span></a>`}
+${stage.profile && html`<a class="stages__link" href="/workbench?profile=${stage.profile}#workspace">Run this stage<span class="visually-hidden">: ${stage.name}</span></a>`}
 </li>`,
 )}
 </ol>
 <div class="prose">
-<p>Every stage but the last is a review type you can run on its own, as a hosted review on your own AI provider API key. Free covers 1 hosted review a day, any review type, on this site or with <code>run_review</code> from a coding agent. The report stage is a core profile: as a copy-paste review in ChatGPT or Claude, or on your coding agent’s own model with <code>prepare_review</code>, it needs no account and is not counted. Operator runs all eight in order as one <a href="/gauntlet">Gauntlet</a> and ends with a single verdict:</p>
+<p>Every stage but the last is a review type you can run on its own, as a hosted review on your own AI provider API key. Free covers 1 hosted review a day, any review type, on this site or with <code>run_review</code> from a coding agent. The report stage is a core profile: as a copy-paste review in ChatGPT or Claude, or on your coding agent’s own model with <code>prepare_review</code>, it needs no account and is not counted. For existing Operator subscribers the <a href="/gauntlet">Gauntlet</a> runs all eight in order and ends with a single verdict:</p>
 </div>
 <p class="cluster cluster--tight guide-verdicts">${VERDICTS.map((verdict) => verdictChip(verdict))}</p>`;
 
@@ -399,7 +399,7 @@ const body = docPage({
     title: 'Now your own draft',
     text: 'Paste your draft into the report check, start from a platform template, or run a review against your own files.',
     actions: [
-      { label: 'Review my report', href: '/?profile=report#workspace' },
+      { label: 'Review my report', href: '/workbench?profile=report#workspace' },
       { label: 'Report check', href: '/tools/report-check' },
       { label: 'Report templates', href: '/templates' },
     ],
@@ -413,22 +413,21 @@ const articleLd = {
   description: DESCRIPTION,
   url: absoluteUrl(PATH),
   mainEntityOfPage: absoluteUrl(PATH),
-  datePublished: UPDATED,
-  dateModified: GUIDE_UPDATED,
-  author: { '@type': 'Organization', name: SITE.builder.name, url: SITE.builder.url },
+  datePublished: PUBLISHED,
+  dateModified: UPDATED,
+  author: { '@type': 'Person', name: SITE.builder.name, url: SITE.builder.url },
   publisher: { '@type': 'Organization', name: SITE.name, url: `${SITE.origin}/` },
 };
 
 export default {
   path: PATH,
   title: `${TITLE} | Bounty Operator`,
-  label: 'Report guide',
   description: DESCRIPTION,
-  nav: 'guide',
+  nav: 'open-source',
   og: { type: 'article' },
   styles: DOCS_STYLES,
   scripts: ['/docs/handoff.mjs'],
   jsonld: [breadcrumbsLd([{ name: 'Report guide', path: PATH }]), articleLd, faqPageLd([REFUSES])],
-  lastmod: GUIDE_UPDATED,
+  lastmod: UPDATED,
   body,
 };

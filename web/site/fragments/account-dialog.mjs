@@ -25,13 +25,9 @@
 //
 //   <button data-account-action="open">            open the panel
 //   <button data-account-action="signin" data-account-reason="review">   the sign-in dialog with a reason
-//   <button data-account-action="checkout">        start Operator checkout (signs in first when needed)
 //   <button data-account-action="billing">         open the Stripe customer portal
-//   <div data-checkout-note></div>                 where "Checkout closed. Nothing was charged." appears
-//                                                  after ?checkout=cancelled; without it, the line goes under
-//                                                  the heading of #pricing
 //
-// The header's #account-button and any link to /#account open the panel.
+// The #account-button in the workbench and any link to /workbench#account open the panel.
 
 import { dialog, html } from '../components.mjs';
 

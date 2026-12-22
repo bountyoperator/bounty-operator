@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { apiCreditData, authenticateInference, createInferenceKey, hasApiLiability, reapInferenceHolds, reserveInference, settleInference } from '../src/api-credits.ts';
 import { clearHostingState, hostingRead, hostingState, inferenceBilling, inferenceBillingStatus, inferenceCatalog, inferenceEndpoint, inferenceModels, inferencePaused, inferenceStatus, parseInference, usageCounters } from '../src/inference.ts';
-import { parseReviewRequest, runHostedReview } from '../src/review.ts';
 import { addAccount, createCall, createContext, createEnv } from './worker-helpers.mjs';
 import { enableSupplierFixture } from './supplier-fixtures.mjs';
 import { HOSTING_API, HOSTING_FAILURES, HOSTING_REASONS, fundedHosting, pausedHosting } from './hosting-fixtures.mjs';
@@ -21,104 +20,6 @@ async function setup(balance = 20000000) {
 }
 const request = (token, body) => new Request('https://bountyoperator.com/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: model.id, messages: [{ role: 'user', content: 'Explain this test.' }], max_tokens: 20, ...body }) });
 
-// ---------------------------------------------------------------------------
-// Call.onStarting: when the gateway tells a hosted review that a worker is starting
-// ---------------------------------------------------------------------------
-
-const answered = () => Response.json({ created: 1, choices: [{ message: { role: 'assistant', content: 'Ready' }, finish_reason: 'stop' }], usage: { prompt_tokens: 100, completion_tokens: 2 } });
-const starting = (call, counter) => ({ ...call, onStarting: () => { counter.told += 1; } });
-
-test('a warm worker, a paused account and a probe that can never succeed are not reported as starting', async (t) => {
-  for (const [name, health, status] of [['warm', 200, 200], ['paused', 402, 503], ['refused', 401, 503]]) {
-    const { env, token } = await setup();
-    const upstream = t.mock.method(globalThis, 'fetch', async (url) => url.endsWith('/health') ? new Response(null, { status: health }) : answered());
-    const counter = { told: 0 };
-    const response = await inferenceEndpoint(starting(createCall(request(token), env), counter));
-    assert.equal(response.status, status, name);
-    assert.equal(counter.told, 0, name);
-    upstream.mock.restore();
-  }
-});
-
-test('a model behind a gateway is never reported as starting, however slow it is', async (t) => {
-  const { env, token } = await setup();
-  const gateway = { ...model, id: 'gateway-model', endpoint: 'https://api.infron.ai', upstreamModel: 'z-ai/glm-5.3-flash-cybersecurity' };
-  Object.assign(env, { INFERENCE_MODELS: JSON.stringify([gateway]), INFRON_API_KEY: 'infron-secret' });
-  t.mock.timers.enable({ apis: ['setTimeout'] });
-  let answer;
-  let reached;
-  const generating = new Promise((resolve) => { reached = resolve; });
-  t.mock.method(globalThis, 'fetch', async (url) => {
-    assert.equal(url, 'https://api.infron.ai/v1/chat/completions', 'a gateway is never probed');
-    reached();
-    return new Promise((resolve) => { answer = () => resolve(answered()); });
-  });
-  const counter = { told: 0 };
-  const pending = inferenceEndpoint(starting(createCall(request(token, { model: gateway.id }), env), counter));
-  await generating;
-  t.mock.timers.tick(30000);
-  answer();
-  assert.equal((await pending).status, 200);
-  assert.equal(counter.told, 0);
-});
-
-test('a worker whose probes say it is not ready is reported as starting once, and generates once', async (t) => {
-  const realTimeout = globalThis.setTimeout;
-  t.mock.method(globalThis, 'setTimeout', (callback, delay, ...args) => realTimeout(callback, delay === 15000 ? 0 : delay, ...args));
-  for (const notice of ['counted', 'throws']) {
-    const { env, token } = await setup();
-    let probes = 0;
-    let generations = 0;
-    const upstream = t.mock.method(globalThis, 'fetch', async (url) => {
-      if (url.endsWith('/health')) {
-        probes += 1;
-        if (probes === 2) throw new TypeError('fetch failed');
-        return new Response(null, { status: probes <= 3 ? 503 : 200 });
-      }
-      generations += 1;
-      return answered();
-    });
-    const counter = { told: 0 };
-    const call = starting(createCall(request(token), env), counter);
-    if (notice === 'throws') {
-      call.onStarting = () => {
-        counter.told += 1;
-        throw new Error('A notice that fails');
-      };
-    }
-    const response = await inferenceEndpoint(call);
-    assert.equal(response.status, 200, `${notice}: a failing notice never stops the start`);
-    assert.equal(probes, 4);
-    assert.equal(generations, 1);
-    assert.equal(counter.told, 1, `${notice}: 503, no answer and 503 again are one start`);
-    upstream.mock.restore();
-  }
-});
-
-test('a first probe still unanswered after five seconds is reported as starting then, and only then', async (t) => {
-  const { env, token } = await setup();
-  t.mock.timers.enable({ apis: ['setTimeout'] });
-  let answer;
-  let probing;
-  const probed = new Promise((resolve) => { probing = resolve; });
-  t.mock.method(globalThis, 'fetch', async (url) => {
-    if (!url.endsWith('/health')) return answered();
-    probing();
-    return new Promise((resolve) => { answer = () => resolve(new Response(null, { status: 200 })); });
-  });
-  const counter = { told: 0 };
-  const pending = inferenceEndpoint(starting(createCall(request(token), env), counter));
-  await probed;
-  t.mock.timers.tick(4999);
-  assert.equal(counter.told, 0);
-  t.mock.timers.tick(1);
-  assert.equal(counter.told, 1);
-  answer();
-  assert.equal((await pending).status, 200);
-  t.mock.timers.tick(60000);
-  assert.equal(counter.told, 1, 'said once');
-});
-
 test('harness discovery lists each configured model and retrieves its actual capabilities without starting workers', async (t) => {
   const { env, token } = await setup();
   const second = { ...model, id: 'security-chat', name: 'Security chat', endpoint: 'https://second123.api.runpod.ai', upstreamModel: 'second-model', description: 'Security analysis', tags: ['cybersecurity'], capabilities: ['text', 'streaming'], inputRate: 3, outputRate: 12 };
@@ -135,9 +36,31 @@ test('harness discovery lists each configured model and retrieves its actual cap
   assert.equal(detail.endpoint, undefined);
   assert.equal(detail.upstreamModel, undefined);
   assert.equal((await get('/v1/models/not-offered')).status, 404);
+});
+
+test('with the Model API switched off every /v1 request says it is closed, before a key is read or credit is held', async (t) => {
+  const { env, account, token } = await setup();
   env.INFERENCE_ENABLED = 'false';
-  assert.deepEqual((await (await get('/v1/models')).json()).data, []);
-  assert.equal((await get('/v1/models/security-chat')).status, 404);
+  t.mock.method(globalThis, 'fetch', () => { throw new Error('a closed API must not reach a supplier'); });
+  const requests = [
+    new Request('https://bountyoperator.com/v1/models', { headers: { Authorization: `Bearer ${token}` } }),
+    new Request('https://bountyoperator.com/v1/models/cyber-test'),
+    request(token),
+    request('bo_api_not-a-key'),
+  ];
+  for (const sent of requests) {
+    const response = await inferenceEndpoint(createCall(sent, env));
+    assert.equal(response.status, 410, sent.url);
+    const { error } = await response.json();
+    assert.equal(error.code, 'model_api_closed');
+    // The one thing a customer can still do is named: ask for the refund.
+    assert.match(error.message, /is closed\. Call a model provider with your own key\. Unused credit is refunded: write to support@bountyoperator\.com\.$/);
+  }
+  // No new keys either, and the balance stays as it was.
+  const create = createInferenceKey(createCall(new Request('https://bountyoperator.com/api/inference/keys/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ label: 'Late', budget_usd: 5 }) }), env), { account_id: account });
+  await assert.rejects(create, (error) => error.status === 410 && error.code === 'model_api_closed');
+  assert.deepEqual({ ...env.DB.sqlite.prepare('SELECT balance_micro, reserved_micro FROM api_wallets').get() }, { balance_micro: 20000000, reserved_micro: 0 });
+  assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) AS n FROM inference_requests').get().n, 0);
 });
 
 test('a selected catalog model routes to its own worker and settles at its own price', async (t) => {
@@ -920,69 +843,4 @@ test('serverless upstream gateways route with their own secret, skip the Runpod 
   assert.equal(response.status, 200);
   assert.deepEqual(urls, ['https://api.infron.ai/v1/chat/completions']);
   assert.equal(env.DB.sqlite.prepare('SELECT charge_micro FROM inference_requests ORDER BY created_at DESC LIMIT 1').get().charge_micro, 100000);
-});
-
-test('a hosted review with provider bountyoperator routes in-process to inferenceEndpoint and settles API credit', async (t) => {
-  const { env, account, token } = await setup();
-  env.AI_REVIEW_ENABLED = 'true';
-  const infronModel = { ...model, id: 'glm-5.3-flash-cyber', endpoint: 'https://api.infron.ai', upstreamModel: 'z-ai/glm-5.3-flash-cybersecurity', inputRate: 2, outputRate: 24, minimumMicro: 100000 };
-  env.INFERENCE_MODELS = JSON.stringify([infronModel]);
-  env.INFRON_API_KEY = 'infron-secret';
-
-  t.mock.method(globalThis, 'fetch', async (url, options) => {
-    assert.equal(url, 'https://api.infron.ai/v1/chat/completions');
-    assert.equal(JSON.parse(options.body).stream, true);
-    const events = [
-      { created: 1, choices: [{ index: 0, delta: { content: '# Review\nVerdict: submit\nMode: bounty\nCounts: critical=0 high=1 medium=0 hardening=0 checked-safe=0\nHeadline: Verified via Bounty Operator API.' }, finish_reason: null }] },
-      { choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] },
-      { choices: [], usage: { prompt_tokens: 500, completion_tokens: 40 } },
-    ].map((event) => `data: ${JSON.stringify(event)}\n\n`).join('') + 'data: [DONE]\n\n';
-    return new Response(events, { headers: { 'Content-Type': 'text/event-stream' } });
-  });
-  const reviewReq = parseReviewRequest({
-    provider: 'bountyoperator',
-    model: 'glm-5.3-flash-cyber',
-    apiKey: token,
-    profile: 'general',
-    files: [{ name: 'Vault.sol', content: 'contract Vault {}' }],
-  });
-  const ctx = createContext();
-  const result = await runHostedReview(createCall(new Request('https://bountyoperator.com/api/review', { method: 'POST' }), env, ctx), account, reviewReq, 'web');
-  await ctx.settled();
-  assert.match(result.review, /Verified via Bounty Operator API/);
-  assert.equal(env.DB.sqlite.prepare('SELECT charge_micro FROM inference_requests ORDER BY created_at DESC LIMIT 1').get().charge_micro, 100000);
-});
-
-// /model-api prices a review or an agent session only on a model whose gateway
-// would admit the request. The estimate counts BYTES_PER_TOKEN bytes a token;
-// at that size the gateway's own rule, run here, decides exactly the same.
-test('the /model-api estimator says a workload fits exactly when the gateway would admit it', async () => {
-  const { BYTES_PER_TOKEN, DEFAULT_MODELS, WORKLOADS, admits, estimateRunCost } = await import('../public/app/model-api.mjs');
-  /** A request whose input is inputTokens x BYTES_PER_TOKEN bytes as the gateway counts them. */
-  const sized = (id, { inputTokens, messages }, maxTokens) => {
-    const list = Array.from({ length: messages }, (_, index) => ({ role: index === 0 ? 'system' : 'user', content: '' }));
-    const empty = new TextEncoder().encode(JSON.stringify({ messages: list })).byteLength;
-    list[list.length - 1].content = 'a'.repeat(inputTokens * BYTES_PER_TOKEN - empty);
-    return { model: id, messages: list, max_tokens: maxTokens };
-  };
-  let refusedCount = 0;
-  for (const listed of DEFAULT_MODELS) {
-    const gateway = { ...model, id: listed.id, upstreamModel: listed.id, context: listed.context_length, maxOutput: listed.max_output_tokens, capabilities: listed.capabilities, reasoningParameter: undefined };
-    for (const [key, workload] of Object.entries(WORKLOADS)) {
-      if (!workload.requests) continue;
-      const output = Math.min(workload.outputTokens, listed.max_output_tokens);
-      let refused = false;
-      try {
-        parseInference(sized(listed.id, workload, output), gateway);
-      } catch (error) {
-        assert.equal(error.code, 'context_length_exceeded', `${key}: ${listed.id}: ${error.message}`);
-        refused = true;
-      }
-      refusedCount += refused ? 1 : 0;
-      assert.equal(admits(listed, { ...workload, outputTokens: output }), !refused, `${key}: ${listed.id}`);
-      assert.equal(estimateRunCost(listed, workload).fits, !refused, `${key}: ${listed.id}`);
-    }
-  }
-  // Five models are too small for a review and four for an agent request.
-  assert.equal(refusedCount, 9);
 });

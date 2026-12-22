@@ -72,12 +72,12 @@ function platformPage(platform) {
           note: `Draft written from the ${platform.h1} at bountyoperator.com${platform.path}. Platform rules checked ${checked.label}.`,
           label: 'Your filled draft',
           placeholder: 'Paste the report with every placeholder replaced.',
-          primary: { label: 'Challenge this draft', href: '/?profile=report#workspace' },
+          primary: { label: 'Challenge this draft', href: '/workbench?profile=report#workspace' },
           secondary: { label: 'Run the report check', href: '/tools/report-check' },
           more: {
             text: html`<a class="link" href="/triager-simulation">Triager simulation</a> ranks the three reasons a ${reader} would close this report. It needs a free account: one passkey prompt, no email, no card.`,
             label: 'Run the Triager simulation',
-            href: '/?profile=triage#workspace',
+            href: '/workbench?profile=triage#workspace',
             profile: 'triage',
             focus: `${platform.h1.replace(/ template$/, '')} draft. Act as the ${reader} who reads it first: give the three likeliest reasons to close this report and the evidence that flips each one.`,
           },
@@ -120,7 +120,7 @@ function platformPage(platform) {
     path: platform.path,
     title: platform.title,
     description: platform.description,
-    label: `${platform.name} template`,
+    nav: 'open-source',
     styles: ['/css/templates.css'],
     scripts: ['/templates/template.mjs'],
     jsonld: [

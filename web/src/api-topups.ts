@@ -58,12 +58,12 @@ export async function createApiTopup(env: Env, api: Stripe, accountId: string, c
     line_items: [{ price_data: { currency: 'usd', unit_amount: amount * 100, product_data: { name: 'BountyOperator API credit', description: `US$${amount} prepaid API credit. Usage is deducted at the published model rates.` } }, quantity: 1 }],
     metadata: { app: TAG, topup_id: id, account_id: accountId },
     payment_intent_data: { metadata: { app: TAG, topup_id: id, account_id: accountId } },
-    success_url: `${env.SITE_ORIGIN}/?api_checkout=complete&session_id={CHECKOUT_SESSION_ID}#account/api`,
-    cancel_url: `${env.SITE_ORIGIN}/?api_checkout=cancelled#account/api`,
+    success_url: `${env.SITE_ORIGIN}/model-api?api_checkout=complete&session_id={CHECKOUT_SESSION_ID}#account/api`,
+    cancel_url: `${env.SITE_ORIGIN}/model-api?api_checkout=cancelled#account/api`,
     // Stable across retries: Stripe rejects a reused idempotency key when any
     // parameter differs, including a freshly calculated expiration time.
     expires_at: topup.created_at + 3600,
-    branding_settings: { display_name: 'Bounty Operator', background_color: '#f6e7cc', button_color: '#18232d' },
+    branding_settings: { display_name: 'Bounty Operator', background_color: '#ffffff', button_color: '#0b4bc2' },
     custom_text: { submit: { message: `One-time payment. No automatic top-ups. API credit is used at the published model rates. [Terms](${env.SITE_ORIGIN}/terms).` } },
   }, { idempotencyKey: `api-topup-${id}` });
   if (!session.url) throw new ApiError('Checkout could not be opened.', 503, 'billing_unavailable');

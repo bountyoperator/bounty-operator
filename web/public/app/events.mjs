@@ -23,7 +23,6 @@
  *   PACKET_SAVED         a review packet was downloaded or copied
  *   REPO_IMPORTED        files were imported from GitHub
  *   SIGNIN_OPENED        the account dialog opened for a signed-out visitor
- *   UPGRADE_CLICKED      a control that starts Operator checkout was pressed
  *   GAUNTLET_STARTED     a gauntlet run began
  *   GAUNTLET_FINISHED    a gauntlet run reached its verdict stage
  *   PANEL_STARTED        a panel review began
@@ -49,7 +48,6 @@ export const EVENTS = Object.freeze({
   PACKET_SAVED: 'packet_saved',
   REPO_IMPORTED: 'repo_imported',
   SIGNIN_OPENED: 'signin_opened',
-  UPGRADE_CLICKED: 'upgrade_clicked',
   GAUNTLET_STARTED: 'gauntlet_started',
   GAUNTLET_FINISHED: 'gauntlet_finished',
   PANEL_STARTED: 'panel_started',

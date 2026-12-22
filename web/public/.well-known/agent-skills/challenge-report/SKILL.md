@@ -4,7 +4,7 @@ description: "Checks a draft bug bounty report against the code it cites before 
 license: MIT
 metadata:
   author: "Tradi3"
-  version: "0.9.23"
+  version: "0.9.24"
   homepage: "https://bountyoperator.com"
   profile: "report"
   profile-sha256: "d277cf80d39e57b455a1c1bf9d55fa50d18e7842e24e9d65d95f22fca738cb89"
@@ -188,4 +188,4 @@ Not supplied: <code or documents the conclusions depend on, or none>
 
 ## Hosted run
 
-Bounty Operator runs the same check hosted, with an evidence packet that verifies at https://bountyoperator.com/tools/verify, and Operator adds the eight-stage gauntlet: https://bountyoperator.com
+Bounty Operator runs the same check hosted, on your own provider key, with an evidence packet that verifies at https://bountyoperator.com/tools/verify: https://bountyoperator.com

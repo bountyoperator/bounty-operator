@@ -3,10 +3,14 @@
 /*
   Bounty Operator: base stylesheet
 
-  Spec's inspection desk. Charcoal, cream and coral match the mascot film;
-  the blue jacket supplies the supporting colour. Verdicts keep their own
-  semantic inks, source sits on carbon, and evidence is printed on paper.
-  The character brings the personality; forms and review results stay clear.
+  The look is a scanner screen. The ground is white, type is blue-black ink,
+  and what a thing is made of shows as translucent blue. Orange marks one
+  thing only: the finding. Green says a check passed. Nothing else is
+  coloured, so the eye goes to the finding first.
+
+  Two self-hosted families, both SIL OFL 1.1: Archivo, a grotesque with a width
+  axis, for headings (set wide) and text, and Red Hat Mono for code and for
+  anything read character by character.
 
   Reference with examples: web/site/COMPONENTS.md
 
@@ -27,16 +31,14 @@
   15. Disclosure and accordion
   16. Dialog
   17. Progress and skeleton
-  18. Site header and footer
+  18. Site header, command palette, footer
   19. Section heading, breadcrumbs, prose, page head
   20. Motion
   21. Print
 */
 
-/* Archivo (Omnibus-Type, SIL Open Font License 1.1, /fonts/ARCHIVO-OFL.txt).
-   One variable file: weight 100 to 900, width 62% to 125%. The homepage uses
-   a wide display cut; supporting headings and labels use normal width.
-   The URL is relative so the social card renders from disk too. */
+/* Relative URLs, so the social card renders from disk too.
+   Licences: /fonts/ARCHIVO-OFL.txt and /fonts/RED-HAT-OFL.txt. */
 @font-face {
   font-family: "Archivo";
   font-style: normal;
@@ -47,121 +49,13 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* What prints until Archivo arrives: Arial Narrow Bold from the visitor's own
-   machine, sized so a line holds the same words and sits on the same baseline,
-   and the page does not move when the font lands. Without this the stack fell
-   to "Arial Narrow" by family name, and at the weights of a page head Windows
-   answers that with Arial Black, about a third wider: the headline took an
-   extra line and gave it back half a second later.
-
-   One face per band of width, because Archivo's width axis changes how much
-   room a line takes and Arial Narrow has one width. Each size-adjust is the
-   advance of the site's own text at that width in Archivo over its advance in
-   Arial Narrow Bold, measured over every page and weighted by printed size
-   (stamps, the hero, page heads and chips, plan names, labels, headings,
-   controls). The overrides are Archivo's own ascent and descent. A machine without Arial Narrow skips the family and falls to
-   the next name in the stack, as before. No file is fetched. */
 @font-face {
-  font-family: "Archivo fallback";
-  font-weight: 100 900;
-  font-stretch: 62% 70%;
-  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold");
-  size-adjust: 93%;
-  ascent-override: 88%;
-  descent-override: 21%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Archivo fallback";
-  font-weight: 100 900;
-  font-stretch: 71% 74%;
-  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold");
-  size-adjust: 98%;
-  ascent-override: 88%;
-  descent-override: 21%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Archivo fallback";
-  font-weight: 100 900;
-  font-stretch: 75% 79%;
-  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold");
-  size-adjust: 103%;
-  ascent-override: 88%;
-  descent-override: 21%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Archivo fallback";
-  font-weight: 100 900;
-  font-stretch: 80% 82%;
-  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold");
-  size-adjust: 106%;
-  ascent-override: 88%;
-  descent-override: 21%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Archivo fallback";
-  font-weight: 100 900;
-  font-stretch: 83% 85%;
-  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold");
-  size-adjust: 107%;
-  ascent-override: 88%;
-  descent-override: 21%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Archivo fallback";
-  font-weight: 100 900;
-  font-stretch: 86% 89%;
-  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold");
-  size-adjust: 113%;
-  ascent-override: 88%;
-  descent-override: 21%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Archivo fallback";
-  font-weight: 100 900;
-  font-stretch: 90% 94%;
-  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold");
-  size-adjust: 110%;
-  ascent-override: 88%;
-  descent-override: 21%;
-  line-gap-override: 0%;
-}
-
-/* The regular width (small headings) is Arial Bold's own advance. */
-@font-face {
-  font-family: "Archivo fallback";
-  font-weight: 100 900;
-  font-stretch: 95% 102%;
-  src: local("Arial Bold"), local("Arial-BoldMT");
-  size-adjust: 100%;
-  ascent-override: 88%;
-  descent-override: 21%;
-  line-gap-override: 0%;
-}
-
-/* The wide heavy cuts (the hero, page heads, section heads, figures) are
-   within three percent of Arial Black: measured over the site's own headlines,
-   Archivo at 106% to 110% width advances 0.95 to 0.99 of it. */
-@font-face {
-  font-family: "Archivo fallback";
-  font-weight: 100 900;
-  font-stretch: 103% 125%;
-  src: local("Arial Black"), local("Arial-Black");
-  size-adjust: 97%;
-  ascent-override: 88%;
-  descent-override: 21%;
-  line-gap-override: 0%;
+  font-family: "Red Hat Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/red-hat-mono.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ==========================================================================
@@ -169,21 +63,15 @@
    ========================================================================== */
 
 :root {
-  /* Spec's film palette. These also define the original mascot and icon. */
-  --spec-cream: #f6e7cc;
-  --spec-coral: #f16343;
-  --spec-ink: #18232d;
-  --spec-blue: #284b73;
-  /* Type. Archivo prints headings, labels, buttons and badges. Running text
-     uses the system face, so it renders before the font arrives. */
-  --font-display: "Archivo", "Archivo fallback", system-ui, sans-serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  /* Cascadia Mono before Cascadia Code: Code turns != into a single glyph, and
-     source under review has to read character for character. Mono is for code,
-     paths, hashes and typed entries, never for labels. */
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
 
-  /* Scale: 12 / 13 / 14 / 16 / 18 / 22 / 28 / 40 / 64 / 88 px. Nothing renders below 12px. */
+  /* Widths of Archivo. Headings run wide; the name on the home page runs widest. */
+  --wide: 112%;
+  --widest: 125%;
+
+  /* Scale: 12 / 13 / 14 / 16 / 18 / 22 / 28 / 40 / 64 px. Nothing renders below 12px. */
   --fs-12: 0.75rem;
   --fs-13: 0.8125rem;
   --fs-14: 0.875rem;
@@ -193,9 +81,8 @@
   --fs-28: 1.75rem;
   --fs-40: 2.5rem;
   --fs-64: 4rem;
-  --fs-88: 5.5rem;
 
-  /* Spacing: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 72 / 112 px. */
+  /* Spacing: 4px base. */
   --sp-4: 0.25rem;
   --sp-8: 0.5rem;
   --sp-12: 0.75rem;
@@ -204,39 +91,41 @@
   --sp-32: 2rem;
   --sp-48: 3rem;
   --sp-72: 4.5rem;
+  --sp-96: 6rem;
   --sp-112: 7rem;
 
-  /* Small badges, comfortable controls, and gently rounded panels. */
-  --r-chip: 4px;
+  --r-chip: 3px;
   --r-ctl: 6px;
-  --r-card: 10px;
-  --r-hero: 12px;
+  --r-card: 8px;
 
-  /* Rules. A hairline divides; a part rule opens a section. */
   --rule-w: 1px;
 
+  /* Layers */
+  --z-nav: 20;
+  --z-skip: 30;
+
   /* Layout */
-  --wrap: 75rem;
-  --gutter: clamp(1rem, 4vw, 2.75rem);
+  --wrap: 80rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
   --tap: 2.75rem; /* 44px minimum touch target */
+  --header-h: 4.25rem;
 
   /* Motion */
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --t-fast: 120ms;
-  --t-panel: 180ms;
-  --t-dialog: 160ms;
-  --t-stamp: 420ms;
-  --stagger: 40ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease: var(--ease-out);
+  --t-fast: 140ms;
+  --t-ui: 200ms;
+  --t-panel: 320ms;
+  --t-dialog: 220ms;
+  --t-drawer: 320ms;
+  --stagger: 45ms;
 
-  /* Icons. One 24px grid, 1.75 stroke, round caps. Used as CSS masks so they
-     take the current text colour and can be created from script without markup. */
+  /* Line icons on a 24px grid. */
   --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
   --icon-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
   --icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
-  --icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
   --icon-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E");
-  --icon-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 12h-15M10.5 6l-6 6 6 6'/%3E%3C/svg%3E");
   --icon-arrow-up-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E");
   --icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   --icon-chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
@@ -247,8 +136,6 @@
   --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5'/%3E%3C/svg%3E");
   --icon-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
   --icon-key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M11 12l8-8M16 7l3 3'/%3E%3C/svg%3E");
-  --icon-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4'/%3E%3C/svg%3E");
-  --icon-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z'/%3E%3C/svg%3E");
   --icon-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8v.01'/%3E%3C/svg%3E");
   --icon-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3zM12 10v4M12 17v.01'/%3E%3C/svg%3E");
   --icon-error: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9 9l6 6M15 9l-6 6'/%3E%3C/svg%3E");
@@ -262,180 +149,209 @@
   --icon-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
   --icon-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'/%3E%3C/svg%3E");
   --icon-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E");
-  --icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E");
   --icon-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E");
   --icon-sort: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9l4-4 4 4M8 15l4 4 4-4'/%3E%3C/svg%3E");
   --icon-sort-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 14l5-5 5 5'/%3E%3C/svg%3E");
   --icon-sort-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
-  --icon-check-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-  --icon-check-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316161b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --icon-check-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --icon-check-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1730' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 }
 
-/* The film's charcoal and cream, with a brighter coral for small link text.
-   .theme-dark states the same palette on one element. */
+/* The page: a white ground, blue-black ink, scanner blue and one orange. */
 :root,
-.theme-dark {
-  color-scheme: dark;
-
-  /* The page and what lies on it */
-  --bg: #18232d;
-  --surface: #202d38;
-  --surface-2: #273642;
-  --surface-3: #30424e;
-  --line: #344550; /* hairline */
-  --line-strong: #52616c;
-  --line-control: #98a3ad; /* at least 3:1 on every surface */
-  --rule: #52616c; /* frames and part rules */
-
-  /* The field: what a page head is set on. The page itself, under the moving texture. */
-  --field: #18232d;
-  --on-field: #f6e7cc;
-  --on-field-muted: #bcc3c4;
-  --field-rule: #344550;
-  --stock: #f16343; /* Spec's shell: current step, highlighted plan */
-  --on-stock: #09090a;
-  --on-stock-muted: #3d0f04;
-  --copy: #2a2a2f; /* the second sheet under the slip */
-
-  /* Type */
-  --text: #f6e7cc;
-  --muted: #bcc3c4;
-  --placeholder: #aab4bb;
-
-  /* The hot ink: links, focus, what the review marked. */
-  --accent: #ff987f;
-  --accent-hover: #ffb5a2;
-  /* The action you take prints solid. */
-  --accent-solid: #f16343;
-  --accent-solid-hover: #ff8063;
-  --on-accent: #09090a;
-  --focus: #f4f1ea;
-  /* The heat a giant figure is set in: critical, high, medium. */
-  --heat: linear-gradient(100deg, #ff2d2d 0%, #ff5a1f 46%, #ffb224 100%);
-
-  /* Green: what the code shows. Ochre: unproven. Neither is the hot ink,
-     so a pass never reads as a mark against the draft. */
-  --observed: #6fd39b;
-  --gap: #f2c552;
-  --gap-bg: #f2c5521f;
-
-  /* Severity and state. Critical is a rose red, clear of the vermilion ink. */
-  --sev-crit: #ff899b;
-  --sev-high: #ff9d5c;
-  --sev-med: #f2c552;
-  --sev-low: #6fd39b;
-  --sev-info: #8fb2ff;
-  --sev-none: #b3b1bc;
-  --ok: #6fd39b;
-  --danger: #ff899b;
-
-  --chip-fill: 0%;
-  --chip-line: 100%;
-
-  /* Code */
-  --code-bg: #111b24;
-  --code-text: #ebe8e1;
-  --code-muted: #aab4bb;
-  --code-line: #30424e;
-  --code-hl: #ff6a4d;
-  --code-flag: #f2c552;
-  --code-ok: #6fd39b;
-
-  /* Brand mark: a tile of the hot ink, the b in black, the slash in bone */
-  --brand-tile: #f6e7cc;
-  --brand-ring: #f6e7cc;
-  --brand-glyph: #18232d;
-  --brand-slash: #f6e7cc;
-
-  /* Depth */
-  --shadow-card: none;
-  --shadow: none;
-  --shadow-pop: 0 2px 6px #00000080, 0 28px 64px -20px #000000e6;
-  --shadow-slip: none;
-  --backdrop: #000000c7;
-
-  /* Theme-dependent images */
-  --check-image: var(--icon-check-ink);
-  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9a69e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-}
-
-/* Paper: a sheet lying on the black page (the report slip in the home hero,
-   the example beside a landing page). Black print, and the red pen. */
 .theme-light {
   color-scheme: light;
 
-  --bg: #f4f1ea;
-  --surface: #fbfaf6;
-  --surface-2: #ebe8df;
-  --surface-3: #ffffff;
-  --line: #d6d3c9;
-  --line-strong: #a5a299;
-  --line-control: #76746c;
-  --rule: #121214;
+  --bg: #ffffff;
+  --surface: #f3f7fc;
+  --surface-2: #e9f0f9;
 
-  --field: #f4f1ea;
-  --on-field: #121214;
-  --on-field-muted: #57554f;
-  --field-rule: #121214;
-  --stock: #f16343;
-  --on-stock: #09090a;
-  --on-stock-muted: #3d0f04;
-  --copy: #2a2a2f;
+  --line: #0a17301f;
+  --line-strong: #0a17303d;
+  --line-control: #6d7f9c;
+  --rule: #0a17302e;
 
-  --text: #121214;
-  --muted: #57554f;
-  --placeholder: #6b6962;
+  /* The band an inner page opens on. */
+  --field: #f3f7fc;
+  --on-field: #0a1730;
+  --on-field-muted: #45546e;
+  --field-rule: #0a17302e;
 
-  --accent: #c2280f;
-  --accent-hover: #981c08;
-  --accent-solid: #121214;
-  --accent-solid-hover: #c2280f;
+  /* The current step, the chosen segment: solid ink. */
+  --stock: #0a1730;
+  --on-stock: #ffffff;
+
+  --text: #0a1730;
+  --muted: #45546e;
+  --placeholder: #5b6a84;
+
+  --accent: #0b4bc2;
+  --accent-hover: #08388f;
+  --accent-solid: #0b4bc2;
   --on-accent: #ffffff;
-  --focus: #c2280f;
-  --heat: linear-gradient(100deg, #d81f1f 0%, #e04a10 46%, #c98300 100%);
+  --btn-primary-bg: #0a1730;
+  --btn-primary-hover: #0b4bc2;
+  --btn-primary-ink: #ffffff;
+  --focus: #0b4bc2;
 
-  --observed: #1b6b3a;
-  --gap: #855a00;
-  --gap-bg: #fdf3c9;
+  /* Scanned material: a pale body, a dense edge. */
+  --scan-ground: #eff4fa;
+  --scan-soft: #cfe0f6;
+  --scan-line: #8db3e6;
+  --scan-fill: #2f74d8;
+  --scan-edge: #0b2f7d;
+  --cell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%23b4cff4' stroke='%235b93e2'/%3E%3C/svg%3E");
+  --cell-flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%23ffa964' stroke='%23d95b0b'/%3E%3C/svg%3E");
+  --cell-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%23ffffff' stroke='%238db3e6'/%3E%3C/svg%3E");
 
-  --sev-crit: #b0172f;
-  --sev-high: #ad4508;
-  --sev-med: #855a00;
-  --sev-low: #1b6b3a;
-  --sev-info: #2347ad;
-  --sev-none: #5a5a64;
-  --ok: #1b6b3a;
-  --danger: #b0172f;
+  /* The finding. --flag-ink is the same orange dark enough to read as text. */
+  --flag: #ff7a1a;
+  --flag-edge: #c84400;
+  --flag-soft: #ffe6d4;
+  --flag-ink: #a83c00;
 
-  --chip-fill: 0%;
-  --chip-line: 100%;
+  /* Findings counted by severity: the same orange in four steps, worst first.
+     Each step stands clear of the next and of the ground. */
+  --count-crit: #7f2c00;
+  --count-high: #c04400;
+  --count-med: #f0721c;
+  --count-low: #f5a05c;
 
-  --code-bg: #111b24;
-  --code-text: #ebe8e1;
-  --code-muted: #aab4bb;
-  --code-line: #30424e;
-  --code-hl: #ff6a4d;
-  --code-flag: #f2c552;
-  --code-ok: #6fd39b;
+  --observed: #0c6b3c;
+  --gap: #7d5600;
+  --gap-bg: #fff3d1;
 
-  --brand-tile: #f6e7cc;
-  --brand-ring: #f6e7cc;
-  --brand-glyph: #18232d;
-  --brand-slash: #f6e7cc;
+  --sev-crit: #b4300a;
+  --sev-high: #9a4a00;
+  --sev-med: #745a00;
+  --sev-low: #1c5aa8;
+  --sev-info: #4a5a75;
+  --sev-none: #45546e;
+  --ok: #0c6b3c;
+  --danger: #b3261e;
+
+  --chip-fill: 8%;
+  --chip-line: 42%;
+
+  --code-bg: #f3f7fc;
+  --code-text: #0a1730;
+  --code-muted: #56657f;
+  --code-line: #0a17301f;
+  --code-hl: #ff7a1a;
+  --code-flag: #b98300;
+  --code-ok: #0c6b3c;
+
+  /* The mark: b/ on an ink tile. */
+  --brand-tile: #0a1730;
+  --brand-ring: #0a1730;
+  --brand-rim: #0a173000;
+  --brand-glyph: #ffffff;
+  --brand-slash: #ff7a1a;
+
+  --shadow-card: 0 1px 2px #0a17300f;
+  --shadow: 0 12px 32px -16px #0a173038;
+  --shadow-pop: 0 24px 64px -20px #0a173057;
+  --backdrop: #0a173066;
+
+  --check-image: var(--icon-check-white);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2345546e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Bands printed on ink: the footer. Every name above, in the same order. */
+.theme-dark {
+  color-scheme: dark;
+
+  --bg: #0a1730;
+  --surface: #13233f;
+  --surface-2: #1b2e50;
+
+  --line: #f3f7fd26;
+  --line-strong: #f3f7fd47;
+  --line-control: #7387a8;
+  --rule: #f3f7fd38;
+
+  --field: #0a1730;
+  --on-field: #f3f7fd;
+  --on-field-muted: #aebcd6;
+  --field-rule: #f3f7fd38;
+
+  --stock: #ffffff;
+  --on-stock: #0a1730;
+
+  --text: #f3f7fd;
+  --muted: #aebcd6;
+  --placeholder: #8fa0be;
+
+  --accent: #9cc3ff;
+  --accent-hover: #c4dbff;
+  --accent-solid: #9cc3ff;
+  --on-accent: #0a1730;
+  --btn-primary-bg: #ffffff;
+  --btn-primary-hover: #cfe0f6;
+  --btn-primary-ink: #0a1730;
+  --focus: #9cc3ff;
+
+  --scan-ground: #0f1e3b;
+  --scan-soft: #28497d;
+  --scan-line: #5b8ed6;
+  --scan-fill: #5f9ae6;
+  --scan-edge: #b9d5ff;
+  --cell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%2328497d' stroke='%235b8ed6'/%3E%3C/svg%3E");
+  --cell-flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%23c45a14' stroke='%23ffb27a'/%3E%3C/svg%3E");
+  --cell-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%230a1730' stroke='%235b8ed6'/%3E%3C/svg%3E");
+
+  --flag: #ff8a33;
+  --flag-edge: #ffb27a;
+  --flag-soft: #4b2c1b;
+  --flag-ink: #ff9a52;
+
+  --count-crit: #ffd9bd;
+  --count-high: #ffab6b;
+  --count-med: #f0721c;
+  --count-low: #b0500f;
+
+  --observed: #6fdda0;
+  --gap: #eec26a;
+  --gap-bg: #eec26a26;
+
+  --sev-crit: #ff8a66;
+  --sev-high: #ffa763;
+  --sev-med: #eec26a;
+  --sev-low: #93bdf5;
+  --sev-info: #b3c0d8;
+  --sev-none: #aebcd6;
+  --ok: #6fdda0;
+  --danger: #ff8f86;
+
+  --chip-fill: 14%;
+  --chip-line: 46%;
+
+  --code-bg: #071126;
+  --code-text: #f3f7fd;
+  --code-muted: #93a4c2;
+  --code-line: #f3f7fd26;
+  --code-hl: #ff8a33;
+  --code-flag: #eec26a;
+  --code-ok: #6fdda0;
+
+  --brand-tile: #ffffff;
+  --brand-ring: #ffffff;
+  --brand-rim: #ffffff00;
+  --brand-glyph: #0a1730;
+  --brand-slash: #ff7a1a;
 
   --shadow-card: none;
   --shadow: none;
-  --shadow-pop: 0 2px 4px #16161b1f, 0 28px 60px -20px #16161b66;
-  --shadow-slip: none;
-  --backdrop: #16161b8c;
+  --shadow-pop: 0 24px 64px -20px #000000b3;
+  --backdrop: #050c1bcc;
 
-  --check-image: var(--icon-check-white);
-  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2357554f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --check-image: var(--icon-check-ink);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aebcd6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 }
 
 .theme-dark,
 .theme-light {
-  background: var(--surface);
+  background: var(--bg);
   color: var(--text);
 }
 
@@ -452,11 +368,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--sp-24);
+  /* A link's target lands clear of the header, which stays on screen. */
+  scroll-padding-top: calc(var(--header-h) + var(--sp-24));
 }
 
-/* The page behind a modal dialog does not scroll. */
-html:has(dialog:modal) {
+/* The page behind a modal dialog or the open phone menu does not scroll. */
+html:has(dialog:modal),
+html[data-nav-open] {
   overflow: hidden;
 }
 
@@ -467,7 +385,10 @@ body {
   color: var(--text);
   font: 400 var(--fs-16) / 1.6 var(--font-sans);
   font-synthesis: none;
+  /* No paragraph, list item or note ends on a single word. Headings balance. */
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -496,8 +417,7 @@ ol[class] {
 }
 
 img,
-svg,
-video {
+svg {
   display: block;
   max-width: 100%;
 }
@@ -540,61 +460,67 @@ main:focus {
 }
 
 ::selection {
-  background: var(--stock);
-  color: var(--on-stock);
+  background: var(--scan-soft);
+  color: var(--text);
+}
+
+.theme-dark ::selection {
+  background: var(--scan-line);
+  color: var(--bg);
 }
 
 /* ==========================================================================
    3. Typography
    ========================================================================== */
 
-/* .h1 to .h4 give any element the look of that heading level. Supporting
-   headings use normal-width Archivo; .display supplies the homepage cut. */
+/* Headings are Archivo set wide; from h3 down they come back to text width. */
 h1,
 h2,
+.h1,
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-stretch: var(--wide);
+  text-wrap: balance;
+}
+
 h3,
 h4,
 h5,
 h6,
-.h1,
-.h2,
 .h3,
 .h4 {
-  font-family: var(--font-display);
-  font-stretch: 100%;
-  font-weight: 760;
+  font-family: var(--font-sans);
+  font-weight: 620;
   text-wrap: balance;
 }
 
 h1,
 .h1 {
-  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
-  font-stretch: 100%;
-  font-weight: 760;
-  line-height: 1.12;
-  letter-spacing: -0.024em;
+  font-size: clamp(2.125rem, 1.45rem + 2.9vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
 }
 
 h2,
 .h2 {
-  font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2rem);
-  font-stretch: 100%;
-  font-weight: 740;
-  line-height: 1.2;
-  letter-spacing: -0.021em;
+  font-size: clamp(1.625rem, 1.25rem + 1.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.022em;
 }
 
 h3,
 .h3 {
-  font-size: var(--fs-22);
-  line-height: 1.18;
-  letter-spacing: -0.012em;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 h4,
 .h4 {
   font-size: var(--fs-18);
-  line-height: 1.3;
+  line-height: 1.35;
+  letter-spacing: -0.006em;
 }
 
 h5 {
@@ -607,35 +533,19 @@ h6 {
   line-height: 1.4;
 }
 
-/* Hero headline: a wide heavy cut, 38px on a phone, 72px on a desktop. */
-.display {
-  font-family: var(--font-display);
-  font-size: clamp(2.375rem, 1.15rem + 4.9vw, 4.5rem);
-  font-stretch: 110%;
-  font-weight: 820;
-  line-height: 1.02;
-  letter-spacing: -0.022em;
-  text-wrap: balance;
-}
-
 .lede {
-  max-width: 60ch;
+  max-width: 56ch;
   color: var(--muted);
-  font-size: var(--fs-18);
-  line-height: 1.55;
-  text-wrap: pretty;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.5;
 }
 
-/* Sentence-case captions: labels, column heads and step numbers. Reserve
-   mono for code and paths. */
+/* Sentence-case captions: labels, column heads and step numbers. */
 .meta {
   font-family: var(--font-display);
   font-size: var(--fs-13);
-  font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
-  letter-spacing: 0;
-  text-transform: none;
   color: var(--muted);
 }
 
@@ -699,10 +609,6 @@ pre {
   --wrap: 46rem;
 }
 
-.wrap--wide {
-  --wrap: 86rem;
-}
-
 .section {
   padding-block: var(--sp-48);
 }
@@ -728,10 +634,6 @@ pre {
   gap: var(--stack-gap, var(--sp-16));
 }
 
-.stack--4 {
-  --stack-gap: var(--sp-4);
-}
-
 .stack--8 {
   --stack-gap: var(--sp-8);
 }
@@ -742,14 +644,6 @@ pre {
 
 .stack--24 {
   --stack-gap: var(--sp-24);
-}
-
-.stack--32 {
-  --stack-gap: var(--sp-32);
-}
-
-.stack--48 {
-  --stack-gap: var(--sp-48);
 }
 
 /* Horizontal group that wraps. */
@@ -764,10 +658,6 @@ pre {
   --cluster-gap: var(--sp-8);
 }
 
-.cluster--between {
-  justify-content: space-between;
-}
-
 /* Equal columns that collapse on small screens. */
 .grid {
   display: grid;
@@ -777,8 +667,7 @@ pre {
 
 @media (min-width: 40em) {
   .grid--2,
-  .grid--3,
-  .grid--4 {
+  .grid--3 {
     --cols: 2;
   }
 }
@@ -787,15 +676,6 @@ pre {
   .grid--3 {
     --cols: 3;
   }
-
-  .grid--4 {
-    --cols: 4;
-  }
-}
-
-/* As many columns as fit, each at least --col-min wide. */
-.grid--auto {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--col-min, 17.5rem)), 1fr));
 }
 
 /* Two panes, side by side from 60em. */
@@ -809,10 +689,6 @@ pre {
   .split {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--split-gap, var(--sp-48));
-  }
-
-  .split--aside {
-    grid-template-columns: 15rem minmax(0, 1fr);
   }
 }
 
@@ -835,15 +711,15 @@ pre {
   position: absolute;
   top: var(--sp-8);
   left: var(--sp-8);
-  z-index: 10;
+  z-index: var(--z-skip);
   padding: var(--sp-12) var(--sp-16);
   border-radius: var(--r-ctl);
-  background: var(--accent-solid);
-  color: var(--on-accent);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
   font-size: var(--fs-14);
   font-weight: 600;
   text-decoration: none;
-  transform: translateY(-200%);
+  transform: translateY(-220%);
 }
 
 .skip-link:focus {
@@ -877,16 +753,8 @@ pre {
   --icon: var(--icon-plus);
 }
 
-.icon--minus {
-  --icon: var(--icon-minus);
-}
-
 .icon--arrow-right {
   --icon: var(--icon-arrow-right);
-}
-
-.icon--arrow-left {
-  --icon: var(--icon-arrow-left);
 }
 
 .icon--arrow-up-right {
@@ -927,14 +795,6 @@ pre {
 
 .icon--key {
   --icon: var(--icon-key);
-}
-
-.icon--sun {
-  --icon: var(--icon-sun);
-}
-
-.icon--moon {
-  --icon: var(--icon-moon);
 }
 
 .icon--info {
@@ -989,10 +849,6 @@ pre {
   --icon: var(--icon-user);
 }
 
-.icon--menu {
-  --icon: var(--icon-menu);
-}
-
 .icon--code {
   --icon: var(--icon-code);
 }
@@ -1013,9 +869,7 @@ pre {
    6. Buttons and links
    ========================================================================== */
 
-/* Buttons print like the boxes at the foot of a form: square, ruled, set in
-   Archivo. The primary action is solid ink: vermilion on the page, black on
-   a paper sheet and on vermilion stock. */
+/* The primary button is solid ink and turns scanner blue under the pointer. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1023,22 +877,21 @@ pre {
   gap: var(--sp-8);
   min-height: var(--tap);
   padding: 0 1.125rem;
-  border: 1.5px solid transparent;
+  border: 1px solid transparent;
   border-radius: var(--r-ctl);
-  font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-stretch: 90%;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
   transition:
-    background-color var(--t-fast),
-    border-color var(--t-fast),
-    color var(--t-fast);
+    transform var(--t-fast) var(--ease),
+    background-color var(--t-ui) var(--ease),
+    border-color var(--t-ui) var(--ease),
+    color var(--t-ui) var(--ease);
 }
 
 .btn:active:not(:disabled, [aria-disabled="true"]) {
@@ -1048,38 +901,23 @@ pre {
 .btn .icon {
   width: 1rem;
   height: 1rem;
+  transition: transform var(--t-ui) var(--ease);
 }
 
 .btn--primary {
-  border-color: var(--accent-solid);
-  background: var(--accent-solid);
-  color: var(--on-accent);
+  border-color: var(--btn-primary-bg);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
 }
 
-.btn--primary:hover {
-  border-color: var(--accent-solid-hover);
-  background: var(--accent-solid-hover);
-}
-
-/* The secondary box fills with ink under the pointer. */
 .btn--secondary {
-  border-color: var(--rule);
+  border-color: var(--line-control);
   background: transparent;
   color: var(--text);
 }
 
-.btn--secondary:hover {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
-}
-
 .btn--quiet {
   color: var(--text);
-}
-
-.btn--quiet:hover {
-  background: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
 .btn--danger {
@@ -1087,21 +925,46 @@ pre {
   color: var(--danger);
 }
 
-.btn--danger:hover {
-  background: var(--danger);
-  color: var(--bg);
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    border-color: var(--btn-primary-hover);
+    background: var(--btn-primary-hover);
+    color: var(--btn-primary-ink);
+  }
+
+  .btn--secondary:hover {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .btn--quiet:hover {
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+  }
+
+  .btn--danger:hover {
+    background: var(--danger);
+    color: var(--bg);
+  }
+
+  .btn:hover .icon--arrow-up-right {
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  .btn:hover .icon--arrow-right {
+    transform: translate3d(3px, 0, 0);
+  }
 }
 
 .btn--sm {
-  min-height: 2.25rem;
-  padding-inline: var(--sp-12);
-  font-size: var(--fs-14);
+  min-height: 2.375rem;
+  padding-inline: 0.875rem;
 }
 
 .btn--lg {
   min-height: 3.25rem;
-  padding-inline: var(--sp-24);
-  font-size: 1.0625rem;
+  padding-inline: 1.5rem;
+  font-size: var(--fs-16);
 }
 
 .btn--block {
@@ -1170,6 +1033,14 @@ pre {
   text-decoration-thickness: 2px;
 }
 
+/* A finger gets a taller target. Padding on an inline link moves no line. */
+@media (pointer: coarse) {
+  .link,
+  :is(th, td) > a {
+    padding-block: 0.3125rem;
+  }
+}
+
 .link--external .icon {
   width: 0.875em;
   height: 0.875em;
@@ -1194,8 +1065,8 @@ pre {
   gap: var(--sp-12);
   font-family: var(--font-display);
   font-size: var(--fs-14);
-  font-stretch: 90%;
-  font-weight: 700;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.4;
 }
 
@@ -1359,25 +1230,24 @@ pre {
    8. Chips: severity, verdict, status, ref, hash
    ========================================================================== */
 
-/* Compact, sentence-case status labels. --chip sets the semantic colour. */
+/* Compact calibrated status and severity chips. --chip sets the semantic colour. */
 .chip {
   --chip: var(--sev-none);
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   min-height: 1.5rem;
-  padding: 0 0.4375rem;
-  border: 1.5px solid color-mix(in srgb, var(--chip) var(--chip-line), transparent);
+  padding: 0 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--chip) var(--chip-line), transparent);
   border-radius: var(--r-chip);
   background: color-mix(in srgb, var(--chip) var(--chip-fill), transparent);
   color: var(--chip);
-  font-family: var(--font-display);
-  font-size: var(--fs-13);
-  font-stretch: 100%;
-  font-weight: 650;
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: 0;
-  text-transform: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -1431,13 +1301,13 @@ pre {
   background: transparent;
 }
 
-/* The verdict is a readable decision label, using the same semantic colours as the results. */
+/* A verdict takes the colour of what it asks for. */
 .verdict {
   padding-inline: 0.5rem;
-  font-weight: 700;
+  font-weight: 620;
 }
 
-/* Use live text at every size; no tilted or distressed image masks. */
+/* The verdict set large: at the head of a result, and at the foot of the slip. */
 .verdict--lg {
   min-height: 2.25em;
   padding: 0.375em 0.75em;
@@ -1445,22 +1315,10 @@ pre {
   border-radius: var(--r-ctl);
   font-size: var(--fs-18);
   font-stretch: 100%;
-  font-weight: 700;
+  font-weight: 620;
   line-height: 1.3;
   letter-spacing: 0;
   white-space: normal;
-}
-
-/* The example's supported severity uses the same clear badge. */
-.sev--stamp {
-  min-height: 2.1em;
-  padding: 0 0.7em;
-  border-width: 1px;
-  border-radius: var(--r-chip);
-  font-size: var(--fs-14);
-  font-stretch: 100%;
-  font-weight: 700;
-  letter-spacing: 0;
 }
 
 .verdict[data-verdict="submit"],
@@ -1490,12 +1348,12 @@ pre {
   --chip: var(--sev-high);
 }
 
-/* Status: a round dot leads the label. */
+/* Status: crisp square hardware indicator leads the label. */
 .status::before {
   content: "";
   width: 0.375rem;
   height: 0.375rem;
-  border-radius: 50%;
+  border-radius: 0;
   background: currentColor;
 }
 
@@ -1560,7 +1418,7 @@ pre {
 .ref__lines {
   flex: none;
   color: var(--accent);
-  font-weight: 650;
+  font-weight: 560;
 }
 
 a.ref:hover,
@@ -1592,7 +1450,7 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -1601,29 +1459,13 @@ button.ref:hover {
    9. Cards, key/value lists, dossier
    ========================================================================== */
 
-/* A card is a ruled box on the form: an ink frame, hairlines inside. */
+/* A card is a white sheet with a hairline round it. */
 .card {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-card);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-}
-
-.card--raised {
-  box-shadow: var(--shadow);
-}
-
-.card--inset {
-  border-color: var(--line-strong);
-  background: var(--surface-2);
-  box-shadow: none;
-}
-
-.card--accent {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--bg);
 }
 
 .card__head {
@@ -1682,7 +1524,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
@@ -1700,7 +1542,6 @@ button.ref:hover {
   gap: var(--sp-16);
   padding: 1.25rem;
   border: 1px solid var(--rule);
-  border-top-width: 4px;
   border-radius: var(--r-card);
   background: var(--surface);
   box-shadow: var(--shadow-card);
@@ -1718,12 +1559,11 @@ button.ref:hover {
   max-width: 62ch;
   font-family: var(--font-display);
   font-size: 1.1875rem;
-  font-stretch: 92%;
-  font-weight: 680;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.35;
   /* An address or a path in the headline breaks inside the card, which clips. */
   overflow-wrap: anywhere;
-  text-wrap: pretty;
 }
 
 @media (min-width: 60em) {
@@ -1761,7 +1601,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-28);
   font-stretch: 104%;
-  font-weight: 820;
+  font-weight: 640;
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -1772,7 +1612,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.4;
   letter-spacing: 0;
   text-transform: none;
@@ -1839,10 +1679,9 @@ button.ref:hover {
   padding: 0 0.625rem;
   border-radius: var(--r-ctl);
   color: var(--code-muted);
-  font-family: var(--font-display);
-  font-size: var(--fs-12);
-  font-stretch: 88%;
-  font-weight: 720;
+  font-family: var(--font-sans);
+  font-size: var(--fs-13);
+  font-weight: 560;
   line-height: 1;
   transition:
     background-color var(--t-fast),
@@ -1888,8 +1727,7 @@ button.ref:hover {
 .code__pre {
   padding-block: var(--sp-12);
   overflow-x: auto;
-  color-scheme: dark;
-  scrollbar-color: var(--code-line) var(--code-bg);
+  scrollbar-color: var(--line-control) var(--code-bg);
   scrollbar-width: thin;
   font-size: var(--fs-13);
   line-height: 1.7;
@@ -1943,7 +1781,7 @@ button.ref:hover {
   }
 }
 
-/* Vermilion line: observed. Ochre line: unproven. */
+/* Orange line: the finding. Ochre line: unproven. */
 .code__line.is-hl {
   background: color-mix(in srgb, var(--code-hl) 18%, var(--code-bg));
 }
@@ -1975,6 +1813,28 @@ button.ref:hover {
   overflow-wrap: anywhere;
 }
 
+/* With line numbers, the rest of a wrapped line starts under its code. */
+.code--wrap.code--numbered .code__line {
+  padding-left: 4rem;
+  text-indent: -4rem;
+}
+
+.code--wrap.code--numbered .code__line::before {
+  position: static;
+  text-indent: 0;
+}
+
+.code--wrap.code--numbered .code__line.is-hl {
+  box-shadow: inset 2px 0 var(--code-hl);
+}
+
+@media (max-width: 43.99em) {
+  .code--wrap.code--numbered .code__line {
+    padding-left: 3rem;
+    text-indent: -3rem;
+  }
+}
+
 /* ==========================================================================
    11. Finding card
    ========================================================================== */
@@ -2000,15 +1860,6 @@ button.ref:hover {
   color: var(--text);
 }
 
-.finding--raised {
-  box-shadow: var(--shadow);
-}
-
-/* The hero treatment: the card lifts like a loose sheet. */
-.finding--glow {
-  box-shadow: var(--shadow-slip);
-}
-
 /* Window bar: file name, hash, tag. */
 .finding__bar {
   display: flex;
@@ -2021,17 +1872,6 @@ button.ref:hover {
   background: var(--surface-2);
   color: var(--muted);
   font: 500 var(--fs-12) / 1.4 var(--font-mono);
-}
-
-/* A bar that heads a form rather than a file (the 404): printed caps, no path. */
-.finding__form {
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: var(--fs-13);
-  font-stretch: 100%;
-  font-weight: 650;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .finding__file {
@@ -2050,7 +1890,7 @@ button.ref:hover {
   margin-left: auto;
   font-family: var(--font-display);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -2073,8 +1913,8 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-13);
-  font-stretch: 80%;
-  font-weight: 800;
+  font-stretch: 100%;
+  font-weight: 640;
   line-height: 1;
   letter-spacing: 0.06em;
 }
@@ -2084,8 +1924,8 @@ button.ref:hover {
   max-width: 56ch;
   font-family: var(--font-display);
   font-size: var(--fs-22);
-  font-stretch: 88%;
-  font-weight: 780;
+  font-stretch: 100%;
+  font-weight: 640;
   line-height: 1.2;
   letter-spacing: -0.005em;
   text-wrap: balance;
@@ -2110,7 +1950,6 @@ button.ref:hover {
 
 /* One ledger row */
 .rail {
-  --rail-color: var(--line-strong);
   --rail-ink: var(--muted);
   position: relative;
   display: grid;
@@ -2143,7 +1982,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.65;
   letter-spacing: 0;
   text-transform: none;
@@ -2160,13 +1999,11 @@ button.ref:hover {
 
 .rail[data-rail="observed"],
 .rail[data-rail="counter"][data-status="resolved"] {
-  --rail-color: var(--observed);
   --rail-ink: var(--observed);
 }
 
 .rail[data-rail="counter"],
 .rail[data-rail="gap"] {
-  --rail-color: var(--gap);
   --rail-ink: var(--gap);
 }
 
@@ -2176,7 +2013,6 @@ button.ref:hover {
 }
 
 .rail[data-rail="gap"][data-status="none"] {
-  --rail-color: var(--line-strong);
   --rail-ink: var(--muted);
 }
 
@@ -2205,8 +2041,8 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 80%;
-  font-weight: 800;
+  font-stretch: 100%;
+  font-weight: 640;
   line-height: 1.9;
 }
 
@@ -2345,8 +2181,8 @@ button.ref:hover {
 
 .notice__title {
   font-family: var(--font-display);
-  font-stretch: 90%;
-  font-weight: 760;
+  font-stretch: 100%;
+  font-weight: 620;
 }
 
 .notice__body > * + * {
@@ -2393,8 +2229,8 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: 0.9375rem;
-  font-stretch: 90%;
-  font-weight: 700;
+  font-stretch: 100%;
+  font-weight: 620;
   white-space: nowrap;
   transition:
     background-color var(--t-fast),
@@ -2422,13 +2258,13 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 85%;
-  font-weight: 760;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
 
-/* Stepper: the parts of the form in a ruled strip. The current part is on vermilion stock. */
+/* Stepper: the parts of the form in a ruled strip. The current part is on the ink ground. */
 .stepper ol {
   display: flex;
   margin: 0;
@@ -2459,8 +2295,8 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: 0.9375rem;
-  font-stretch: 90%;
-  font-weight: 700;
+  font-stretch: 100%;
+  font-weight: 620;
   white-space: nowrap;
   transition:
     background-color var(--t-fast),
@@ -2487,8 +2323,8 @@ button.ref:hover {
   border-radius: var(--r-chip);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 80%;
-  font-weight: 820;
+  font-stretch: 100%;
+  font-weight: 640;
   line-height: 1;
 }
 
@@ -2528,8 +2364,8 @@ button.ref:hover {
   }
 }
 
-/* Segmented control: a radio group for two to four exclusive choices, printed
-   as a row of option boxes. The chosen box is on vermilion stock. */
+/* Segmented control: a radio group for two to four exclusive choices, drawn
+   as a row of option boxes. The chosen box is on the ink ground. */
 .segmented {
   display: inline-flex;
   max-width: 100%;
@@ -2566,8 +2402,8 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-14);
-  font-stretch: 90%;
-  font-weight: 700;
+  font-stretch: 100%;
+  font-weight: 620;
   white-space: nowrap;
   transition:
     background-color var(--t-fast),
@@ -2625,8 +2461,8 @@ button.ref:hover {
   padding: 0.875rem var(--sp-16);
   border-bottom: 1px solid var(--line);
   font-family: var(--font-display);
-  font-stretch: 90%;
-  font-weight: 760;
+  font-stretch: 100%;
+  font-weight: 620;
   text-align: left;
 }
 
@@ -2645,7 +2481,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
@@ -2654,7 +2490,7 @@ button.ref:hover {
 }
 
 .table tbody th {
-  font-weight: 650;
+  font-weight: 560;
 }
 
 /* Text columns keep a readable width; on a narrow screen the table scrolls. */
@@ -2803,7 +2639,7 @@ button.ref:hover {
     font-family: var(--font-display);
     font-size: var(--fs-13);
     font-stretch: 100%;
-    font-weight: 650;
+    font-weight: 560;
     line-height: 1.5;
     letter-spacing: 0;
     text-transform: none;
@@ -2874,7 +2710,7 @@ button.ref:hover {
     font-family: var(--font-display);
     font-size: var(--fs-13);
     font-stretch: 100%;
-    font-weight: 650;
+    font-weight: 560;
     line-height: 1.5;
     letter-spacing: 0;
     text-transform: none;
@@ -2921,8 +2757,8 @@ button.ref:hover {
   gap: var(--sp-16);
   min-height: var(--tap);
   font-family: var(--font-display);
-  font-stretch: 90%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
   line-height: 1.35;
   list-style: none;
   cursor: pointer;
@@ -3034,7 +2870,7 @@ button.ref:hover {
   padding: 0;
   overflow: auto;
   border: 1px solid var(--rule);
-  border-radius: var(--r-hero);
+  border-radius: var(--r-card);
   background: var(--surface);
   box-shadow: var(--shadow-pop);
   color: var(--text);
@@ -3073,7 +2909,7 @@ button.ref:hover {
 
 .dialog__title {
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 640;
   line-height: 1.3;
 }
 
@@ -3222,22 +3058,26 @@ button.ref:hover {
 }
 
 /* ==========================================================================
-   18. Site header and footer
+   18. Site header, command palette & footer
    ========================================================================== */
 
-/* The header is the top of the form: the name, the parts, a heavy rule. */
+/* One white bar. It stays in place, and its rule keeps it apart from what scrolls under it. */
 .site-header {
-  position: relative;
-  z-index: 2;
-  border-bottom: var(--rule-w) solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  border-bottom: 1px solid var(--line);
   background: var(--bg);
+  color: var(--text);
 }
 
 .site-header__inner {
   display: flex;
   align-items: center;
-  gap: var(--sp-8) var(--sp-24);
-  min-height: 4rem;
+  justify-content: space-between;
+  gap: var(--sp-24);
+  width: 100%;
+  min-height: var(--header-h);
 }
 
 .brand {
@@ -3247,31 +3087,28 @@ button.ref:hover {
   min-height: var(--tap);
   color: var(--text);
   font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-stretch: 86%;
-  font-weight: 820;
-  letter-spacing: -0.005em;
+  font-size: 1.0625rem;
+  font-weight: 640;
+  font-stretch: 106%;
+  letter-spacing: -0.015em;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .brand__mark {
   flex: none;
-  width: 2rem;
-  height: 2rem;
-}
-
-.site-footer__mascot {
-  margin-top: var(--sp-16);
-  color: var(--accent);
-  font-family: var(--font-display);
-  font-weight: 700;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .brand__tile {
   fill: var(--brand-tile);
   stroke: var(--brand-ring);
-  stroke-width: 2px;
+  stroke-width: 1.5px;
+}
+
+.brand__rim {
+  stroke: var(--brand-rim);
 }
 
 .brand__glyph {
@@ -3283,47 +3120,57 @@ button.ref:hover {
 }
 
 .site-nav {
+  display: flex;
+  align-items: center;
   margin-left: auto;
 }
 
 .site-nav ul {
   display: flex;
-  gap: var(--sp-4);
+  align-items: center;
+  gap: clamp(0.25rem, 1.1vw, 0.875rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .site-nav a {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--tap);
   min-height: var(--tap);
-  padding: 0 var(--sp-12);
-  border-radius: var(--r-ctl);
+  padding: 0 0.5rem;
   color: var(--text);
-  font-family: var(--font-display);
   font-size: 0.9375rem;
-  font-stretch: 90%;
-  font-weight: 650;
+  font-weight: 520;
   text-decoration: none;
   white-space: nowrap;
-  transition:
-    background-color var(--t-fast),
-    color var(--t-fast);
 }
 
-.site-nav a:hover {
-  background: color-mix(in srgb, var(--text) 8%, transparent);
+/* The line draws under the pointer, and stays under the page you are on. */
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t-ui) var(--ease);
 }
 
-/* Location is quieter than an action: a coloured label and underline. */
-.site-nav a[aria-current="page"] {
-  border-radius: 0;
-  color: var(--accent);
-  box-shadow: inset 0 -2px 0 var(--accent);
-  font-weight: 700;
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.site-nav a[aria-current="page"]::after {
+  background: var(--accent);
+  transform: scaleX(1);
 }
 
 .site-header__actions {
@@ -3332,28 +3179,225 @@ button.ref:hover {
   gap: var(--sp-8);
 }
 
-/* The account control carries two labels and shows one: Sign up in a new
-   browser, Sign in where theme.js found that this browser has signed in before. */
+/* Search: opens the command palette. A phone has the menu; without scripts nothing opens. */
+.cmdk-trigger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: var(--r-ctl);
+  color: var(--text);
+  transition: background-color var(--t-ui) var(--ease);
+}
+
+.cmdk-trigger .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cmdk-trigger:hover {
+    background: var(--surface-2);
+  }
+}
+
+@media (min-width: 48em) {
+  :root[data-js] .cmdk-trigger {
+    display: inline-flex;
+  }
+}
+
+/* Command palette (<dialog id="cmdk-dialog" class="dialog cmdk">) */
+.cmdk {
+  --dialog-w: 36rem;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+}
+
+.cmdk__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  padding: var(--sp-12) var(--sp-12) var(--sp-12) var(--sp-16);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.cmdk__head > .icon {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  color: var(--accent);
+}
+
+.cmdk__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--tap);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  line-height: 1.4;
+}
+
+.cmdk__input::placeholder {
+  color: var(--placeholder);
+}
+
+.cmdk__input:focus {
+  outline: none;
+}
+
+.cmdk__body {
+  max-height: min(22.25rem, 58dvh);
+  overflow-y: auto;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.cmdk__list {
+  display: grid;
+  margin: 0;
+  padding: var(--sp-8);
+  gap: var(--sp-4);
+  list-style: none;
+}
+
+.cmdk__item {
+  display: grid;
+  width: 100%;
+  min-height: var(--tap);
+  align-content: center;
+  padding: var(--sp-8) var(--sp-12);
+  border-radius: var(--r-ctl);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+}
+
+.cmdk__item[aria-selected="true"] {
+  background: var(--surface-2);
+}
+
+.cmdk__empty {
+  padding: var(--sp-24) var(--sp-16);
+  color: var(--muted);
+  font-size: var(--fs-14);
+  text-align: center;
+}
+
+.cmdk__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8) var(--sp-16);
+  padding: var(--sp-12) var(--sp-16);
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+}
+
+.cmdk__hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-12);
+}
+
+.cmdk__hints span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.cmdk__hints kbd {
+  padding: 0.0625rem 0.375rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-12);
+}
+
+.cmdk__status {
+  color: var(--observed);
+  font-weight: 500;
+}
+
+.cmdk__status:empty {
+  display: none;
+}
+
+/* The account button on /workbench: Sign up, or Sign in for a browser that has
+   signed in here before. */
 :root[data-known] .account-label--new,
 :root:not([data-known]) .account-label--known {
   display: none;
 }
 
-/* The Menu button belongs to the phone header below; wider screens list the links. */
+/* The Menu button: two bars that cross when the menu opens. The bars, not the
+   edge of their button, line up with the page's edge. */
 .site-header__menu {
   display: none;
+  margin-right: -0.75rem;
 }
 
-/* Narrow screens: brand and actions on the first row, navigation on the
-   second. Every link stays on screen, none scrolls out of sight: the links
-   share the row, each with a little padding and an equal share of the room
-   left over, so all six fit on one row of a 390px phone. Enlarged text wraps
-   onto a second row. */
-@media (max-width: 57.99em) {
+.menu-bars {
+  position: relative;
+  display: block;
+  width: 1.25rem;
+  height: 0.5625rem;
+}
+
+.menu-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--t-ui) var(--ease);
+}
+
+.menu-bar--top {
+  top: 0;
+}
+
+.menu-bar--bot {
+  bottom: 0;
+}
+
+.site-header__menu[aria-expanded="true"] .menu-bar--top {
+  transform: translateY(0.21875rem) rotate(45deg);
+}
+
+.site-header__menu[aria-expanded="true"] .menu-bar--bot {
+  transform: translateY(-0.21875rem) rotate(-45deg);
+}
+
+/* Under 960px without scripts the links wrap onto a second row, so the header
+   scrolls away with the page instead of covering it. */
+@media (max-width: 59.99em) {
+  .site-header {
+    position: relative;
+  }
+
   .site-header__inner {
+    display: flex;
     flex-wrap: wrap;
-    row-gap: 0;
-    padding-top: var(--sp-8);
+    row-gap: var(--sp-8);
+    min-height: 4rem;
+    padding-block: var(--sp-8);
   }
 
   .site-header__actions {
@@ -3362,37 +3406,158 @@ button.ref:hover {
 
   .site-nav {
     order: 3;
-    flex: 0 0 calc(100% + 2 * var(--gutter));
-    margin-inline: calc(-1 * var(--gutter));
+    flex: 1 0 100%;
+    margin: 0;
+    padding-top: var(--sp-8);
     border-top: 1px solid var(--line);
   }
 
   .site-nav ul {
     flex-wrap: wrap;
-    padding-inline: var(--sp-4);
-    gap: 0;
+    justify-content: flex-start;
+    gap: var(--sp-4);
   }
 
   .site-nav li {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
   }
 
   .site-nav a {
-    padding-inline: var(--sp-4);
-    border-radius: 0;
+    min-height: var(--tap);
+    padding-inline: var(--sp-8);
   }
 }
 
-/* Under 384px a wrapped row would crowd the links: the seven take a row of four and a row of three. */
-@media (max-width: 23.99em) {
-  .site-nav ul {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+/* With scripts the header is one row that stays on screen, and the links are on
+   a full sheet behind the Menu button. */
+@media (max-width: 59.99em) {
+  :root[data-js] .site-header {
+    position: sticky;
+  }
+
+  :root[data-js] .site-header__inner {
+    flex-wrap: nowrap;
+    min-height: 4rem;
+    padding-block: var(--sp-8);
+  }
+
+  :root[data-js] .site-header__menu {
+    display: inline-flex;
+  }
+
+  :root[data-js] .site-header__inner > .brand,
+  :root[data-js] .site-header__actions {
+    position: relative;
+    z-index: 2;
+  }
+
+  :root[data-js] .site-nav:not([data-menu-open]) {
+    display: none;
+  }
+
+  :root[data-js] .site-nav[data-menu-open] {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    justify-self: stretch;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 5.5rem var(--gutter) var(--sp-48);
+    border-top: 0;
+    background: var(--bg);
+    overflow-y: auto;
+  }
+
+  :root[data-js] .site-nav[data-menu-open] ul {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  :root[data-js] .site-nav[data-menu-open] li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  :root[data-js] .site-nav[data-menu-open] a {
+    justify-content: space-between;
+    min-height: 4.25rem;
+    padding-inline: 0;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 560;
+    font-stretch: var(--wide);
+    letter-spacing: -0.022em;
+  }
+
+  :root[data-js] .site-nav[data-menu-open] a::after {
+    display: none;
+  }
+
+  :root[data-js] .site-nav[data-menu-open] a[aria-current="page"] {
+    color: var(--accent);
+  }
+
+  :root[data-motion="on"] .site-nav[data-menu-open] {
+    animation: nav-sheet-in var(--t-drawer) var(--ease) both;
+  }
+
+  :root[data-motion="on"] .site-nav[data-menu-open] li {
+    animation: rise 420ms var(--ease) both;
+  }
+
+  :root[data-motion="on"] .site-nav[data-menu-open] li:nth-child(1) {
+    animation-delay: 40ms;
+  }
+
+  :root[data-motion="on"] .site-nav[data-menu-open] li:nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  :root[data-motion="on"] .site-nav[data-menu-open] li:nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  :root[data-motion="on"] .site-nav[data-menu-open] li:nth-child(4) {
+    animation-delay: 190ms;
+  }
+
+  :root[data-motion="on"] .site-nav[data-menu-open] li:nth-child(5) {
+    animation-delay: 240ms;
   }
 }
 
-/* Under 360px the header keeps the mark and drops the wordmark to stay on one row. */
-@media (max-width: 22.49em) {
+/* Under 480px the mark, the name, the button and the menu fit one row, down to 388px. */
+@media (max-width: 29.99em) {
+  .btn:not(.site-header__cta, .btn--icon) {
+    max-width: 100%;
+    padding-block: 0.5rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .site-header__inner {
+    column-gap: var(--sp-16);
+  }
+
+  .site-header .brand {
+    gap: var(--sp-8);
+    font-size: var(--fs-16);
+  }
+
+  .site-header .site-header__cta {
+    padding-inline: 0.75rem;
+    font-size: var(--fs-13);
+  }
+}
+
+/* Under 388px the name does not fit beside them: the mark stands alone. */
+@media (max-width: 24.24em) {
   .site-header .brand__name {
     position: absolute;
     width: 1px;
@@ -3403,112 +3568,38 @@ button.ref:hover {
   }
 }
 
-/* A phone header is one row: the brand, the account control and Menu, which
-   opens the navigation under the row as a ruled list and closes it again.
-   theme.js sets [data-js] before the first paint and wires the button. Where
-   no script runs, the rules above keep every link on screen in a second row. */
-@media (max-width: 39.99em) {
-  :root[data-js] .site-header__inner {
-    column-gap: var(--sp-8);
-    min-height: 0;
-    padding-block: var(--sp-8);
-  }
-
-  :root[data-js] .site-header__menu {
-    display: inline-flex;
-  }
-
-  :root[data-js] .site-nav:not([data-menu-open]) {
-    display: none;
-  }
-
-  /* Open, the list runs from under the row down to the header rule. */
-  :root[data-js] .site-nav[data-menu-open] {
-    margin-top: var(--sp-8);
-    margin-bottom: calc(-1 * var(--sp-8));
-  }
-
-  :root[data-js] .site-nav ul {
-    display: block;
-    padding: 0;
-  }
-
-  :root[data-js] .site-nav li + li {
-    border-top: 1px solid var(--line);
-  }
-
-  :root[data-js] .site-nav a {
-    justify-content: flex-start;
-    min-height: 3rem;
-    padding-inline: var(--gutter);
-    font-size: 1rem;
-  }
-
-  /* Location is the coloured label and its underline, never a stripe on the row. */
-  :root[data-js] .site-nav a[aria-current="page"] {
-    box-shadow: none;
-    text-decoration: underline 2px;
-    text-underline-offset: 0.4em;
-  }
-
-  .site-header__menu .icon {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  .site-header__menu[aria-expanded="true"] .icon {
-    --icon: var(--icon-x);
-  }
-
-  :root[data-motion="on"] .site-nav[data-menu-open] {
-    animation: rise var(--t-panel) var(--ease) both;
-  }
-}
-
-/* Signed in on Operator, or with a payment due, the control carries a long plan
-   chip: under 384px the wordmark gives way so the row still holds the mark, the
-   control and Menu. account.mjs sets [data-plan] on the control. */
-@media (max-width: 23.99em) {
-  :root[data-js] .site-header:has(:is([data-plan="operator"], [data-plan="past_due"])) .brand__name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
-/* The footer is the black back sheet: layout.mjs gives it .theme-dark. */
+/* The footer closes the page on ink. */
 .site-footer {
-  margin-top: var(--sp-72);
-  background: var(--bg);
-  color: var(--text);
-  font-size: var(--fs-14);
+  /* On a page shorter than the window the footer still ends at its foot. */
+  position: sticky;
+  top: 100dvh;
+  margin-top: var(--sp-96);
+  font-size: 0.9375rem;
 }
 
 .site-footer__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-32) var(--sp-24);
-  padding-block: var(--sp-48) var(--sp-32);
+  gap: var(--sp-48) var(--sp-24);
+  padding-block: var(--sp-72) var(--sp-48);
 }
 
 .site-footer__brand {
   grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-/* The promise, set like the line printed across the foot of a form. */
 .site-footer__promise {
-  max-width: 11.5em;
+  max-width: 15em;
   margin-top: var(--sp-16);
-  color: var(--text);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
-  font-stretch: 106%;
-  font-weight: 810;
-  line-height: 1.06;
-  letter-spacing: -0.021em;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  font-weight: 560;
+  font-stretch: var(--wide);
+  line-height: 1.12;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
@@ -3518,14 +3609,13 @@ button.ref:hover {
 
 .site-footer__title {
   margin-bottom: var(--sp-8);
-  color: var(--stock);
-  font-family: var(--font-display);
-  font-size: var(--fs-13);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  font-weight: 560;
   font-stretch: 100%;
-  font-weight: 650;
-  line-height: 1.5;
+  line-height: 1.4;
   letter-spacing: 0;
-  text-transform: none;
 }
 
 .site-footer__col ul {
@@ -3537,15 +3627,14 @@ button.ref:hover {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-4);
-  min-height: 2rem;
+  min-height: 2.125rem;
   color: var(--text);
   text-decoration: none;
-  transition: color var(--t-fast);
+  transition: color var(--t-fast) var(--ease-snappy);
 }
 
 .site-footer__col a:hover {
-  color: var(--stock);
-  text-decoration: underline;
+  color: var(--accent);
 }
 
 .site-footer__col .icon {
@@ -3560,7 +3649,7 @@ button.ref:hover {
   align-items: center;
   justify-content: space-between;
   gap: 0 var(--sp-24);
-  padding-block: var(--sp-8) var(--sp-16);
+  padding-block: var(--sp-12) var(--sp-24);
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--fs-13);
@@ -3577,12 +3666,11 @@ button.ref:hover {
 }
 
 .site-footer__base a:hover {
-  color: var(--stock);
+  color: var(--accent);
   text-decoration-color: currentColor;
 }
 
-/* Pause motion / Play motion (/theme.js). Hidden until the script labels it:
-   without script nothing moves and there is nothing to pause. */
+/* Pause motion / Play motion (/theme.js). Hidden until script labels it. */
 .motion-toggle {
   display: inline-flex;
   align-items: center;
@@ -3596,7 +3684,7 @@ button.ref:hover {
 }
 
 .motion-toggle:hover {
-  color: var(--stock);
+  color: var(--accent);
   text-decoration-color: currentColor;
 }
 
@@ -3607,9 +3695,9 @@ button.ref:hover {
   }
 }
 
-@media (min-width: 52em) {
+@media (min-width: 56em) {
   .site-footer__grid {
-    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .site-footer__brand {
@@ -3621,8 +3709,7 @@ button.ref:hover {
    19. Section heading, breadcrumbs, prose, page head
    ========================================================================== */
 
-/* A section opens with a part rule: a heavy line across the column, the
-   heading under it. */
+/* A section opens with a rule across the column, the heading under it. */
 .section-head {
   display: flex;
   flex-wrap: wrap;
@@ -3658,7 +3745,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -3706,15 +3793,13 @@ button.ref:hover {
   color: var(--text);
 }
 
-/* The page head is printed on the field: the page's own black, with the
-   moving field behind it. The band runs the full width of the window while
-   its content keeps to the wrap; border-image paints outside the box without
-   adding scroll. */
+/* An inner page opens on a pale band. The band runs the full width of the
+   window while its content keeps to the wrap; border-image paints outside the
+   box without adding scroll. */
 .page-field {
   --text: var(--on-field);
   --muted: var(--on-field-muted);
   --rule: var(--field-rule);
-  --line-control: var(--on-field);
   color: var(--text);
   border-image: conic-gradient(var(--field) 0 0) fill 0 / / 0 100vmax;
 }
@@ -3756,6 +3841,7 @@ button.ref:hover {
 .page-head .lede {
   max-width: 64ch;
   margin-top: var(--sp-8);
+  text-wrap: balance;
 }
 
 .page-head .lede a {
@@ -3779,22 +3865,19 @@ button.ref:hover {
 }
 
 /* The closing band: the last word of a page before the footer. One sentence
-   and the next actions on a raised panel; the primary action is the only
-   vermilion in it. Every page that ends on a call to action ends on this
-   one. A page stylesheet places it; it does not restyle it. */
+   and the next actions on the pale ground. Every page that ends on a call to
+   action ends on this one. A page stylesheet places it; it does not restyle it. */
 .closing-band {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-24);
-  padding: var(--sp-24);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-hero);
+  padding: var(--sp-32) var(--sp-24);
+  border-radius: var(--r-card);
   background: var(--surface-2);
 }
 
-/* 24 characters of the section cut, in em (24 x 0.562em). */
 .closing-band__title {
-  max-width: 13.488em;
+  max-width: 17em;
 }
 
 .closing-band__lede {
@@ -3818,181 +3901,16 @@ button.ref:hover {
   }
 }
 
-/* Anything printed on vermilion stock: black ink, black links, a black
-   primary box. The highlighted plan uses it. */
-.on-stock {
-  --bg: var(--stock);
-  --text: var(--on-stock);
-  --muted: var(--on-stock-muted);
-  --rule: var(--on-stock);
-  --line: color-mix(in srgb, var(--on-stock) 22%, transparent);
-  --line-strong: color-mix(in srgb, var(--on-stock) 45%, transparent);
-  --line-control: var(--on-stock);
-  --accent: #09090a;
-  --accent-hover: #3d0f04;
-  --accent-solid: #09090a;
-  --accent-solid-hover: #2b0b03;
-  --on-accent: #f4f1ea;
-  --focus: #09090a;
-  --check-image: var(--icon-check-white);
-  background: var(--stock);
-  color: var(--text);
-}
-
-/* Inside the field the secondary box and links print in the field's own ink. */
-.page-field .btn--secondary {
-  border-color: var(--on-field);
-}
-
-.page-field .link {
-  color: var(--on-field);
-  text-decoration-color: color-mix(in srgb, var(--on-field) 55%, transparent);
-}
-
-.page-field .link:hover {
-  color: var(--on-field);
-  text-decoration-color: currentColor;
-}
-
-/* The moving field (/field.mjs): lines of a report and of its code, set small,
-   with lights drifting over them and the red pen striking a line now and
-   then. The script builds it, lays it across the window behind the head and
-   fades it in; without script the head is simply printed on black.
-
-   Four layers, none of them painted again after the first time: the text, a
-   shade over it with the lights cut out (it drifts by a transform, which the
-   browser animates off the main thread), the pen's strokes, and a fade that
-   lets the field sink into the page at its foot. Nothing here uses a mask or a
-   group opacity, so moving the shade costs the compositor one picture. */
+/* The head of an inner page, and of a section set like one. */
 .page-field {
   position: relative;
   isolation: isolate;
 }
 
-.field-bg {
-  position: absolute;
-  z-index: -2;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  contain: strict;
-  pointer-events: none;
-  visibility: hidden;
-}
-
-.field-bg[data-ready] {
-  visibility: visible;
-}
-
-.field-bg__text {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* Twice the field each way, so its drift never shows an edge. */
-.field-bg__shade {
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-}
-
-/* Once round a wide loop, at one pace. */
-@keyframes field-drift {
-  0% {
-    transform: translate3d(0%, 0%, 0);
-  }
-
-  12.5% {
-    transform: translate3d(-3.5%, 8.5%, 0);
-  }
-
-  25% {
-    transform: translate3d(-12%, 12%, 0);
-  }
-
-  37.5% {
-    transform: translate3d(-20.5%, 8.5%, 0);
-  }
-
-  50% {
-    transform: translate3d(-24%, 0%, 0);
-  }
-
-  62.5% {
-    transform: translate3d(-20.5%, -8.5%, 0);
-  }
-
-  75% {
-    transform: translate3d(-12%, -12%, 0);
-  }
-
-  87.5% {
-    transform: translate3d(-3.5%, -8.5%, 0);
-  }
-
-  100% {
-    transform: translate3d(0%, 0%, 0);
-  }
-}
-
-:root[data-motion="on"] .field-bg__shade {
-  animation: field-drift 64s linear infinite;
-  will-change: transform;
-}
-
-:root[data-motion="on"] .field-bg[data-paused] .field-bg__shade {
-  animation-play-state: paused;
-}
-
-.field-bg__strike {
-  position: absolute;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--accent-solid);
-  opacity: 0.85;
-  transform-origin: 0 50%;
-}
-
-/* The foot of the field sinks into the page. On a phone the words of the head
-   lie over the whole field, so a wash keeps it quiet. */
-.field-bg__fade {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background:
-    linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
-    linear-gradient(#09090a8a, #09090a8a);
-}
-
-/* Side by side, the field is quiet behind the words on the left and full on
-   the right. */
-@media (min-width: 60em) {
-  .field-bg__fade {
-    background:
-      linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
-      linear-gradient(to right, #09090a9c 0, #09090a9c 38%, transparent 70%);
-  }
-}
-
-@media (forced-colors: active), print {
-  .field-bg {
-    display: none;
-  }
-}
-
 /* Long-form pages: guide, MCP setup, privacy, terms. Plain elements inside
    .prose are styled; nothing outside it is affected. */
 .prose {
-  max-width: 70ch;
+  max-width: 65ch;
   font-size: var(--fs-16);
   line-height: 1.7;
 }
@@ -4038,7 +3956,7 @@ button.ref:hover {
 }
 
 .prose strong {
-  font-weight: 700;
+  font-weight: 620;
 }
 
 .prose :is(ul, ol):not([class]) {
@@ -4093,8 +4011,8 @@ button.ref:hover {
 
 .prose table:not([class]) th {
   font-family: var(--font-display);
-  font-stretch: 90%;
-  font-weight: 720;
+  font-stretch: 100%;
+  font-weight: 620;
 }
 
 /* ==========================================================================
@@ -4102,16 +4020,21 @@ button.ref:hover {
    ========================================================================== */
 
 /*
-  Colour and border changes run 120ms. Panels fade and rise 6px over 180ms.
-  A dialog enters from 98% scale over 160ms. Lists of cards stagger by 40ms.
-  The finding card's spine draws itself row by row. Verdict text and reading
-  content remain still.
+  Everything here waits for :root[data-motion="on"]. Panels and rows fade and
+  rise 10px, one after another in a list. A dialog enters from 98% scale. The
+  finding card's spine draws itself row by row. Reading text stays still.
 */
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
+  }
+}
+
+@keyframes nav-sheet-in {
+  from {
+    opacity: 0;
   }
 }
 
@@ -4282,39 +4205,38 @@ button.ref:hover {
 
     --bg: #ffffff !important;
     --surface: #ffffff !important;
-    --surface-2: #f1f0ea !important;
-    --surface-3: #e6e5df !important;
-    --line: #cfcec6 !important;
-    --line-strong: #9c9b93 !important;
-    --line-control: #6f6f77 !important;
+    --surface-2: #f1f4f8 !important;
+    --line: #cbd2dc !important;
+    --line-strong: #97a2b3 !important;
+    --line-control: #66738a !important;
     --rule: #000000 !important;
     --field: #ffffff !important;
     --on-field: #000000 !important;
-    --on-field-muted: #44444c !important;
+    --on-field-muted: #3d4657 !important;
     --field-rule: #000000 !important;
-    --stock: #ffffff !important;
-    --on-stock: #000000 !important;
+    --stock: #000000 !important;
+    --on-stock: #ffffff !important;
     --text: #000000 !important;
-    --muted: #44444c !important;
-    --accent: #a61f0a !important;
-    --heat: linear-gradient(100deg, #9c1428, #933a06) !important;
-    --observed: #155a30 !important;
-    --gap: #6e4a00 !important;
-    --gap-bg: #fdf3c9 !important;
-    --sev-crit: #9c1428 !important;
-    --sev-high: #933a06 !important;
-    --sev-med: #6e4a00 !important;
-    --sev-low: #155a30 !important;
-    --sev-info: #1d3c94 !important;
-    --sev-none: #44444c !important;
-    --ok: #155a30 !important;
-    --danger: #9c1428 !important;
+    --muted: #3d4657 !important;
+    --accent: #08388f !important;
+    --flag-ink: #8a3100 !important;
+    --observed: #0a5630 !important;
+    --gap: #6a4900 !important;
+    --gap-bg: #fff3d1 !important;
+    --sev-crit: #992808 !important;
+    --sev-high: #803d00 !important;
+    --sev-med: #5f4a00 !important;
+    --sev-low: #174a8a !important;
+    --sev-info: #3d4657 !important;
+    --sev-none: #3d4657 !important;
+    --ok: #0a5630 !important;
+    --danger: #992019 !important;
     --chip-fill: 0% !important;
-    --code-bg: #f6f6f2 !important;
+    --code-bg: #f6f8fb !important;
     --code-text: #000000 !important;
-    --code-muted: #5a5a62 !important;
-    --code-line: #cfcec6 !important;
-    --code-hl: #a61f0a !important;
+    --code-muted: #4d5a70 !important;
+    --code-line: #cbd2dc !important;
+    --code-hl: #c84400 !important;
     --code-flag: #8a5a00 !important;
     --shadow-card: none !important;
     --shadow: none !important;

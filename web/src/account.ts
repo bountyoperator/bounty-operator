@@ -7,7 +7,7 @@ import { LIMITS } from '../public/review-core.mjs';
 import { clearSessionCookie, currentSession } from './auth.ts';
 import type { Session } from './auth.ts';
 import { apiTopupsClosure, apiTopupsDecision, billingReady, hasLiveSubscription, mayStillBill, subscriptionSummary } from './billing.ts';
-import { PRICE, VERSION, seconds } from './env.ts';
+import { VERSION, seconds } from './env.ts';
 import type { Call, Env } from './env.ts';
 import { currentProfileId } from './hosted.ts';
 import { ApiError, json } from './http.ts';
@@ -40,7 +40,6 @@ export async function accountStatus({ env, request }: Call): Promise<Response> {
     hasSubscription,
     subscription,
     limits: LIMITS,
-    price: PRICE,
     version: VERSION,
   });
 }
@@ -51,7 +50,6 @@ export async function clientStatus(env: Env, accountId: string): Promise<Record<
     usage: await usage(env.DB, accountId, seconds()),
     billing: billingState(env),
     limits: LIMITS,
-    price: PRICE,
     version: VERSION,
   };
 }

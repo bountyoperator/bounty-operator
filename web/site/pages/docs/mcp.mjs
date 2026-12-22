@@ -18,14 +18,15 @@
 // The three prompt names below are the contract this page documents. The MCP
 // endpoint and the local server must register prompts under the same names.
 
+import { EXAMPLES } from '../../../public/example.mjs';
+import { checkRefs, extractRefs, parseReview } from '../../../public/parse.mjs';
 import { GAUNTLET, PROFILES, reviewProfile } from '../../../public/profiles.mjs';
 import { PROVIDERS } from '../../../public/providers.mjs';
-import { LIMITS } from '../../../public/review-core.mjs';
+import { LIMITS, checkInputs, manifestFor } from '../../../public/review-core.mjs';
 import { button, chip, closingBand, codeBlock, disclosure, faq, html, inline, table, tabs } from '../../components.mjs';
 import { breadcrumbsLd, faqPageLd } from '../../layout.mjs';
 import { DOCS_STYLES, docPage, facts } from './_shared.mjs';
 import { NOT_COUNTED } from '../../plans.mjs';
-import { walkthrough } from '../../walkthroughs.mjs';
 
 const PATH = '/mcp';
 const SERVER = 'bounty-operator';
@@ -143,7 +144,7 @@ tool_timeout_sec = ${CODEX_TIMEOUT_S}`,
   '~/.codex/config.toml',
   'Codex: local server with a token',
 )}
-<p class="fine">${inline(`Codex stops a tool call after 60 seconds by default, so keep the \`tool_timeout_sec\` line: ${CODEX_TIMEOUT_S} seconds is above the longest hosted review. On the remote endpoint a hosted review runs until the model finishes, for up to 15 minutes, and sends progress every 10 seconds. Through the local server it ends within 270 seconds, or runs for up to 15 minutes on a Bounty Operator model, whose first request after a quiet spell can wait up to 10 minutes for the model to start.`)}</p>`,
+<p class="fine">${inline(`Codex stops a tool call after 60 seconds by default, so keep the \`tool_timeout_sec\` line: ${CODEX_TIMEOUT_S} seconds is above the longest hosted review. It runs until the model finishes, for up to 15 minutes, and both servers report progress while they wait.`)}</p>`,
   },
   {
     id: 'cursor',
@@ -201,7 +202,7 @@ ${disclosure({ summary: 'OpenCode v2 hosted configuration', body: file(openCodeC
 // The way from this page to a token: the home page opens the account dialog for
 // this link (web/public/app/account.mjs), offers a new browser Create account
 // first, and lands on Connections, where the token is made.
-export const TOKEN_SIGNUP = '/#account/connections';
+export const TOKEN_SIGNUP = '/workbench#account/connections';
 
 /** The button to an account and a token, with what it takes. A div: inside .prose a paragraph would restyle the button as a text link. */
 function tokenSignup() {
@@ -235,6 +236,51 @@ ${codeBlock({
 })}
 </div>
 </section>`;
+
+// ---------------------------------------------------------------------------
+// One review, start to finish
+// ---------------------------------------------------------------------------
+
+// The site's saved example, put through the functions both servers call, so the
+// page prints what the tools answer and cannot drift from it.
+const [SAMPLE] = EXAMPLES;
+const sampleManifest = await manifestFor(SAMPLE.files);
+const sampleReview = parseReview(SAMPLE.review, { labels: sampleManifest.map((entry) => entry.label) });
+const sampleProblems = checkRefs(sampleReview, sampleManifest);
+const { findings: sampleFindings } = checkInputs(SAMPLE.files, SAMPLE.focus);
+const [sampleTop, sampleClaims] = SAMPLE.review.split('\n## Claims\n');
+const sampleClaim = (id) => sampleClaims.split('\n').find((line) => line.startsWith(`- ${id} |`));
+if (!sampleReview.ok || sampleProblems.length || sampleFindings.length) throw new Error('/mcp says the saved example passes every check; it no longer does.');
+
+const worked = html`
+<div class="prose">
+<p>The input is the public example: a draft that claims a Critical in an invented staking contract, the contract, a test and the known issues.</p>
+<h3>1. Ask your agent</h3>
+</div>
+${codeBlock({
+  code: 'Use bounty-operator to challenge draft-report.md against src/TesseraStaking.sol, the test and the known issues. Answer the prepared request, then build the packet.',
+  name: 'Agent request',
+  numbers: false,
+  wrap: true,
+  copy: true,
+  label: 'The request in the example',
+})}
+<div class="prose">
+<h3>2. <code>prepare_review</code> checks the files</h3>
+<p>${inline(`It hashes each file and looks for secrets before the agent writes a word. Here is the first of ${WORDS[sampleManifest.length]} manifest entries. \`findings\` is empty, so nothing had to be removed.`)}</p>
+</div>
+${file(json({ manifest: sampleManifest.slice(0, 1), findings: sampleFindings }), 'prepare_review · excerpt', 'What prepare_review returned')}
+<div class="prose">
+<h3>3. Your agent writes the review</h3>
+<p>On its own model, in the format the request asks for. It keeps the part of the claim the code supports and cuts the rest:</p>
+</div>
+${codeBlock({ code: `${sampleTop.replace(/^# Review\n/, '').trim()}\n\n${['C1', 'C4', 'C6'].map(sampleClaim).join('\n')}`, name: 'Review · excerpt', numbers: false, wrap: true, label: 'The start of the review and three of its claims' })}
+<div class="prose">
+<h3>4. <code>build_packet</code> checks the citations</h3>
+<p>${inline(`It looks up every cited file and line in the manifest, then returns the packet you keep with the report. All ${new Set(extractRefs(SAMPLE.review).map((ref) => `${ref.label}:${ref.start}-${ref.end}`)).size} cited locations exist here. That shows the lines are real, not that the argument is right, so read them.`)}</p>
+</div>
+${file(json({ ok: sampleReview.ok, verdict: sampleReview.verdict, referenceProblems: sampleProblems }), 'build_packet · excerpt', 'What build_packet returned')}
+<p><a class="link" href="/workbench?start=example#workspace">Open the whole review</a></p>`;
 
 // ---------------------------------------------------------------------------
 // Tools
@@ -309,7 +355,7 @@ export const HOSTED_REFUSAL = {
 const HOSTED_ANSWERS = [
   ['list_profiles', 'The profile with its name, its description, the inputs it reads and `hosted: true`.'],
   ['prepare_review', 'A failed call with the code `hosted_profile`, the profile id and a sentence that names `run_review`. It is refused before any file is read.'],
-  ['run_review', 'The review, its verdict, the reference check, the manifest and your remaining allowance. It uses one hosted review. A review the provider blocks under its usage policy comes back with `blocked` set and is not counted. `verdict` and `panel` run on Operator only.'],
+  ['run_review', 'The review, its verdict, the reference check, the manifest and your remaining allowance. It uses one hosted review. A review the provider blocks under its usage policy comes back with `blocked` set and is not counted. `verdict` and `panel` run for Operator subscribers only.'],
   ['build_packet', 'The evidence packet for the review `run_review` returned. Pass `source: "ai"`.'],
 ];
 
@@ -359,7 +405,7 @@ ${PROMPTS.map(
 </ul>
 <div class="prose">
 <p>${inline('`challenge-report` and `solidity-review` prepare the review with `prepare_review`, have your agent’s own model answer and end with `build_packet`, so both work with no account.')}</p>
-<p>${inline(`\`gauntlet\` lists the ${WORDS[GAUNTLET.length]} stages with the tool that runs each one. ${capital(WORDS[HOSTED_STAGES])} are hosted and run through \`run_review\`. The report stage is a core profile, so your agent’s own model answers it from \`prepare_review\`. The run needs an account token and your provider key, and it uses ${WORDS[HOSTED_STAGES]} hosted reviews. Free covers one hosted review per UTC day, so a full run takes Operator. On the local server the prompt starts from \`run_gauntlet_plan\`.`)}</p>
+<p>${inline(`\`gauntlet\` lists the ${WORDS[GAUNTLET.length]} stages with the tool that runs each one. ${capital(WORDS[HOSTED_STAGES])} are hosted and run through \`run_review\`. The report stage is a core profile, so your agent’s own model answers it from \`prepare_review\`. The run needs an account token and your provider key, and it uses ${WORDS[HOSTED_STAGES]} hosted reviews. Free covers one hosted review per UTC day, so a full run needs an existing Operator subscription. On the local server the prompt starts from \`run_gauntlet_plan\`.`)}</p>
 </div>`;
 
 // ---------------------------------------------------------------------------
@@ -394,7 +440,7 @@ const immunefi = html`
 <p>${inline('Immunefi Studio runs its own MCP server. Add it next to Bounty Operator, rather than replacing either server. The gauntlet and report challenge use Studio evidence when the relevant feature is already available on your account. Studio is hosted by Immunefi; there is no Studio package here to upgrade.')}</p>
 <ul>
 <li>${inline('Programme rules: `list_programs` finds a name and slug, not the assets, impacts, exclusions or rules. The workflows collect those from the official programme pages or your supplied rules, with source URLs and retrieval time. Missing rules stay a gap.')}</li>
-<li>${inline('Blueprint: `list_blueprints` finds available reports. Start with `get_blueprint` section `overview`, choose the finding’s `chainId`, then read relevant sections and their cited files with `list_blueprint_sources` and `get_blueprint_source`. The report challenge and gauntlet keep those as evidence, compare them with the finding’s revision, and treat suggested leads as hypotheses—not proof or bounty scope.')}</li>
+<li>${inline('Blueprint: `list_blueprints` finds available reports. Start with `get_blueprint` section `overview`, choose the finding’s `chainId`, then read relevant sections and their cited files with `list_blueprint_sources` and `get_blueprint_source`. The report challenge and gauntlet keep those as evidence, compare them with the finding’s revision, and treat suggested leads as hypotheses, not proof or bounty scope.')}</li>
 <li>${inline('Instascope: the gauntlet calls `get_proxy_history` and `get_target_state` with the programme slug and the affected Instascope asset id. State is a captured getter snapshot at a block, not an arbitrary live read. An unavailable snapshot, a changed implementation or null upgrade history stays an explicit limitation.')}</li>
 <li>${inline('Signals: when you ask about target selection or recent programme changes, the gauntlet skill can use `get_signal` and programme-filtered `list_signal_updates`. A partial page is not a complete history; null or withheld metrics are unknown, not zero. Signals do not establish scope or predict a payout.')}</li>
 </ul>
@@ -437,7 +483,7 @@ const token = html`
 <li><code>run_review</code>, with your provider key</li>
 <li>The <code>gauntlet</code> prompt, which runs its hosted stages with <code>run_review</code></li>
 </ul>
-<p class="fine">A hosted review uses the same allowance as the website: one per UTC day on Free, unlimited on Operator at US$10 per month.</p>
+<p class="fine">A hosted review uses the same allowance as the website: one per UTC day on a free account.</p>
 </div>
 </div>
 <div class="prose">
@@ -554,7 +600,7 @@ const FAQ = [
   },
   {
     q: 'What does a hosted review cost through MCP?',
-    a: `\`run_review\` shares one allowance with the website: one hosted review per UTC day on Free, any profile, and unlimited on Operator at US$10 per month. Operator includes US$2 Bounty Operator API credit per paid month. A gauntlet run over MCP uses ${WORDS[HOSTED_STAGES]} hosted reviews, one for every stage but the report stage, so a full run takes Operator. ${NOT_COUNTED} Other model providers bill usage to your key.`,
+    a: `\`run_review\` shares one allowance with the website: one hosted review per UTC day on a free account, any profile. A gauntlet run over MCP uses ${WORDS[HOSTED_STAGES]} hosted reviews, one for every stage but the report stage, so a full run needs an existing Operator subscription. ${NOT_COUNTED} Your model provider bills usage to your key.`,
   },
   {
     q: 'Which profiles can my agent’s own model run?',
@@ -592,7 +638,7 @@ const body = docPage({
   },
   lead: install,
   sections: [
-    { id: 'mcp-walkthrough', title: 'Watch the MCP workflow in 75 seconds.', label: 'Video walkthrough', body: walkthrough('mcp', 'mcp-walkthrough'), prose: false },
+    { id: 'example', title: 'One review, start to finish', label: 'Example', body: worked, prose: false },
     { id: 'tools', title: 'The tools it exposes', label: 'Tools', body: tools, prose: false },
     { id: 'hosted', title: 'Core and hosted profiles', body: hosted, prose: false },
     { id: 'prompts', title: 'Three slash commands', label: 'Slash commands', body: prompts, prose: false },
@@ -607,7 +653,7 @@ const body = docPage({
     title: 'Prefer a browser',
     text: 'The website runs the same profiles with the same engine, and shows each finding as a card.',
     actions: [
-      { label: 'Start a free review', href: '/#workspace' },
+      { label: 'Start a free review', href: '/workbench#workspace' },
       { label: 'Read the report guide', href: '/guide' },
     ],
   }),
@@ -616,13 +662,13 @@ const body = docPage({
 export default {
   path: PATH,
   title: 'MCP server for bug bounty report review | Bounty Operator',
-  label: 'MCP setup',
+  nav: 'open-source',
   description:
     'Copy-paste install for the Bounty Operator MCP server in Claude Code, Codex, Cursor and OpenCode v1 or v2. Start a core review with no Bounty Operator account.',
-  styles: [...DOCS_STYLES, '/css/walkthrough.css'],
+  styles: [...DOCS_STYLES],
   scripts: ['/docs/tabs.mjs', '/docs/copy-ping.mjs'],
   jsonld: [breadcrumbsLd([{ name: 'MCP server', path: PATH }]), faqPageLd(FAQ)],
   // The day this page's own text last changed, not the legal pages' date.
-  lastmod: '2026-10-20',
+  lastmod: '2026-12-22',
   body,
 };

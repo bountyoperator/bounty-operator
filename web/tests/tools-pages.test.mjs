@@ -42,10 +42,9 @@ const mainOf = (markup) => markup.slice(markup.indexOf('<main'), markup.indexOf(
 const visibleText = (markup) => textOf(mainOf(markup).replace(/<script[\s\S]*?<\/script>/g, ''));
 
 describe('tool pages', () => {
-  test('six pages at the expected paths, in footer order', () => {
+  test('six pages at the expected paths, in the order the hub lists them', () => {
     assert.deepEqual(PAGES.map((page) => page.path), ['/tools', '/tools/report-check', '/tools/verify', '/tools/secret-check', '/tools/acceptance-rates', '/tools/slither-focus']);
     assert.deepEqual(TOOLS.map((entry) => entry.path), TOOL_PAGES.map((page) => page.path));
-    assert.deepEqual(TOOL_PAGES.map((page) => page.order), [1, 2, 3, 4, 5]);
     assert.equal(new Set(PAGES.map((page) => page.title)).size, PAGES.length);
     assert.equal(outputFile(reportCheck.path), 'tools/report-check.html');
   });
@@ -59,7 +58,7 @@ describe('tool pages', () => {
       assert.deepEqual(unresolved, [], 'every internal link resolves');
 
       assert.ok(page.description.length >= 50 && page.description.length <= 160, `description is ${page.description.length} characters`);
-      assert.equal(page.nav, 'tools');
+      assert.equal(page.nav, 'open-source');
       assert.deepEqual(page.styles, ['/css/tools.css']);
       assert.match(page.lastmod, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal([...markup.matchAll(/<h1[\s>]/g)].length, 1);
@@ -70,7 +69,7 @@ describe('tool pages', () => {
       assert.equal(page.jsonld[0]['@type'], 'BreadcrumbList');
       for (const script of page.scripts ?? []) assert.ok(isFile(path.join(PUBLIC_DIR, script)), `${script} exists`);
       // A page always ends in an action that leads to the workbench: the solid box of its closing band.
-      assert.match(mainOf(markup), /<section class="closing-band"[\s\S]*?class="btn btn--primary btn--lg" href="\/(?:\?profile=[a-z-]+)?#workspace"/);
+      assert.match(mainOf(markup), /<section class="closing-band"[\s\S]*?class="btn btn--primary btn--lg" href="\/workbench(?:\?profile=[a-z-]+)?#workspace"/);
     });
   }
 
@@ -117,13 +116,13 @@ describe('tool pages', () => {
     assert.match(text, /No report checked yet/);
     const markup = render(reportCheck);
     assert.equal([...markup.matchAll(/<li class="check" data-status="pending">/g)].length, CHECKS.length);
-    assert.match(markup, /id="check-handoff"[^>]*|href="\/\?profile=report#workspace" id="check-handoff"/);
+    assert.match(markup, /id="check-handoff"[^>]*|href="\/workbench\?profile=report#workspace" id="check-handoff"/);
   });
 
   test('slither focus: the detector table lists the curated set', () => {
     const markup = mainOf(render(slitherFocus));
     for (const check of DEFAULT_CHECKS) assert.ok(markup.includes(`<code>${check}</code>`), check);
-    assert.match(markup, /href="\/\?profile=scanner#workspace"/);
+    assert.match(markup, /href="\/workbench\?profile=scanner#workspace"/);
   });
 });
 

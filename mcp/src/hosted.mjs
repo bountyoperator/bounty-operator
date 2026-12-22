@@ -15,11 +15,10 @@ const LOOPBACK = /^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\]):\d{1,5}$/;
 // 270-second single-answer limit. Node's fetch also stops waiting for response
 // headers after 300 seconds, so a JSON call can never wait longer than this.
 export const TIMEOUT_MS = 300000;
-// A streamed review on a Bounty Operator model may first wait for the model to
-// start. The Worker allows 600 seconds for that and 300 for generation, 930 in
-// all (BOUNTY_OPERATOR_CALL_LIMIT_MS in lib/providers.mjs); this limit leaves
-// room for transport. The stream opens at once and a keep-alive arrives every
-// 15 seconds or less, so Node's header and body limits never end it.
+// A streamed review runs for as long as the Worker reads the provider: 900
+// seconds (CALL_LIMIT_MS in lib/providers.mjs), and this limit leaves room for
+// transport. The stream opens at once and a keep-alive arrives every 15 seconds
+// or less, so Node's header and body limits never end it.
 export const STREAM_TIMEOUT_MS = 960000;
 // Node's fetch gives up on response headers after 300 seconds. On the stream
 // path this server waits far longer, so a request that fails with nothing
@@ -63,22 +62,20 @@ export function hostedConfig(env) {
  * ToolError carrying the server's own message and code when it sent them.
  *
  * With `stream`, the body also carries `stream: true` and the Worker answers
- * with server-sent events once the review is reserved: `status` while a hosted
- * model starts, `progress` (characters written so far, no text) while it
- * writes, then one `done` with the same body
- * the JSON route returns, or one `error` with the same body a JSON error has.
- * `onStatus(message)` receives the status message, and `onStatus(null)` comes
- * when the first text arrives after one. An answer that is not a stream (an
- * error found before the review was reserved, or a server that does not
- * stream) is read as JSON, as without `stream`.
+ * with server-sent events once the review is reserved: `progress` (characters
+ * written so far, no text) while the model writes, then one `done` with the
+ * same body the JSON route returns, or one `error` with the same body a JSON
+ * error has. An answer that is not a stream (an error found before the review
+ * was reserved, or a server that does not stream) is read as JSON, as without
+ * `stream`.
  *
  * @param {{ env: Record<string, string | undefined>, fetch: typeof fetch, signal?: AbortSignal, version: string }} ctx
  * @param {string} path
  * @param {unknown} [body]
- * @param {{ stream?: boolean, onStatus?: (message: string | null) => void }} [options]
+ * @param {{ stream?: boolean }} [options]
  * @returns {Promise<Record<string, any>>}
  */
-export async function hostedCall(ctx, path, body, { stream = false, onStatus } = {}) {
+export async function hostedCall(ctx, path, body, { stream = false } = {}) {
   const { origin, token } = hostedConfig(ctx.env);
   const limitMs = stream ? STREAM_TIMEOUT_MS : TIMEOUT_MS;
   const timeout = AbortSignal.timeout(limitMs);
@@ -105,7 +102,7 @@ export async function hostedCall(ctx, path, body, { stream = false, onStatus } =
     });
     const type = (response.headers.get('content-type') ?? '').toLowerCase();
     if (stream && response.ok && type.startsWith('text/event-stream') && response.body) {
-      outcome = await readEvents(response, onStatus);
+      outcome = await readEvents(response);
     } else {
       text = await boundedBody(response, RESPONSE_BYTES);
     }
@@ -186,43 +183,21 @@ function parseBlock(block) {
 
 /**
  * Reads a review's event stream until its `done` or `error`. Returns that
- * event, `{ event, data }`. Throws a ToolError when the stream breaks a limit
- * or ends without an outcome; any other throw is a broken connection.
+ * event, `{ event, data }`; the ones before it only show that the review is
+ * running. Throws a ToolError when the stream breaks a limit or ends without
+ * an outcome; any other throw is a broken connection.
  */
-async function readEvents(response, onStatus) {
+async function readEvents(response) {
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = '';
   let bytes = 0;
-  let writing = false;
-  let status = false;
 
   const take = (block) => {
     const parsed = parseBlock(block);
     if (!parsed) return null;
     const { event, data } = parsed;
     const isObject = Boolean(data) && typeof data === 'object' && !Array.isArray(data);
-    // `progress` is what the Worker sends over MCP; `delta` (with the text) is
-    // what an older Worker sent, and is read the same way.
-    if (event === 'progress' || event === 'delta') {
-      const wrote = isObject && (event === 'progress' ? Number(data.chars) > 0 : typeof data.text === 'string' && data.text !== '');
-      if (wrote) {
-        writing = true;
-        if (status) {
-          status = false;
-          safely(onStatus, null);
-        }
-      }
-      return null;
-    }
-    if (event === 'status') {
-      // Only news from before the review starts is passed on.
-      if (!writing && isObject && typeof data.message === 'string' && data.message !== '') {
-        status = true;
-        safely(onStatus, data.message.slice(0, 300));
-      }
-      return null;
-    }
     if (event === 'done') {
       // A `done` that does not parse was cut off; the stream then ends without a result.
       return isObject ? { event, data } : null;
@@ -258,13 +233,4 @@ async function readEvents(response, onStatus) {
     reader.cancel().catch(() => {});
   }
   throw new ToolError('The connection closed before the review finished. Call account to see whether it was counted, then call again.', 'network');
-}
-
-/** Calls a handler and ignores what it throws: a progress message never fails a review. */
-function safely(handler, value) {
-  try {
-    handler?.(value);
-  } catch {
-    // Ignored.
-  }
 }

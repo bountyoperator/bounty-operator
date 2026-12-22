@@ -1,6 +1,6 @@
 # Paydirt harness
 
-The Bounty Operator model benchmark. The method (cases, twins, scoring rule, harness command) is in [METHOD.md](METHOD.md). This file is the operator's manual.
+The Bounty Operator model benchmark, last run in October 2026. It is no longer updated and the website no longer shows it: the harness, the public cases and the results stay here for anyone who wants to check them. The method (cases, twins, scoring rule, harness command) is in [METHOD.md](METHOD.md). This file is the operator's manual.
 
 Requirements: Node 22+ (built-ins only). For runs: `omp` 18.4.4, pinned as described under "Pinning omp", and an OpenRouter key in `.local/benchmark.env` as `OPENROUTER_API_KEY=...`. For `lint --proofs`: Foundry, and forge-std 1.17.0 at `bench/verify/_lib/forge-std` (not shipped: `git clone --depth 1 --branch v1.17.0 https://github.com/foundry-rs/forge-std bench/verify/_lib/forge-std`).
 
@@ -115,10 +115,10 @@ A cheap single-shot calibration: each twin of each pair is sent once per probe t
 | `bench/runs/<run-id>/raw/<model>/<case>.<arm>.<rep>/` | one run (see below) | no |
 | `bench/runs/<run-id>/superseded/` | previous attempts retained when a run is replaced; included in the recorded budget, excluded from scoring | no |
 | `bench/runs/<run-id>/results.json`, `models/*.json` | output of `score` | no |
-| `web/public/bench/latest.json`, `<release>.json` | published results | yes |
-| `web/public/bench/models/<model>.json` | per-run outcomes of one model | yes |
-| `web/public/bench/practice/` | the same three kinds of file for runs on the public practice set | yes |
-| `web/public/bench/paydirt-<release>-public.tar.gz` | harness, public cases, proofs, raw outputs of runs on public cases | yes |
+| `bench/results/latest.json`, `<release>.json` | published results | yes |
+| `bench/results/models/<model>.json` | per-run outcomes of one model | yes |
+| `bench/results/practice/` | the same three kinds of file for runs on the public practice set | yes |
+| `bench/results/paydirt-<release>-public.tar.gz` | harness, public cases, proofs, raw outputs of runs on public cases | yes |
 
 One run directory holds:
 

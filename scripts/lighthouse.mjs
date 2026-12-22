@@ -40,7 +40,7 @@ const LOCAL_TIMEOUT_MS = 240000;
 const ATTEMPTS = 3;
 
 /** The pages a visitor is most likely to land on, and one of each kind of page. */
-export const MAIN_PATHS = Object.freeze(['/', '/pricing', '/benchmark', '/guide', '/method', '/compare', '/code-security-review', '/tools/report-check', '/mcp']);
+export const MAIN_PATHS = Object.freeze(['/', '/services', '/work', '/systems', '/open-source', '/contact', '/tools/report-check', '/mcp']);
 
 export const CATEGORIES = Object.freeze([
   { id: 'performance', param: 'PERFORMANCE', label: 'Performance' },

@@ -38,7 +38,6 @@ import {
 } from '../public/app/github-ui.mjs';
 import { historyRecord } from '../public/app/history.mjs';
 import { PLACEHOLDER_EXAMPLE, deepLink, exampleList } from '../public/app/main.mjs';
-import { BUYING_CLOSED_STEP, BYTES_PER_TOKEN, DEFAULT_MODELS, WORKLOADS, admits, availabilityLabel, dollarsUp, estimateRunCost, loadCatalog, mergeCatalog, todayBlock } from '../public/app/model-api.mjs';
 import { cleanReply, pastedResult } from '../public/app/pasteback.mjs';
 import { authUrl, challengeFor, freeOpenRouterModels, newVerifier, reconcileVia } from '../public/app/providers-ui.mjs';
 import {
@@ -509,16 +508,16 @@ describe('run failures', () => {
   const failure = (code, data = {}, message = 'Server text.') => failureFor({ code, message, data });
 
   test('the allowance, the privacy stops and sign-in each get their own handling', () => {
-    assert.equal(failure('daily_used', { resetsAt: '2026-10-03T00:00:00.000Z' }).upgrade, true);
+    assert.equal(failure('daily_used', { resetsAt: '2026-10-03T00:00:00.000Z' }).limit, true);
     assert.equal(failure('privacy_warn', { findings: [] }).warn, true);
     assert.equal(failure('privacy_block', { findings: [] }).block, true);
     assert.equal(failure('signin').signin, true);
     assert.match(failure('review_running').message, /already running/);
   });
 
-  test('a gauntlet or panel profile refused for the plan offers Operator, and leaves the daily review alone', () => {
-    const refused = failure('operator_only', { profile: 'verdict', upgradeUrl: 'https://bountyoperator.com/pricing' }, 'Final verdict is the last stage of the gauntlet, which runs on Operator.');
-    assert.deepEqual(refused, { message: 'Final verdict is the last stage of the gauntlet, which runs on Operator.', tone: 'warn', upgrade: true, operatorOnly: true });
+  test('a gauntlet or panel profile refused for the plan says why, and leaves the daily review alone', () => {
+    const refused = failure('operator_only', { profile: 'verdict' }, 'Final verdict is the last stage of the gauntlet, which runs for Operator subscribers.');
+    assert.deepEqual(refused, { message: 'Final verdict is the last stage of the gauntlet, which runs for Operator subscribers.', tone: 'warn', limit: true, operatorOnly: true });
     assert.equal(failure('daily_used').operatorOnly, undefined);
   });
 
@@ -657,420 +656,14 @@ describe('deep links', () => {
       model: 'z-ai/glm-5.3-flash-cybersecurity',
     });
     assert.deepEqual(deepLink('?provider=unknown&model=x'), { profile: '', example: false, exampleId: '' });
+    // Links from the closed Model API open the workbench and choose nothing.
+    assert.deepEqual(deepLink('?provider=bountyoperator&model=glm-5.3-flash-cyber'), { profile: '', example: false, exampleId: '' });
     assert.deepEqual(deepLink('?provider=infron&model=bad%20space'), { profile: '', example: false, exampleId: '', provider: 'infron' });
     assert.equal(deepLink('?profile=report&via=export').via, 'export');
     assert.equal(deepLink('?via=javascript:alert(1)').via, undefined);
     assert.equal(deepLink('?via=connect').via, undefined);
   });
 
-  test('model catalog workload estimates respect per-request minimums and reservations', () => {
-    assert.equal(DEFAULT_MODELS.length, 24);
-    const qwen = DEFAULT_MODELS.find((m) => m.id === 'cyber-qwen-27b-awq');
-    // 24K in and 4K out is US$0.216 of tokens, under the US$0.30 floor that covers a cold start.
-    const est = estimateRunCost(qwen, WORKLOADS.review);
-    assert.equal(est.fits, true);
-    assert.equal(Number(est.cost.toFixed(4)), 0.3);
-    // Before it runs, a request holds the whole 262,144-token context at US$3 per million plus
-    // 4,000 output tokens at US$36: US$0.930432. A balance starts a request only while it covers that,
-    // so US$20 runs 64 reviews and US$2 runs 4, not 66 and 6.
-    assert.equal(est.hold, 0.930432);
-    assert.equal(est.runsPer20, 64);
-    assert.equal(est.runsPer2, 4);
-    // Short workload stays at the model's minimum_request floor.
-    const minEst = estimateRunCost(qwen, { inputTokens: 1000, outputTokens: 500 });
-    assert.equal(minEst.cost, 0.3);
-  });
-
-  test('the estimator never assumes more output than a model allows, and prices only what the gateway would admit', () => {
-    // No price view asks any model for more output than it gives.
-    for (const [key, workload] of Object.entries(WORKLOADS)) {
-      if (!workload.requests) continue;
-      for (const model of DEFAULT_MODELS) {
-        assert.ok(workload.outputTokens <= model.max_output_tokens, `${key}: ${model.id} output`);
-        assert.equal(estimateRunCost(model, workload).capped, false, `${key}: ${model.id}`);
-      }
-    }
-    // The gateway counts input in UTF-8 bytes (about four a token) plus a template reserve, against
-    // the context in tokens. A 24K-token review is about 97K bytes: too long for the 32K, 40K and
-    // 64K models. A 12.5K-token agent request is about 51K bytes: too long for the 32K and 40K ones.
-    assert.equal(BYTES_PER_TOKEN, 4);
-    const tooLong = (workload) => DEFAULT_MODELS.filter((model) => !estimateRunCost(model, workload).fits).map((model) => model.id);
-    assert.deepEqual(tooLong(WORKLOADS.review), ['gemma-4-31b-ablit', 'deephat-v1-7b', 'hermes-4-14b', 'hermes-4.3-36b', 'foundation-sec-8b']);
-    assert.deepEqual(tooLong(WORKLOADS.agent), ['gemma-4-31b-ablit', 'deephat-v1-7b', 'hermes-4-14b', 'hermes-4.3-36b']);
-    for (const model of DEFAULT_MODELS) {
-      for (const workload of [WORKLOADS.review, WORKLOADS.agent]) {
-        const est = estimateRunCost(model, workload);
-        assert.equal(est.fits, admits(model, workload), model.id);
-        if (!est.fits) assert.deepEqual([est.runsPer20, est.runsPer2], [0, 0], model.id);
-      }
-    }
-    // The rule is the gateway's: 24,000 tokens in fits a 32K model by tokens, not by bytes.
-    const gemma = DEFAULT_MODELS.find((m) => m.id === 'gemma-4-31b-ablit');
-    assert.ok(24000 + 4000 <= gemma.context_length);
-    assert.equal(admits(gemma, { inputTokens: 24000, outputTokens: 4000 }), false);
-    assert.equal(admits(gemma, { inputTokens: 6000, outputTokens: 4000 }), true);
-    // The old agent view asked one request for 100K in and 16K out: more output than any model
-    // gives (8,192), and more input than a 32,768-token model holds. It is now refused, not priced.
-    const hermes = DEFAULT_MODELS.find((m) => m.id === 'hermes-4.3-36b');
-    const tooBig = estimateRunCost(hermes, { inputTokens: 100000, outputTokens: 16000 });
-    assert.deepEqual([tooBig.fits, tooBig.output, tooBig.capped, tooBig.runsPer20], [false, 8192, true, 0]);
-    // Output past the model's maximum is capped at it, and the price is for what it can return.
-    const qwen = DEFAULT_MODELS.find((m) => m.id === 'cyber-qwen-27b-awq');
-    const capped = estimateRunCost(qwen, { inputTokens: 10000, outputTokens: 20000 });
-    assert.deepEqual([capped.fits, capped.output, capped.capped], [true, 8192, true]);
-    assert.equal(capped.cost, (10000 * 3 + 8192 * 36) / 1000000);
-    // An agent session is eight requests, each charged at least the minimum: 8 x US$0.30.
-    const session = estimateRunCost(qwen, WORKLOADS.agent);
-    assert.equal(Number(session.cost.toFixed(4)), 2.4);
-    assert.equal(session.runsPer20, 8);
-    // US$2 starts no whole session: one needs seven charges and the hold for the eighth.
-    assert.equal(session.runsPer2, 0);
-    assert.equal(Number(session.needed.toFixed(6)), Number((7 * 0.3 + (262144 * 3 + 2000 * 36) / 1000000).toFixed(6)));
-    // A model whose hold is above US$2 starts nothing on US$2, however cheap one request is.
-    const orca = DEFAULT_MODELS.find((m) => m.id === 'orca-cyber-zero-1.5');
-    const big = estimateRunCost(orca, WORKLOADS.review);
-    assert.ok(big.hold > 2);
-    assert.equal(big.runsPer2, 0);
-    assert.equal(big.needed, big.hold);
-  });
-
-  test('an amount someone must hold rounds up to the cent, never down', () => {
-    // GLM-5.3 Flash holds US$2.193152 before a review: "Needs $2.19" would be short by a fraction of a cent.
-    const glm = DEFAULT_MODELS.find((m) => m.id === 'glm-5.3-flash-cyber');
-    const est = estimateRunCost(glm, WORKLOADS.review);
-    assert.equal(est.needed, 2.193152);
-    assert.equal(dollarsUp(est.needed), '$2.20');
-    // Whole cents stay as they are, float noise does not add one, and zero is zero.
-    assert.equal(dollarsUp(2.96), '$2.96');
-    assert.equal(dollarsUp(0.1 + 0.2), '$0.30');
-    assert.equal(dollarsUp(7 * 0.3 + 0.858432), '$2.96');
-    assert.equal(dollarsUp(0), '$0.00');
-    assert.equal(dollarsUp(0.000001), '$0.01');
-  });
-
-});
-
-describe('model catalog availability and provenance', () => {
-  // A small DOM stand-in exercises the real card and quickstart construction.
-  class Node {
-    constructor(tag) {
-      this.tagName = tag;
-      this.nodeType = 1;
-      this.children = [];
-      this.attributes = new Map();
-      this.dataset = {};
-      this.listeners = new Map();
-      this.value = '';
-    }
-    setAttribute(name, value) { this.attributes.set(name, String(value)); }
-    addEventListener(name, callback) { this.listeners.set(name, callback); }
-    append(...nodes) { this.children.push(...nodes); }
-    replaceChildren(...nodes) { this.children = [...nodes]; }
-    set textContent(value) { this.children = [String(value)]; }
-    get textContent() { return this.children.map((node) => typeof node === 'string' ? node : node.textContent).join(''); }
-    scrollIntoView() {}
-  }
-  function setup(t, result) {
-    const originalDocument = globalThis.document;
-    const originalFetch = globalThis.fetch;
-    const nodes = new Map(['model-api-catalog', 'model-api-quickstart', 'model-api-status'].map((id) => [id, new Node('div')]));
-    globalThis.document = { createElement: (tag) => new Node(tag), getElementById: (id) => nodes.get(id) };
-    globalThis.fetch = async () => {
-      if (result instanceof Error) throw result;
-      return new Response(JSON.stringify(result), { headers: { 'content-type': 'application/json' } });
-    };
-    t.after(() => {
-      if (originalDocument === undefined) delete globalThis.document;
-      else globalThis.document = originalDocument;
-      globalThis.fetch = originalFetch;
-    });
-    return nodes;
-  }
-  function descendants(node) {
-    return [node, ...node.children.filter((child) => child instanceof Node).flatMap(descendants)];
-  }
-  const reviewLinks = (node) => descendants(node).filter((child) => child.tagName === 'a' && child.attributes.get('href')?.startsWith('/?provider=bountyoperator'));
-
-  test('fallback metadata preserves hosted sources and leaves undisclosed provider fields empty', () => {
-    assert.equal(DEFAULT_MODELS.filter((model) => model.hosting_provider === 'RunPod').length, 10);
-    const direct = DEFAULT_MODELS.filter((model) => model.hosting_provider !== 'RunPod');
-    assert.equal(direct.length, 14);
-    for (const model of DEFAULT_MODELS) assert.equal(model.availability, 'unavailable', model.id);
-    for (const model of direct) {
-      for (const field of ['revision', 'license', 'quantization']) assert.equal(model[field], null, `${model.id} ${field}`);
-      assert.equal(new URL(model.source_url).hostname, model.hosting_provider === 'Infron' ? 'api.infron.ai' : 'www.orcarouter.ai');
-      assert.doesNotMatch(model.description, /FP8|BF16|NVFP4/);
-    }
-    const byId = Object.fromEntries(DEFAULT_MODELS.map((model) => [model.id, model]));
-    assert.equal(byId['gemma-4-31b-ablit'].context_length, 32768);
-    assert.equal(byId['gemma-4-26b-cyber'].context_length, 262144);
-    assert.equal(byId['glm-5.3-cyber'].context_length, 1048576);
-    assert.equal(byId['orca-cyber-zero-1.5'].context_length, 1000000);
-    assert.equal(byId['deepseek-v4.1-flash'].context_length, 1000000);
-    assert.equal(byId['qwen3-coder-next'].context_length, 262140);
-    assert.equal(byId['qwen3.8-27b-cyber'].pricing.input_per_million, 4);
-    assert.equal(byId['qwen3.8-27b-cyber'].pricing.output_per_million, 70);
-    assert.equal(byId['kimi-k3-cyber'].pricing.input_per_million, 8);
-    assert.equal(byId['omen-2.0-cyber'].pricing.input_per_million, 8);
-    assert.equal(byId['omen-2.0-cyber'].pricing.output_per_million, 14);
-  });
-
-  test('a failed live check retains inspectable models but offers no review launch', async (t) => {
-    const nodes = setup(t, new Error('network unavailable'));
-    await loadCatalog();
-    const catalog = nodes.get('model-api-catalog');
-    assert.equal(reviewLinks(catalog).length, 0);
-    assert.equal(descendants(catalog).filter((node) => node.className === 'catalog-card').length, 24);
-    assert.match(nodes.get('model-api-status').textContent, /Availability could not be checked/);
-    // Unknown is not "not available": no card claims a state, and no group heading sorts them.
-    const states = descendants(catalog).filter((node) => node.className === 'catalog-pill' && node.dataset.availability).map((node) => node.textContent);
-    assert.equal(states.length, 24);
-    assert.ok(states.every((text) => text === 'Not checked'));
-    assert.equal(descendants(catalog).filter((node) => node.className === 'catalog-group').length, 0);
-    assert.equal(descendants(catalog).filter((node) => node.attributes.get('aria-label')?.endsWith('in quickstart snippet')).length, 0);
-    const code = descendants(nodes.get('model-api-quickstart')).find((node) => node.tagName === 'pre');
-    assert.equal(code.hidden, true);
-    assert.equal(code.textContent, '');
-  });
-
-  test('only individually available live models launch review and direct metadata links stay with the provider', async (t) => {
-    const kimi = DEFAULT_MODELS.find((model) => model.id === 'kimi-k3-cyber');
-    const orca = DEFAULT_MODELS.find((model) => model.id === 'orca-cyber-zero-1.5');
-    const nodes = setup(t, { enabled: true, topups_enabled: true, models: [{ ...kimi, availability: 'available' }, orca, { ...kimi, id: 'unknown-status', availability: undefined }] });
-    await loadCatalog();
-    const catalog = nodes.get('model-api-catalog');
-    assert.deepEqual(reviewLinks(catalog).map((node) => node.attributes.get('href')), ['/?provider=bountyoperator&model=kimi-k3-cyber#workspace']);
-    // The three live rows and the 22 other known models: one of 25 can be used.
-    assert.match(nodes.get('model-api-status').textContent, /^1 of 25 models available now\.$/);
-    assert.ok(descendants(catalog).some((node) => node.attributes.get('href') === orca.source_url));
-    assert.ok(descendants(catalog).some((node) => node.attributes.get('href') === kimi.source_url));
-    // The managed models claim no weight format of their own.
-    const managed = descendants(catalog).filter((node) => node.className === 'catalog-card' && ['Kimi K3 Cybersecurity Two-Stage', 'OrcaCyber Zero 1.5'].includes(node.attributes.get('aria-label')));
-    assert.equal(managed.length, 3);
-    for (const card of managed) assert.doesNotMatch(card.textContent, /FP8|BF16|NVFP4/);
-    assert.match(catalog.textContent, /License: Not disclosed by provider/);
-    assert.match(catalog.textContent, /Revision: Not disclosed by provider/);
-  });
-
-  test('a disabled catalog cannot launch a model with a stale available flag', async (t) => {
-    const nodes = setup(t, { enabled: false, status: 'paused', models: [{ ...DEFAULT_MODELS[0], availability: 'available' }] });
-    await loadCatalog();
-    assert.equal(reviewLinks(nodes.get('model-api-catalog')).length, 0);
-    assert.match(nodes.get('model-api-status').textContent, /inference is paused/);
-  });
-
-  test('a catalog at capacity with top-ups still open says so instead of "not open"', async (t) => {
-    const nodes = setup(t, { enabled: false, status: 'unavailable', topups_enabled: true, models: [{ ...DEFAULT_MODELS[0], availability: 'available' }] });
-    await loadCatalog();
-    assert.equal(reviewLinks(nodes.get('model-api-catalog')).length, 0);
-    assert.match(nodes.get('model-api-status').textContent, /^Every model is at capacity right now.*Top-ups stay open/);
-    assert.doesNotMatch(nodes.get('model-api-status').textContent, /Not open for purchases/);
-    // The top of the page agrees: at capacity, not closed, and buying stays open.
-    const cap = todayBlock({ enabled: false, status: 'unavailable', topups_enabled: true }, mergeCatalog({ enabled: false, models: [] }));
-    assert.deepEqual([cap.state, cap.heading, cap.open, cap.buying], ['capacity', 'At capacity right now', false, true]);
-    assert.doesNotMatch(cap.line, /cannot be bought|No model can be bought/);
-  });
-
-  // Production lists one model (0.9.15). The page keeps the whole catalog in view and says which can be used.
-  const OPEN = { enabled: true, status: 'available', topups_enabled: true, models: [{ ...DEFAULT_MODELS[0], availability: 'available' }] };
-
-  test('the live catalog lists what production serves; every other known model stays in view, marked not available yet', () => {
-    const merged = mergeCatalog(OPEN);
-    assert.equal(merged.length, 24);
-    assert.deepEqual(merged.filter((model) => model.availability === 'available').map((model) => model.id), ['cyber-qwen-27b-awq']);
-    assert.ok(merged.slice(1).every((model) => model.availability === 'unavailable'));
-    // Available models come first, whatever order the live catalog uses.
-    const kimi = DEFAULT_MODELS.find((model) => model.id === 'kimi-k3-cyber');
-    const order = mergeCatalog({ enabled: true, models: [DEFAULT_MODELS[0], { ...kimi, availability: 'available' }, { ...DEFAULT_MODELS[1], availability: 'paused' }] });
-    assert.deepEqual(order.slice(0, 3).map((model) => [model.id, model.availability]), [['kimi-k3-cyber', 'available'], ['orca-cyber-zero-1.5', 'paused'], ['cyber-qwen-27b-awq', 'unavailable']]);
-    // A catalog that is switched off sells nothing.
-    assert.ok(mergeCatalog({ ...OPEN, enabled: false }).every((model) => model.availability === 'unavailable'));
-    // A pause is not "not available yet": a listed model the pause stopped reads paused, a
-    // stale available flag reads paused too, and a model the catalog itself calls unavailable
-    // keeps that. Nothing becomes available, so no card offers a review.
-    const pausedCatalog = { enabled: false, status: 'paused', topups_enabled: false, models: [{ ...DEFAULT_MODELS[0], availability: 'paused' }, { ...DEFAULT_MODELS[1], availability: 'available' }, { ...DEFAULT_MODELS[2], availability: 'unavailable' }] };
-    const pausedMerged = mergeCatalog(pausedCatalog);
-    assert.deepEqual(pausedMerged.slice(0, 3).map((model) => [model.id, model.availability]), [['cyber-qwen-27b-awq', 'paused'], ['orca-cyber-zero-1.5', 'paused'], ['orca-cyber-zero-1.0', 'unavailable']]);
-    assert.ok(pausedMerged.every((model) => model.availability !== 'available'));
-    assert.deepEqual(['available', 'paused', 'unavailable', undefined].map((state) => availabilityLabel(state)), ['Available', 'Paused', 'Not available yet', 'Not available yet']);
-    assert.equal(availabilityLabel('available', false), 'Not checked');
-  });
-
-
-  /** The top block as the page is built: the section, its heading, the line under it and step 1. */
-  function topNodes(nodes) {
-    const start = new Node('section');
-    start.dataset.open = 'true';
-    start.dataset.state = 'open';
-    const heading = new Node('h2');
-    heading.textContent = 'Available today';
-    const line = new Node('p');
-    line.textContent = 'built line';
-    const buy = new Node('li');
-    buy.textContent = 'Buy credit. Sign in with a passkey (no email needed), open Account, then Model API, and add US$20, US$50 or US$100.';
-    nodes.set('model-api-start', start);
-    nodes.set('start', heading);
-    nodes.set('model-api-today', line);
-    nodes.set('model-api-step-buy', buy);
-    return { start, heading, line, buy };
-  }
-
-  test('an open catalog leads with what can be used: group headings, one pill per state, the quickstart on a callable model', async (t) => {
-    const nodes = setup(t, OPEN);
-    const top = topNodes(nodes);
-    await loadCatalog();
-    const catalog = nodes.get('model-api-catalog');
-    const groups = descendants(catalog).filter((node) => node.className === 'catalog-group').map((node) => node.textContent);
-    assert.deepEqual(groups, ['Available (1)', 'Not available yet (23)']);
-    const cards = descendants(catalog).filter((node) => node.className === 'catalog-card');
-    assert.equal(cards.length, 24);
-    assert.equal(cards[0].attributes.get('aria-label'), 'Qwen Cyber 27B AWQ');
-    // A card that cannot be used says so once, in its pill: no disabled button repeats it.
-    const pills = (card) => descendants(card).filter((node) => node.className === 'catalog-pill' && node.dataset.availability).map((node) => node.textContent);
-    assert.deepEqual(pills(cards[0]), ['Available']);
-    assert.deepEqual(pills(cards[1]), ['Not available yet']);
-    assert.ok(descendants(catalog).every((node) => !(node.tagName === 'button' && node.disabled)), 'no disabled button');
-    assert.deepEqual(reviewLinks(catalog).map((node) => node.attributes.get('href')), ['/?provider=bountyoperator&model=cyber-qwen-27b-awq#workspace']);
-    assert.match(nodes.get('model-api-quickstart').textContent, /Qwen Cyber 27B AWQ \(cyber-qwen-27b-awq\) · \$3\/\$36 per 1M/);
-    assert.match(nodes.get('model-api-status').textContent, /^1 of 24 models available now\.$/);
-    assert.equal(top.heading.textContent, 'Available today');
-    assert.match(top.line.textContent, /^Qwen Cyber 27B AWQ \(cyber-qwen-27b-awq\): US\$3 per million input tokens/);
-    assert.deepEqual([top.start.dataset.state, top.start.dataset.open], ['open', 'true']);
-    assert.match(top.buy.textContent, /^Buy credit\./);
-  });
-
-  test('with buying closed, step 1 stops offering to buy credit and the line above does not say it again', async (t) => {
-    const nodes = setup(t, { ...OPEN, topups_enabled: false });
-    const top = topNodes(nodes);
-    await loadCatalog();
-    assert.equal(top.heading.textContent, 'Available today');
-    assert.deepEqual([top.start.dataset.state, top.start.dataset.open], ['open', 'true']);
-    assert.equal(top.buy.textContent, `${BUYING_CLOSED_STEP.title} ${BUYING_CLOSED_STEP.text}`);
-    assert.doesNotMatch(top.buy.textContent, /add US\$20/);
-    assert.equal(top.buy.children[0].tagName, 'strong');
-    assert.doesNotMatch(top.line.textContent, /Buying credit/);
-    assert.match(nodes.get('model-api-status').textContent, /Buying credit is closed right now\.$/);
-  });
-
-  test('a closed catalog says so in the heading and the line, and hides the steps and the first call', async (t) => {
-    const nodes = setup(t, { enabled: false, status: 'unavailable', topups_enabled: false, models: [{ ...DEFAULT_MODELS[0], availability: 'unavailable' }] });
-    const top = topNodes(nodes);
-    await loadCatalog();
-    assert.equal(top.heading.textContent, 'Not open right now');
-    assert.equal(top.line.textContent, 'No model can be bought or called. Reviews on your own AI provider API key work today.');
-    assert.deepEqual([top.start.dataset.state, top.start.dataset.open], ['closed', 'false']);
-    assert.match(nodes.get('model-api-status').textContent, /^Not open right now, so no model below can be bought or called\. Reviews on your own AI provider API key work today\.$/);
-    assert.doesNotMatch(nodes.get('model-api-status').textContent, /model key/);
-    const quickstart = nodes.get('model-api-quickstart');
-    const code = descendants(quickstart).find((node) => node.tagName === 'pre');
-    assert.equal(code.hidden, true);
-    assert.doesNotMatch(quickstart.textContent, /Choose an available model below/);
-    assert.match(quickstart.textContent, /Use Infron’s models with your own key below/);
-  });
-
-  test('a paused catalog says paused in the heading and the line, and hides the steps and the first call', async (t) => {
-    const nodes = setup(t, { enabled: false, status: 'paused', topups_enabled: false, models: [{ ...DEFAULT_MODELS[0], availability: 'paused' }] });
-    const top = topNodes(nodes);
-    await loadCatalog();
-    assert.equal(top.heading.textContent, 'Paused right now');
-    assert.match(top.line.textContent, /^No request runs and no credit can be bought until it resumes\./);
-    assert.deepEqual([top.start.dataset.state, top.start.dataset.open], ['paused', 'false']);
-    assert.match(nodes.get('model-api-status').textContent, /inference is paused/);
-  });
-
-  test('a paused catalog says paused on the cards too, and still offers no review', async (t) => {
-    const nodes = setup(t, { enabled: false, status: 'paused', topups_enabled: false, models: [{ ...DEFAULT_MODELS[0], availability: 'paused' }] });
-    await loadCatalog();
-    const catalog = nodes.get('model-api-catalog');
-    // A model that was on sale is paused, not "not available yet": only the 23 never listed are.
-    const groups = descendants(catalog).filter((node) => node.className === 'catalog-group').map((node) => node.textContent);
-    assert.deepEqual(groups, ['Paused (1)', 'Not available yet (23)']);
-    const cards = descendants(catalog).filter((node) => node.className === 'catalog-card');
-    const pills = (card) => descendants(card).filter((node) => node.className === 'catalog-pill' && node.dataset.availability).map((node) => node.textContent);
-    assert.equal(cards[0].attributes.get('aria-label'), 'Qwen Cyber 27B AWQ');
-    assert.deepEqual(pills(cards[0]), ['Paused']);
-    assert.deepEqual(pills(cards[1]), ['Not available yet']);
-    assert.match(cards[0].textContent, /Hosting provider: RunPod · Paused/);
-    assert.equal(reviewLinks(catalog).length, 0);
-    assert.equal(descendants(catalog).filter((node) => node.attributes.get('aria-label')?.endsWith('in quickstart snippet')).length, 0);
-    const code = descendants(nodes.get('model-api-quickstart')).find((node) => node.tagName === 'pre');
-    assert.equal(code.hidden, true);
-    assert.equal(code.textContent, '');
-  });
-
-  test('when the live check fails, the top stops claiming a model is available and hides the steps and the first call', async (t) => {
-    const nodes = setup(t, new Error('network unavailable'));
-    const top = topNodes(nodes);
-    await loadCatalog();
-    assert.equal(top.heading.textContent, 'Availability not checked');
-    assert.match(top.line.textContent, /^The live check did not answer/);
-    assert.doesNotMatch(top.line.textContent, /Qwen|US\$/);
-    assert.deepEqual([top.start.dataset.state, top.start.dataset.open], ['unknown', 'false']);
-    // The top and the status line above the cards agree.
-    assert.match(nodes.get('model-api-status').textContent, /Availability could not be checked/);
-  });
-
-  test('an answer without a model list counts as a failed check at the top too', async (t) => {
-    const nodes = setup(t, { enabled: true, topups_enabled: true });
-    const top = topNodes(nodes);
-    await loadCatalog();
-    assert.deepEqual([top.heading.textContent, top.start.dataset.state, top.start.dataset.open], ['Availability not checked', 'unknown', 'false']);
-  });
-
-  test('the review price view prints what a too-small balance needs, rounded up to the cent', async (t) => {
-    const glm = DEFAULT_MODELS.find((model) => model.id === 'glm-5.3-flash-cyber');
-    const nodes = setup(t, { ...OPEN, models: [...OPEN.models, { ...glm, availability: 'available' }] });
-    await loadCatalog();
-    const catalog = nodes.get('model-api-catalog');
-    const review = descendants(catalog).find((node) => node.tagName === 'button' && node.textContent === WORKLOADS.review.label);
-    review.listeners.get('click')();
-    const cards = descendants(nodes.get('model-api-catalog')).filter((node) => node.className === 'catalog-card');
-    const card = cards.find((node) => node.attributes.get('aria-label') === glm.name);
-    assert.match(card.textContent, /With US\$2Needs \$2\.20/);
-    assert.match(descendants(nodes.get('model-api-catalog')).find((node) => node.className === 'help catalog-count').textContent, /One review: 24K tokens in, 4K out$/);
-    // A workload too long for a model gets one wide box and no price.
-    const hermes = cards.find((node) => node.attributes.get('aria-label') === 'Hermes 4.3 36B');
-    const boxes = descendants(hermes).filter((node) => typeof node.className === 'string' && node.className.startsWith('catalog-rate'));
-    assert.deepEqual(boxes.map((node) => node.className), ['catalog-rates', 'catalog-rate catalog-rate--wide']);
-    assert.match(hermes.textContent, /Per reviewToo long for this model/);
-  });
-  test('availability filtering preserves the full catalog and only callable models offer setup', async (t) => {
-    const nodes = setup(t, OPEN);
-    await loadCatalog();
-    const catalog = nodes.get('model-api-catalog');
-    const setupButtons = () => descendants(catalog).filter((node) => node.attributes.get('aria-label')?.endsWith('in quickstart snippet'));
-    assert.equal(setupButtons().length, 1);
-    const filter = descendants(catalog).find((node) => node.tagName === 'button' && node.textContent.startsWith('Available now'));
-    filter.listeners.get('click')();
-    assert.deepEqual(descendants(catalog).filter((node) => node.className === 'catalog-card').map((node) => node.dataset.availability), ['available']);
-    const all = descendants(catalog).find((node) => node.tagName === 'button' && node.textContent.startsWith('All ('));
-    all.listeners.get('click')();
-    assert.equal(descendants(catalog).filter((node) => node.className === 'catalog-card').length, DEFAULT_MODELS.length);
-    assert.equal(setupButtons().length, 1);
-  });
-
-  test('an unavailable shared model never silently generates a request for another model', async (t) => {
-    const previous = globalThis.location;
-    globalThis.location = new URL('https://bountyoperator.com/model-api?model=orca-cyber-zero-1.5&lang=python');
-    t.after(() => {
-      if (previous === undefined) delete globalThis.location;
-      else globalThis.location = previous;
-    });
-    const nodes = setup(t, OPEN);
-    await loadCatalog();
-    const quickstart = nodes.get('model-api-quickstart');
-    const code = descendants(quickstart).find((node) => node.tagName === 'pre');
-    assert.equal(code.hidden, true);
-    assert.equal(code.textContent, '');
-    const actions = descendants(quickstart).find((node) => node.attributes.get('aria-label') === 'Snippet language');
-    assert.equal(actions.hidden, true);
-    const available = descendants(nodes.get('model-api-catalog')).find((node) => node.attributes.get('aria-label') === `Use ${OPEN.models[0].name} in quickstart snippet`);
-    available.listeners.get('click')();
-    assert.equal(code.hidden, false);
-    assert.equal(actions.hidden, false);
-    assert.ok(code.textContent.includes(`model="${OPEN.models[0].id}"`));
-    assert.ok(!code.textContent.includes('orca-cyber-zero-1.5'));
-  });
 });
 
 describe('result analysis', () => {
@@ -1380,10 +973,10 @@ describe('workbench fragment', () => {
     const dynamic = new Set([
       'wb-more-profiles',
       // Built by script inside the containers above.
-      'wb-privacy-ack', 'wb-files-toggle', 'wb-source-code', 'wb-upgrade-go', 'wb-upgrade-export', 'wb-run-ack', 'wb-result-tabs', 'wb-export-hosted',
+      'wb-privacy-ack', 'wb-files-toggle', 'wb-source-code', 'wb-limit-card', 'wb-limit-export', 'wb-run-ack', 'wb-result-tabs', 'wb-export-hosted',
       'wb-result-actions', 'wb-result-more', 'panel-raw',
       // Owned by other modules or pages.
-      'account-button', 'workspace',
+      'workspace',
     ]);
     const missing = [];
     for (const name of CORE_MODULES) {
@@ -1395,12 +988,14 @@ describe('workbench fragment', () => {
     assert.deepEqual(missing, []);
   });
 
-  test('the head is its title and its three tools, with no line that says what the form is', () => {
+  test('the head is its title, its three tools and the account button, with no line that says what the form is', () => {
     const head = String(workbench()).match(/<header class="wb__head">[\s\S]*?<\/header>/)[0];
     // The title stands alone: no lede under it, no paragraph of any kind.
     assert.match(head, /<div class="wb__intro">\s*<h2 id="wb-title">[^<]+<\/h2>\s*<\/div>/);
     assert.ok(!/<p\b/.test(head));
-    assert.deepEqual([...head.matchAll(/<button[^>]* id="([^"]+)"/g)].map((match) => match[1]), ['wb-example', 'wb-history-open', 'wb-clear']);
+    assert.deepEqual([...head.matchAll(/<button[^>]* id="([^"]+)"/g)].map((match) => match[1]), ['wb-example', 'wb-history-open', 'wb-clear', 'account-button']);
+    // Both words are in the page and the stylesheet shows one, so the button never changes its word after the first paint.
+    assert.match(head, /<span class="account-label account-label--new">Sign up<\/span><span class="account-label account-label--known">Sign in<\/span>/);
     // The option that printed the line went with it.
     assert.ok(!String(workbench({ lede: 'Choose a review and add your files.' })).includes('Choose a review'));
   });
@@ -1562,7 +1157,9 @@ describe('rules', () => {
     // Verdict text can wrap, and its container never widens the page.
     assert.match(base, /\.verdict--lg \{[^}]*white-space: normal;/);
     assert.match(base, /\n\.dossier \{[^}]*\boverflow: clip;[^}]*\}/);
-    assert.match(home, /\n\.home-hero \{[^}]*\boverflow-x: clip;[^}]*\}/);
+    // The first screen's name is one long line: its frame hides what does not fit.
+    const firm = (await readFile(new URL('../public/css/firm.css', import.meta.url), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.match(firm, /\n\.scan__window \{[^}]*\boverflow: hidden;[^}]*\}/);
   });
 
   test('no later rule undoes the phone fixes: every stylesheet is read', async () => {
@@ -1578,12 +1175,12 @@ describe('rules', () => {
     }
     // The 44px box is set once, for a reference that stands alone; nothing gives it back to one in a sentence.
     assert.equal(all.split('padding-block: 0.8125rem').length - 1, 1);
-    // Every rule for the verdict card and for the hero keeps the clip.
-    for (const [selector, property] of [['.dossier', 'overflow'], ['.home-hero', 'overflow-x']]) {
+    // Every rule for the verdict card and for the name on the first screen keeps its edge.
+    for (const [selector, value] of [['.dossier', 'clip'], ['.scan__window', 'hidden']]) {
       const blocks = [...all.matchAll(new RegExp(`(?:^|[\\n,])\\s*\\${selector} \\{([^}]*)\\}`, 'g'))].map((match) => match[1]);
       assert.ok(blocks.length > 0, selector);
-      assert.ok(blocks.some((block) => block.includes(`${property}: clip;`)), `${selector} clips`);
-      for (const block of blocks) assert.doesNotMatch(block, /\boverflow(?:-x|-y)?: (?!clip;)/, `${selector}: no other overflow`);
+      assert.ok(blocks.some((block) => block.includes(`overflow: ${value};`)), `${selector} clips`);
+      for (const block of blocks) assert.doesNotMatch(block, new RegExp(`\\boverflow(?:-x|-y)?: (?!${value};)`), `${selector}: no other overflow`);
     }
     // A stacked cell always wraps a long value.
     assert.doesNotMatch(all, /\.stack-table[^{}]*\{[^{}]*overflow-wrap: normal/);

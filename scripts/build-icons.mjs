@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Draws the site icons from Spec in web/site/components.mjs.
+// Draws the site icons from the geometric `b/` monogram in web/site/components.mjs.
 //
 //   node scripts/build-icons.mjs
 //
@@ -14,26 +14,22 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { BRAND_MARK, specMarkPaths } from '../web/site/components.mjs';
+import { BRAND_MARK, brandMarkPaths } from '../web/site/components.mjs';
 import { SITE } from '../web/site/layout.mjs';
 
 const PUBLIC_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'web', 'public');
-
-const TILE = BRAND_MARK.cream;
-const TILE_RING = BRAND_MARK.cream;
 const sharp = createRequire(path.join(PUBLIC_DIR, '..', 'package.json'))('sharp');
 
 function markPaths() {
-  return String(specMarkPaths());
+  return String(brandMarkPaths());
 }
 
-/** The browser-tab icon: the tile, with a ring in its own colour. */
+/** The browser-tab icon: the mark on its ink tile. */
 function tileSvg() {
-  const radius = BRAND_MARK.tileRadius;
+  const radius = Math.max(0, BRAND_MARK.tileRadius - 0.75);
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${BRAND_MARK.viewBox}">`,
-    `<rect width="64" height="64" rx="${radius}" fill="${TILE}"/>`,
-    `<rect x="0.75" y="0.75" width="62.5" height="62.5" rx="${radius - 0.75}" fill="none" stroke="${TILE_RING}" stroke-width="1.5"/>`,
+    `<rect x="0.75" y="0.75" width="62.5" height="62.5" rx="${radius}" fill="${BRAND_MARK.tile}" stroke="${BRAND_MARK.ring}" stroke-width="1.5"/>`,
     markPaths(),
     '</svg>',
   ].join('');
@@ -47,7 +43,7 @@ function fullBleedSvg(scale) {
   const offset = (32 * (1 - scale)).toFixed(3);
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${BRAND_MARK.viewBox}">`,
-    `<rect width="64" height="64" fill="${TILE}"/>`,
+    `<rect width="64" height="64" fill="${BRAND_MARK.tile}"/>`,
     `<g transform="translate(${offset} ${offset}) scale(${scale})">${markPaths()}</g>`,
     '</svg>',
   ].join('');
@@ -85,13 +81,13 @@ function webManifest() {
   const iconPath = (file) => `${file}?v=${SITE.iconVersion}`;
   const manifest = {
     name: SITE.name,
-    short_name: 'Operator',
+    short_name: 'Bounty Operator',
     description: SITE.summary,
     start_url: '/',
     scope: '/',
     display: 'minimal-ui',
-    background_color: SITE.themeColor.dark,
-    theme_color: SITE.themeColor.dark,
+    background_color: SITE.themeColor,
+    theme_color: SITE.themeColor,
     icons: [
       { src: iconPath('/icon-192.png'), sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: iconPath('/icon-512.png'), sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -114,9 +110,9 @@ async function main() {
   for (const size of icoSizes) icoImages.push({ size, png: await rasterise(tile, size) });
   await write('favicon.ico', packIco(icoImages));
 
-  await write('apple-touch-icon.png', await rasterise(fullBleedSvg(0.82), 180));
-  await write('icon-192.png', await rasterise(fullBleedSvg(0.82), 192));
-  await write('icon-512.png', await rasterise(fullBleedSvg(0.82), 512));
+  await write('apple-touch-icon.png', await rasterise(fullBleedSvg(0.80), 180));
+  await write('icon-192.png', await rasterise(fullBleedSvg(0.80), 192));
+  await write('icon-512.png', await rasterise(fullBleedSvg(0.80), 512));
   await write('site.webmanifest', webManifest());
   console.log('Wrote icon.svg, favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png, site.webmanifest');
 }

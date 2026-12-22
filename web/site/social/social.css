@@ -1,11 +1,11 @@
 @charset "UTF-8";
 
 /*
-  Bounty Operator: the social card (web/public/social-spec-v3.png)
+  Bounty Operator: the social card (web/public/social-firm-v1.png)
 
-  Loaded after base.css and home.css by web/site/social/card.html, which is
-  drawn at exactly 1200 x 630 and never served. Colours come from the base
-  tokens; the sizes here are fixed pixels because the canvas is.
+  Loaded after base.css and firm.css by web/site/social/card.html, rendered at
+  1200 x 630 and never served. The scan is styled in firm.css; this file sets
+  the frame around it. Every colour is a base.css token.
 */
 
 .social {
@@ -17,114 +17,80 @@
 }
 
 .social-card {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: 568px minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) 72px;
-  column-gap: 38px;
-  width: 1200px;
-  height: 630px;
-  padding: 44px 52px 0 60px;
-  overflow: hidden;
-  background: var(--bg);
-  color: var(--text);
-}
-
-.social-card__pitch {
   display: flex;
   flex-direction: column;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+}
+
+.social-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 48px 0;
 }
 
 .social-card__brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   font-family: var(--font-display);
-  font-size: 27px;
-  font-stretch: 100%;
-  font-weight: 800;
-  letter-spacing: -0.015em;
+  font-size: 24px;
+  font-stretch: var(--wide);
+  font-weight: 640;
+  letter-spacing: -0.01em;
 }
 
 .social-card__brand .brand__mark {
-  width: 46px;
-  height: 46px;
+  width: 36px;
+  height: 36px;
+}
+
+.social-card__url {
+  color: var(--muted);
+  font-size: 22px;
 }
 
 .social-card__title {
-  margin-top: auto;
-  margin-bottom: 20px;
-  font-size: 57px;
-  font-stretch: 110%;
-  font-weight: 820;
+  max-width: none;
+  margin: 24px 48px 26px;
+  font-size: 56px;
   line-height: 1.04;
-  letter-spacing: -0.022em;
-  text-wrap: balance;
 }
 
-/* The original Spec portrait, with the same framing as the homepage. */
-.social-card__shot {
-  align-self: center;
-  margin-bottom: 0;
-  overflow: hidden;
-  border-radius: 24px 24px 24px 6px;
-}
-
-.social-card__shot img {
-  display: block;
+/* The names fill the card, and the sources are left to the page. */
+.social-card .wrap {
   width: 100%;
-  height: auto;
+  max-width: none;
+  padding-inline: 48px;
 }
 
-.social-card__lede {
-  margin-bottom: 35px;
-  color: var(--muted);
-  font-size: 20px;
-  line-height: 1.5;
+.social-card .scan__inner {
+  justify-content: center;
+  padding-block: 0 4px;
 }
 
-.social-card__strip {
-  position: relative;
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-inline: -60px -52px;
-  padding-inline: 60px 52px;
-  border-top: 1px solid var(--line-strong);
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-display);
+.social-card .scan__row {
+  font-size: 132px;
+}
+
+.social-card .scan__row:first-of-type {
+  margin-top: 0;
+}
+
+.social-card .scan__row + .scan__row {
+  margin-top: 12px;
+}
+
+.social-card .scan__label {
+  font-size: 21px;
+}
+
+.social-card .scan__tag > span {
   font-size: 19px;
-  font-stretch: 96%;
-  font-weight: 720;
 }
 
-.social-card__proof,
-.social-card__price {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  white-space: nowrap;
-}
-
-.social-card__proof > span + span::before,
-.social-card__price > span + span::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 12px;
-  background: var(--stock);
-  vertical-align: middle;
-}
-
-.social-card__price {
-  color: var(--muted);
-}
-
-.social-card__price > span:last-child {
-  color: var(--accent);
+.social-card .scan__foot {
+  display: none;
 }

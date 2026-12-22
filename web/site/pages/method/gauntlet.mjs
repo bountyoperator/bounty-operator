@@ -1,4 +1,6 @@
-// /gauntlet: the Operator feature page. One run, eight stages, one verdict.
+// /gauntlet: one run, eight stages, one verdict. A full run needs an Operator
+// subscription, and Operator takes no new subscribers, so the page sends a new
+// visitor to the stage that decides most drafts and says who can run the rest.
 //
 // The dossier shown here is an invented example on a fictional protocol. The
 // page shows what a run returns. For each stage it gives the name, the
@@ -7,15 +9,14 @@
 
 import { button, dossier, faq, findingCard, html, inline, kv, sectionHeading, stackTable, statusChip, verdictChip } from '../../components.mjs';
 import { breadcrumbsLd, faqPageLd } from '../../layout.mjs';
-import { OPERATOR_LINE, RENEWAL } from '../../plans.mjs';
 import {
   GAUNTLET_EXAMPLE,
   LASTMOD,
+  PROVIDER_LIST,
   STAGES,
   STYLES,
   ctaBand,
   exampleFrame,
-  operatorActions,
   pageHero,
   pipeline,
   points,
@@ -23,6 +24,7 @@ import {
   relatedLinks,
   tickList,
   verdictList,
+  workbenchLink,
 } from './_shared.mjs';
 
 const PATH = '/gauntlet';
@@ -157,12 +159,12 @@ const HAND_OVER = [
 
 const FAQ_ITEMS = [
   {
-    q: 'What does a gauntlet run cost?',
-    a: 'The Gauntlet is part of Operator at US$10 per month, including US$2 Bounty Operator API credit per paid month. A run is eight reviews on your own model, so your provider bills eight model calls to your key.',
+    q: 'Who can start a full run?',
+    a: 'Existing Operator subscribers. Operator takes no new subscriptions. A run is eight reviews on your own model, so your provider bills eight model calls to your key.',
   },
   {
     q: 'Which model runs the stages?',
-    a: 'The one you choose, on your own API key: OpenRouter, Anthropic, OpenAI, Google Gemini, xAI, DeepSeek, Mistral, Groq, Infron, OrcaRouter or Bounty Operator. Your files and key pass through our server, which adds the method of each stage. No file, key or review is stored.',
+    a: `The one you choose, on your own API key: ${PROVIDER_LIST}. Your files and key pass through our server, which adds the method of each stage. No file, key or review is stored.`,
   },
   {
     q: 'Can I run the stages on a chat subscription or from a coding agent?',
@@ -177,19 +179,19 @@ const FAQ_ITEMS = [
     a: 'It reads the files you supply. The proof stage reads your test and its output and tells you the one run that is missing. You run it locally.',
   },
   {
-    q: 'What does the free plan show?',
-    a: 'The example on this page, and 1 review a day of any review type. Every gauntlet stage except the final verdict is also a review type you can run on its own.',
+    q: 'What can I run with a free account?',
+    a: 'Every stage except the final verdict, one at a time: each is a review type of its own, and a free account covers 1 review a day.',
   },
 ];
 
 const body = html`
 ${pageHero({
   trail: [{ label: 'Bounty Operator', href: '/' }, { label: 'Method', href: '/method' }, { label: 'Gauntlet' }],
-  stamp: statusChip('operator'),
+  chip: statusChip('operator', 'For existing subscribers'),
   title: 'Eight stages. One verdict.',
   lede: 'Give it your draft, code and programme rules. Get a verdict, the main blocker and the quickest fix.',
-  actions: operatorActions({ secondary: button({ label: 'See the eight stages', href: '#stages', size: 'lg' }) }),
-  note: 'US$10 per month. Runs on your own model and key.',
+  actions: html`${button({ label: 'Review my report', href: workbenchLink('report'), variant: 'primary', size: 'lg' })}${button({ label: 'See the eight stages', href: '#stages', size: 'lg' })}`,
+  note: 'A full run needs an existing Operator subscription. Every stage but the last also runs on its own: 1 free review a day.',
   after: proofLine(),
   aside: heroAside,
   stickyText: true,
@@ -300,20 +302,19 @@ ${pageHero({
 </section>
 
 ${ctaBand({
-  title: 'Run the gauntlet before the triager does',
-  lede: OPERATOR_LINE,
+  title: 'Start with the report stage',
+  lede: 'It checks every claim in your draft against the code you attach. Free, once a day, on your own model and key.',
   actions: [
-    { label: 'Get Operator', href: '/pricing' },
+    { label: 'Review my report', href: workbenchLink('report') },
     { label: 'Read the method', href: '/method' },
   ],
-  note: RENEWAL,
 })}
 
 <section class="section section--tight wrap">
   ${relatedLinks([
     { label: 'The twelve checks', href: '/method', text: 'The question each check asks, and why reports die on it.' },
     { label: 'Panel review', href: '/panel-review', text: '2 to 4 models on the same code, then a cross-check.' },
-    { label: 'Pricing', href: '/pricing', text: 'Free and Operator, side by side.' },
+    { label: 'Challenge a draft report', href: '/challenge-report', text: 'The report stage on its own, with an example.' },
   ])}
 </section>`;
 
@@ -322,7 +323,7 @@ export default {
   title: 'Gauntlet: eight-stage report check | Bounty Operator',
   description:
     'A run takes your draft through eight stages and returns one verdict, the main blocker and the quickest fix. Full example included.',
-  label: 'Gauntlet',
+  nav: 'open-source',
   styles: STYLES,
   jsonld: [breadcrumbsLd([{ name: 'Method', path: '/method' }, { name: 'Gauntlet', path: PATH }]), faqPageLd(FAQ_ITEMS)],
   lastmod: LASTMOD,

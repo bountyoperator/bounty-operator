@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review workbench for reports and contracts | Bounty Operator</title>
+<meta name="description" content="Check a bug report, a Solidity contract or other code against its source lines. Export it as a prompt with no account, or run it with your own API key.">
+<link rel="canonical" href="https://bountyoperator.com/workbench">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bounty Operator">
+<meta property="og:title" content="Review workbench for reports and contracts | Bounty Operator">
+<meta property="og:description" content="Check a bug report, a Solidity contract or other code against its source lines. Export it as a prompt with no account, or run it with your own API key.">
+<meta property="og:url" content="https://bountyoperator.com/workbench">
+<meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@BountyOperator">
+<meta name="twitter:creator" content="@Tradi3_">
+<meta name="twitter:title" content="Review workbench for reports and contracts | Bounty Operator">
+<meta name="twitter:description" content="Check a bug report, a Solidity contract or other code against its source lines. Export it as a prompt with no account, or run it with your own API key.">
+<meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
+<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
+<link rel="manifest" href="/site.webmanifest?v=bo-v5">
+<link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/firm.css">
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/workbench.css">
+<link rel="stylesheet" href="/css/runners.css">
+<link rel="stylesheet" href="/css/account.css">
+<link rel="modulepreload" href="/profiles.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/providers.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/review-core.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/api.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/dossier.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/events.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/files.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/gauntlet.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/github-ui.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/history.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/panel.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/pasteback.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/providers-ui.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/results.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/run.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/source-pane.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/state.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/ui.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/workbench.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/billing-ui.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/passkey.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/portal.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/evidence.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/parse.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/app/blocked.mjs" fetchpriority="low">
+<link rel="modulepreload" href="/github.mjs" fetchpriority="low">
+<script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
+<script type="module" src="/app/main.mjs" fetchpriority="low"></script>
+<script type="module" src="/app/account.mjs" fetchpriority="low"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bounty Operator","item":"https://bountyoperator.com/"},{"@type":"ListItem","position":2,"name":"Open Source","item":"https://bountyoperator.com/open-source"},{"@type":"ListItem","position":3,"name":"Review workbench","item":"https://bountyoperator.com/workbench"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bounty Operator review workbench","url":"https://bountyoperator.com/workbench","applicationCategory":"SecurityApplication","operatingSystem":"Web","isAccessibleForFree":true,"description":"A free workbench that checks a bug report, a Solidity contract or other code against its source lines, by prompt export or with your own API key.","creator":{"@type":"Person","name":"Tradi3","url":"https://immunefi.com/profile/Tradi3/","sameAs":["https://audits.sherlock.xyz/watson/Tradi3","https://cantina.xyz/u/Tradi3","https://x.com/Tradi3_"]},"offers":{"@type":"Offer","name":"Free, by prompt export","price":"0","priceCurrency":"USD","url":"https://bountyoperator.com/workbench"}}</script>
+</head>
+<body>
+<!--
+THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
+COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
+TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
+FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
+-->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header__shell">
+<div class="site-header__inner">
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">Systems</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
+<div class="site-header__actions">
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
+</div>
+</div>
+</div>
+</header>
+<main id="main" tabindex="-1">
+
+
+<div class="wrap">
+  <header class="page-head page-field">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Bounty Operator</a></li><li><a href="/open-source">Open Source</a></li><li aria-current="page">Review workbench</li></ol></nav>
+    <h1>Check a report or a contract in your browser</h1>
+    <p class="lede">Every claim is held against the source lines you supply. Export the review as a prompt with no account, or run it with your own API key.</p>
+    <div class="cluster page-head__actions">
+      <a class="btn btn--primary btn--lg" href="/workbench?profile=report&amp;via=export#workspace"><span class="btn__label">Start a review</span></a>
+      <a class="btn btn--secondary btn--lg" href="/workbench?start=example&amp;example=confirmed-critical#workspace" data-demo data-example="confirmed-critical"><span class="btn__label">Open an example</span></a>
+    </div>
+  </header>
+</div>
+<section class="section wrap wb" id="workspace" aria-labelledby="wb-title" data-step="files">
+<header class="wb__head">
+<div class="wb__intro">
+<h2 id="wb-title">Run a review</h2>
+</div>
+<div class="wb__tools no-print">
+<button class="btn btn--quiet btn--sm" type="button" id="wb-example" data-example=""><span class="icon icon--play" aria-hidden="true"></span><span class="btn__label">Load the example</span></button>
+<button class="btn btn--quiet btn--sm" type="button" id="wb-history-open"><span class="icon icon--clock" aria-hidden="true"></span><span class="btn__label">History</span></button>
+<button class="btn btn--quiet btn--sm" type="button" id="wb-clear"><span class="icon icon--trash" aria-hidden="true"></span><span class="btn__label">Clear</span></button>
+<button class="btn btn--quiet btn--sm account-control" type="button" id="account-button"><span class="icon icon--user" aria-hidden="true"></span><span class="btn__label"><span class="account-label account-label--new">Sign up</span><span class="account-label account-label--known">Sign in</span></span></button>
+</div>
+</header>
+<div class="wb__bar no-print">
+<nav class="stepper wb__stepper" aria-label="Review steps"><ol><li><button class="stepper__step" type="button" data-state="current" aria-current="step" id="wb-step-files" data-step-target="files"><span class="stepper__marker"><span aria-hidden="true">1</span></span><span class="stepper__label">Load</span></button></li><li><button class="stepper__step" type="button" data-state="todo" id="wb-step-review" data-step-target="review"><span class="stepper__marker"><span aria-hidden="true">2</span></span><span class="stepper__label">Run</span></button></li><li><button class="stepper__step" type="button" data-state="todo" id="wb-step-results" data-step-target="results"><span class="stepper__marker"><span aria-hidden="true">3</span></span><span class="stepper__label">Result</span></button></li></ol></nav>
+<div class="progress wb__progress" role="progressbar" aria-label="Review running"></div>
+<div class="notice notice--info wb__status" id="wb-status" role="status"></div>
+<p class="visually-hidden" id="wb-quiet" role="status"></p>
+</div>
+<div class="wb__panel" id="wb-panel-files" data-panel="files" role="group" aria-labelledby="wb-files-title">
+<h3 class="wb__title" id="wb-files-title" tabindex="-1">Add your files</h3>
+<div class="wb-sheet">
+<div class="wb-row">
+<h4 class="wb-row__label" id="wb-profile-label">Review type</h4>
+<div class="wb-row__body">
+<div class="wb-profiles" id="wb-profiles"></div>
+<div class="wb-detail" id="wb-profile-detail"></div>
+<div class="wb-mode" id="wb-mode" hidden>
+<div class="segmented" role="radiogroup" aria-label="Whose code this is">
+<label class="segmented__option"><input type="radio" name="wb-mode" value="bounty"><span>A bounty target</span></label>
+<label class="segmented__option"><input type="radio" name="wb-mode" value="own-code"><span>My own code</span></label>
+</div>
+<p class="help" id="wb-mode-help"></p>
+</div>
+</div>
+</div>
+<div class="wb-row">
+<h4 class="wb-row__label">Files</h4>
+<div class="wb-row__body">
+<div class="wb-drop" id="wb-drop">
+<span class="icon icon--upload wb-drop__icon" aria-hidden="true"></span>
+<p class="wb-drop__title">Drop files or a folder here</p>
+<p class="fine" id="wb-drop-limits">Source and text files. 120 KB per file. 240 KB, 50 files and 20,000 lines in total.</p>
+<div class="cluster cluster--tight wb-drop__actions">
+<button class="btn btn--secondary" type="button" id="wb-pick-files"><span class="icon icon--file" aria-hidden="true"></span><span class="btn__label">Choose files</span></button>
+<button class="btn btn--quiet" type="button" id="wb-pick-folder"><span class="btn__label">Choose a folder</span></button>
+</div>
+<input class="visually-hidden" type="file" id="wb-file-input" multiple tabindex="-1" aria-hidden="true">
+<input class="visually-hidden" type="file" id="wb-folder-input" webkitdirectory multiple tabindex="-1" aria-hidden="true">
+</div>
+<details class="disclosure" id="wb-paste">
+<summary class="disclosure__summary"><span class="wb-sum">Paste text</span><span class="disclosure__hint">Code, a draft report or tool output</span></summary>
+<div class="disclosure__body stack stack--12">
+<div class="field"><label class="label" for="wb-paste-text">Text</label><textarea class="textarea mono" id="wb-paste-text" name="wb-paste-text" rows="6" spellcheck="false" autocomplete="off"></textarea></div>
+<div class="field"><label class="label" for="wb-paste-name">File name</label><input class="input mono" id="wb-paste-name" name="wb-paste-name" type="text" spellcheck="false" autocomplete="off" maxlength="240"><p class="help" id="wb-paste-name-help">Named from what you paste. The review cites it by this name.</p></div>
+<div><button class="btn btn--secondary" type="button" id="wb-paste-add"><span class="icon icon--plus" aria-hidden="true"></span><span class="btn__label">Add as a file</span></button></div>
+</div>
+</details>
+<details class="disclosure" id="wb-github">
+<summary class="disclosure__summary"><span class="wb-sum">Import from GitHub</span><span class="disclosure__hint">A file, folder, repository or pull request link</span></summary>
+<div class="disclosure__body stack stack--12">
+<div class="field">
+<label class="label" for="wb-github-url">GitHub link</label>
+<div class="wb-inline">
+<input class="input mono" id="wb-github-url" name="wb-github-url" type="url" placeholder="https://github.com/owner/repo/tree/main/src" spellcheck="false" autocomplete="off" inputmode="url" aria-describedby="wb-github-help wb-github-status">
+<button class="btn btn--secondary" type="button" id="wb-github-go"><span class="icon icon--search" aria-hidden="true"></span><span class="btn__label">Find files</span></button>
+</div>
+<p class="help" id="wb-github-help">Files are read at one exact commit, straight from GitHub to this tab.</p>
+</div>
+<details class="wb-sub" id="wb-github-private">
+<summary class="wb-sub__summary">Private repository</summary>
+<div class="field"><label class="label" for="wb-github-token">GitHub token</label><input class="input mono" id="wb-github-token" name="wb-github-token" type="password" spellcheck="false" autocomplete="off"><p class="help" id="wb-github-token-help">A read-only token. It goes to api.github.com from this tab and is forgotten on reload.</p></div>
+</details>
+<p class="wb-note" id="wb-github-status" role="status"></p>
+</div>
+</details>
+<div class="notice notice--warn" id="wb-file-errors"></div>
+<ul class="wb-files" id="wb-files" aria-label="Loaded files"></ul>
+<div class="wb-meter" id="wb-meter" hidden></div>
+</div>
+</div>
+<div class="wb-row">
+<h4 class="wb-row__label"><label for="wb-focus">Focus</label></h4>
+<div class="wb-row__body">
+<textarea class="textarea" id="wb-focus" name="wb-focus" rows="3" maxlength="16000" aria-describedby="wb-focus-help"></textarea>
+<p class="help" id="wb-focus-help">Optional. Tell the review what to focus on. Left empty, it uses its standard request.</p>
+</div>
+</div>
+<div class="wb-row">
+<h4 class="wb-row__label">Evidence</h4>
+<div class="wb-row__body">
+<details class="disclosure" id="wb-evidence">
+<summary class="disclosure__summary"><span class="wb-sum">Program rules and PoC details</span><span class="disclosure__hint" id="wb-evidence-status"></span></summary>
+<div class="disclosure__body" id="wb-evidence-fields"></div>
+</details>
+</div>
+</div>
+<div class="wb-row">
+<h4 class="wb-row__label">Check</h4>
+<div class="wb-row__body">
+<div class="wb-privacy" id="wb-privacy" tabindex="-1"></div>
+<div class="wb-actions">
+<button class="btn btn--secondary" type="button" id="wb-preview"><span class="icon icon--eye" aria-hidden="true"></span><span class="btn__label">Preview the prompt</span></button>
+<button class="btn btn--primary" type="button" id="wb-continue"><span class="btn__label">Continue</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="wb__panel" id="wb-panel-review" data-panel="review" role="group" aria-labelledby="wb-review-title" hidden>
+<h3 class="wb__title" id="wb-review-title" tabindex="-1">Run it on your model</h3>
+<div class="wb-sheet">
+<div class="wb-row">
+<h4 class="wb-row__label">Input</h4>
+<div class="wb-row__body">
+<div class="wb-summary">
+<p class="wb-summary__text" id="wb-summary"></p>
+<button class="btn btn--quiet btn--sm" type="button" data-step-target="files"><span class="btn__label">Edit</span></button>
+</div>
+</div>
+</div>
+<div class="wb-row">
+<h4 class="wb-row__label" id="wb-via-label">Run with</h4>
+<div class="wb-row__body">
+<div class="wb-picks wb-picks--wide" id="wb-via" role="radiogroup" aria-labelledby="wb-via-label">
+<label class="wb-pick wb-pick--wide"><input type="radio" name="wb-via" value="export"><span class="wb-pick__body"><span class="wb-pick__name">My AI chat · no API key</span><span class="wb-pick__tag">Copy the prompt into your chat and paste the reply back. Code security, Solidity and draft-report reviews need no Bounty Operator account. Your chat provider’s limits apply.</span></span></label>
+<label class="wb-pick wb-pick--wide"><input type="radio" name="wb-via" value="connect"><span class="wb-pick__body"><span class="wb-pick__name">Connect OpenRouter</span><span class="wb-pick__tag">Use your own OpenRouter account. Choose a paid model or check the current free models below.</span></span></label>
+<label class="wb-pick wb-pick--wide"><input type="radio" name="wb-via" value="key"><span class="wb-pick__body"><span class="wb-pick__name">My own API key</span><span class="wb-pick__tag">OpenRouter, Infron, OrcaRouter, Anthropic, OpenAI, Gemini, xAI, DeepSeek, Mistral, Groq, Novita AI or Nebius.</span></span></label>
+</div>
+</div>
+</div>
+<div class="wb-row" id="wb-row-model">
+<h4 class="wb-row__label">Model and key</h4>
+<div class="wb-row__body">
+<div class="wb-fields">
+<div class="field" id="wb-provider-field">
+<label class="label" for="wb-provider">Provider</label>
+<select class="select" id="wb-provider" name="wb-provider"></select>
+</div>
+<div class="field">
+<label class="label" for="wb-model">Model</label>
+<input class="input mono" id="wb-model" name="wb-model" type="text" list="wb-models" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="200" aria-describedby="wb-model-help wb-model-error">
+<datalist id="wb-models"></datalist>
+<p class="help" id="wb-model-help"></p>
+<p class="field-error" id="wb-model-error" role="alert" hidden></p>
+</div>
+<details class="disclosure" id="wb-free-models" hidden>
+<summary class="disclosure__summary">Find a free OpenRouter model</summary>
+<div class="disclosure__body stack stack--12">
+<p class="help">Uses your OpenRouter account. A free Bounty Operator account covers one hosted review per UTC day. Free provider capacity and limits can change; there is no automatic switch to a paid model.</p>
+<div><button class="btn btn--secondary btn--sm" type="button" id="wb-load-free-models"><span class="btn__label">Check current free models</span></button></div>
+<div class="field"><label class="label" for="wb-free-model">Free model</label><select class="select" id="wb-free-model" name="wb-free-model" disabled aria-describedby="wb-free-status"><option value="">Check current models first</option></select></div>
+<p class="help" id="wb-free-status" role="status">The check fetches public model metadata only. It sends no files or API key.</p>
+<p class="help">For private reports, check the model host’s data policy first. <a class="link" href="/docs/model-selection#free">Free routes, limits and privacy</a>.</p>
+</div>
+</details>
+<div class="wb-connect" id="wb-connect">
+<div class="wb-connect__off" id="wb-or-off">
+<button class="btn btn--secondary" type="button" id="wb-or-connect"><span class="icon icon--key" aria-hidden="true"></span><span class="btn__label">Connect OpenRouter</span></button>
+<label class="check"><input class="check__box" type="checkbox" id="wb-or-keep" name="wb-or-keep"><span class="check__label">Keep the key for this tab session, so a reload stays connected</span></label>
+</div>
+<div class="wb-connect__on" id="wb-or-on" hidden>
+<p class="wb-connect__state"><span class="chip status" data-status="done">Connected</span><span id="wb-or-state">OpenRouter key held in this tab.</span></p>
+<button class="btn btn--quiet btn--sm" type="button" id="wb-or-disconnect"><span class="btn__label">Disconnect</span></button>
+</div>
+<p class="field-error" id="wb-or-error" role="alert" hidden></p>
+</div>
+<div class="field" id="wb-key-field">
+<label class="label" for="wb-key" id="wb-key-label">API key</label>
+<div class="wb-inline">
+<input class="input mono" id="wb-key" name="wb-key" type="password" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="4096" aria-describedby="wb-key-help wb-key-error">
+<button class="btn btn--quiet" type="button" id="wb-key-forget"><span class="btn__label">Forget key</span></button>
+</div>
+<p class="help" id="wb-key-help">Held in memory for this tab and sent with the review request. Never stored. <a class="link" id="wb-key-link" target="_blank" rel="noopener noreferrer" href="https://openrouter.ai/settings/keys">Create a key</a></p>
+<div class="stack stack--12" id="wb-provider-signup" hidden>
+<p class="help">New to Novita? <a class="link" id="wb-provider-signup-link" target="_blank" rel="sponsored noopener noreferrer">Create a Novita account (affiliate link)</a>. We may earn a commission if you sign up and pay for Novita through this link. Commission does not determine our defaults or rankings.</p>
+<p class="help">Check Novita’s current model pricing and available credit, then create a key and paste it above. Novita bills model usage separately. A Bounty Operator account is still required: Free covers one hosted review per UTC day. <a class="link" href="/docs/model-selection#novita">Novita setup and privacy</a>.</p>
+</div>
+<p class="help wb-hint" id="wb-key-hint" role="status" hidden></p>
+<p class="field-error" id="wb-key-error" role="alert" hidden></p>
+</div>
+</div>
+</div>
+</div>
+<div class="wb-row" id="wb-row-run">
+<h4 class="wb-row__label">Run</h4>
+<div class="wb-row__body">
+<div class="wb-run-warn" id="wb-run-warn"></div>
+<div class="wb-limit" id="wb-limit" hidden></div>
+<div class="wb-actions" id="wb-run-actions">
+<button class="btn btn--primary" type="button" id="wb-run"><span class="btn__label">Run review</span></button>
+<p class="fine wb-quota" id="wb-quota"></p>
+</div>
+<div class="wb-live" id="wb-live" hidden>
+<div class="wb-live__head">
+<span class="chip status" data-status="running">Running</span>
+<span class="wb-live__clock num" id="wb-elapsed" aria-hidden="true">0:00</span>
+<span class="wb-live__what" id="wb-live-what"></span>
+<button class="btn btn--quiet btn--sm" type="button" id="wb-cancel"><span class="icon icon--x" aria-hidden="true"></span><span class="btn__label">Cancel</span></button>
+</div>
+<pre class="wb-live__text" id="wb-live-text" tabindex="0" role="log" aria-live="off" aria-label="The review as it is written"></pre>
+</div>
+</div>
+</div>
+<div class="wb-row" id="wb-row-gauntlet" hidden>
+<h4 class="wb-row__label">Gauntlet</h4>
+<div class="wb-row__body">
+<details class="disclosure">
+<summary class="disclosure__summary">Eight-stage review <span class="chip status" data-status="operator">Operator</span></summary>
+<div class="disclosure__body">
+<p class="wb-lead rn-lead">Eight stages on one finding, each reading the ones before it. The gates that end a report run first.</p>
+<ol class="rn-pipe" id="wb-gauntlet-stages" aria-label="Gauntlet stages"></ol>
+<div class="rn-note" id="wb-gauntlet-note"></div>
+<div class="wb-actions" id="wb-gauntlet-actions">
+<button class="btn btn--secondary" type="button" id="wb-gauntlet-run"><span class="icon icon--play" aria-hidden="true"></span><span class="btn__label">Run the gauntlet</span></button>
+<p class="fine wb-quota" id="wb-gauntlet-hint"></p>
+</div>
+<div class="wb-live" id="wb-gauntlet-live" hidden>
+<div class="wb-live__head">
+<span class="chip status" data-status="running">Running</span>
+<span class="wb-live__clock num" id="wb-gauntlet-elapsed" aria-hidden="true">0:00</span>
+<span class="wb-live__what" id="wb-gauntlet-what"></span>
+<button class="btn btn--quiet btn--sm" type="button" id="wb-gauntlet-cancel"><span class="icon icon--x" aria-hidden="true"></span><span class="btn__label">Cancel</span></button>
+</div>
+<pre class="wb-live__text" id="wb-gauntlet-text" tabindex="0" role="log" aria-live="off" aria-label="The stage as it is written"></pre>
+</div>
+</div></details>
+</div>
+</div>
+<div class="wb-row" id="wb-row-panel" hidden>
+<h4 class="wb-row__label">Panel</h4>
+<div class="wb-row__body">
+<details class="disclosure">
+<summary class="disclosure__summary">Compare multiple models <span class="chip status" data-status="operator">Operator</span></summary>
+<div class="disclosure__body">
+<p class="wb-lead rn-lead">Two to four models review the same files at once. One of them then cross-examines the reviews against the source and keeps what the code proves.</p>
+<div class="rn-seats" id="wb-panel-seats" role="group" aria-label="Panel models"></div>
+<div class="rn-note" id="wb-panel-note"></div>
+<div class="wb-actions" id="wb-panel-actions">
+<button class="btn btn--secondary" type="button" id="wb-panel-run"><span class="icon icon--play" aria-hidden="true"></span><span class="btn__label">Run the panel</span></button>
+<p class="fine wb-quota" id="wb-panel-hint"></p>
+</div>
+<div class="rn-streams" id="wb-panel-live" hidden></div>
+</div></details>
+</div>
+</div>
+<div class="wb-row" id="wb-row-prompt" hidden>
+<h4 class="wb-row__label">Prompt</h4>
+<div class="wb-row__body">
+<p class="wb-lead">Paste the prompt into a new chat with any model. It carries the method and your files, every line numbered.</p>
+<div class="wb-actions">
+<button class="btn btn--primary" type="button" id="wb-copy-prompt"><span class="icon icon--copy" aria-hidden="true"></span><span class="btn__label">Copy the prompt</span></button>
+<button class="btn btn--secondary" type="button" id="wb-download-prompt"><span class="icon icon--download" aria-hidden="true"></span><span class="btn__label">Download .md</span></button>
+<p class="fine wb-quota" id="wb-prompt-size"></p>
+</div>
+</div>
+</div>
+<div class="wb-row" id="wb-row-reply" hidden>
+<h4 class="wb-row__label"><label for="wb-reply">Reply</label></h4>
+<div class="wb-row__body">
+<textarea class="textarea mono" id="wb-reply" name="wb-reply" rows="8" placeholder="Paste the model&#39;s whole reply here." spellcheck="false" autocomplete="off" aria-describedby="wb-reply-help"></textarea>
+<p class="help" id="wb-reply-help">The result view and the packet are built in this tab. Nothing is sent.</p>
+<div class="wb-fields">
+<div class="field"><label class="label" for="wb-reply-model">Model that answered<span class="label__hint">Optional</span></label><input class="input mono" id="wb-reply-model" name="wb-reply-model" type="text" placeholder="gpt-6-astra" spellcheck="false" autocomplete="off" maxlength="200"></div>
+</div>
+<div class="wb-actions">
+<button class="btn btn--primary" type="button" id="wb-reply-build"><span class="btn__label">Build the result</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="wb__panel" id="wb-panel-results" data-panel="results" role="group" aria-labelledby="wb-results-title" hidden>
+<h3 class="wb__title" id="wb-results-title" tabindex="-1">Result</h3>
+<div class="wb-result" id="wb-result"></div>
+</div>
+<noscript><p class="notice notice--warn"><span class="notice__content">The workbench runs in the browser and needs JavaScript. The <a class="link" href="/mcp">MCP server</a> runs the same reviews from an editor.</span></p></noscript>
+</section>
+
+<section class="section section--tight wrap" id="examples" aria-labelledby="examples-title">
+  <header class="section-head"><div class="section-head__text"><h2 id="examples-title">Two finished reviews to open</h2><p class="lede">Both protocols are invented for the example. The reviews are real answers from a model.</p></div></header>
+  <div class="saved">
+    <article class="saved__item" aria-labelledby="saved-confirmed-critical">
+      <h3 id="saved-confirmed-critical">This Critical holds</h3>
+      <p class="saved__text">The draft claims a three-of-five approval can be bypassed. The code and the proof support it.</p>
+      <p><a class="link" href="/workbench?start=example&example=confirmed-critical#workspace" data-example="confirmed-critical">Open this review <span class="icon icon--arrow-right" aria-hidden="true"></span></a></p>
+      <div class="slip">
+<div class="slip__head"><p class="slip__form">Draft report</p><p><span class="chip status" data-status="example">Example</span></p></div>
+<dl class="slip__fields">
+<div class="slip__field slip__field--wide slip__field--title"><dt>Title</dt><dd class="slip__title">execute() counts a repeated signature as a new approval, so one owner moves the whole treasury</dd></div>
+<div class="slip__field"><dt>Draft claims</dt><dd><span class="chip sev" data-sev="critical">Critical</span></dd></div>
+<div class="slip__field"><dt>Code supports</dt><dd><span class="chip sev" data-sev="critical">Critical</span></dd></div>
+<div class="slip__field slip__field--wide slip__field--review"><dt>Review</dt><dd class="slip__headline">execute() counts one owner&#39;s repeated signature as threshold approvals; the draft&#39;s claims, proof and fix all hold.</dd></div>
+<div class="slip__field slip__field--wide slip__field--source"><dt>Source</dt><dd><span class="ref" title="input-1/src/HalyardTreasury.sol:76-81"><span class="ref__file">input-1/src/HalyardTreasury.sol</span><span class="ref__lines">:76-81</span></span><figure class="code code--numbered code--wrap slip__code"><pre class="code__pre" tabindex="0" role="region" aria-label="input-1/src/HalyardTreasury.sol, lines 76 to 81"><code><span class="code__line" data-n="76">uint256 approvals;
+</span><span class="code__line is-hl" data-n="77">for (uint256 i = 0; i &lt; signatures.length; i++) {
+</span><span class="code__line is-hl" data-n="78">    address signer = _recover(digest, signatures[i]);
+</span><span class="code__line is-hl" data-n="79">    if (isOwner[signer]) approvals++;
+</span><span class="code__line is-hl" data-n="80">}
+</span><span class="code__line" data-n="81">if (approvals &lt; threshold) revert NotEnoughApprovals(approvals, threshold);
+</span></code></pre></figure></dd></div>
+<div class="slip__field slip__field--wide slip__field--verdict"><dt>Verdict</dt><dd class="slip__verdict"><span class="chip verdict verdict--lg" data-verdict="submit">Submit</span><span class="slip__dater">2 Oct 2026 · anthropic/claude-opus-5.5</span></dd></div>
+</dl>
+</div>
+    </article>
+    <article class="saved__item" aria-labelledby="saved-critical-to-medium">
+      <h3 id="saved-critical-to-medium">This Critical becomes a Medium</h3>
+      <p class="saved__text">The draft claims the staked funds can be stolen. The code only lets the reward budget go.</p>
+      <p><a class="link" href="/workbench?start=example&example=critical-to-medium#workspace" data-example="critical-to-medium">Open this review <span class="icon icon--arrow-right" aria-hidden="true"></span></a></p>
+      <div class="slip">
+<div class="slip__head"><p class="slip__form">Draft report</p><p><span class="chip status" data-status="example">Example</span></p></div>
+<dl class="slip__fields">
+<div class="slip__field slip__field--wide slip__field--title"><dt>Title</dt><dd class="slip__title">Missing checkpoint in stake() lets anyone drain TesseraStaking and lock every staker&#39;s funds</dd></div>
+<div class="slip__field"><dt>Draft claims</dt><dd><s class="slip__claimed"><span class="chip sev" data-sev="critical">Critical</span></s></dd></div>
+<div class="slip__field"><dt>Code supports</dt><dd><span class="chip sev" data-sev="medium">Medium</span></dd></div>
+<div class="slip__field slip__field--wide slip__field--review"><dt>Review</dt><dd class="slip__headline">stake() skips settlement, so a fresh staker claims the whole reward reserve; principal is untouched, so the bug is Medium, not Critical</dd></div>
+<div class="slip__field slip__field--wide slip__field--source"><dt>Source</dt><dd><span class="ref" title="input-1/src/TesseraStaking.sol:87-94"><span class="ref__file">input-1/src/TesseraStaking.sol</span><span class="ref__lines">:87-94</span></span><figure class="code code--numbered code--wrap slip__code"><pre class="code__pre" tabindex="0" role="region" aria-label="input-1/src/TesseraStaking.sol, lines 87 to 90"><code><span class="code__line" data-n="87">function stake(uint256 amount) external {
+</span><span class="code__line" data-n="88">    if (amount == 0) revert ZeroAmount();
+</span><span class="code__line is-hl" data-n="89">    _updateGlobal();
+</span><span class="code__line" data-n="90">    balanceOf[msg.sender] += amount;
+</span></code></pre></figure></dd></div>
+<div class="slip__field slip__field--wide slip__field--verdict"><dt>Verdict</dt><dd class="slip__verdict"><span class="chip verdict verdict--lg" data-verdict="rewrite-then-submit">Rewrite, then submit</span><span class="slip__dater">2 Oct 2026 · anthropic/claude-opus-5.5</span></dd></div>
+</dl>
+</div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--tight wrap" aria-labelledby="verdicts-title">
+  <header class="section-head"><div class="section-head__text"><h2 id="verdicts-title">Every review ends in one of five verdicts</h2><p class="lede">One decision, with the file and line behind it. The draft stays yours to rewrite.</p></div></header>
+  <ul class="home-verdicts">
+    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="submit">Submit</span><p class="home-verdicts__text">Every decisive claim is backed by the supplied code and proof. File it.</p></li>
+    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="rewrite-then-submit">Rewrite, then submit</span><p class="home-verdicts__text">The finding holds. The draft misstates its severity, impact, preconditions or fix.</p></li>
+    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="prove-first">Prove first</span><p class="home-verdicts__text">The claimed impact is not demonstrated on the real path yet. One artefact is missing.</p></li>
+    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="hold-duplicate">Hold: duplicate</span><p class="home-verdicts__text">A known issue, an audit note, a branch or your own earlier report has the same root cause or the same fix.</p></li>
+    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="drop">Drop</span><p class="home-verdicts__text">The code contradicts the root cause, the behaviour is the design, or the rules exclude it.</p></li></ul>
+</section>
+<div class="wrap">
+  <section class="closing-band" aria-labelledby="next-step">
+<div class="closing-band__text"><h2 class="closing-band__title" id="next-step">Have a person read it too</h2><p class="closing-band__lede">Tradi3 reviews a single change from $4,500, in 3 to 5 working days.</p></div>
+<div class="closing-band__actions"><div class="cluster"><a class="btn btn--primary btn--lg" href="/contact"><span class="btn__label">Request an audit</span></a><a class="btn btn--secondary btn--lg" href="/services#pricing"><span class="btn__label">Services and prices</span></a></div></div>
+</section>
+</div>
+</main>
+<footer class="site-footer theme-dark">
+<div class="wrap site-footer__grid">
+<div class="site-footer__brand">
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<p class="site-footer__promise">Direct security audits, proved with code.</p>
+<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
+</div>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
+</div>
+<div class="wrap">
+<div class="site-footer__base">
+<p>Built by <a href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer">Tradi3</a></p>
+<p><button class="motion-toggle" type="button" data-motion-toggle hidden>Pause motion</button></p>
+<p><a href="mailto:audits@bountyoperator.com">audits@bountyoperator.com</a></p>
+</div>
+</div>
+</footer>
+<dialog id="cmdk-dialog" class="dialog cmdk" aria-labelledby="cmdk-title" closedby="any">
+<header class="cmdk__head">
+<span class="icon icon--search" aria-hidden="true"></span>
+<h2 id="cmdk-title" class="visually-hidden">Search the site</h2>
+<input id="cmdk-input" class="cmdk__input" type="search" autocomplete="off" spellcheck="false" placeholder="Find a page or a report" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-labelledby="cmdk-title">
+<button class="dialog__close" type="button" data-close-dialog aria-label="Close search"><span class="icon icon--x" aria-hidden="true"></span></button>
+</header>
+<div class="cmdk__body">
+<ul id="cmdk-list" class="cmdk__list" role="listbox" aria-label="Results"></ul>
+<p id="cmdk-empty" class="cmdk__empty" hidden>Nothing matches.</p>
+</div>
+<footer class="cmdk__foot">
+<p class="cmdk__hints"><span><kbd>↑</kbd><kbd>↓</kbd> Move</span><span><kbd>↵</kbd> Open</span><span><kbd>Esc</kbd> Close</span></p>
+<p id="cmdk-status" class="cmdk__status" role="status" aria-live="polite"></p>
+</footer>
+</dialog>
+<dialog class="dialog dialog--lg" id="wb-github-dialog" aria-labelledby="wb-github-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="wb-github-dialog-title">Import from GitHub</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"><p class="wb-gh__source" id="wb-gh-source"></p>
+<div class="wb-gh__filters">
+<div class="field wb-gh__search">
+<label class="label" for="wb-gh-search">Filter by path</label>
+<input class="input mono" id="wb-gh-search" name="wb-gh-search" type="search" placeholder="src/vault" spellcheck="false" autocomplete="off">
+</div>
+<label class="check"><input class="check__box" type="checkbox" id="wb-gh-skip" name="wb-gh-skip" checked><span class="check__label">Skip tests, mocks and lib</span></label>
+</div>
+<div class="wb-gh__exts" id="wb-gh-exts" role="group" aria-label="File types"></div>
+<div class="wb-gh__tree" id="wb-gh-tree" role="group" aria-label="Files in the repository"></div>
+<p class="wb-note" id="wb-gh-note"></p>
+<div class="notice notice--error" id="wb-gh-status" role="alert"></div></div><footer class="dialog__foot"><p class="wb-gh__meter num" id="wb-gh-meter" role="status"></p>
+<button class="btn btn--quiet" type="button" data-close-dialog=""><span class="btn__label">Cancel</span></button>
+<button class="btn btn--primary" type="button" id="wb-gh-import"><span class="btn__label">Import</span></button></footer></dialog>
+<dialog class="dialog dialog--lg" id="wb-preview-dialog" aria-labelledby="wb-preview-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="wb-preview-dialog-title">The prompt your model receives</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"><p class="wb-note" id="wb-preview-note"></p>
+<figure class="code code--wrap wb-preview">
+<pre class="code__pre" id="wb-preview-text" tabindex="0" role="region" aria-label="Prompt"></pre>
+</figure>
+<div class="notice notice--info" id="wb-preview-status" role="status"></div></div><footer class="dialog__foot"><button class="btn btn--secondary" type="button" id="wb-preview-download"><span class="icon icon--download" aria-hidden="true"></span><span class="btn__label">Download .md</span></button>
+<button class="btn btn--primary" type="button" id="wb-preview-copy"><span class="icon icon--copy" aria-hidden="true"></span><span class="btn__label">Copy the prompt</span></button></footer></dialog>
+<dialog class="dialog dialog--lg" id="wb-source-dialog" aria-labelledby="wb-source-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="wb-source-dialog-title">Cited lines</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"><div class="wb-source" id="wb-source-body"></div></div><footer class="dialog__foot"><p class="wb-gh__meter" id="wb-source-meta" role="status"></p>
+<button class="btn btn--quiet" type="button" id="wb-source-all"><span class="btn__label">Show the whole file</span></button>
+<button class="btn btn--secondary" type="button" id="wb-source-copy"><span class="icon icon--copy" aria-hidden="true"></span><span class="btn__label">Copy the lines</span></button></footer></dialog>
+<dialog class="dialog dialog--md" id="wb-history-dialog" aria-labelledby="wb-history-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="wb-history-dialog-title">Local history</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"><label class="check"><input class="check__box" type="checkbox" id="wb-history-on" name="wb-history-on"><span class="check__label">Keep finished reviews in this browser</span></label>
+<p class="help" id="wb-history-help">Off by default. When on, each finished review is saved in this browser as its packet and manifest. Source files and keys are never saved. Nothing is uploaded.</p>
+<div class="notice notice--info" id="wb-history-status" role="status"></div>
+<ul class="wb-history" id="wb-history-list" aria-label="Saved reviews"></ul></div><footer class="dialog__foot"><button class="btn btn--danger" type="button" id="wb-history-clear"><span class="btn__label">Delete all</span></button>
+<button class="btn btn--secondary" type="button" id="wb-history-export"><span class="icon icon--download" aria-hidden="true"></span><span class="btn__label">Export all</span></button></footer></dialog><dialog class="dialog dialog--sm account-dialog" id="account-dialog" aria-labelledby="account-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="account-dialog-title">Sign in</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"></div></dialog>
+<dialog class="dialog dialog--lg portal" id="portal-dialog" aria-labelledby="portal-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="portal-dialog-title">Account</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"></div></dialog>
+<dialog class="dialog dialog--sm reauth-dialog" id="reauth-dialog" aria-labelledby="reauth-dialog-title" closedby="any"><header class="dialog__head"><h2 class="dialog__title" id="reauth-dialog-title">Confirm it&#39;s you</h2><button class="dialog__close" type="button" data-close-dialog aria-label="Close"><span class="icon icon--x" aria-hidden="true"></span></button></header><div class="dialog__body"></div></dialog>
+</body>
+</html>

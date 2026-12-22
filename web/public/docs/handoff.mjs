@@ -1,7 +1,7 @@
 // Sends a worked example from a docs page into the workbench.
 //
 // The contract with the workbench: write sessionStorage["bo:handoff"] as JSON
-// { files: [{ name, content }], profile, focus, context } and go to /#workspace.
+// { files: [{ name, content }], profile, focus, context } and go to /workbench#workspace.
 //
 // A control opts in with data-handoff="<example id>". It is an ordinary link to
 // the workbench, so it still works when this script or session storage is not
@@ -11,7 +11,7 @@
 // fetched and nothing leaves the browser.
 
 const STORAGE_KEY = 'bo:handoff';
-const WORKBENCH = '/#workspace';
+const WORKBENCH = '/workbench#workspace';
 
 /** The text of the code block inside the element with this id. */
 function codeText(id) {

@@ -318,17 +318,16 @@ describe('ApiError mapping', () => {
   test('a coded Worker body becomes code, status, message and data', async () => {
     const { ApiError, toApiError } = await loadApi();
     const error = toApiError(429, {
-      error: "Today's free review is used. The next one opens at 00:00 UTC. Operator has no daily limit.",
+      error: "Today's free review is used. The next one opens at 00:00 UTC. Copy-paste reviews in your chat app have no limit.",
       code: 'daily_used',
       resetsAt: '2026-10-03T00:00:00.000Z',
-      upgradeUrl: 'https://bountyoperator.com/pricing',
     });
     assert.ok(error instanceof ApiError && error instanceof Error);
     assert.equal(error.name, 'ApiError');
     assert.equal(error.code, 'daily_used');
     assert.equal(error.status, 429);
     assert.match(error.message, /^Today's free review is used\./);
-    assert.deepEqual(error.data, { resetsAt: '2026-10-03T00:00:00.000Z', upgradeUrl: 'https://bountyoperator.com/pricing' });
+    assert.deepEqual(error.data, { resetsAt: '2026-10-03T00:00:00.000Z' });
   });
 
   test('privacy findings and provider details travel in data', async () => {
@@ -788,7 +787,7 @@ describe('streamReview', () => {
     mockFetch({
       'GET /api/account': () => jsonResponse(ACCOUNT),
       'POST /api/review': () =>
-        jsonResponse({ error: "Today's free review is used.", code: 'daily_used', resetsAt: '2026-10-03T00:00:00.000Z', upgradeUrl: 'https://bountyoperator.com/pricing' }, 429),
+        jsonResponse({ error: "Today's free review is used.", code: 'daily_used', resetsAt: '2026-10-03T00:00:00.000Z' }, 429),
     });
     const ended = [];
     const result = await api.streamReview(REVIEW_BODY, {
@@ -927,51 +926,29 @@ describe('streamReview', () => {
     }
   });
 
-  test('a status before the review reaches onStatus, and null withdraws it when the text starts', async () => {
+  test('keep-alives and events the client does not know are skipped', async () => {
     const api = await loadApi();
-    const starting = { state: 'starting', message: 'Starting the model. The first request after a quiet spell can take up to 10 minutes; you are not charged for the wait.' };
     mockFetch({
       'GET /api/account': () => jsonResponse(ACCOUNT),
       'POST /api/review': ({ init }) =>
         sseResponse(
           [
-            sse('status', starting),
             ': keep-alive\n\n',
+            // A Worker from before the Model API closed says this once.
+            sse('status', { state: 'starting', message: 'Starting the model.' }),
+            'event: status\ndata: not json\n\n',
             ': keep-alive\n\n',
             sse('delta', { text: DONE.review.slice(0, 10) }),
-            // A status once the review is arriving is old news: it is dropped.
-            sse('status', starting),
+            ': keep-alive\n\n',
             sse('delta', { text: DONE.review.slice(10) }),
             sse('done', DONE),
           ],
           { signal: init.signal },
         ),
     });
-    const calls = [];
-    const result = await api.streamReview(REVIEW_BODY, {
-      onStatus: (status) => calls.push(['status', status]),
-      onDelta: (piece) => calls.push(['delta', piece]),
-    });
-    assert.deepEqual(result, DONE);
-    assert.deepEqual(calls, [
-      ['status', starting],
-      ['status', null],
-      ['delta', DONE.review.slice(0, 10)],
-      ['delta', DONE.review.slice(10)],
-    ]);
-  });
-
-  test('a status the client cannot use is ignored, and a review without one never hears onStatus', async () => {
-    for (const status of [{ state: 'starting' }, { message: 'No state.' }, { state: 'starting', message: '' }, 'not json']) {
-      const api = await loadApi();
-      mockFetch({
-        'GET /api/account': () => jsonResponse(ACCOUNT),
-        'POST /api/review': ({ init }) => sseResponse([typeof status === 'string' ? `event: status\ndata: ${status}\n\n` : sse('status', status), sse('delta', { text: DONE.review }), sse('done', DONE)], { signal: init.signal }),
-      });
-      const heard = [];
-      assert.deepEqual(await api.streamReview(REVIEW_BODY, { onStatus: (value) => heard.push(value) }), DONE);
-      assert.deepEqual(heard, [], JSON.stringify(status));
-    }
+    const pieces = [];
+    assert.deepEqual(await api.streamReview(REVIEW_BODY, { onDelta: (piece) => pieces.push(piece) }), DONE);
+    assert.deepEqual(pieces, [DONE.review.slice(0, 10), DONE.review.slice(10)]);
   });
 
   test('an error event after the stream opened and before any text fails with its code and no partial text', async () => {
@@ -981,29 +958,26 @@ describe('streamReview', () => {
       'POST /api/review': ({ init }) =>
         sseResponse(
           [
-            sse('status', { state: 'starting', message: 'Starting the model.' }),
             ': keep-alive\n\n',
             sse('error', { error: 'Provider had a server error (HTTP 503). Run the review again in a minute.', code: 'provider', kind: 'server' }),
           ],
           { signal: init.signal },
         ),
     });
-    const heard = [];
-    const result = await api.streamReview(REVIEW_BODY, { onStatus: (status) => heard.push(['status', status]), onError: (error) => heard.push(['error', error]) });
+    const failures = [];
+    const result = await api.streamReview(REVIEW_BODY, { onError: (error) => failures.push(error) });
     assert.equal(result, null);
-    assert.deepEqual(heard.map(([kind, value]) => (kind === 'error' ? kind : value)), [{ state: 'starting', message: 'Starting the model.' }, null, 'error'], 'the status is withdrawn before the failure is reported');
-    const failure = heard[2][1];
-    assert.equal(failure.code, 'provider');
-    assert.equal(failure.status, 0);
-    assert.deepEqual(failure.data, { kind: 'server' });
+    assert.equal(failures.length, 1);
+    assert.equal(failures[0].code, 'provider');
+    assert.equal(failures[0].status, 0);
+    assert.deepEqual(failures[0].data, { kind: 'server' });
   });
 
-  test('a stream that ends with no text withdraws its status: a done, or a dropped connection', async () => {
-    const starting = { state: 'starting', message: 'Starting the model.' };
+  test('a stream that ends with no text is a done, or a dropped connection', async () => {
     const empty = { ...DONE, review: '' };
     for (const [ending, events] of [
-      ['done', [sse('status', starting), ': keep-alive\n\n', sse('done', empty)]],
-      ['dropped', [sse('status', starting), ': keep-alive\n\n']],
+      ['done', [': keep-alive\n\n', sse('done', empty)]],
+      ['stream_ended', [': keep-alive\n\n']],
     ]) {
       const api = await loadApi();
       mockFetch({
@@ -1011,18 +985,9 @@ describe('streamReview', () => {
         'POST /api/review': ({ init }) => sseResponse(events, { signal: init.signal }),
       });
       const heard = [];
-      const result = await api.streamReview(REVIEW_BODY, {
-        onStatus: (status) => heard.push(status),
-        onDone: () => heard.push('done'),
-        onError: (error) => heard.push(error.code),
-      });
-      if (ending === 'done') {
-        assert.deepEqual(result, empty);
-        assert.deepEqual(heard, [starting, null, 'done'], 'null comes before onDone');
-      } else {
-        assert.equal(result, null);
-        assert.deepEqual(heard, [starting, null, 'stream_ended'], 'null comes before the failure');
-      }
+      const result = await api.streamReview(REVIEW_BODY, { onDone: () => heard.push('done'), onError: (error) => heard.push(error.code) });
+      assert.deepEqual(result, ending === 'done' ? empty : null);
+      assert.deepEqual(heard, [ending]);
     }
   });
 

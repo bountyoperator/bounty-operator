@@ -32,21 +32,19 @@ import {
   apiBillingReady,
   apiTopupsConfigClosure,
   apiTopupsDecision,
-  createCheckout,
   createPortal,
   customerFor,
   stripeClient,
   handleWebhook,
-  reconcileCheckout,
   resyncEndingSubscriptions,
 } from './billing.ts';
 import { VERSION, seconds } from './env.ts';
 import type { Call, Env } from './env.ts';
-import { CLIENT_EVENTS, count, isBot, isOwnCheck } from './funnel.ts';
+import { CLIENT_EVENTS, count, isBot } from './funnel.ts';
 import { METHOD_SOURCE, missingMethods } from './hosted.ts';
-import { ApiError, aliasRedirect, canonicalRedirect, compressPage, errorResponse, finalize, internalError, json, pageRedirect, readJson, redirectResponse } from './http.ts';
+import { ApiError, aliasRedirect, canonicalRedirect, compressPage, errorResponse, finalize, internalError, json, legacyWorkbenchRedirect, pageRedirect, readJson, redirectResponse } from './http.ts';
 import { mcpEndpoint, serverCardEndpoint } from './mcp.ts';
-import { reapStaleLeases, usage } from './quota.mjs';
+import { reapStaleLeases } from './quota.mjs';
 import { clientKey, edgeLimit, rateLimit } from './rate.ts';
 import { REVIEWS_PER_10_MIN, REVIEW_BODY_BYTES, parseReviewRequest, runHostedReview, streamHostedReview } from './review.ts';
 import { serveAsset } from './static.ts';
@@ -56,6 +54,7 @@ import { createApiTopup, reconcileApiTopup, resyncPendingTopups, topupsUnavailab
 import { inferenceBilling, inferenceCatalog, inferenceEndpoint, inferenceModels, shownInferenceStatus, topupBilling } from './inference.ts';
 import { reconcileRunpodBilling, supplierBudgetProviders, supplierBudgetShare, supplierBudgetShareProblem, supplierShareShortfalls, sweepSupplierBudgets } from './supplier-costs.ts';
 import { monitorRunpod } from './alerts.ts';
+import { auditRequest } from './audit-request.ts';
 import { boardRoute } from './board.ts';
 
 const AUTH_REQUESTS_PER_HOUR = 90;
@@ -158,6 +157,7 @@ async function health({ env }: Call): Promise<Response> {
       env.DB.prepare('SELECT total_micro FROM supplier_billing_buckets LIMIT 1'),
       env.DB.prepare('SELECT amount_micro FROM supplier_budget_adjustments LIMIT 1'),
       env.DB.prepare('SELECT last_sent FROM operator_alerts LIMIT 1'),
+      env.DB.prepare('SELECT id, delivery_status FROM audit_requests LIMIT 1'),
     ]);
     return json(body);
   } catch {
@@ -195,11 +195,10 @@ async function clientReview(call: Call): Promise<Response> {
   await rateLimit(call.env.DB, `review:${accountId}`, REVIEWS_PER_10_MIN, 600);
   const body = await readJson(call.request, REVIEW_BODY_BYTES);
   const input = parseReviewRequest(body);
-  // The local MCP server asks for the stream on a Bounty Operator model. Its
-  // response then starts at once, and the keep-alives carry it through a cold
-  // start longer than Node's fetch waits for response headers (300 seconds).
-  // Only those models stream here: a review on the caller's own key has no cold start.
-  if (body.stream === true && input.provider === 'bountyoperator') return streamHostedReview(call, accountId, input, 'mcp');
+  // The local MCP server asks for the stream. Its response then starts at once,
+  // so a slow model is not cut off where Node's fetch stops waiting for
+  // response headers (300 seconds). An older package reads the JSON answer.
+  if (body.stream === true) return streamHostedReview(call, accountId, input, 'mcp');
   return json(await runHostedReview(call, accountId, input, 'mcp'));
 }
 
@@ -236,9 +235,10 @@ function billingRoute(limitKey: string, max: number, handler: SessionHandler): H
   });
 }
 
-const checkout = billingRoute('billing', BILLING_REQUESTS_PER_10_MIN, async ({ env, ctx, request }, session) =>
-  json({ url: await createCheckout(env, ctx, session.account_id, isOwnCheck(request.headers.get('user-agent'))) }),
-);
+/** Operator takes no new subscribers. A page loaded before it closed still has the button. */
+async function checkout(): Promise<Response> {
+  throw new ApiError('Operator takes no new subscribers. The free plan works as usual.', 410, 'billing_closed');
+}
 
 const billingPortal = billingRoute('billing', BILLING_REQUESTS_PER_10_MIN, async ({ env }, session) =>
   json({ url: await createPortal(env, session.account_id) }),
@@ -284,12 +284,6 @@ const apiReconcile = billingRoute('api-reconcile', RECONCILES_PER_10_MIN, async 
   const body = await readJson(request, 1000);
   await reconcileApiTopup(env, stripeClient(env), session.account_id, body.sessionId);
   return json(await apiCreditData(env, session.account_id));
-});
-
-const reconcile = billingRoute('reconcile', RECONCILES_PER_10_MIN, async ({ env, ctx, request }, session) => {
-  const body = await readJson(request, 2000);
-  await reconcileCheckout(env, ctx, session.account_id, body.sessionId);
-  return json({ usage: await usage(env.DB, session.account_id, seconds()) });
 });
 
 async function stripeWebhook({ env, ctx, request }: Call): Promise<Response> {
@@ -356,10 +350,10 @@ const ROUTES: Readonly<Record<string, Readonly<Record<string, Handler>>>> = {
   '/api/mcp': { POST: mcpEndpoint },
   '/api/mcp/server-card': { GET: async (call: Call) => serverCardEndpoint(call) },
   '/api/event': { POST: fromSite(event) },
+  '/api/audit-request': { POST: fromSite(auditRequest) },
 
-  '/api/billing/checkout': { POST: checkout },
+  '/api/billing/checkout': { POST: fromSite(checkout) },
   '/api/billing/portal': { POST: billingPortal },
-  '/api/billing/reconcile': { POST: reconcile },
   [WEBHOOK_PATH]: { POST: stripeWebhook },
 };
 
@@ -427,8 +421,9 @@ async function purgeExpired(env: Env, now: number): Promise<Record<string, numbe
     env.DB.prepare('DELETE FROM stripe_events WHERE created_at < ?').bind(now - 30 * day),
     env.DB.prepare('DELETE FROM funnel_daily WHERE day < ?').bind(oldestFunnelDay),
     env.DB.prepare("DELETE FROM inference_requests WHERE status != 'running' AND created_at < ?").bind(now - 30 * day),
+    env.DB.prepare('DELETE FROM audit_requests WHERE created_at < ?').bind(now - 180 * day),
   ]);
-  const names = ['sessions', 'challenges', 'rateLimits', 'apiTokens', 'reviews', 'stripeEvents', 'funnelDays', 'apiRequests'];
+  const names = ['sessions', 'challenges', 'rateLimits', 'apiTokens', 'reviews', 'stripeEvents', 'funnelDays', 'apiRequests', 'auditRequests'];
   return Object.fromEntries(names.map((name, index) => [name, results[index].meta.changes]));
 }
 
@@ -442,6 +437,9 @@ export default {
 
     const location = canonicalRedirect(request.method, url, env.SITE_ORIGIN) ?? aliasRedirect(request.method, url) ?? pageRedirect(request.method, url);
     if (location) return finalize(redirectResponse(location), 'redirect', url.pathname);
+
+    const legacy = legacyWorkbenchRedirect(request.method, url);
+    if (legacy) return finalize(redirectResponse(legacy, 302), 'redirect', url.pathname);
 
     if (url.pathname.startsWith('/api/')) return finalize(await handleApi(call), 'api', url.pathname);
     if (url.pathname.startsWith('/v1/')) return finalize(await inferenceEndpoint(call), 'api', url.pathname);
@@ -480,7 +478,8 @@ export default {
     const purged = controller.cron === DAILY_CRON ? await purgeExpired(env, now) : {};
     const supplierBilling = controller.cron === DAILY_CRON ? await reconcileSupplierBilling(env, now) : null;
     // Watch RunPod funding and whether the Model API can sell, and email the owner when either needs attention.
-    const alerts = controller.cron === FREQUENT_CRON
+    // With the Model API switched off there is nothing to keep funded, so nobody is emailed about it.
+    const alerts = controller.cron === FREQUENT_CRON && env.INFERENCE_ENABLED === 'true'
       ? await monitorRunpod(env, now).catch((error: unknown) => {
           // The message names a table or a binding, never a secret, and is what makes the failure fixable.
           const message = (error instanceof Error ? error.message : String(error)).slice(0, 200);

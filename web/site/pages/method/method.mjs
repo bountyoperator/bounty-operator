@@ -204,13 +204,16 @@ ${pageHero({
     })}
     ${card({
       title: 'The full gauntlet',
-      meta: statusChip('operator', 'Operator · US$10/month'),
-      variant: 'accent',
+      meta: statusChip('operator', 'For existing subscribers'),
       body: html`<div class="stack stack--12">
         <p>A run takes the draft through all eight stages and ends in one verdict. Each stage reads the output of the stages before it.</p>
-        ${tickList(['Unlimited reviews', 'The Gauntlet and Panel review', '4 reviews running at once'])}
+        ${tickList([
+          'The main blocker, and the cheapest action that removes it',
+          'The severity your proof supports, and a filing deadline',
+          'Open to existing Operator subscribers. Operator takes no new ones',
+        ])}
       </div>`,
-      foot: html`<div class="cluster">${button({ label: 'See pricing', href: '/pricing', variant: 'primary' })}${button({ label: 'See a gauntlet run', href: '/gauntlet', variant: 'quiet' })}</div>`,
+      foot: html`${button({ label: 'See a gauntlet run', href: '/gauntlet', variant: 'secondary' })}`,
     })}
   </div>
 </section>
@@ -237,9 +240,9 @@ const articleLd = {
   description: DESCRIPTION,
   url: absoluteUrl(PATH),
   mainEntityOfPage: absoluteUrl(PATH),
-  datePublished: LASTMOD,
+  datePublished: '2026-10-03',
   dateModified: LASTMOD,
-  author: { '@type': 'Organization', name: SITE.builder.name, url: SITE.builder.url },
+  author: { '@type': 'Person', name: SITE.builder.name, url: SITE.builder.url },
   publisher: { '@type': 'Organization', name: SITE.name, url: `${SITE.origin}/`, logo: { '@type': 'ImageObject', url: absoluteUrl('/icon-512.png') } },
   image: absoluteUrl(SITE.defaultImage),
 };
@@ -262,7 +265,7 @@ export default {
   path: PATH,
   title: 'Why bug bounty reports get rejected | Bounty Operator',
   description: DESCRIPTION,
-  label: 'Method',
+  nav: 'open-source',
   styles: STYLES,
   og: { type: 'article', title: TITLE },
   jsonld: [breadcrumbsLd([{ name: 'Method', path: PATH }]), articleLd, checksLd],

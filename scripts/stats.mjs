@@ -168,11 +168,10 @@ export function report(rows, options, range, standing) {
   printTable(`Referrers: ${sum(referrers)}`, referrers, (_name, n) => percent(n, sum(referrers)));
 
   const registers = count('register');
-  const checkouts = count('checkout_created');
   const subscriptions = count('sub_active');
-  // After 0.9.17, register, login and checkout_created leave out our own checks
+  // After 0.9.17, register and login leave out our own checks
   // (scripts/check-agent.mjs and the account audit). sub_active is written when
-  // Stripe reports a payment, and Stripe does not say who started the checkout.
+  // Stripe reports a payment. Since 0.9.24 no new subscription can be started.
   printTable('Funnel', [
     ['pages seen', seen],
     ['page views', pageviews],
@@ -181,13 +180,10 @@ export function report(rows, options, range, standing) {
     ['review_ok', reviews],
     ['review_fail', count('review_fail')],
     ['quota_hit', count('quota_hit')],
-    ['checkout_created', checkouts],
     ['sub_active', subscriptions],
   ], (name) => {
     if (name === 'register') return seen > 0 ? `${percent(registers, seen)} of pages seen` : `${percent(registers, pageviews)} of page views`;
     if (name === 'review_ok') return `${percent(reviews, reviews + count('review_fail'))} of reviews started`;
-    if (name === 'checkout_created') return `${percent(checkouts, count('quota_hit'))} of quota hits`;
-    if (name === 'sub_active') return `${percent(subscriptions, checkouts)} of checkouts, ${percent(subscriptions, registers)} of registrations`;
     return '';
   });
 
@@ -209,7 +205,7 @@ export function report(rows, options, range, standing) {
   console.log(`\nMCP registries and monitors: ${count('mcp_crawler')} sessions, ${count('mcp_crawler_call')} tool calls`);
 
   const known = (event) => /^(pv|ref|review_ok|review_fail|review_withheld|mcp_call|mcp_client):/.test(event)
-    || ['page_seen', 'register', 'login', 'review_fail', 'quota_hit', 'checkout_created', 'sub_active', 'mcp_session', 'mcp_limited', 'mcp_crawler', 'mcp_crawler_call', 'browser_view'].includes(event);
+    || ['page_seen', 'register', 'login', 'review_fail', 'quota_hit', 'sub_active', 'mcp_session', 'mcp_limited', 'mcp_crawler', 'mcp_crawler_call', 'browser_view'].includes(event);
   const clientEvents = [...sums].filter(([event]) => !known(event)).sort((a, b) => b[1] - a[1]);
   printTable('Client events', clientEvents);
 

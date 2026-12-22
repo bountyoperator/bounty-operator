@@ -3,8 +3,8 @@
 //
 //   node docs/assets/capture.mjs
 //
-// Serves web/public on a throwaway local port, runs the bundled example in the
-// workbench and writes, next to this file:
+// Serves web/public on a throwaway local port, opens the bundled Tessera example
+// in the workbench and writes, next to this file:
 //
 //   review.png     the example review: the verdict, then each claim of the draft
 //   gauntlet.png   the example gauntlet dossier: verdict, blocker, the eight stages
@@ -124,7 +124,6 @@ try {
   const context = await browser.newContext({
     viewport: { width: CSS_WIDTH, height: 1200 },
     deviceScaleFactor: IMAGE_WIDTH / CSS_WIDTH,
-    colorScheme: 'dark',
     // The times in the images are UTC, whatever the clock of the machine that captures them.
     timezoneId: 'UTC',
     reducedMotion: 'reduce',
@@ -134,8 +133,7 @@ try {
     throw error;
   });
 
-  await page.goto(`${site.origin}/`, { waitUntil: 'networkidle' });
-  await page.click('[data-demo]');
+  await page.goto(`${site.origin}/workbench?start=example#workspace`);
   await page.waitForSelector('#wb-result[data-source="example"]', { state: 'visible' });
   await page.waitForTimeout(600);
 

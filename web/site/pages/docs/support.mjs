@@ -17,7 +17,7 @@ import { DOCS_STYLES, docPage, ext, facts, securityLink, supportLink, time } fro
 
 const PATH = '/support';
 /** The day this page last changed. */
-export const SUPPORT_UPDATED = '2026-10-09';
+export const SUPPORT_UPDATED = '2026-12-22';
 
 /** Where each kind of request goes. */
 export const SUPPORT_LINKS = Object.freeze({
@@ -55,9 +55,12 @@ const bug = html`<p>${ext('The bug report form', SUPPORT_LINKS.bug)} asks where 
 const account = html`<p>Write to ${supportLink()} about sign-in, a lost passkey, a charge or a refund. Email is private; the forum is not.</p>
 <ul>
 <li><strong>A payment or a refund:</strong> give the receipt reference, so the subscription can be found. Leave out card numbers, API keys, recovery codes and private reports. The <a href="/terms">terms</a> say when a refund is due.</li>
-<li><strong>Cancelling:</strong> open <a href="/#account">Account</a> and go to the billing portal. Access runs to the end of the paid period.</li>
+<li><strong>Cancelling:</strong> open <a href="/workbench#account/billing">Billing in your account</a> and go to the billing portal. Access runs to the end of the paid period.</li>
 <li><strong>A lost passkey:</strong> sign in with your recovery code and add a new passkey. We keep only a hash of the code, so we cannot read it back to you.</li>
 </ul>`;
+
+const modelApi = html`<p>The Model API is closed: it takes no requests, no new keys and no payments. Reviews on your own provider key work as before.</p>
+<p>If you still hold credit you bought, write to ${supportLink()} with the receipt reference. We refund the unused amount to the original payment method. Unused credit does not expire.</p>`;
 
 const security = html`<p>A vulnerability in Bounty Operator itself is reported in private: through ${ext('the report form on GitHub', SUPPORT_LINKS.advisory)} or to ${securityLink()}. <a href="/security#report">The security page</a> says what is in scope and how testing is to be done.</p>`;
 
@@ -77,6 +80,7 @@ const body = docPage({
     { id: 'suggest', title: 'Suggest a change', body: suggest },
     { id: 'bug', title: 'Report a bug', body: bug },
     { id: 'account', title: 'Account, payment and refunds', label: 'Account and payment', body: account },
+    { id: 'model-api', title: 'Model API credit', body: modelApi },
     { id: 'security', title: 'A vulnerability in Bounty Operator', label: 'Vulnerabilities', body: security },
     { id: 'wins', title: 'Share a win', body: wins },
   ],
@@ -84,7 +88,7 @@ const body = docPage({
     title: 'Not sure the report is ready?',
     text: 'The guide covers what a triager checks first. A review checks your draft against the evidence, confirms supported claims and identifies what still needs proof.',
     actions: [
-      { label: 'Review my report', href: '/?profile=report#workspace' },
+      { label: 'Review my report', href: '/workbench?profile=report#workspace' },
       { label: 'Report guide', href: '/guide' },
     ],
   }),
@@ -93,7 +97,6 @@ const body = docPage({
 export default {
   path: PATH,
   title: 'Help and feedback | Bounty Operator',
-  label: 'Help and feedback',
   description:
     'Where to ask a question about Bounty Operator, suggest a change, report a bug, get help with an account or a payment, and report a vulnerability.',
   styles: DOCS_STYLES,

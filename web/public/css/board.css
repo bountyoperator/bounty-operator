@@ -1,18 +1,12 @@
 /*
   /board: the bounty board.
 
-  Figures first, in the display face with tabular digits; the coral ink marks
-  the one thing this board adds to a directory, what filing costs. Lines are
+  Figures first, in the display face with tabular digits. The small lines are
   drawn in SVG and coloured here: green rose, ochre fell, grey held.
 */
 
 .board-updated {
   margin: 0;
-}
-
-.board-hint {
-  max-width: 64ch;
-  margin: var(--sp-8) 0 var(--sp-16);
 }
 
 /* --- Top figures --- */
@@ -21,7 +15,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sp-12);
-  margin: var(--sp-24) 0 0;
+  margin: var(--sp-32) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -41,18 +35,10 @@
   font-family: var(--font-display);
   font-size: var(--fs-28);
   font-stretch: 100%;
-  font-weight: 780;
+  font-weight: 640;
   line-height: 1.05;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
-}
-
-.board-tile[data-tone="accent"] {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-}
-
-.board-tile[data-tone="accent"] .board-tile__n {
-  color: var(--accent);
 }
 
 .board-tile__label {
@@ -96,7 +82,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-12);
   font-stretch: 100%;
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1;
   white-space: nowrap;
 }
@@ -147,7 +133,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-16);
   font-stretch: 100%;
-  font-weight: 700;
+  font-weight: 620;
 }
 
 .board-platforms__side {
@@ -164,7 +150,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-18);
   font-stretch: 100%;
-  font-weight: 700;
+  font-weight: 620;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
@@ -188,25 +174,27 @@
 .board-platforms tr[data-platform="immunefi"] .board-notes li:first-child,
 .board-platforms tr[data-platform="cantina"] .board-notes li:first-child,
 .board-platforms tr[data-platform="sherlock"] .board-notes li:first-child {
-  color: var(--accent);
+  font-weight: 600;
 }
 
 .board-filter-num {
-  display: inline-block;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   background: transparent;
   color: inherit;
   font: inherit;
   font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
   cursor: pointer;
-  transition: color var(--t-fast), border-color var(--t-fast);
+  transition: color var(--t-fast), text-decoration-color var(--t-fast);
 }
 
 .board-filter-num:hover {
   color: var(--accent);
-  border-bottom-color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .board-filter-num:focus-visible {
@@ -215,13 +203,13 @@
   border-radius: var(--r-chip);
 }
 
+/* A finger gets a 44px target, and the number stays in line with its row. */
 @media (pointer: coarse) {
   .board-filter-num {
     min-width: var(--tap);
-    min-height: var(--tap);
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
+    margin-block: -0.6875rem;
+    padding-block: 0.6875rem;
+    text-align: inherit;
   }
 }
 
@@ -239,6 +227,11 @@
   .table-wrap > .table.board-platforms th:last-child,
   .table-wrap > .table.board-platforms td:last-child {
     padding-right: var(--sp-16);
+  }
+
+  /* Left-aligned text beside a right-aligned number needs the wider gap. */
+  .table-wrap > .table.board-platforms :is(th, td):nth-child(7) {
+    padding-left: var(--sp-32);
   }
 
   .table-wrap > .table.board-platforms thead th {
@@ -284,30 +277,13 @@
 
 /* --- What filing costs --- */
 
-.board-cost-wrap {
+.board-cost {
   display: grid;
-  gap: var(--sp-24);
-  padding: var(--sp-24);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-hero);
-  background: var(--surface-2);
-}
-
-.board-cost__intro > h2 {
-  margin-top: 0;
-}
-
-.board-cost__intro > p {
-  max-width: 52ch;
+  gap: var(--sp-24) var(--sp-32);
 }
 
 .board-cost__actions {
-  margin: var(--sp-16) 0 var(--sp-12);
-}
-
-.board-cost {
-  display: grid;
-  gap: var(--sp-24);
+  margin: var(--sp-32) 0 var(--sp-12);
 }
 
 .board-cost__col {
@@ -321,19 +297,15 @@
   font-family: var(--font-display);
   font-size: var(--fs-64);
   font-stretch: 100%;
-  font-weight: 800;
+  font-weight: 640;
   line-height: 1;
   letter-spacing: -0.03em;
-}
-
-.board-cost__col:first-child .board-cost__n {
-  color: var(--accent);
 }
 
 .board-cost__title {
   margin: var(--sp-8) 0 var(--sp-12);
   font-size: var(--fs-16);
-  font-weight: 650;
+  font-weight: 560;
   line-height: 1.35;
 }
 
@@ -357,14 +329,6 @@
 @media (min-width: 40em) {
   .board-cost {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 72em) {
-  .board-cost-wrap {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--sp-48);
-    padding: var(--sp-32);
   }
 }
 
@@ -423,7 +387,7 @@
 .board-fresh__max {
   font-family: var(--font-display);
   font-stretch: 100%;
-  font-weight: 700;
+  font-weight: 620;
   white-space: nowrap;
 }
 
@@ -460,7 +424,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-28);
   font-stretch: 100%;
-  font-weight: 780;
+  font-weight: 640;
   line-height: 1.1;
 }
 
@@ -541,7 +505,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-16);
   font-stretch: 100%;
-  font-weight: 700;
+  font-weight: 620;
   white-space: nowrap;
 }
 
@@ -615,10 +579,6 @@
 
   .board-fresh__max {
     grid-column: 2;
-  }
-
-  .board-cost-wrap {
-    padding: var(--sp-16);
   }
 
   .board-cost__n {

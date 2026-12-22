@@ -4,7 +4,6 @@
 import { boundedBody } from './review-core.mjs';
 
 const OUTPUT_TOKENS = 16000;
-const BOUNTY_OPERATOR_OUTPUT_TOKENS = 8192;
 // Reasoning and the final answer share one output allowance. These exact
 // OpenRouter models exhausted 16k in native document checks and support at
 // least 64k, so they get the larger allowance on every call. Keep their own
@@ -48,9 +47,6 @@ const LONG_OUTPUT_MODELS = Object.freeze({
 });
 const TIMEOUT_MS = 180000;
 const CALL_LIMIT_MS = 900000;
-// Hosted models may need 600 seconds to start and 300 seconds to generate.
-// Leave 30 seconds for transport/settlement around those server-side limits.
-const BOUNTY_OPERATOR_CALL_LIMIT_MS = 930000;
 const RESPONSE_BYTES = 2000000;
 // A stream wraps every token in its own JSON event, so the wire size of a
 // normal answer is many times its text. The 2 MB cap applies to the text.
@@ -351,29 +347,6 @@ export const PROVIDERS = Object.freeze([
     envVar: 'ORCAROUTER_API_KEY',
     docsUrl: 'https://www.orcarouter.ai/console/token',
   }),
-  describe({
-    id: 'bountyoperator',
-    label: 'Bounty Operator',
-    keyLabel: 'Bounty Operator API key',
-    keyPrefixHint: 'bo_api_',
-    defaultModel: 'cyber-qwen-27b-awq',
-    models: [
-      model('cyber-qwen-27b-awq', 'Qwen Cyber 27B AWQ', 'default'),
-      model('orca-cyber-zero-1.5', 'OrcaCyber Zero 1.5', 'flagship'),
-      model('glm-5.3-flash-cyber', 'GLM-5.3 Flash Cybersecurity', 'value'),
-      model('deepseek-v4-flash-cyber', 'DeepSeek V4 Flash Vision Cyber', 'value'),
-      model('qwen3.8-27b-cyber', 'Qwen 3.8 27B Cybersecurity'),
-      model('gemma-4-26b-cyber', 'Gemma 4 26B A4B Cybersecurity', 'value'),
-      model('glm-5.3-cyber', 'GLM-5.3 Cybersecurity 744B', 'flagship'),
-      model('glm-5.3-ablit', 'GLM-5.3 Low-Refusal 744B', 'flagship'),
-      model('glm-5.3-flash-ablit', 'GLM-5.3 Flash Low-Refusal', 'value'),
-      model('cyberstrike-offsec-35b', 'CyberStrike OffSec 35B'),
-      model('qwen-coder390-27b-ablit', 'Qwen 3.8 27B Coder390 Low-Refusal'),
-      model('kimi-k3-cyber', 'Kimi K3 Cybersecurity Two-Stage'),
-    ],
-    envVar: 'BOUNTYOPERATOR_API_KEY',
-    docsUrl: 'https://bountyoperator.com/#account/api',
-  }),
 ]);
 
 // How each provider is called. `tokenParam` is the provider's own name for the
@@ -455,12 +428,6 @@ const WIRE = Object.freeze({
     endpoint: 'https://api.orcarouter.ai/v1/chat/completions',
     tokenParam: 'max_tokens',
   },
-  bountyoperator: {
-    style: 'chat',
-    endpoint: 'https://bountyoperator.com/v1/chat/completions',
-    tokenParam: 'max_completion_tokens',
-    streamUsage: true,
-  },
 });
 
 /**
@@ -470,7 +437,6 @@ const WIRE = Object.freeze({
  */
 export function outputTokenLimit(providerId, modelId, { stream = false } = {}) {
   if (!WIRE[providerId]?.tokenParam) return null;
-  if (providerId === 'bountyoperator') return BOUNTY_OPERATOR_OUTPUT_TOKENS;
   if (providerId === 'openrouter' && EXTENDED_OPENROUTER_MODELS.has(modelId)) return EXTENDED_OUTPUT_TOKENS;
   return stream && LONG_OUTPUT_MODELS[providerId]?.has(modelId) ? EXTENDED_OUTPUT_TOKENS : OUTPUT_TOKENS;
 }
@@ -604,20 +570,18 @@ function startTimer(callback, delay) {
 /**
  * One abort signal for a call: it fires when the caller aborts, when the
  * provider is silent for `idleMs`, or when the whole call outlasts
- * `totalMs`. `touch()` restarts the silence clock, which turns that limit
+ * CALL_LIMIT_MS. `touch()` restarts the silence clock, which turns that limit
  * into an idle limit while a stream is delivering. The overall limit is never
  * restarted, so keep-alive comments cannot hold a stream open for ever.
  *
  * A call without a stream sends nothing until the whole answer is written, so
  * silence says nothing there: it gets the overall limit, and the caller's own
- * signal (the Worker's single-answer limit) ends it sooner. A cold-starting
- * service may use a longer `initialMs` until its first response bytes arrive.
+ * signal (the Worker's single-answer limit) ends it sooner.
  */
-function createDeadline(callerSignal, idleMs = TIMEOUT_MS, { initialMs = idleMs, totalMs = CALL_LIMIT_MS } = {}) {
+function createDeadline(callerSignal, idleMs = TIMEOUT_MS) {
   const controller = new AbortController();
   let expired = '';
   let idleTimer = null;
-  let silenceMs = initialMs;
 
   const expire = (limit) => {
     // The first limit to fire is the cause; a second one in the same instant does not rename it.
@@ -626,24 +590,22 @@ function createDeadline(callerSignal, idleMs = TIMEOUT_MS, { initialMs = idleMs,
     controller.abort(new DOMException('The provider timed out.', 'TimeoutError'));
   };
   const forward = () => controller.abort(callerSignal.reason);
-  const arm = (delay = idleMs) => {
+  const arm = () => {
     clearTimeout(idleTimer);
-    silenceMs = delay;
-    idleTimer = startTimer(() => expire('idle'), delay);
+    idleTimer = startTimer(() => expire('idle'), idleMs);
   };
 
   if (callerSignal) {
     if (callerSignal.aborted) forward();
     else callerSignal.addEventListener('abort', forward, { once: true });
   }
-  arm(initialMs);
-  const totalTimer = startTimer(() => expire('total'), totalMs);
+  arm();
+  const totalTimer = startTimer(() => expire('total'), CALL_LIMIT_MS);
 
   return {
     signal: controller.signal,
     touch: arm,
-    get idleMs() { return silenceMs; },
-    totalMs,
+    idleMs,
     expired: () => expired,
     callerAborted: () => Boolean(callerSignal && callerSignal.aborted),
     clear() {
@@ -665,7 +627,7 @@ function transportFailure(error, deadline) {
     return new ProviderError(`Provider did not answer within ${duration(deadline.idleMs)}. Run the review again or pick a faster model.`, { kind: 'timeout' });
   }
   if (deadline.expired() === 'total') {
-    return new ProviderError(`Provider was still writing after ${duration(deadline.totalMs)}. Run the review again or pick a faster model.`, { kind: 'timeout' });
+    return new ProviderError(`Provider was still writing after ${duration(CALL_LIMIT_MS)}. Run the review again or pick a faster model.`, { kind: 'timeout' });
   }
   return new ProviderError('Provider could not be reached. Check the connection and run again.', { kind: 'network' });
 }
@@ -978,16 +940,12 @@ const OPTIONAL_FIELDS = Object.freeze([
 
 async function send(providerId, request, { stream }) {
   const selected = provider(providerId);
-  const coldStart = stream && providerId === 'bountyoperator';
-  const deadline = createDeadline(request.signal, stream ? TIMEOUT_MS : CALL_LIMIT_MS,
-    coldStart ? { initialMs: BOUNTY_OPERATOR_CALL_LIMIT_MS, totalMs: BOUNTY_OPERATOR_CALL_LIMIT_MS } : {});
+  const deadline = createDeadline(request.signal, stream ? TIMEOUT_MS : CALL_LIMIT_MS);
 
   const attempt = async (options) => {
     const { url, init } = buildRequest(providerId, request, options);
     const response = await (request.fetch ?? fetch)(url, { ...init, signal: deadline.signal });
-    // Headers alone need not mean a cold model has started writing. Its first
-    // body chunk switches to the ordinary 180-second inactivity limit.
-    if (!coldStart) deadline.touch();
+    deadline.touch();
     await refuseRedirect(response, selected);
     return response;
   };

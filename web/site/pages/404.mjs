@@ -6,11 +6,10 @@ const body = html`
 <div class="wrap">
   <header class="page-head page-field">
     <h1>No page at this address.</h1>
-    <p class="lede">The server answered 404. The link is out of date or the address has a typo.</p>
+    <p class="lede">The link is out of date, or the address has a typo.</p>
     <div class="cluster page-head__actions">
-      ${button({ label: 'Start a free review', href: '/#workspace', variant: 'primary', size: 'lg' })}
-      ${button({ label: 'Free tools', href: '/tools', size: 'lg' })}
-      ${button({ label: 'Report guide', href: '/guide', size: 'lg' })}
+      ${button({ label: 'Go to the home page', href: '/', variant: 'primary', size: 'lg' })}
+      ${button({ label: 'Services and prices', href: '/services', size: 'lg' })}
     </div>
   </header>
 </div>`;
@@ -18,7 +17,7 @@ const body = html`
 export default {
   path: '/404',
   title: 'Page not found | Bounty Operator',
-  description: 'No page at this address. Start a review, open the free tools or read the report guide from here.',
+  description: 'There is no page at this address. Go to the home page, or see the audits Bounty Operator offers.',
   robots: 'noindex',
   sitemap: false,
   body,

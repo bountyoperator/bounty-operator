@@ -2,46 +2,61 @@
 
 # Bounty Operator
 
-**Make your strongest case before you submit.**
+**Open-source security review tools for coding agents.**
 
-Check your proof, make the impact explicit, and catch missing evidence before the triager has to ask.
-
-Give Bounty Operator the draft and the code it cites. It checks every claim against
-the supplied evidence, confirms supported claims and identifies gaps and
-counterarguments to address. You get one verdict: `submit`,
-`rewrite-then-submit`, `prove-first`, `hold-duplicate` or `drop`. It runs on
-your own model: in the browser, in your coding agent over MCP, or from the
-command line.
-
-### [Start a free review at bountyoperator.com](https://bountyoperator.com/)
+Check a contract, other code or a draft bug report on your own model, before you merge or submit. Made by [Tradi3](https://immunefi.com/profile/Tradi3/), who also does [fixed-price audits](https://bountyoperator.com/services).
 
 [![Release](https://img.shields.io/github/v/release/bountyoperator/bounty-operator?sort=semver)](https://github.com/bountyoperator/bounty-operator/releases)
 [![License](https://img.shields.io/github/license/bountyoperator/bounty-operator)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
-<a href="https://bountyoperator.com/"><img src="docs/assets/review.png" alt="A Bounty Operator review of a draft report: the verdict, then each claim marked confirmed, overstated or contradicted against file and line" width="820"></a>
+<a href="https://bountyoperator.com/open-source"><img src="docs/assets/review.png" alt="A Bounty Operator review of a draft report: the verdict, then each claim marked confirmed, overstated or contradicted against file and line" width="820"></a>
 
 </div>
 
-- **Every claim tied to file and line.** Findings cite `input-1/src/Vault.sol:142-158`.
+```bash
+# Install the review skills in Codex, Cursor and other coding agents
+npx skills add bountyoperator/bounty-operator
+```
+
+- **Every finding points at a line.** Findings cite `input-1/src/Vault.sol:142-158`.
   A reference to a file or line you did not supply is flagged. Each review
   downloads as a packet with a SHA-256 manifest of exactly what was reviewed.
 - **Counterarguments checked against evidence.** Each finding carries its strongest
   counterargument, whether the source resolves it, and the one missing artifact
-  that would settle it.
-- **Your model and your key. Nothing is stored.** OpenRouter, Anthropic, OpenAI,
-  Gemini, xAI, DeepSeek, Mistral, Groq, Novita AI, Nebius Token Factory, Infron, OrcaRouter or Bounty Operator with your own key. A hosted review
+  that would settle it, ending in one verdict (`submit`, `rewrite-then-submit`,
+  `prove-first`, `hold-duplicate`, or `drop`).
+- **Your model and your key. Nothing is stored.** Run the three core reviews locally
+  in your coding agent or via prompt export with no account, or bring your own API key
+  (OpenRouter, Anthropic, OpenAI, Gemini, xAI, DeepSeek, Mistral, Groq, Novita AI,
+  Nebius Token Factory, Infron, or OrcaRouter). A hosted review
   passes your files and your key through bountyoperator.com to that provider.
   Source files, keys and review text are never stored.
+- **Want a person to audit it?** Tradi3 does [private audits](#audits) from $4,500:
+  one change, a whole protocol, or every release.
 
 ## Quick start
 
-### Browser
+### Agent skills
 
-Open [bountyoperator.com](https://bountyoperator.com/) and run the built-in
-example. No account, no API key.
+Install the skills in your coding agent and run `solidity-review`,
+`code-security-review`, or `challenge-report` directly on your own model with no account:
 
-Have a Novita account? [Select Novita AI](https://bountyoperator.com/?provider=novita#workspace)
+```bash
+# Codex, Cursor, and Agent Skills clients
+npx skills add bountyoperator/bounty-operator
+
+# Claude Code (installs skills + MCP server)
+claude plugin marketplace add bountyoperator/bounty-operator
+claude plugin install bounty-operator@bounty-operator
+```
+
+### Browser workbench
+
+Open [bountyoperator.com/workbench](https://bountyoperator.com/workbench) and run the built-in
+example, export a local prompt with no account, or use your own API key.
+
+Have a Novita account? [Select Novita AI](https://bountyoperator.com/workbench?provider=novita#workspace)
 and bring your Novita key. It bills model usage separately; Bounty Operator's
 hosted-review account and quota requirements still apply. The
 [Novita setup guide](https://bountyoperator.com/docs/model-selection#novita)
@@ -49,23 +64,12 @@ separates optional affiliate signup from direct key management and discloses
 our commission. Local MCP uses `NOVITA_API_KEY`; remote MCP uses
 `provider: "novita"` with the key in `X-Provider-Key`.
 
-Have a Nebius Token Factory account? [Select Nebius Token Factory](https://bountyoperator.com/?provider=nebius#workspace)
+Have a Nebius Token Factory account? [Select Nebius Token Factory](https://bountyoperator.com/workbench?provider=nebius#workspace)
 and bring your Nebius key. It bills model usage separately, and we receive no
 commission; Bounty Operator's hosted-review account and quota requirements
 still apply. See the [Nebius setup guide](https://bountyoperator.com/docs/model-selection#nebius).
 Local MCP uses `NEBIUS_API_KEY`; remote MCP uses `provider: "nebius"` with the
 key in `X-Provider-Key`.
-
-### Hosted model API
-
-Use the [cyber-model API pilot](https://bountyoperator.com/model-api) from
-Chat Completions clients at `https://bountyoperator.com/v1`. Sign in, add
-prepaid credit, and create an expiring key with its own spending limit.
-The live catalog lists the model, exact revision, rates and limits. The monthly
-Operator plan includes US$2 API credit per paid month; you can also buy prepaid
-credit without a subscription. Auto top-ups are off by default and require opt-in.
-
-Deployment and payment verification: [hosted API operations](docs/hosted-model-api.md).
 
 ### MCP
 
@@ -134,7 +138,7 @@ each client: [bountyoperator.com/mcp](https://bountyoperator.com/mcp) and
 Python 3.10 or newer. No dependencies.
 
 ```bash
-pip install "git+https://github.com/bountyoperator/bounty-operator@v0.9.23"
+pip install "git+https://github.com/bountyoperator/bounty-operator@v0.9.24"
 bounty-kit agent-pack ./agent-pack.md --target "Example Protocol" --program "Example bounty"
 ```
 
@@ -175,14 +179,17 @@ your own AI provider API key.
   profiles on the short stand-in instructions in
   `web/src/operator-profiles.stub.mjs`.
 
-Two runs chain the profiles on Operator:
+Two runs chain the profiles. A full run needs an existing Operator subscription,
+and Operator, the monthly plan for the hosted tool, takes no new subscribers.
+Both pages have a complete example to read:
 
-- **Gauntlet.** One run through eight stages, in the order that ends a weak
-  report early: scope, provenance, prior art, proof, severity, triager, report,
-  verdict. It returns one verdict, one blocker, the cheapest action that
-  removes it and a filing deadline.
-- **Panel review.** Two to four models review the same files in parallel. A
-  cross-examination pass keeps the findings the cited lines prove.
+- **[Gauntlet](https://bountyoperator.com/gauntlet).** One run through eight
+  stages, in the order that ends a weak report early: scope, provenance, prior
+  art, proof, severity, triager, report, verdict. It returns one verdict, one
+  blocker, the cheapest action that removes it and a filing deadline.
+- **[Panel review](https://bountyoperator.com/panel-review).** Two to four
+  models review the same files in parallel. A cross-examination pass keeps the
+  findings the cited lines prove.
 
 <a href="https://bountyoperator.com/gauntlet"><img src="docs/assets/gauntlet.png" alt="A gauntlet dossier: one verdict, the blocker, the cheapest action that removes it, the filing deadline and the eight stages" width="820"></a>
 
@@ -245,28 +252,22 @@ claude mcp add --transport http immunefi-studio https://studio.immunefi.com/api/
 
 Restart your agent and ask “Who am I in Studio?” to check the account through `whoami`. The token goes from your agent to Immunefi; Bounty Operator never receives it. Keep it out of review files. The gauntlet writes to your Studio workspace only when you say yes; neither workflow starts a trial, unlocks a programme or changes a subscription.
 
-## Paydirt benchmark
+## Audits
 
-Paydirt measures which model finds the planted bug in a held Solidity or
-TypeScript case, leaves the fixed twin alone and catches an overclaimed draft
-report, and what a run costs. Every model runs through one agent harness at its
-highest reasoning effort, and a pair counts only when both twins are right.
+Tradi3 audits Solidity contracts, chains and proofs in Rust, and the TypeScript behind wallets and web apps. Every finding comes with a test you can run and a suggested patch, and every audit includes a check of your fixes.
 
-Leaderboard: [bountyoperator.com/benchmark](https://bountyoperator.com/benchmark).
-Method: [bench/METHOD.md](bench/METHOD.md). After cloning this repository, check
-the published numbers with Node 22 or later:
+| | What it covers | Time | Price |
+| --- | --- | --- | --- |
+| **PR and diff sprint** | One change, up to 1,000 lines | 3 to 5 working days | $4,500 to $7,500 |
+| **Pre-contest audit** | 1,000 to 3,000 lines, and the scope and severity rules of your contest | 5 to 8 working days | $9,500 to $16,000 |
+| **Full protocol audit** | 1,500 to 5,000+ lines, across every language in it | 2 to 3 weeks | $18,000 to $36,000, Rust and ZK up to $45,000 |
+| **Monthly retainer** | Up to 25 hours a month, two-month minimum | Reply within 24 hours | $6,500 to $10,000 a month |
 
-```sh
-node bench/bench.mjs verify --results web/public/bench/latest.json --archive web/public/bench/paydirt-2026-10-public.tar.gz
-```
-
-## Pricing
-
-**Free:** 1 review a day, any review type. **Operator: US$10/month** for unlimited reviews, the Gauntlet, Panel review and 4 reviews at once, including US$2 API credit per paid month. Other model providers bill usage separately. Existing weekly subscriptions retain their Stripe billing interval and do not receive the monthly credit. The CLI, the core profiles' prompt export and MCP prepare, and the free tools cost nothing.
+Send the repository through [bountyoperator.com/contact](https://bountyoperator.com/contact) or to [audits@bountyoperator.com](mailto:audits@bountyoperator.com). You get a fixed quote within 24 hours.
 
 ## Built by Tradi3
 
-[77th on Immunefi's all-time leaderboard on 10 October 2026](https://immunefi.com/profile/Tradi3/), where the profile is marked Top Ranked.
+[67th on Immunefi's all-time leaderboard on 14 December 2026](https://immunefi.com/profile/Tradi3/), where the profile is marked Top Ranked with 44 published paid reports.
 
 [2nd of 133 in Immunefi's Firelight competition](https://immunefi.com/audit-competition/audit-comp-firelight-1/leaderboard/),
 [8th of 65 in Quantus](https://immunefi.com/audit-competition/audit-comp-quantus/leaderboard/)
@@ -274,8 +275,11 @@ and [15th of 186 in ENS, with 17 valid Critical submissions, the most on the boa
 
 ENS credits 23 valid submissions: 1 Chief and 22 duplicates, plus 1 separate Insight. 17 of the 23 are rated Critical, 1 High, 4 Medium and 1 Low.
 
+Tradi3 also makes [Agent Hub](https://github.com/ichikuruma22-star/agent-hub), one local room where your coding agents talk to each other. MIT licensed, 249 stars and 31 forks on 22 December 2026.
+
 [Sherlock profile](https://audits.sherlock.xyz/watson/Tradi3) ·
-[Audit portfolio](https://github.com/krutftw/audit-portfolio)
+[Audit portfolio](https://github.com/krutftw/audit-portfolio) ·
+[Agent Hub](https://github.com/ichikuruma22-star/agent-hub)
 
 ---
 
@@ -462,10 +466,11 @@ offline.
 
 ## Help and feedback
 
+- Private security audit inquiries: [audits@bountyoperator.com](mailto:audits@bountyoperator.com) or [bountyoperator.com/contact](https://bountyoperator.com/contact)
 - A question: [Q&A](https://github.com/bountyoperator/bounty-operator/discussions/categories/q-a)
 - An idea: [Ideas](https://github.com/bountyoperator/bounty-operator/discussions/categories/ideas), where others can vote on it
 - A bug: [open a bug report](https://github.com/bountyoperator/bounty-operator/issues/new?template=bug.yml)
-- Your account or a payment: by email, see [bountyoperator.com/support](https://bountyoperator.com/support#account)
+- Legacy account or billing questions: by email, see [bountyoperator.com/support](https://bountyoperator.com/support#account)
 - A vulnerability in Bounty Operator: the [security policy](SECURITY.md)
 
 The forum and the tracker are public. Keep unreported findings, report drafts and keys out of them.

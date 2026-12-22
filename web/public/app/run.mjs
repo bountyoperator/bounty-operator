@@ -3,38 +3,35 @@
  * review with an elapsed timer and a Cancel button, and turns every failure
  * into a sentence that names the cause and the next action.
  *
- * The account dialog and Stripe checkout belong to ./account.mjs, which is
- * loaded when first needed:
+ * The account dialog belongs to ./account.mjs, which is loaded when first
+ * needed:
  *   requireSignIn({ reason: 'review' }) -> Promise<boolean>
- *   startCheckout()                     -> Promise<boolean>   counts the click itself
  *   openAccount({ tab })
  * On a page without it the workbench still works: the hosted run says to sign
- * in and offers the chat-subscription path, and the upgrade button opens /pricing.
+ * in and offers the chat-subscription path.
  *
  * Exports
- *   initRun()                         wire #wb-run, #wb-cancel, the quota line and the upgrade panel
+ *   initRun()                         wire #wb-run, #wb-cancel, the quota line and the daily limit
  *   runReview({ acknowledge })        -> Promise<void>   start a hosted run now
- *   failureFor(error, via)            -> { message, tone, field?, upgrade?, operatorOnly?, warn?, partial?, signin?, blocked? }   pure, tested
+ *   failureFor(error, via)            -> { message, tone, field?, limit?, operatorOnly?, warn?, partial?, signin?, blocked? }   pure, tested
  *   finishedLine(result, elapsed)     -> { message, tone, hold }   what the status line says about a finished run          pure, tested
  *   quotaLine(account)                -> { text, used }                                                   pure, tested
  *   listedProfile(id)                 -> boolean   a profile a single run may use                          pure, tested
- *   ensureSignedIn(), upgrade(), openAccount()   the account steps, shared with ./gauntlet.mjs and ./panel.mjs
+ *   ensureSignedIn(), openAccount()   the account steps, shared with ./gauntlet.mjs and ./panel.mjs
  *
- * DOM this module owns: #wb-run, #wb-quota, #wb-upgrade, #wb-run-warn,
+ * DOM this module owns: #wb-run, #wb-quota, #wb-limit, #wb-run-warn,
  * #wb-live, #wb-elapsed, #wb-live-what, #wb-live-text, #wb-cancel.
  */
 
 import { describeFinding, manifestFor } from '../review-core.mjs';
 import { reviewProfile } from '../profiles.mjs';
-import { account, currentAccount, planOf, streamReview, subscribeAccount, track } from './api.mjs';
+import { account, currentAccount, planOf, streamReview, subscribeAccount } from './api.mjs';
 import { blockedCopy, blockedNotice } from './blocked.mjs';
-import { EVENTS } from './events.mjs';
 import { checkCredentials, clearInvalid, credentials, markInvalid, setVia } from './providers-ui.mjs';
 import { saveWorkbench, workbench } from './state.mjs';
 import { button, clear, el, formatCountdown, formatElapsed, notice, on, qs, setBusy, startTimer, timeUntil } from './ui.mjs';
 import { reportInputError, say, scan, setStep, view, warningsAccepted } from './workbench.mjs';
 
-const PRICE = 'US$10 a month';
 const PARTIAL_WORTH_KEEPING = 400;
 const COUNTDOWN_REFRESH_MS = 30000;
 
@@ -58,7 +55,7 @@ function wait(retryAfter) {
  *
  * @param {{ code?: string, message?: string, data?: Record<string, any> }} error  An ApiError.
  * @param {'connect' | 'key' | 'export'} [via]
- * @returns {{ message: string, tone: 'error' | 'warn' | 'info', field?: 'key' | 'model' | 'connect', upgrade?: boolean, operatorOnly?: boolean, warn?: boolean, block?: boolean, signin?: boolean, partial?: string, exportHint?: boolean, blocked?: string }}
+ * @returns {{ message: string, tone: 'error' | 'warn' | 'info', field?: 'key' | 'model' | 'connect', limit?: boolean, operatorOnly?: boolean, warn?: boolean, block?: boolean, signin?: boolean, partial?: string, exportHint?: boolean, blocked?: string }}
  */
 export function failureFor(error, via = 'key') {
   const data = error?.data ?? {};
@@ -72,10 +69,10 @@ export function failureFor(error, via = 'key') {
     case 'signin':
       return { message: 'Sign in to run a review on your API key. Copy-paste reviews in your chat app need no account.', tone: 'warn', signin: true };
     case 'daily_used':
-      return { message: "Today's free review is used.", tone: 'warn', upgrade: true };
+      return { message: "Today's free review is used.", tone: 'warn', limit: true };
     case 'operator_only':
       // The profile runs only inside the gauntlet or a panel review, and the plan does not cover those.
-      return { message: text, tone: 'warn', upgrade: true, operatorOnly: true };
+      return { message: text, tone: 'warn', limit: true, operatorOnly: true };
     case 'output_withheld':
       // The server's sentence says what happened and what to do; the model field is where to act.
       return { message: text, tone: 'error', field: 'model' };
@@ -204,23 +201,6 @@ export async function ensureSignedIn() {
   return false;
 }
 
-/** Starts Operator checkout, or opens /pricing on a page without the account panel. */
-export async function upgrade() {
-  saveWorkbench();
-  const module = await load('./account.mjs');
-  if (typeof module?.startCheckout === 'function') {
-    // startCheckout() counts the click, signs in when needed and reports its own failures in the Billing tab.
-    try {
-      await module.startCheckout();
-    } catch (error) {
-      say(error instanceof Error && error.message ? error.message : 'Checkout could not be opened. Try again.', { error: true });
-    }
-    return;
-  }
-  track(EVENTS.UPGRADE_CLICKED);
-  window.location.assign('/pricing');
-}
-
 /** Opens the Billing tab of the account panel. */
 export async function openAccount() {
   const module = await load('./account.mjs');
@@ -229,7 +209,7 @@ export async function openAccount() {
 }
 
 // ---------------------------------------------------------------------------
-// Quota line and upgrade panel
+// Quota line and the daily limit
 // ---------------------------------------------------------------------------
 
 let countdownTimer = null;
@@ -240,8 +220,9 @@ function stopCountdown() {
   countdownTimer = null;
 }
 
-function showUpgrade(resetsAt, pastDue = false) {
-  const panel = qs('#wb-upgrade');
+/** Says when the next free review opens, and offers the route that needs none. Stands in for the Run button. */
+function showLimit(resetsAt, pastDue = false) {
+  const panel = qs('#wb-limit');
   const actions = qs('#wb-run-actions');
   if (!panel) return;
   stopCountdown();
@@ -259,21 +240,19 @@ function showUpgrade(resetsAt, pastDue = false) {
   countdownTimer = setInterval(tick, COUNTDOWN_REFRESH_MS);
 
   clear(panel).append(
-    el('p', { class: 'wb-upgrade__title', text: pastDue ? "The Operator payment failed and today's free review is used." : "Today's free review is used." }),
-    el('p', { class: 'wb-upgrade__text' }, opens),
+    el('p', { class: 'wb-limit__title', text: pastDue ? "The Operator payment failed and today's free review is used." : "Today's free review is used." }),
+    el('p', { class: 'wb-limit__text' }, opens),
     el('div', { class: 'wb-actions' },
-      pastDue
-        ? button({ label: 'Update the card', variant: 'primary', id: 'wb-upgrade-go', onClick: openAccount })
-        : button({ label: `Get Operator. ${PRICE}`, variant: 'primary', id: 'wb-upgrade-go', iconEnd: 'arrow-right', onClick: upgrade }),
-      button({ label: 'Use my chat subscription, free', id: 'wb-upgrade-export', onClick: () => setVia('export', { focus: true }) })),
+      pastDue ? button({ label: 'Update the card', variant: 'primary', id: 'wb-limit-card', onClick: openAccount }) : null,
+      button({ label: 'Use my chat subscription, free', variant: pastDue ? 'secondary' : 'primary', id: 'wb-limit-export', onClick: () => setVia('export', { focus: true }) })),
   );
   panel.hidden = false;
   if (actions) actions.hidden = true;
 }
 
-function hideUpgrade() {
+function hideLimit() {
   stopCountdown();
-  const panel = qs('#wb-upgrade');
+  const panel = qs('#wb-limit');
   const actions = qs('#wb-run-actions');
   if (panel) {
     panel.hidden = true;
@@ -290,8 +269,8 @@ function paintQuota() {
 
   // A `daily_used` answer is newer than the cached account until the account reloads.
   const stillForced = forcedReset && timeUntil(forcedReset) > 0 && planOf(current) !== 'operator';
-  if (line.used || stillForced) showUpgrade(current.usage?.resetsAt ?? forcedReset, line.pastDue);
-  else hideUpgrade();
+  if (line.used || stillForced) showLimit(current.usage?.resetsAt ?? forcedReset, line.pastDue);
+  else hideLimit();
 }
 
 // ---------------------------------------------------------------------------
@@ -381,15 +360,15 @@ async function handleFailure(error, request, options) {
     return;
   }
   if (failure.operatorOnly) {
-    // Today's review is untouched: the daily panel stays as it is and the line offers the plan.
-    say(failure.message, { tone: 'warn', hold: true, action: { label: `Get Operator. ${PRICE}`, onClick: upgrade } });
+    // Today's review is untouched, so the daily limit stays as it is.
+    say(failure.message, { tone: 'warn', hold: true });
     return;
   }
-  if (failure.upgrade) {
+  if (failure.limit) {
     forcedReset = typeof error.data?.resetsAt === 'string' ? error.data.resetsAt : '';
     paintQuota();
     say(failure.message, { tone: 'warn' });
-    qs('#wb-upgrade-go')?.focus();
+    qs('#wb-limit button')?.focus();
     return;
   }
   if (failure.field) {
@@ -472,7 +451,7 @@ export async function runReview(options = {}) {
   if (quotaLine(signedIn).used) {
     paintQuota();
     say("Today's free review is used.", { tone: 'warn' });
-    qs('#wb-upgrade-go')?.focus();
+    qs('#wb-limit button')?.focus();
     return;
   }
 
@@ -507,13 +486,6 @@ export async function runReview(options = {}) {
       acknowledgeWarnings: options.acknowledge === true || (coverage.warnings > 0 && accepted),
     }, {
       signal: controller.signal,
-      // A hosted model that is starting can take minutes: the Worker says so,
-      // and the line holds until the review starts arriving. The state leads
-      // the label, which is cut at its end on a narrow screen.
-      onStatus: (status) => {
-        liveState('running', status ? `Starting the model · ${request.model}` : request.model);
-        say(status ? status.message : 'Review running.', { hold: true });
-      },
       onDelta: (delta) => {
         if (!started) {
           started = true;
