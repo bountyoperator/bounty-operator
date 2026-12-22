@@ -241,23 +241,25 @@
    2. The five verdicts
    ========================================================================== */
 
+/* One row for each verdict, so that five of them never leave an empty cell. */
 .home-verdicts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
-  gap: 1px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-card);
-  overflow: hidden;
-  background: var(--line);
+  border-top: 1px solid var(--line-strong);
 }
 
 .home-verdicts__item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--sp-16);
-  padding: var(--sp-24) 1.25rem;
-  background: var(--surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--sp-8) var(--sp-32);
+  padding-block: var(--sp-16);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 48em) {
+  .home-verdicts__item {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: center;
+  }
 }
 
 .home-verdicts .verdict--lg {
@@ -266,8 +268,6 @@
 
 .home-verdicts__text {
   color: var(--muted);
-  font-size: var(--fs-14);
-  line-height: 1.55;
 }
 
 /* ==========================================================================

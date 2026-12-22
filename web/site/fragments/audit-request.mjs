@@ -56,9 +56,8 @@ const type = ({ value, label, price }) => html`<label class="choice"><input clas
  * Options:
  *   heading  the section's heading
  *   id       the section's anchor
- *   aside    what to print next to the form (after it on a phone)
  */
-export function auditRequestForm({ heading = 'Your request', id = 'audit-request', aside } = {}) {
+export function auditRequestForm({ heading = 'Your request', id = 'audit-request' } = {}) {
   const headingId = `${id}-heading`;
   return html`<section class="section" id="${id}" aria-labelledby="${headingId}">
   <div class="${cx('wrap', 'request')}">
@@ -73,7 +72,7 @@ export function auditRequestForm({ heading = 'Your request', id = 'audit-request
 
       ${labelled({
         key: 'details',
-        label: 'What should Tradi3 look at?',
+        label: 'What should I look at?',
         control: (ids, more) => textarea({ ...ids, rows: 5, placeholder: 'What the code does, what changed, and what worries you most', attrs: { required: true, minlength: 20, maxlength: 6000, ...more } }),
       })}
 
@@ -133,7 +132,7 @@ export function auditRequestForm({ heading = 'Your request', id = 'audit-request
       </div>`,
       })}
 
-      ${checkbox({ id: 'scope-ndaRequested', name: 'ndaRequested', label: 'Sign a mutual NDA before I share any code' })}
+      ${checkbox({ id: 'scope-ndaRequested', name: 'ndaRequested', label: 'We need a mutual NDA first' })}
 
       <div class="scope-hp" aria-hidden="true">
         <label for="scope-website">Leave this field empty</label>
@@ -151,7 +150,6 @@ export function auditRequestForm({ heading = 'Your request', id = 'audit-request
       <div class="notice notice--info" id="scope-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
       <noscript><div class="notice notice--info"><div class="notice__content"><p class="notice__title">This form needs JavaScript</p><div class="notice__body"><p>Write to <a class="link" href="mailto:audits@bountyoperator.com">audits@bountyoperator.com</a> instead. Say what the code does, where it is and when you plan to launch.</p></div></div></div></noscript>
     </form>
-    ${aside && html`<div class="request__aside">${aside}</div>`}
   </div>
 </section>`;
 }

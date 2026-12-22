@@ -2,7 +2,7 @@
 
 > Smart contract audits by Tradi3, who reads the code from the first line to the last fix and proves every finding with a test you can run. The review skills, the command line tool, the MCP server and the browser tools are free and open source (MIT).
 
-Audits have fixed prices: a PR and diff sprint (from $4,500, 3 to 5 working days), a pre-contest audit (from $9,500, 5 to 8 working days), a full protocol audit (from $18,000, 2 to 3 weeks) and a monthly retainer (from $6,500 a month, up to 25 hours). Send a request to audits@bountyoperator.com or through https://bountyoperator.com/contact, and a fixed quote comes back within 24 hours.
+Audits have fixed prices: a pull request audit (from $4,500, 3 to 5 working days), a pre-contest audit (from $9,500, 5 to 8 working days), a full protocol audit (from $18,000, 2 to 3 weeks) and a monthly retainer (from $6,500 a month, up to 25 hours). Send a request to audits@bountyoperator.com or through https://bountyoperator.com/contact, and a fixed quote comes back within 24 hours.
 
 The free core workflow needs no Bounty Operator account or provider key: `list_profiles`, `prepare_review`, your own model's review, then `build_packet`. Operator, the monthly plan for the review tool, takes no new subscribers. The Model API at `/v1` is closed.
 
@@ -13,9 +13,9 @@ A hosted review sends the user's files and provider key through bountyoperator.c
 ## Security audits
 
 - [Services](https://bountyoperator.com/services): The four ways to hire Tradi3, what a report contains and how the work runs. Solidity contracts, chains and proofs in Rust, and the TypeScript behind wallets, web apps and APIs.
-- [Pricing](https://bountyoperator.com/pricing): PR and diff sprint $4,500 to $7,500 (up to 1,000 lines), pre-contest audit $9,500 to $16,000 (1,000 to 3,000 lines), full protocol audit $18,000 to $36,000 (1,500 to 5,000+ lines; Rust and ZK up to $45,000), monthly retainer $6,500 to $10,000 a month (two-month minimum). Every audit includes a check of your fixes.
+- [Pricing](https://bountyoperator.com/pricing): pull request audit $4,500 to $7,500 (up to 1,000 lines), pre-contest audit $9,500 to $16,000 (1,000 to 3,000 lines), full protocol audit $18,000 to $36,000 (1,500 to 5,000+ lines; Rust and ZK up to $45,000), monthly retainer $6,500 to $10,000 a month (two-month minimum). Every audit includes a check of your fixes.
 - [Track record](https://bountyoperator.com/work): Eight public audit contests and seventeen published findings, each linked to its source, and two official Immunefi reports as PDF.
-- [Systems](https://bountyoperator.com/systems): How AI models are used in an audit, the twelve questions every lead has to answer, and what happens to your code.
+- [How AI fits in](https://bountyoperator.com/systems): How AI models are used in an audit, the twelve questions every lead has to answer, and what happens to your code.
 - [Request an audit](https://bountyoperator.com/contact): The request form. A mutual NDA comes before any code if you want one.
 
 ## Open source and tools
@@ -23,7 +23,7 @@ A hosted review sends the user's files and provider key through bountyoperator.c
 - [Open source](https://bountyoperator.com/open-source): Five review skills for coding agents (`solidity-review`, `code-security-review`, `challenge-report`, `gauntlet`, `hunt-with-gate`), Agent Hub, the `bounty-kit` command line tool, the MCP server and the browser tools, with the command that starts each one.
 - [Bounty board](https://bountyoperator.com/board): Daily public index of bug bounty programs and open audit contests across HackerOne, Bugcrowd, Intigriti, YesWeHack, Immunefi, Cantina, Sherlock and Code4rena, with rewards, scope sizes, 30-day changes, submission fees, KYC and PoC requirements. Public JSON endpoints: https://bountyoperator.com/api/board/snapshot and https://bountyoperator.com/api/board/programs.
 - [Workbench](https://bountyoperator.com/workbench#workspace): The review tool in the browser. Export a core profile as a prompt with no account, or run a review with your own API key. Every review downloads as a packet with SHA-256 checksums.
-- [Method](https://bountyoperator.com/method): Why bug bounty reports get closed. Twelve checks, the question each one asks, why reports die on it and the verdict it leads to.
+- [Method](https://bountyoperator.com/method): Why bug bounty reports get closed. Twelve checks, the question each one asks, why reports fail it and the verdict it leads to.
 - [Gauntlet](https://bountyoperator.com/gauntlet): One run through eight stages (scope, provenance, prior art, proof, severity, triager, report, verdict) that ends in one verdict.
 - [Panel review](https://bountyoperator.com/panel-review): Two to four models review in parallel, then a cross-examination pass keeps what the cited lines prove.
 - [Your model, your key](https://bountyoperator.com/your-model-your-key): Where your code goes, who holds the API key and what is stored.

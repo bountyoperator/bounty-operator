@@ -6,8 +6,8 @@
 <title>Gauntlet: eight-stage report check | Bounty Operator</title>
 <meta name="description" content="A run takes your draft through eight stages and returns one verdict, the main blocker and the quickest fix. Full example included.">
 <link rel="canonical" href="https://bountyoperator.com/gauntlet">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121411">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounty Operator">
 <meta property="og:title" content="Gauntlet: eight-stage report check | Bounty Operator">
@@ -16,44 +16,45 @@
 <meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<meta property="og:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BountyOperator">
 <meta name="twitter:creator" content="@Tradi3_">
 <meta name="twitter:title" content="Gauntlet: eight-stage report check | Bounty Operator">
 <meta name="twitter:description" content="A run takes your draft through eight stages and returns one verdict, the main blocker and the quickest fix. Full example included.">
 <meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
-<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
-<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
-<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
-<link rel="manifest" href="/site.webmanifest?v=bo-v5">
+<meta name="twitter:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
+<link rel="icon" href="/favicon.ico?v=bo-v6" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v6">
+<link rel="manifest" href="/site.webmanifest?v=bo-v6">
 <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/landing.css">
+<script type="module" src="/js/motion.mjs" fetchpriority="low"></script>
 <script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bounty Operator","item":"https://bountyoperator.com/"},{"@type":"ListItem","position":2,"name":"Method","item":"https://bountyoperator.com/method"},{"@type":"ListItem","position":3,"name":"Gauntlet","item":"https://bountyoperator.com/gauntlet"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who can start a full run?","acceptedAnswer":{"@type":"Answer","text":"Existing Operator subscribers. Operator takes no new subscriptions. A run is eight reviews on your own model, so your provider bills eight model calls to your key."}},{"@type":"Question","name":"Which model runs the stages?","acceptedAnswer":{"@type":"Answer","text":"The one you choose, on your own API key: OpenRouter, Anthropic, OpenAI, Google Gemini, xAI, DeepSeek, Mistral, Groq, Novita AI, Nebius Token Factory, Infron or OrcaRouter. Your files and key pass through our server, which adds the method of each stage. No file, key or review is stored."}},{"@type":"Question","name":"Can I run the stages on a chat subscription or from a coding agent?","acceptedAnswer":{"@type":"Answer","text":"The stages need an API key. The report stage is the Challenge a draft report review, which also works on its own in ChatGPT or Claude. From a coding agent, the gauntlet prompt of the MCP server runs the same order: seven hosted reviews through run_review with a connection token, and the report stage on your agent’s own model."}},{"@type":"Question","name":"What happens when an early stage ends the report?","acceptedAnswer":{"@type":"Answer","text":"The run stops there. If scope, design intent or prior art says drop or likely duplicate, the run stops before you spend time on a PoC, and the result opens on that verdict. A button runs the remaining stages anyway."}},{"@type":"Question","name":"Does the gauntlet run code or touch the target?","acceptedAnswer":{"@type":"Answer","text":"It reads the files you supply. The proof stage reads your test and its output and tells you the one run that is missing. You run it locally."}},{"@type":"Question","name":"What can I run with a free account?","acceptedAnswer":{"@type":"Answer","text":"Every stage except the final verdict, one at a time: each is a review type of its own, and a free account covers 1 review a day."}}]}</script>
 </head>
 <body>
 <!--
-THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
-COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
-TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
-FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
-FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
+THESIS: From the outside it looks fine. Every part passes its own check. The bug is where two parts meet. The site shows that with objects you can look into.
+WORLD: Travertine, brushed titanium, black metal and clear glass, by day on stone (#F4F3EE) and by night on obsidian (#121411). One acid green (#C8FF2E) for light and action, one orange (#FF5A1F) for the bug and nothing else.
+TYPE: Archivo set tight for headings, Geist for reading, Geist Mono for code. All self-hosted.
+FIRST VIEWPORT: A closed vault in the sun. The pointer looks through its wall. Scrolling opens it.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion on by default with a Pause and Play button in the footer. See DESIGN.md.
 -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap site-header__shell">
 <div class="site-header__inner">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">Systems</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">How AI Fits In</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
 <div class="site-header__actions">
-<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
-<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">Search</button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>
 <button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
 </div>
 </div>
@@ -66,12 +67,12 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Bounty Operator</a></li><li><a href="/method">Method</a></li><li aria-current="page">Gauntlet</li></ol></nav>
   <div class="lp-hero__grid">
     <div class="page-head__text lp-hero__text lp-hero__text--sticky">
-      <h1>Eight stages. One verdict.</h1>
+      <h1>Check a report in eight stages</h1>
       <p><span class="chip status" data-status="operator">For existing subscribers</span></p>
-      <p class="lede">Give it your draft, code and programme rules. Get a verdict, the main blocker and the quickest fix.</p>
+      <p class="lede">Give it your draft, code and program rules. Get a verdict, the main blocker and the quickest fix.</p>
       <div class="cluster page-head__actions"><a class="btn btn--primary btn--lg" href="/workbench?profile=report#workspace"><span class="btn__label">Review my report</span></a><a class="btn btn--secondary btn--lg" href="#stages"><span class="btn__label">See the eight stages</span></a></div>
       <p class="fine">A full run needs an existing Operator subscription. Every stage but the last also runs on its own: 1 free review a day.</p>
-      <p class="proofline"><span class="icon icon--shield" aria-hidden="true"></span><span>Built by Tradi3, <a class="link link--external" href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer">67th on Immunefi’s all-time leaderboard on 14 December 2026<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>: <a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-firelight-1/leaderboard/" target="_blank" rel="noopener noreferrer">2nd of 133 in the Firelight competition<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>, <a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-quantus/leaderboard/" target="_blank" rel="noopener noreferrer">8th of 65 in Quantus<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a> and <a class="link link--external" href="https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/" target="_blank" rel="noopener noreferrer">15th of 186 in ENS, with 17 valid Critical submissions, the most on the board<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>.</span></p>
+      <p class="proofline"><span class="icon icon--shield" aria-hidden="true"></span><span>Built by Tradi3, <a class="link link--external" href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer">67th on Immunefi’s all-time leaderboard on 14 December <span class="nowrap">2026<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a>: <a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-firelight-1/leaderboard/" target="_blank" rel="noopener noreferrer">2nd of 133 in the Firelight <span class="nowrap">competition<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a>, <a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-quantus/leaderboard/" target="_blank" rel="noopener noreferrer">8th of 65 in <span class="nowrap">Quantus<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a> and <a class="link link--external" href="https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/" target="_blank" rel="noopener noreferrer">15th of 186 in ENS, with 17 valid Critical submissions, the most on the <span class="nowrap">board<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a>.</span></p>
     </div>
     <div class="lp-hero__aside">
 <div class="example example--narrow">
@@ -79,7 +80,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
   <div class="example__body">
     <div class="stack">
       <header class="dossier"><div class="dossier__verdict"><span class="meta">Verdict</span><span class="chip verdict verdict--lg" data-verdict="prove-first">Prove first</span></div><p class="dossier__headline">The seizure bug is in the code. The proof reads the return value of <code>liquidate</code> on a mock oracle; the impact row names the borrower’s collateral.</p><ul class="counts"><li data-sev="critical" data-zero><span class="counts__n">0</span><span class="counts__label">Critical</span></li><li data-sev="high"><span class="counts__n">1</span><span class="counts__label">High</span></li><li data-sev="medium" data-zero><span class="counts__n">0</span><span class="counts__label">Medium</span></li><li data-sev="hardening"><span class="counts__n">1</span><span class="counts__label">Hardening</span></li><li data-sev="checked-safe"><span class="counts__n">3</span><span class="counts__label">Checked safe</span></li></ul></header>
-      <div class="ledger"><dl class="kv decision"><div class="kv__row"><dt>Blocker</dt><dd>The proof never reads the borrower’s collateral balance, and the unhealthy state comes from a mock oracle.</dd></div><div class="kv__row"><dt>Cheapest action</dt><dd>A fork test at the deployed revision: let the real feed move the price, liquidate with 1 unit of debt, assert the borrower’s collateral before and after, and run a control that repays in full.</dd></div><div class="kv__row"><dt>Severity to claim</dt><dd>High, on the programme scale supplied in Context.</dd></div><div class="kv__row"><dt>Filing deadline</dt><dd>Within hours of the fork run. The fix is one line on the central liquidation path.</dd></div></dl></div>
+      <div class="ledger"><dl class="kv decision"><div class="kv__row"><dt>Blocker</dt><dd>The proof never reads the borrower’s collateral balance, and the unhealthy state comes from a mock oracle.</dd></div><div class="kv__row"><dt>Cheapest action</dt><dd>A fork test at the deployed revision: let the real feed move the price, liquidate with 1 unit of debt, assert the borrower’s collateral before and after, and run a control that repays in full.</dd></div><div class="kv__row"><dt>Severity to claim</dt><dd>High, on the program scale supplied in Context.</dd></div><div class="kv__row"><dt>Filing deadline</dt><dd>Within hours of the fork run. The fix is one line on the central liquidation path.</dd></div></dl></div>
     </div></div>
 </div></div>
   </div>
@@ -89,64 +90,64 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
   <div class="split">
     <div>
       <header class="section-head"><div class="section-head__text"><h2 id="verdicts">The verdict is one of five</h2></div></header>
-      <ul class="ticks"><li><span class="icon icon--check" aria-hidden="true"></span><span>One verdict for the whole report.</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>The main blocker: the fact that stops submission today.</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>The cheapest action that removes the blocker, as something you run locally.</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>A filing deadline, set by how exposed the finding is to a private duplicate.</span></li></ul>
+      <ul class="ticks"><li><span class="icon icon--check" aria-hidden="true"></span><span>One verdict for the whole report.</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>The main blocker: the fact that stops submission today.</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>The quickest way to fix it, as something you run on your own computer.</span></li><li><span class="icon icon--check" aria-hidden="true"></span><span>A filing deadline, set by how exposed the finding is to a private duplicate.</span></li></ul>
     </div>
-    <dl class="verdicts verdicts--boxed"><div class="verdicts__row"><dt><span class="chip verdict" data-verdict="submit">Submit</span></dt><dd>Every decisive claim is backed by the supplied code and proof. File it.</dd></div><div class="verdicts__row"><dt><span class="chip verdict" data-verdict="rewrite-then-submit">Rewrite, then submit</span></dt><dd>The finding holds. The draft misstates its severity, impact, preconditions or fix.</dd></div><div class="verdicts__row"><dt><span class="chip verdict" data-verdict="prove-first">Prove first</span></dt><dd>The claimed impact is not demonstrated on the real path yet. One artefact is missing.</dd></div><div class="verdicts__row"><dt><span class="chip verdict" data-verdict="hold-duplicate">Hold: duplicate</span></dt><dd>A known issue, an audit note, a branch or your own earlier report has the same root cause or the same fix.</dd></div><div class="verdicts__row"><dt><span class="chip verdict" data-verdict="drop">Drop</span></dt><dd>The code contradicts the root cause, the behaviour is the design, or the rules exclude it.</dd></div></dl>
+    <dl class="verdicts verdicts--boxed"><div class="verdicts__row"><dt><span class="chip verdict" data-verdict="submit">Submit</span></dt><dd>The code and the proof back every claim that matters. File it.</dd></div><div class="verdicts__row"><dt><span class="chip verdict" data-verdict="rewrite-then-submit">Rewrite, then submit</span></dt><dd>The bug is real, but the draft gets its severity, impact, conditions or fix wrong.</dd></div><div class="verdicts__row"><dt><span class="chip verdict" data-verdict="prove-first">Prove first</span></dt><dd>The test doesn’t show the claimed damage on the real code yet. One piece is missing.</dd></div><div class="verdicts__row"><dt><span class="chip verdict" data-verdict="hold-duplicate">Hold: duplicate</span></dt><dd>A known issue, an audit, a branch or a report of your own already has the same cause or the same fix.</dd></div><div class="verdicts__row"><dt><span class="chip verdict" data-verdict="drop">Drop</span></dt><dd>The code doesn’t do what the report says, it was built to work this way, or the rules exclude it.</dd></div></dl>
   </div>
 </section>
 
 <section class="section wrap" aria-labelledby="stages">
-  <header class="section-head"><div class="section-head__text"><h2 id="stages">Eight stages, gates first</h2><p class="lede">Scope, provenance and prior art end a report without a proof. They run before the stages that cost you work. Each stage reads the output of the stages before it.</p></div><div class="section-head__aside"><a class="link" href="/method">The twelve checks behind the stages</a></div></header>
+  <header class="section-head"><div class="section-head__text"><h2 id="stages">The eight stages</h2><p class="lede">Scope, provenance and prior art come first, because they can end a report before you’ve written a test. Each stage reads what the earlier ones found.</p></div><div class="section-head__aside"><a class="link" href="/method">The twelve checks behind the stages</a></div></header>
   <nav class="stepper pipeline" aria-label="Gauntlet stages of the example run"><ol><li><a class="stepper__step" href="#example" data-state="done"><span class="stepper__marker"><span class="icon icon--check" aria-hidden="true"></span></span><span class="stepper__label">Scope</span><span class="visually-hidden">, done</span></a></li><li><a class="stepper__step" href="#example" data-state="done"><span class="stepper__marker"><span class="icon icon--check" aria-hidden="true"></span></span><span class="stepper__label">Provenance</span><span class="visually-hidden">, done</span></a></li><li><a class="stepper__step" href="#example" data-state="done"><span class="stepper__marker"><span class="icon icon--check" aria-hidden="true"></span></span><span class="stepper__label">Prior art</span><span class="visually-hidden">, done</span></a></li><li><a class="stepper__step" href="#example" data-state="done"><span class="stepper__marker"><span class="icon icon--check" aria-hidden="true"></span></span><span class="stepper__label">Proof</span><span class="visually-hidden">, done</span></a></li><li><a class="stepper__step" href="#example" data-state="done"><span class="stepper__marker"><span class="icon icon--check" aria-hidden="true"></span></span><span class="stepper__label">Severity</span><span class="visually-hidden">, done</span></a></li><li><a class="stepper__step" href="#example" data-state="done"><span class="stepper__marker"><span class="icon icon--check" aria-hidden="true"></span></span><span class="stepper__label">Triager</span><span class="visually-hidden">, done</span></a></li><li><a class="stepper__step" href="#example" data-state="done"><span class="stepper__marker"><span class="icon icon--check" aria-hidden="true"></span></span><span class="stepper__label">Report</span><span class="visually-hidden">, done</span></a></li><li><a class="stepper__step" href="#example" data-state="current" aria-current="step"><span class="stepper__marker"><span aria-hidden="true">8</span></span><span class="stepper__label">Verdict</span></a></li></ol></nav>
   <div class="stage-grid">
     
       <article class="stage-card">
         <p class="stage-card__n meta">Stage 1</p>
         <h3 class="stage-card__name">Scope</h3>
-        <p class="stage-card__decides">Whether the code is in the scoped asset at the deployed revision, whether the class is excluded, and whether every clause of the chosen impact row has an artefact behind it.</p>
+        <p class="stage-card__decides">Is the code in scope and live, do the rules exclude this kind of bug, and can you prove every part of the impact you picked?</p>
         <ul class="stage__outputs"><li>Binding table</li><li>Exclusion matches</li><li>Impact row, clause by clause</li></ul>
       </article>
       <article class="stage-card">
         <p class="stage-card__n meta">Stage 2</p>
         <h3 class="stage-card__name">Provenance</h3>
-        <p class="stage-card__decides">Who performs each step, whether the behaviour is documented design or an audit fix, whether the bug adds anything over the intended path, and whether every precondition is reachable from live state.</p>
+        <p class="stage-card__decides">Who does each step, did the project mean it to work this way, does the bug add anything to the normal path, and can the live contract get into that state?</p>
         <ul class="stage__outputs"><li>Actor table</li><li>Intent evidence</li><li>Counterfactual</li><li>Preconditions</li></ul>
       </article>
       <article class="stage-card">
         <p class="stage-card__n meta">Stage 3</p>
         <h3 class="stage-card__name">Prior art</h3>
-        <p class="stage-card__decides">Whether a known issue, a prior audit note, a team branch or your own earlier report has the same root cause or the same one-line fix.</p>
+        <p class="stage-card__decides">Does a known issue, an audit, a team branch or one of your own reports have the same cause or the same fix?</p>
         <ul class="stage__outputs"><li>Root-cause fingerprint</li><li>Matches</li><li>The duplicate clock</li></ul>
       </article>
       <article class="stage-card">
         <p class="stage-card__n meta">Stage 4</p>
         <h3 class="stage-card__name">Proof</h3>
-        <p class="stage-card__decides">Whether the proof runs production code on every step and ends by reading the object the impact row names, with measured numbers.</p>
+        <p class="stage-card__decides">Does the test run the project’s real code all the way, and end by measuring the damage?</p>
         <ul class="stage__outputs"><li>Step table: executed, mocked or narrated</li><li>End-state assertion</li><li>Measured loss</li></ul>
       </article>
       <article class="stage-card">
         <p class="stage-card__n meta">Stage 5</p>
         <h3 class="stage-card__name">Severity</h3>
-        <p class="stage-card__decides">The highest row of the programme’s own scale that the proof fully asserts, after every downgrade clause.</p>
+        <p class="stage-card__decides">What is the highest row of the program’s table that the test fully reaches?</p>
         <ul class="stage__outputs"><li>The tier to claim</li><li>The one fact that moves it</li></ul>
       </article>
       <article class="stage-card">
         <p class="stage-card__n meta">Stage 6</p>
         <h3 class="stage-card__name">Triager</h3>
-        <p class="stage-card__decides">The one sentence that closes this report in ten minutes, and whether the first paragraph already answers it.</p>
+        <p class="stage-card__decides">Which one sentence would a triager close this with, and does the first paragraph already answer it?</p>
         <ul class="stage__outputs"><li>Ranked rejection reasons</li><li>The draft sentence that triggers each</li></ul>
       </article>
       <article class="stage-card">
         <p class="stage-card__n meta">Stage 7</p>
         <h3 class="stage-card__name">Report</h3>
-        <p class="stage-card__decides">Whether the claims follow from the code, the proof is inline, the form and the body agree, and the limits are stated.</p>
+        <p class="stage-card__decides">Do the claims follow from the code, is the proof in the report, do the form and the text agree, and does it say what wasn’t tested?</p>
         <ul class="stage__outputs"><li>Claims table</li><li>The rewritten report</li></ul>
       </article>
       <article class="stage-card">
         <p class="stage-card__n meta">Stage 8</p>
         <h3 class="stage-card__name">Verdict</h3>
-        <p class="stage-card__decides">Which verdict the report gets.</p>
-        <ul class="stage__outputs"><li>One of five verdicts</li><li>The blocker</li><li>The cheapest action that removes it</li><li>A filing deadline</li></ul>
+        <p class="stage-card__decides">Which of the five verdicts does the report get?</p>
+        <ul class="stage__outputs"><li>One of five verdicts</li><li>The blocker</li><li>The quickest way to fix it</li><li>A filing deadline</li></ul>
       </article>
   </div>
 </section>
@@ -173,14 +174,14 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </span><span class="code__line" data-n="221">}
 </span></code></pre></figure></dd></div><div class="rail" data-rail="counter" data-status="open"><dt class="rail__label">Counterargument</dt><dd class="rail__body"><p class="rail__quote">The position is unhealthy. The borrower was going to lose that collateral to liquidation anyway.</p><p class="rail__answer"><span class="chip status" data-status="open">Open</span><span>The intended path seizes the repaid amount plus the bonus. The draft never shows the two outcomes side by side, and its test reaches the unhealthy state through <code>MockOracle.setPrice</code>.</span></p></dd></div><div class="rail" data-rail="gap" data-status="open"><dt class="rail__label">Evidence gap</dt><dd class="rail__body"><ul class="gaps"><li>A run on a fork of the deployed revision where the position turns unhealthy through the real price feed.</li><li>A final assertion on the borrower’s collateral balance, next to a control run that repays the debt in full.</li></ul></dd></div><div class="rail" data-rail="fix"><dt class="rail__label">Fix</dt><dd class="rail__body"><p>Compute <code>seized</code> from <code>repay</code>: convert it to collateral at the oracle price, add <code>bonusBps</code>, then cap at <code>p.collateral</code>.</p></dd></div><div class="rail" data-rail="next"><dt class="rail__label">Next</dt><dd class="rail__body"><p class="rail__next"><span class="icon icon--arrow-right" aria-hidden="true"></span><span>Run the fork test with both assertions, then paste the command and its output into the report body.</span></p></dd></div></dl></article>
       </div>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="To do, in order"><table class="table table--dense stack-table"><caption>To do, in order</caption><thead><tr><th scope="col" class="num">#</th><th scope="col">Action</th><th scope="col">Artefact it produces</th><th scope="col">Stage</th></tr></thead><tbody><tr><td class="num">1</td><td><span class="cell-label">Action</span>Rerun the test on a fork of the deployed revision, with the price moved by the real feed.</td><td><span class="cell-label">Artefact it produces</span>Command and output</td><td><span class="cell-label">Stage</span>Proof</td></tr><tr><td class="num">2</td><td><span class="cell-label">Action</span>Assert the borrower’s collateral balance before and after, and add the full-repay control.</td><td><span class="cell-label">Artefact it produces</span>Two assertions</td><td><span class="cell-label">Stage</span>Proof</td></tr><tr><td class="num">3</td><td><span class="cell-label">Action</span>Change the claimed severity to High and quote the impact row word for word.</td><td><span class="cell-label">Artefact it produces</span>Edited report</td><td><span class="cell-label">Stage</span>Severity</td></tr><tr><td class="num">4</td><td><span class="cell-label">Action</span>Name audit item L-04 in the first paragraph and state the different root cause.</td><td><span class="cell-label">Artefact it produces</span>One paragraph</td><td><span class="cell-label">Stage</span>Prior art</td></tr><tr><td class="num">5</td><td><span class="cell-label">Action</span>Replace “drains the pool” in the title with the per-position loss.</td><td><span class="cell-label">Artefact it produces</span>Edited title</td><td><span class="cell-label">Stage</span>Report</td></tr></tbody></table></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="To do, in order"><table class="table table--dense stack-table"><caption>To do, in order</caption><thead><tr><th scope="col" class="num">#</th><th scope="col">Action</th><th scope="col">What you get</th><th scope="col">Stage</th></tr></thead><tbody><tr><td class="num">1</td><td><span class="cell-label">Action</span>Rerun the test on a fork of the deployed revision, with the price moved by the real feed.</td><td><span class="cell-label">What you get</span>Command and output</td><td><span class="cell-label">Stage</span>Proof</td></tr><tr><td class="num">2</td><td><span class="cell-label">Action</span>Assert the borrower’s collateral balance before and after, and add the full-repay control.</td><td><span class="cell-label">What you get</span>Two assertions</td><td><span class="cell-label">Stage</span>Proof</td></tr><tr><td class="num">3</td><td><span class="cell-label">Action</span>Change the claimed severity to High and quote the impact row word for word.</td><td><span class="cell-label">What you get</span>Edited report</td><td><span class="cell-label">Stage</span>Severity</td></tr><tr><td class="num">4</td><td><span class="cell-label">Action</span>Name audit item L-04 in the first paragraph and state the different root cause.</td><td><span class="cell-label">What you get</span>One paragraph</td><td><span class="cell-label">Stage</span>Prior art</td></tr><tr><td class="num">5</td><td><span class="cell-label">Action</span>Replace “drains the pool” in the title with the per-position loss.</td><td><span class="cell-label">What you get</span>Edited title</td><td><span class="cell-label">Stage</span>Report</td></tr></tbody></table></div>
     </div></div>
 </div>
 </section>
 
 <section class="section wrap" aria-labelledby="hand-over">
   <header class="section-head"><div class="section-head__text"><h2 id="hand-over">What to paste in</h2><p class="lede">The run asks for the evidence that decides outcomes. Anything you leave empty is marked as not supplied in the result.</p></div></header>
-  <ol class="points points--3"><li class="points__item"><h3 class="points__title">The draft and the code</h3><p class="points__text">Your report, the source files it cites and the proof with its command and output.</p></li><li class="points__item"><h3 class="points__title">Impact and exclusions</h3><p class="points__text">The programme’s impact list, the row you intend to select, the exclusions and the trusted roles.</p></li><li class="points__item"><h3 class="points__title">The severity scale</h3><p class="points__text">The programme’s own scale with its thresholds and downgrade clauses, pasted in.</p></li><li class="points__item"><h3 class="points__title">Asset and revisions</h3><p class="points__text">The scoped asset, the revision your proof ran against and the revision that is deployed.</p></li><li class="points__item"><h3 class="points__title">Prior material</h3><p class="points__text">Known issues, audits and fix-review notes, team branches, and your own earlier reports on the programme.</p></li><li class="points__item"><h3 class="points__title">Dates and what the platform saved</h3><p class="points__text">The date you first reproduced it, the fee and duplicate rules, and what the platform stored after you filled in the form.</p></li></ol>
+  <ol class="points points--3"><li class="points__item"><h3 class="points__title">The draft and the code</h3><p class="points__text">Your report, the source files it cites and the proof with its command and output.</p></li><li class="points__item"><h3 class="points__title">Impact and exclusions</h3><p class="points__text">The program’s impact list, the row you intend to select, the exclusions and the trusted roles.</p></li><li class="points__item"><h3 class="points__title">The severity scale</h3><p class="points__text">The program’s own scale with its thresholds and downgrade clauses, pasted in.</p></li><li class="points__item"><h3 class="points__title">Asset and revisions</h3><p class="points__text">The scoped asset, the revision your proof ran against and the revision that is deployed.</p></li><li class="points__item"><h3 class="points__title">Prior material</h3><p class="points__text">Known issues, audits and fix-review notes, team branches, and your own earlier reports on the program.</p></li><li class="points__item"><h3 class="points__title">Dates and what the platform saved</h3><p class="points__text">The date you first reproduced it, the fee and duplicate rules, and what the platform stored after you filled in the form.</p></li></ol>
 </section>
 
 <section class="section wrap" aria-labelledby="how">
@@ -205,18 +206,18 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
   
 <nav class="related" aria-label="Related">
   <p class="meta">Related</p>
-  <ul class="related__list"><li><a class="related__link" href="/method"><span class="related__label">The twelve checks<span class="icon icon--arrow-right" aria-hidden="true"></span></span><span class="related__text">The question each check asks, and why reports die on it.</span></a></li><li><a class="related__link" href="/panel-review"><span class="related__label">Panel review<span class="icon icon--arrow-right" aria-hidden="true"></span></span><span class="related__text">2 to 4 models on the same code, then a cross-check.</span></a></li><li><a class="related__link" href="/challenge-report"><span class="related__label">Challenge a draft report<span class="icon icon--arrow-right" aria-hidden="true"></span></span><span class="related__text">The report stage on its own, with an example.</span></a></li></ul>
+  <ul class="related__list"><li><a class="related__link" href="/method"><span class="related__label">The twelve checks<span class="icon icon--arrow-right" aria-hidden="true"></span></span><span class="related__text">The question each check asks, and why reports fail it.</span></a></li><li><a class="related__link" href="/panel-review"><span class="related__label">Panel review<span class="icon icon--arrow-right" aria-hidden="true"></span></span><span class="related__text">2 to 4 models on the same code, then a cross-check.</span></a></li><li><a class="related__link" href="/challenge-report"><span class="related__label">Challenge a draft report<span class="icon icon--arrow-right" aria-hidden="true"></span></span><span class="related__text">The report stage on its own, with an example.</span></a></li></ul>
 </nav>
 </section>
 </main>
 <footer class="site-footer theme-dark">
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<p class="site-footer__promise">Direct security audits, proved with code.</p>
-<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<p class="site-footer__promise">Smart contract audits, with a test for every serious finding.</p>
+<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
 </div>
-<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">How AI fits in</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
 <nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
 </div>
 <div class="wrap">

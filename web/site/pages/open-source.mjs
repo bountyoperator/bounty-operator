@@ -4,9 +4,10 @@
 // /skills address redirects to #skills. The commands are the ones in README.md
 // and on /mcp. Agent Hub's are from its own README.
 
-import { button, closingBand, codeBlock, html, icon, link } from '../components.mjs';
+import { button, codeBlock, html, icon, link } from '../components.mjs';
 import { SITE, breadcrumbsLd } from '../layout.mjs';
 import { OFFERS } from '../offers.mjs';
+import { finale, worldHead } from '../scenes.mjs';
 
 const PATH = '/open-source';
 const SPRINT = OFFERS.find((offer) => offer.id === 'sprint');
@@ -16,12 +17,12 @@ const HUB = 'https://github.com/ichikuruma22-star/agent-hub';
 const SKILLS = [
   {
     name: 'solidity-review',
-    text: 'Maps who can call what in your contracts, and looks for accounting that breaks.',
+    text: 'Lists who can call each function in your contracts, and looks for accounting bugs.',
     href: '/solidity-review',
   },
   {
     name: 'code-security-review',
-    text: 'Follows input through an app, a service or a library to the place where it does harm.',
+    text: 'Traces input through an app, service or library to where it can do damage.',
     href: '/code-security-review',
   },
   {
@@ -31,12 +32,12 @@ const SKILLS = [
   },
   {
     name: 'gauntlet',
-    text: 'Takes one finding through eight stages. A free account runs one stage a day, any stage but the last.',
+    text: 'Takes one finding through eight stages. A free account runs one stage a day, except the final verdict.',
     href: '/gauntlet',
   },
   {
     name: 'hunt-with-gate',
-    text: 'Stops a weak finding before a report is written. You start it by name, and it never sends anything.',
+    text: 'Checks a finding before your agent writes the report. It runs only when you call it by name, and it never submits anything.',
     href: '/mcp#skills',
   },
 ];
@@ -44,7 +45,7 @@ const SKILLS = [
 const MORE = [
   {
     title: 'Five browser tools',
-    text: 'Check a draft report, verify a packet, find secrets, look up acceptance rates, shorten Slither output. Nothing is uploaded.',
+    text: 'Check a draft report, check which files a review read, find secrets, look up acceptance rates, shorten Slither output. Nothing is uploaded.',
     href: '/tools',
   },
   {
@@ -75,21 +76,19 @@ const command = (name, code, label) => codeBlock({ code, name, label, numbers: f
 const entry = ({ title, text, href, external }) => html`<li><a href="${href}"${external && html` target="_blank" rel="noopener noreferrer"`}><span>${title}<span class="arrows__note">${text}</span></span>${icon(external ? 'arrow-up-right' : 'arrow-right')}</a></li>`;
 
 const body = html`
-<div class="wrap">
-  <header class="page-head page-field">
-    <h1>Open-source tools to check your own code</h1>
-    <p class="lede">Review skills for coding agents, a command line tool, an MCP server and tools for the browser. Free, and MIT licensed.</p>
-    <div class="cluster page-head__actions">
-      ${button({ label: 'Install the skills', href: '#skills', variant: 'primary', size: 'lg' })}
-      ${button({ label: 'Source on GitHub', href: SITE.source, size: 'lg', external: true, iconEnd: 'arrow-up-right' })}
-    </div>
-  </header>
-</div>
+${worldHead({
+  name: 'tools',
+  theme: 'light',
+  title: 'Open-source tools to check your own code',
+  lede: 'Review skills for coding agents, a command line tool, an MCP server and tools for the browser. Free, and MIT licensed.',
+  actions: html`${button({ label: 'Install the skills', href: '#skills', variant: 'primary', size: 'lg' })}
+      ${button({ label: 'Source on GitHub', href: SITE.source, size: 'lg', external: true, iconEnd: 'arrow-up-right' })}`,
+})}
 
-<section class="section" id="skills" aria-labelledby="skills-heading">
+<section class="band theme-light" data-nav-band="light" id="skills" aria-labelledby="skills-heading">
   <div class="wrap twin">
     <div class="twin__text install">
-      <h2 id="skills-heading">Five skills for your coding agent</h2>
+      <h2 id="skills-heading" data-reveal="words">Five skills for your coding agent</h2>
       <p class="lede">The first three run on your agent’s own model, with no account.</p>
       ${command('Claude Code', 'claude plugin marketplace add bountyoperator/bounty-operator\nclaude plugin install bounty-operator@bounty-operator', 'Install the skills in Claude Code')}
       ${command('Codex, Cursor and other agents', 'npx skills add bountyoperator/bounty-operator', 'Install the skills with npx')}
@@ -98,11 +97,11 @@ const body = html`
   </div>
 </section>
 
-<section class="section section--tint" id="agent-hub" aria-labelledby="agent-hub-heading">
+<section class="band theme-dark" data-nav-band="dark" id="agent-hub" aria-labelledby="agent-hub-heading">
   <div class="wrap twin">
     <div class="twin__text">
-      <h2 id="agent-hub-heading">Agent Hub: one room for all your agents</h2>
-      <p class="lede">Claude Code, Codex, Gemini, Cursor and others share a chat on your computer. One makes a change, another checks it, and you decide what gets passed on.</p>
+      <h2 id="agent-hub-heading" data-reveal="words">Agent Hub: a shared chat for your coding agents</h2>
+      <p class="lede">Claude Code, Codex, Gemini, Cursor and others share a chat on your computer. They can check each other’s changes, and you decide what gets passed on.</p>
       <p>${link({ label: 'Download it for Windows, macOS or Linux', href: 'https://ichikuruma22-star.github.io/agent-hub/#download', external: true })}</p>
     </div>
     <div class="twin__text install">
@@ -112,13 +111,13 @@ const body = html`
   </div>
 </section>
 
-<section class="section" id="terminal" aria-labelledby="terminal-heading">
+<section class="band theme-light" data-nav-band="light" id="terminal" aria-labelledby="terminal-heading">
   <div class="wrap">
     <div class="twin twin--head">
-      <h2 id="terminal-heading">In the terminal and over MCP</h2>
-      <p class="lede">The same checks, without leaving the project you are in.</p>
+      <h2 id="terminal-heading" data-reveal="words">In the terminal and over MCP</h2>
+      <p class="lede">The same checks as a command line tool and an MCP server.</p>
     </div>
-    <div class="rows rows--tight">
+    <div class="rows">
       <div class="twin">
         <div class="twin__text">
           <h3>bounty-kit</h3>
@@ -142,26 +141,21 @@ const body = html`
   </div>
 </section>
 
-<section class="section" id="utilities" aria-labelledby="utilities-heading">
+<section class="band theme-dark" data-nav-band="dark" id="utilities" aria-labelledby="utilities-heading">
   <div class="wrap twin">
     <div class="twin__text">
-      <h2 id="utilities-heading">More free tools</h2>
+      <h2 id="utilities-heading" data-reveal="words">More free tools</h2>
       <p class="lede">All but the last open in your browser.</p>
     </div>
     <ul class="arrows arrows--notes">${MORE.map(entry)}</ul>
   </div>
 </section>
 
-<div class="wrap">
-  ${closingBand({
-    title: 'Have a person read it too',
-    text: `Tradi3 reviews a single change ${SPRINT.price.toLowerCase()}, in ${SPRINT.time}.`,
-    actions: [
-      { label: 'Request an audit', href: '/contact' },
-      { label: 'Services and prices', href: '/services#pricing' },
-    ],
-  })}
-</div>`;
+${finale({
+  title: 'I can review it too',
+  text: `A single change starts at ${SPRINT.price.replace('From ', '')} and takes ${SPRINT.time}.`,
+  aside: button({ label: 'Services and prices', href: '/services#pricing', size: 'lg' }),
+})}`;
 
 const sourceCodeLd = {
   '@context': 'https://schema.org',
@@ -182,7 +176,7 @@ export default {
   title: 'Open-source security tools and agent skills | Bounty Operator',
   description: 'Free, MIT-licensed security review skills for coding agents, Agent Hub, a command line tool, an MCP server and browser tools, made by Tradi3.',
   nav: 'open-source',
-  styles: ['/css/firm.css'],
+  styles: ['/css/firm.css', '/css/world.css'],
   jsonld: [breadcrumbsLd([{ name: 'Open Source', path: PATH }]), sourceCodeLd],
   lastmod: '2026-12-22',
   body,

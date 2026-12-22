@@ -45,6 +45,7 @@ export const REPORTS = Object.freeze({
     date: '2026-08-18',
     href: 'https://reports.immunefi.com/quantus-or-audit-competition/89347-bc-critical-high-security-accounts-can-be-drained-immediately-via-an-unbounded-tip-on-a-whitel',
     test: [
+      'victim free balance before      : 100000000000',
       'control: direct transfer BLOCKED by high-security whitelist',
       'attack : whitelisted cancel ALLOWED by high-security whitelist',
       'attacker-chosen tip             : 97971843000',
@@ -62,9 +63,9 @@ export const REPORTS = Object.freeze({
     href: 'https://reports.immunefi.com/base/75354-bc-medium-hardcoded-10-block-zk-witness-interval-makes-30-block-challenge-proofs-unverifiable',
     test: [
       'Contract journal for a 30-block challenge/nullify proof:',
-      'bytes: 32',
+      'roots: 1',
       'Official ZK service journal for the same 30-block request:',
-      'bytes: 96',
+      'roots: 3',
     ],
     output: ['Result: public-input mismatch reproduced.'],
   },
@@ -96,7 +97,7 @@ export const SAMPLE = Object.freeze({
 /**
  * The site's own example, public/examples/critical-to-medium: a contract and a
  * draft report written to show a check. `claimed` is what the draft says was
- * stolen in its test, `taken` is what that test printed. A square on /systems
+ * stolen in its test, `taken` is what that test printed. A bead on /systems
  * is `unit` tokens.
  */
 export const EXAMPLE = Object.freeze({
@@ -107,38 +108,5 @@ export const EXAMPLE = Object.freeze({
   href: '/workbench?start=example#workspace',
 });
 
-/** Public contest results, checked on the day `VERIFIED` names. Newest standing first. */
+/** The day the public leaderboards and profiles were read. */
 export const VERIFIED = '14 December 2026';
-
-/** One wording for the ENS result wherever a page states it. */
-export const ENS_RECORD = '17 valid Critical submissions in Immunefi’s ENS competition, the most of 186 researchers';
-
-export const STANDINGS = Object.freeze([
-  {
-    id: 'firelight',
-    program: 'Firelight',
-    date: 'August 2026',
-    place: 2,
-    ordinal: '2nd',
-    of: 133,
-    href: 'https://immunefi.com/audit-competition/audit-comp-firelight-1/leaderboard/',
-  },
-  {
-    id: 'quantus',
-    program: 'Quantus',
-    date: 'August 2026',
-    place: 8,
-    ordinal: '8th',
-    of: 65,
-    href: 'https://immunefi.com/audit-competition/audit-comp-quantus/leaderboard/',
-  },
-  {
-    id: 'ens',
-    program: 'ENS',
-    date: 'August 2026',
-    place: 15,
-    ordinal: '15th',
-    of: 186,
-    href: 'https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/',
-  },
-]);

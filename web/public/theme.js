@@ -2,20 +2,18 @@
 // forbids inline script), so [data-js] and [data-motion] are on <html> before
 // the first paint.
 //
-// The site has one look, ink on white, so there is no theme to choose. A
-// choice kept by an earlier version of the site (localStorage "bo-theme") is
-// removed here.
+// The site has one look, so there is no theme to choose. A choice kept by an
+// earlier version of the site (localStorage "bo-theme") is removed here.
 //
 // Legacy hash routing. Visitors following old /#workspace or /#account* links
 // onto the firm homepage are forwarded to /workbench#... before first paint.
 //
 // Motion. Every animation on the site runs only while <html> carries
-// data-motion="on" (the rules are keyed on it in the stylesheets). It is on
-// unless the visitor's system asks for less motion, and the visitor's own
-// choice wins over the system: any [data-motion-toggle] button pauses or plays
-// it. A choice that differs from the system is kept in localStorage
-// "bo-motion" as "on" or "off"; choosing what the system already asks for
-// removes the key. Other code listens for "motionchange" on document.
+// data-motion="on" (the rules are keyed on it in the stylesheets). It is on for
+// everyone, because the pages tell their story by moving. Any
+// [data-motion-toggle] button pauses or plays it.
+// Pausing writes "off" to localStorage "bo-motion", playing removes the key.
+// Other code listens for "motionchange" on document.
 //
 // Account label. A browser that has signed in here before (localStorage
 // "bo:known", written by app/account.mjs) gets [data-known] on <html>, and the
@@ -70,8 +68,6 @@
     // Storage can be blocked. The control then reads Sign up, and the dialog still offers Sign in.
   }
 
-  var lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
   function storedMotion() {
     try {
       var value = window.localStorage.getItem(MOTION_KEY);
@@ -81,12 +77,8 @@
     }
   }
 
-  function systemMotion() {
-    return lessMotion.matches ? 'off' : 'on';
-  }
-
   function currentMotion() {
-    return storedMotion() || systemMotion();
+    return storedMotion() || 'on';
   }
 
   function syncMotionToggles(state) {
@@ -110,8 +102,7 @@
     var active = root.getAttribute('data-motion') || currentMotion();
     var next = active === 'on' ? 'off' : 'on';
     try {
-      // Choosing what the system already asks for goes back to following it.
-      if (next === systemMotion()) window.localStorage.removeItem(MOTION_KEY);
+      if (next === 'on') window.localStorage.removeItem(MOTION_KEY);
       else window.localStorage.setItem(MOTION_KEY, next);
     } catch (error) {
       // Storage can be blocked. The choice then lasts for this page only.
@@ -166,7 +157,16 @@
       menu.removeAttribute(MENU_OPEN);
       if (root.removeAttribute) root.removeAttribute('data-nav-open');
     }
+    // The sheet covers the page, so what is under it cannot be reached.
+    var under = document.querySelectorAll('main, footer');
+    for (var index = 0; index < under.length; index += 1) under[index].inert = open;
     return menu;
+  }
+
+  // The sheet is for narrow windows (base.css, 60em). One that grows past it puts the links back in the row.
+  function closeMenus() {
+    var toggles = document.querySelectorAll('[data-menu-toggle][aria-expanded="true"]');
+    for (var index = 0; index < toggles.length; index += 1) setMenu(toggles[index], false);
   }
 
   // The Menu button whose open menu holds the node, or which is the node.
@@ -222,17 +222,20 @@
 
   document.addEventListener('click', onClick);
   document.addEventListener('keydown', onKeydown);
+  if (typeof window.matchMedia === 'function') {
+    var wide = window.matchMedia('(min-width: 60em)');
+    if (wide && wide.addEventListener) wide.addEventListener('change', closeMenus);
+  }
 
   // The motion button is parsed after this script runs, so label it once the DOM is ready.
   document.addEventListener('DOMContentLoaded', function () {
     syncMotionToggles(root.getAttribute('data-motion') || currentMotion());
   });
 
-  // Keep other open tabs in step, and follow the system when it changes.
+  // Keep other open tabs in step.
   window.addEventListener('storage', function (event) {
     if (event.key === MOTION_KEY) applyMotion();
   });
-  lessMotion.addEventListener('change', applyMotion);
 
   var seenSent = false;
 

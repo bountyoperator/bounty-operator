@@ -142,7 +142,7 @@ test('the privacy policy states the cookie count, the keyed IP hash and the coun
   assert.match(privacy, /Two necessary cookies: a session cookie \(up to 30 days\) and a five-minute sign-in cookie\./);
   assert.match(privacy, /Abuse limits use a keyed hash of your IP address that expires within a day\./);
   assert.match(privacy, /no account identifier, no IP address/);
-  assert.match(privacy, /No ad cookies\. No tracking pixels\./);
+  assert.match(privacy, /No ad cookies or tracking pixels/);
   assert.match(privacy, /If you turned on automatic top-ups, Stripe saved your payment method\./);
   assert.match(privacy, /the time and version of your consent, and the payment attempts and outcomes/);
   assert.match(privacy, /Full card details stay with Stripe; we retain the method type and masked details/);
@@ -525,7 +525,7 @@ test('the guide says what to do when the model refuses, at #model-refuses, with 
   // A link joins its words to the sentence around it, as it does on the page.
   const text = textOf(section.replace(new RegExp('</?a(?=[ >])[^>]*>', 'g'), ''));
 
-  // What works today comes before any programme.
+  // What works today comes before any program.
   const order = ['Run it again on another model or provider.', 'Cyber Verification Program', 'Trusted Access for Cyber', 'An approval reduces blocks. It does not remove them.'];
   const positions = order.map((needle) => text.indexOf(needle));
   assert.ok(positions.every((position) => position > 0), `missing: ${order.filter((_, index) => positions[index] < 0).join(', ')}`);
@@ -535,7 +535,7 @@ test('the guide says what to do when the model refuses, at #model-refuses, with 
     'Bounty Operator tells you when a provider blocked a review. A blocked review is never counted.',
     'Bug bounty hunters apply as individuals for Defense Access, on a paid plan, at portal.anthropic.com/programs.',
     'Anthropic aims to answer within seven business days.',
-    'The programme has its own rules for API keys: read them before you use a granted key in any tool.',
+    'The program has its own rules for API keys: read them before you use a granted key in any tool.',
     'On OpenAI, Trusted Access for Cyber grants Daybreak access. Individuals request it at chatgpt.com/cyber.',
   ]) {
     assert.ok(text.includes(sentence), sentence);
@@ -554,7 +554,7 @@ test('the guide says what to do when the model refuses, at #model-refuses, with 
   ]);
   for (const match of links) assert.match(match[2], /target="_blank" rel="noopener noreferrer"/, match[1]);
 
-  // No promise the programmes do not make, and no other provider's programme.
+  // No promise the programs do not make, and no other provider’s program.
   for (const pattern of [/guarantee/i, /unlock/i, /Red Team/i, /Daybreak (?:Blue|Red)/, /Fairwind/i, /\bmay\b/i, /\bmight\b/i, /—/]) {
     assert.doesNotMatch(text, pattern, String(pattern));
   }

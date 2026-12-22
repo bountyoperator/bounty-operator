@@ -1,28 +1,26 @@
 @charset "UTF-8";
 
 /*
-  Bounty Operator: base stylesheet
+  Bounty Operator: base stylesheet (v6.0 — Architectural Gallery & Vault Cutaway)
 
-  The look is a scanner screen. The ground is white, type is blue-black ink,
-  and what a thing is made of shows as translucent blue. Orange marks one
-  thing only: the finding. Green says a check passed. Nothing else is
-  coloured, so the eye goes to the finding first.
-
-  Two self-hosted families, both SIL OFL 1.1: Archivo, a grotesque with a width
-  axis, for headings (set wide) and text, and Red Hat Mono for code and for
-  anything read character by character.
+  Alternating full-bleed Sunlit Architectural Stone (.theme-light, #f4f3ee / #111310)
+  and Deep Warm Obsidian (.theme-dark, #121411 / #f4f3ee) chapters unified by one
+  signature electric chartreuse accent (#c8ff2e), vermilion exploit lines, and
+  emerald verified-patch accents.
+  Self-hosted SIL OFL 1.1 typography: Archivo (architectural display),
+  Geist (body), and Geist Mono (code & telemetry).
 
   Reference with examples: web/site/COMPONENTS.md
 
    1. Tokens
-   2. Reset
-   3. Typography
+   2. Reset & atmospheric canvas
+   3. Typography & masked editorial reveals
    4. Layout primitives
    5. Icons
    6. Buttons and links
    7. Forms
    8. Chips: severity, verdict, status, ref, hash
-   9. Cards, key/value lists, dossier
+   9. Glass lenses, cards, key/value lists, dossier
   10. Code blocks
   11. Finding card
   12. Notices
@@ -31,14 +29,33 @@
   15. Disclosure and accordion
   16. Dialog
   17. Progress and skeleton
-  18. Site header, command palette, footer
+  18. Site header, command palette & footer
   19. Section heading, breadcrumbs, prose, page head
   20. Motion
   21. Print
 */
 
-/* Relative URLs, so the social card renders from disk too.
-   Licences: /fonts/ARCHIVO-OFL.txt and /fonts/RED-HAT-OFL.txt. */
+/* Atelier self-hosted typography (SIL OFL 1.1, /fonts/ATELIER-FONTS-OFL.txt).
+   Relative URLs so the social card renders from disk too. */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/geist-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Legacy Archivo retained on disk for compatibility with archived report views. */
 @font-face {
   font-family: "Archivo";
   font-style: normal;
@@ -49,29 +66,26 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@font-face {
-  font-family: "Red Hat Mono";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("../fonts/red-hat-mono.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 /* ==========================================================================
    1. Tokens
    ========================================================================== */
 
 :root {
-  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Red Hat Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  /* Self-hosted Architectural Gallery trio: Archivo (display), Geist (body), Geist Mono (code). */
+  --font-display: "Archivo", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
 
-  /* Widths of Archivo. Headings run wide; the name on the home page runs widest. */
-  --wide: 112%;
-  --widest: 125%;
+  /* Adaptive sunlit stone nav-band tokens (keeps all raw hex strictly in Section 1). */
+  --nav-light-bg: #f4f3ee;
+  --nav-light-surface: #eceae2;
+  --nav-light-text: #111310;
+  --nav-light-muted: #595952;
+  --nav-light-line: #1113101a;
+  --nav-light-line-strong: #11131033;
+  --nav-light-accent: #183610;
 
-  /* Scale: 12 / 13 / 14 / 16 / 18 / 22 / 28 / 40 / 64 px. Nothing renders below 12px. */
+  /* Scale: 12 / 13 / 14 / 16 / 18 / 22 / 28 / 40 / 64 / 88 px. Nothing renders below 12px. */
   --fs-12: 0.75rem;
   --fs-13: 0.8125rem;
   --fs-14: 0.875rem;
@@ -80,9 +94,8 @@
   --fs-22: 1.375rem;
   --fs-28: 1.75rem;
   --fs-40: 2.5rem;
-  --fs-64: 4rem;
 
-  /* Spacing: 4px base. */
+  /* Spacing: 4px base + serene gallery rhythm. */
   --sp-4: 0.25rem;
   --sp-8: 0.5rem;
   --sp-12: 0.75rem;
@@ -94,259 +107,277 @@
   --sp-96: 6rem;
   --sp-112: 7rem;
 
-  --r-chip: 3px;
-  --r-ctl: 6px;
-  --r-card: 8px;
+  /* Refined luxury radii: sleek controls, translucent obsidian glass lenses, editorial pills. */
+  --r-chip: 2px;
+  --r-ctl: 4px;
+  --r-card: 16px;
+  --r-hero: 16px;
+  --r-bezel-inner: 16px;
+  --r-pill: 999px;
 
+  /* Rules */
   --rule-w: 1px;
 
-  /* Layers */
+  /* Systemic z-index layers */
+  --z-bg: -2;
   --z-nav: 20;
   --z-skip: 30;
+  --z-grain: 40;
 
   /* Layout */
   --wrap: 80rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --tap: 2.75rem; /* 44px minimum touch target */
-  --header-h: 4.25rem;
+  --header-h: 4.5rem;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Silk exponential motion curves (Unseen Studio / Lusion fluid poise) */
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease: var(--ease-out);
-  --t-fast: 140ms;
-  --t-ui: 200ms;
-  --t-panel: 320ms;
-  --t-dialog: 220ms;
-  --t-drawer: 320ms;
-  --stagger: 45ms;
+  --ease: var(--ease-silk);
+  --t-fast: 180ms;
+  --t-ui: 280ms;
+  --t-panel: 420ms;
+  --t-dialog: 260ms;
+  --t-drawer: 420ms;
+  --stagger: 65ms;
 
-  /* Line icons on a 24px grid. */
-  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-  --icon-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
-  --icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
-  --icon-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E");
-  --icon-arrow-up-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E");
-  --icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  --icon-chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
-  --icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2'/%3E%3Cpath d='M15 5H7a2 2 0 0 0-2 2v8'/%3E%3C/svg%3E");
-  --icon-download: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E");
-  --icon-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V5M7 9l5-5 5 5M5 20h14'/%3E%3C/svg%3E");
-  --icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5'/%3E%3C/svg%3E");
-  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5'/%3E%3C/svg%3E");
-  --icon-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
-  --icon-key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M11 12l8-8M16 7l3 3'/%3E%3C/svg%3E");
-  --icon-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8v.01'/%3E%3C/svg%3E");
-  --icon-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3zM12 10v4M12 17v.01'/%3E%3C/svg%3E");
-  --icon-error: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9 9l6 6M15 9l-6 6'/%3E%3C/svg%3E");
-  --icon-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l3 3 5-6'/%3E%3C/svg%3E");
-  --icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
-  --icon-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5l11 7-11 7z'/%3E%3C/svg%3E");
-  --icon-refresh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5'/%3E%3C/svg%3E");
-  --icon-terminal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M7 9l3 3-3 3M13 15h4'/%3E%3C/svg%3E");
-  --icon-shield: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z'/%3E%3C/svg%3E");
-  --icon-hash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4L7 20M17 4l-2 16M4 9h16M3 15h16'/%3E%3C/svg%3E");
-  --icon-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
-  --icon-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'/%3E%3C/svg%3E");
-  --icon-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E");
-  --icon-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E");
-  --icon-sort: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9l4-4 4 4M8 15l4 4 4-4'/%3E%3C/svg%3E");
-  --icon-sort-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 14l5-5 5 5'/%3E%3C/svg%3E");
-  --icon-sort-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
-  --icon-check-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-  --icon-check-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1730' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  /* Precision line iconography: 24px grid, ultra-light 1.35 stroke, clean caps. */
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --icon-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+  --icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  --icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+  --icon-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E");
+  --icon-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 12h-15M10.5 6l-6 6 6 6'/%3E%3C/svg%3E");
+  --icon-arrow-up-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E");
+  --icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --icon-chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
+  --icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2'/%3E%3Cpath d='M15 5H7a2 2 0 0 0-2 2v8'/%3E%3C/svg%3E");
+  --icon-download: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E");
+  --icon-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V5M7 9l5-5 5 5M5 20h14'/%3E%3C/svg%3E");
+  --icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5'/%3E%3C/svg%3E");
+  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5'/%3E%3C/svg%3E");
+  --icon-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+  --icon-key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M11 12l8-8M16 7l3 3'/%3E%3C/svg%3E");
+  --icon-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4'/%3E%3C/svg%3E");
+  --icon-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z'/%3E%3C/svg%3E");
+  --icon-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8v.01'/%3E%3C/svg%3E");
+  --icon-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3zM12 10v4M12 17v.01'/%3E%3C/svg%3E");
+  --icon-error: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9 9l6 6M15 9l-6 6'/%3E%3C/svg%3E");
+  --icon-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l3 3 5-6'/%3E%3C/svg%3E");
+  --icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  --icon-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5l11 7-11 7z'/%3E%3C/svg%3E");
+  --icon-refresh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5'/%3E%3C/svg%3E");
+  --icon-terminal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M7 9l3 3-3 3M13 15h4'/%3E%3C/svg%3E");
+  --icon-shield: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z'/%3E%3C/svg%3E");
+  --icon-hash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4L7 20M17 4l-2 16M4 9h16M3 15h16'/%3E%3C/svg%3E");
+  --icon-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+  --icon-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'/%3E%3C/svg%3E");
+  --icon-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E");
+  --icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h16M4 16h16'/%3E%3C/svg%3E");
+  --icon-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E");
+  --icon-sort: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9l4-4 4 4M8 15l4 4 4-4'/%3E%3C/svg%3E");
+  --icon-sort-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 14l5-5 5 5'/%3E%3C/svg%3E");
+  --icon-sort-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
+  --icon-layers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3L3 8l9 5 9-5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5'/%3E%3C/svg%3E");
+  --icon-cpu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='7' width='10' height='10' rx='1.5'/%3E%3Cpath d='M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4'/%3E%3C/svg%3E");
+  --icon-activity: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h4l2.5-7 5 14 2.5-7H21'/%3E%3C/svg%3E");
+  --icon-git-branch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='6' r='2.5'/%3E%3Ccircle cx='17' cy='6' r='2.5'/%3E%3Ccircle cx='7' cy='18' r='2.5'/%3E%3Cpath d='M7 8.5v7M17 8.5c0 4-3 5.5-10 5.5'/%3E%3C/svg%3E");
+  --icon-check-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23050507' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 }
 
-/* The page: a white ground, blue-black ink, scanner blue and one orange. */
+/* A large screen: the page takes more of it, so words and pictures stand apart. */
+@media (min-width: 110em) {
+  :root {
+    --wrap: 90rem;
+  }
+}
+
+/* Architectural Gallery: Deep Warm Obsidian dark palette (#121411 / #f4f3ee / #c8ff2e).
+   .theme-dark states the identical palette on any dark chapter band. */
 :root,
-.theme-light {
-  color-scheme: light;
-
-  --bg: #ffffff;
-  --surface: #f3f7fc;
-  --surface-2: #e9f0f9;
-
-  --line: #0a17301f;
-  --line-strong: #0a17303d;
-  --line-control: #6d7f9c;
-  --rule: #0a17302e;
-
-  /* The band an inner page opens on. */
-  --field: #f3f7fc;
-  --on-field: #0a1730;
-  --on-field-muted: #45546e;
-  --field-rule: #0a17302e;
-
-  /* The current step, the chosen segment: solid ink. */
-  --stock: #0a1730;
-  --on-stock: #ffffff;
-
-  --text: #0a1730;
-  --muted: #45546e;
-  --placeholder: #5b6a84;
-
-  --accent: #0b4bc2;
-  --accent-hover: #08388f;
-  --accent-solid: #0b4bc2;
-  --on-accent: #ffffff;
-  --btn-primary-bg: #0a1730;
-  --btn-primary-hover: #0b4bc2;
-  --btn-primary-ink: #ffffff;
-  --focus: #0b4bc2;
-
-  /* Scanned material: a pale body, a dense edge. */
-  --scan-ground: #eff4fa;
-  --scan-soft: #cfe0f6;
-  --scan-line: #8db3e6;
-  --scan-fill: #2f74d8;
-  --scan-edge: #0b2f7d;
-  --cell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%23b4cff4' stroke='%235b93e2'/%3E%3C/svg%3E");
-  --cell-flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%23ffa964' stroke='%23d95b0b'/%3E%3C/svg%3E");
-  --cell-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%23ffffff' stroke='%238db3e6'/%3E%3C/svg%3E");
-
-  /* The finding. --flag-ink is the same orange dark enough to read as text. */
-  --flag: #ff7a1a;
-  --flag-edge: #c84400;
-  --flag-soft: #ffe6d4;
-  --flag-ink: #a83c00;
-
-  /* Findings counted by severity: the same orange in four steps, worst first.
-     Each step stands clear of the next and of the ground. */
-  --count-crit: #7f2c00;
-  --count-high: #c04400;
-  --count-med: #f0721c;
-  --count-low: #f5a05c;
-
-  --observed: #0c6b3c;
-  --gap: #7d5600;
-  --gap-bg: #fff3d1;
-
-  --sev-crit: #b4300a;
-  --sev-high: #9a4a00;
-  --sev-med: #745a00;
-  --sev-low: #1c5aa8;
-  --sev-info: #4a5a75;
-  --sev-none: #45546e;
-  --ok: #0c6b3c;
-  --danger: #b3261e;
-
-  --chip-fill: 8%;
-  --chip-line: 42%;
-
-  --code-bg: #f3f7fc;
-  --code-text: #0a1730;
-  --code-muted: #56657f;
-  --code-line: #0a17301f;
-  --code-hl: #ff7a1a;
-  --code-flag: #b98300;
-  --code-ok: #0c6b3c;
-
-  /* The mark: b/ on an ink tile. */
-  --brand-tile: #0a1730;
-  --brand-ring: #0a1730;
-  --brand-rim: #0a173000;
-  --brand-glyph: #ffffff;
-  --brand-slash: #ff7a1a;
-
-  --shadow-card: 0 1px 2px #0a17300f;
-  --shadow: 0 12px 32px -16px #0a173038;
-  --shadow-pop: 0 24px 64px -20px #0a173057;
-  --backdrop: #0a173066;
-
-  --check-image: var(--icon-check-white);
-  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2345546e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-}
-
-/* Bands printed on ink: the footer. Every name above, in the same order. */
 .theme-dark {
   color-scheme: dark;
 
-  --bg: #0a1730;
-  --surface: #13233f;
-  --surface-2: #1b2e50;
+  /* Deep warm obsidian ground & layered stone-carbon surfaces */
+  --bg: #121411;
+  --surface: #181b16;
+  --surface-2: #1f231c;
+  --surface-3: #272c23;
+  --glass-lens: #181b16e6;
 
-  --line: #f3f7fd26;
-  --line-strong: #f3f7fd47;
-  --line-control: #7387a8;
-  --rule: #f3f7fd38;
+  /* Crisp architectural hairlines & luminous edge highlights */
+  --specular: #f4f3ee1f;
+  --ambient-glow: #c8ff2e08;
+  --line: #f4f3ee1c;
+  --line-strong: #f4f3ee30;
+  --line-control: #f4f3ee4d;
+  --rule: #f4f3ee26;
 
-  --field: #0a1730;
-  --on-field: #f3f7fd;
-  --on-field-muted: #aebcd6;
-  --field-rule: #f3f7fd38;
+  /* Supporting page-head field & accent stock */
+  --field: #121411;
+  --on-field: #f4f3ee;
+  --on-field-muted: #a3a198;
+  --field-rule: #f4f3ee24;
+  --stock: #c8ff2e;
+  --on-stock: #111310;
 
-  --stock: #ffffff;
-  --on-stock: #0a1730;
+  /* Warm Bone primary ink & mineral ash metadata */
+  --text: #f4f3ee;
+  --muted: #a3a198;
+  --placeholder: #7a7971;
 
-  --text: #f3f7fd;
-  --muted: #aebcd6;
-  --placeholder: #8fa0be;
+  /* Signature Electric Chartreuse (#c8ff2e) accent + dark obsidian button ink */
+  --accent: #c8ff2e;
+  --accent-hover: #d8ff66;
+  --accent-solid: #c8ff2e;
+  --on-accent: #111310;
+  --btn-primary-bg: #c8ff2e;
+  --btn-primary-hover: #d6ff5c;
+  --btn-primary-ink: #111310;
+  --focus: #c8ff2e;
 
-  --accent: #9cc3ff;
-  --accent-hover: #c4dbff;
-  --accent-solid: #9cc3ff;
-  --on-accent: #0a1730;
-  --btn-primary-bg: #ffffff;
-  --btn-primary-hover: #cfe0f6;
-  --btn-primary-ink: #0a1730;
-  --focus: #9cc3ff;
+  /* Semantic standing: Verified Emerald & Amber Gap */
+  --observed: #5ce099;
+  --gap: #e5b869;
+  --gap-bg: #e5b8691c;
 
-  --scan-ground: #0f1e3b;
-  --scan-soft: #28497d;
-  --scan-line: #5b8ed6;
-  --scan-fill: #5f9ae6;
-  --scan-edge: #b9d5ff;
-  --cell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%2328497d' stroke='%235b8ed6'/%3E%3C/svg%3E");
-  --cell-flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%23c45a14' stroke='%23ffb27a'/%3E%3C/svg%3E");
-  --cell-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='12' height='12' rx='1.5' fill='%230a1730' stroke='%235b8ed6'/%3E%3C/svg%3E");
+  /* Calibrated severity tones (WCAG 2.2 AA/AAA on warm obsidian) */
+  --sev-crit: #f26b4e;
+  --sev-high: #e5a872;
+  --sev-med: #e5b869;
+  --sev-low: #8fb4db;
+  --sev-info: #a3a198;
+  --sev-none: #9e9d95;
+  --ok: #5ce099;
+  --danger: #f26b4e;
 
-  --flag: #ff8a33;
-  --flag-edge: #ffb27a;
-  --flag-soft: #4b2c1b;
-  --flag-ink: #ff9a52;
+  --chip-fill: 10%;
+  --chip-line: 38%;
 
-  --count-crit: #ffd9bd;
-  --count-high: #ffab6b;
-  --count-med: #f0721c;
-  --count-low: #b0500f;
+  /* Code & proof wells */
+  --code-bg: #0c0e0b;
+  --code-text: #f4f3ee;
+  --code-muted: #8b8a82;
+  --code-line: #f4f3ee14;
+  --code-hl: #f26b4e;
+  --code-flag: #e5b869;
+  --code-ok: #5ce099;
 
-  --observed: #6fdda0;
-  --gap: #eec26a;
-  --gap-bg: #eec26a26;
+  /* Brand mark (`b/` warm obsidian tile & chartreuse slash) */
+  /* The bug: orange, and nothing else on the site is. The switch lies over a film. */
+  --bug: #ff5a1f;
+  --bug-ink: #ff7a47;
+  --bug-solid: #ff6a33;
+  --switch-bg: #121411;
+  --switch-text: #f4f3ee;
+  --bead-day: #c8ff2e;
+  --bead-flat: #8b8f84;
+  --bead-light: #ffffff;
+  --bead-shade: #000000;
 
-  --sev-crit: #ff8a66;
-  --sev-high: #ffa763;
-  --sev-med: #eec26a;
-  --sev-low: #93bdf5;
-  --sev-info: #b3c0d8;
-  --sev-none: #aebcd6;
-  --ok: #6fdda0;
-  --danger: #ff8f86;
+  --brand-tile: #121411;
+  --brand-ring: #2f332c;
+  --brand-rim: #f4f3ee30;
+  --brand-glyph: #f4f3ee;
+  --brand-slash: #c8ff2e;
 
-  --chip-fill: 14%;
-  --chip-line: 46%;
+  /* Soft ambient architectural elevation */
+  --shadow-card: 0 20px 50px -24px #000000cc;
+  --shadow: 0 24px 64px -24px #000000d9;
+  --shadow-pop: inset 0 1px 0 #f4f3ee24, 0 32px 84px -20px #000000f2;
+  --backdrop: #121411cc;
 
-  --code-bg: #071126;
-  --code-text: #f3f7fd;
-  --code-muted: #93a4c2;
-  --code-line: #f3f7fd26;
-  --code-hl: #ff8a33;
-  --code-flag: #eec26a;
-  --code-ok: #6fdda0;
+  /* Theme-dependent images */
+  --check-image: var(--icon-check-ink);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a198' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
 
-  --brand-tile: #ffffff;
-  --brand-ring: #ffffff;
-  --brand-rim: #ffffff00;
-  --brand-glyph: #0a1730;
-  --brand-slash: #ff7a1a;
+/* Sunlit Architectural Stone: light gallery chapters, report slips & print parity.
+   Maintains exact 1:1 token-name parity with :root, .theme-dark. */
+.theme-light {
+  color-scheme: light;
 
-  --shadow-card: none;
-  --shadow: none;
-  --shadow-pop: 0 24px 64px -20px #000000b3;
-  --backdrop: #050c1bcc;
+  --bg: #f4f3ee;
+  --surface: #eceae2;
+  --surface-2: #e4e1d7;
+  --surface-3: #dad6ca;
+  --glass-lens: #f4f3eeeb;
+
+  --specular: #ffffff99;
+  --ambient-glow: #c8ff2e0d;
+  --line: #1113101a;
+  --line-strong: #11131033;
+  --line-control: #11131059;
+  --rule: #11131026;
+
+  --field: #f4f3ee;
+  --on-field: #111310;
+  --on-field-muted: #595952;
+  --field-rule: #11131026;
+  --stock: #c8ff2e;
+  --on-stock: #111310;
+
+  --text: #111310;
+  --muted: #595952;
+  --placeholder: #6b6b63;
+
+  --accent: #183610;
+  --accent-hover: #0d2108;
+  --accent-solid: #c8ff2e;
+  --on-accent: #111310;
+  --btn-primary-bg: #c8ff2e;
+  --btn-primary-hover: #b8f01d;
+  --btn-primary-ink: #111310;
+  --focus: #183610;
+
+  --observed: #14693e;
+  --gap: #7d5700;
+  --gap-bg: #fdf3d0;
+
+  --sev-crit: #b33315;
+  --sev-high: #9c4a14;
+  --sev-med: #7c5800;
+  --sev-low: #1d5394;
+  --sev-info: #4b5565;
+  --sev-none: #595952;
+  --ok: #14693e;
+  --danger: #b33315;
+
+  --chip-fill: 9%;
+  --chip-line: 40%;
+
+  --code-bg: #121411;
+  --code-text: #f4f3ee;
+  --code-muted: #8b8a82;
+  --code-line: #f4f3ee14;
+  --code-hl: #f26b4e;
+  --code-flag: #e5b869;
+  --code-ok: #5ce099;
+
+  /* The bug: orange, and nothing else on the site is. The switch lies over a film. */
+  --bug: #ff5a1f;
+  --bug-ink: #b83605;
+  --bug-solid: #ff6a33;
+  --switch-bg: #121411;
+  --switch-text: #f4f3ee;
+  --bead-day: #a6da14;
+  --bead-flat: #b9b6aa;
+  --bead-light: #ffffff;
+  --bead-shade: #3a3a33;
+
+  --brand-tile: #121411;
+  --brand-ring: #2f332c;
+  --brand-rim: #f4f3ee30;
+  --brand-glyph: #f4f3ee;
+  --brand-slash: #c8ff2e;
+
+  --shadow-card: 0 14px 36px -18px #11131020;
+  --shadow: 0 18px 46px -20px #11131029;
+  --shadow-pop: 0 24px 64px -18px #11131033;
+  --backdrop: #11131080;
 
   --check-image: var(--icon-check-ink);
-  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aebcd6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23595952' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 }
 
 .theme-dark,
@@ -368,28 +399,55 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* A link's target lands clear of the header, which stays on screen. */
-  scroll-padding-top: calc(var(--header-h) + var(--sp-24));
+  scroll-padding-top: 6rem;
 }
 
-/* The page behind a modal dialog or the open phone menu does not scroll. */
+/* The page behind a modal dialog or open mobile glass menu does not scroll. */
 html:has(dialog:modal),
 html[data-nav-open] {
   overflow: hidden;
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   min-height: 100dvh;
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 var(--fs-16) / 1.6 var(--font-sans);
+  font: 400 var(--fs-16) / 1.65 var(--font-sans);
   font-synthesis: none;
-  /* No paragraph, list item or note ends on a single word. Headings balance. */
-  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Serene cinema velvet top vignette — leaves the fixed 3D Three.js stage pure. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 50% at 65% 18%, var(--ambient-glow) 0%, transparent 72%);
+}
+
+/* Whisper-fine monochrome film grain tile (static 128px PNG). */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  background: url("../brand/grain-128.png") repeat;
+  opacity: 0.022;
+}
+
+@media (forced-colors: active) {
+  body::before,
+  body::after {
+    display: none;
+  }
 }
 
 h1,
@@ -417,7 +475,8 @@ ol[class] {
 }
 
 img,
-svg {
+svg,
+video {
   display: block;
   max-width: 100%;
 }
@@ -460,28 +519,33 @@ main:focus {
 }
 
 ::selection {
-  background: var(--scan-soft);
-  color: var(--text);
-}
-
-.theme-dark ::selection {
-  background: var(--scan-line);
-  color: var(--bg);
+  background: var(--stock);
+  color: var(--on-stock);
 }
 
 /* ==========================================================================
    3. Typography
    ========================================================================== */
 
-/* Headings are Archivo set wide; from h3 down they come back to text width. */
+/* Architectural Archivo display headings paired with Geist subheadings. No word in a heading is set apart, except the bug (world.css). */
 h1,
 h2,
 .h1,
 .h2 {
   font-family: var(--font-display);
-  font-weight: 560;
-  font-stretch: var(--wide);
+  font-weight: 700;
+  font-stretch: 92%;
   text-wrap: balance;
+}
+
+/* Letters set this close take the space between two words with them. */
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3 {
+  word-spacing: 0.07em;
 }
 
 h3,
@@ -491,36 +555,39 @@ h6,
 .h3,
 .h4 {
   font-family: var(--font-sans);
-  font-weight: 620;
+  font-weight: 500;
   text-wrap: balance;
 }
 
 h1,
 .h1 {
-  font-size: clamp(2.125rem, 1.45rem + 2.9vw, 3.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.028em;
+  font-size: clamp(2.35rem, 1.7rem + 2.4vw, 3.85rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.032em;
 }
 
 h2,
 .h2 {
-  font-size: clamp(1.625rem, 1.25rem + 1.6vw, 2.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.022em;
+  font-size: clamp(1.85rem, 1.35rem + 1.8vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 h3,
 .h3 {
-  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.1875rem, 1.05rem + 0.35vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
 }
 
 h4,
 .h4 {
   font-size: var(--fs-18);
-  line-height: 1.35;
-  letter-spacing: -0.006em;
+  font-weight: 500;
+  line-height: 1.32;
 }
 
 h5 {
@@ -533,19 +600,36 @@ h6 {
   line-height: 1.4;
 }
 
+/* Monumental architectural Archivo display cut. */
+.display {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 5.4vw, 5.25rem);
+  font-weight: 700;
+  font-stretch: 90%;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
 .lede {
-  max-width: 56ch;
+  max-width: 52ch;
   color: var(--muted);
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  line-height: 1.5;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
 }
 
 /* Sentence-case captions: labels, column heads and step numbers. */
 .meta {
   font-family: var(--font-display);
   font-size: var(--fs-13);
-  font-weight: 560;
+  font-stretch: 100%;
+  font-weight: 640;
   line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -753,8 +837,16 @@ pre {
   --icon: var(--icon-plus);
 }
 
+.icon--minus {
+  --icon: var(--icon-minus);
+}
+
 .icon--arrow-right {
   --icon: var(--icon-arrow-right);
+}
+
+.icon--arrow-left {
+  --icon: var(--icon-arrow-left);
 }
 
 .icon--arrow-up-right {
@@ -795,6 +887,14 @@ pre {
 
 .icon--key {
   --icon: var(--icon-key);
+}
+
+.icon--sun {
+  --icon: var(--icon-sun);
+}
+
+.icon--moon {
+  --icon: var(--icon-moon);
 }
 
 .icon--info {
@@ -849,6 +949,10 @@ pre {
   --icon: var(--icon-user);
 }
 
+.icon--menu {
+  --icon: var(--icon-menu);
+}
+
 .icon--code {
   --icon: var(--icon-code);
 }
@@ -865,43 +969,61 @@ pre {
   --icon: var(--icon-sort-down);
 }
 
+.icon--layers {
+  --icon: var(--icon-layers);
+}
+
+.icon--cpu {
+  --icon: var(--icon-cpu);
+}
+
+.icon--activity {
+  --icon: var(--icon-activity);
+}
+
+.icon--git-branch {
+  --icon: var(--icon-git-branch);
+}
+
 /* ==========================================================================
    6. Buttons and links
    ========================================================================== */
 
-/* The primary button is solid ink and turns scanner blue under the pointer. */
+/* Serene Atelier editorial buttons: whisper-thin borders, warm alabaster fills,
+   silky exponential transitions, calm Geist typography. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--sp-8);
   min-height: var(--tap);
-  padding: 0 1.125rem;
+  padding: 0 1.5rem;
   border: 1px solid transparent;
-  border-radius: var(--r-ctl);
+  border-radius: var(--r-pill);
   font-family: var(--font-sans);
   font-size: var(--fs-14);
-  font-weight: 600;
+  font-weight: 450;
   line-height: 1.2;
+  letter-spacing: -0.005em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
   transition:
-    transform var(--t-fast) var(--ease),
-    background-color var(--t-ui) var(--ease),
-    border-color var(--t-ui) var(--ease),
-    color var(--t-ui) var(--ease);
+    transform 220ms var(--ease-silk),
+    background-color 280ms var(--ease-silk),
+    border-color 280ms var(--ease-silk),
+    color 280ms var(--ease-silk);
 }
 
 .btn:active:not(:disabled, [aria-disabled="true"]) {
-  transform: translateY(1px);
+  transform: scale(0.985);
 }
 
 .btn .icon {
-  width: 1rem;
-  height: 1rem;
-  transition: transform var(--t-ui) var(--ease);
+  width: 0.9375rem;
+  height: 0.9375rem;
+  transition: transform 280ms var(--ease-silk);
 }
 
 .btn--primary {
@@ -910,9 +1032,15 @@ pre {
   color: var(--btn-primary-ink);
 }
 
+.btn--accent {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 .btn--secondary {
-  border-color: var(--line-control);
-  background: transparent;
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
   color: var(--text);
 }
 
@@ -925,6 +1053,22 @@ pre {
   color: var(--danger);
 }
 
+.btn--pill {
+  border-radius: var(--r-pill);
+  padding-inline: 1.5rem;
+  gap: var(--sp-8);
+}
+
+.btn--pill.btn--sm {
+  min-height: 2.375rem;
+  padding-inline: 1.125rem;
+}
+
+.btn--pill.btn--lg {
+  min-height: 3.125rem;
+  padding-inline: 1.75rem;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn--primary:hover {
     border-color: var(--btn-primary-hover);
@@ -932,10 +1076,16 @@ pre {
     color: var(--btn-primary-ink);
   }
 
+  .btn--accent:hover {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
+    color: var(--on-accent);
+  }
+
   .btn--secondary:hover {
     border-color: var(--text);
-    background: var(--text);
-    color: var(--bg);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+    color: var(--text);
   }
 
   .btn--quiet:hover {
@@ -958,13 +1108,14 @@ pre {
 
 .btn--sm {
   min-height: 2.375rem;
-  padding-inline: 0.875rem;
+  padding-inline: 1.125rem;
+  font-size: var(--fs-13);
 }
 
 .btn--lg {
-  min-height: 3.25rem;
-  padding-inline: 1.5rem;
-  font-size: var(--fs-16);
+  min-height: 3.125rem;
+  padding-inline: 1.75rem;
+  font-size: var(--fs-14);
 }
 
 .btn--block {
@@ -1033,14 +1184,6 @@ pre {
   text-decoration-thickness: 2px;
 }
 
-/* A finger gets a taller target. Padding on an inline link moves no line. */
-@media (pointer: coarse) {
-  .link,
-  :is(th, td) > a {
-    padding-block: 0.3125rem;
-  }
-}
-
 .link--external .icon {
   width: 0.875em;
   height: 0.875em;
@@ -1065,8 +1208,8 @@ pre {
   gap: var(--sp-12);
   font-family: var(--font-display);
   font-size: var(--fs-14);
-  font-stretch: 100%;
-  font-weight: 620;
+  font-stretch: 90%;
+  font-weight: 700;
   line-height: 1.4;
 }
 
@@ -1301,13 +1444,13 @@ pre {
   background: transparent;
 }
 
-/* A verdict takes the colour of what it asks for. */
+/* The verdict is a readable decision label, using the same semantic colours as the results. */
 .verdict {
   padding-inline: 0.5rem;
-  font-weight: 620;
+  font-weight: 700;
 }
 
-/* The verdict set large: at the head of a result, and at the foot of the slip. */
+/* Use live text at every size; no tilted or distressed image masks. */
 .verdict--lg {
   min-height: 2.25em;
   padding: 0.375em 0.75em;
@@ -1315,7 +1458,7 @@ pre {
   border-radius: var(--r-ctl);
   font-size: var(--fs-18);
   font-stretch: 100%;
-  font-weight: 620;
+  font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0;
   white-space: normal;
@@ -1418,7 +1561,7 @@ pre {
 .ref__lines {
   flex: none;
   color: var(--accent);
-  font-weight: 560;
+  font-weight: 650;
 }
 
 a.ref:hover,
@@ -1450,22 +1593,23 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-stretch: 100%;
-  font-weight: 560;
+  font-weight: 650;
   letter-spacing: 0;
   text-transform: none;
 }
 
 /* ==========================================================================
-   9. Cards, key/value lists, dossier
+   9. Glass lenses, cards, key/value lists, dossier
    ========================================================================== */
 
-/* A card is a white sheet with a hairline round it. */
+/* A card is a quiet obsidian velvet panel with hairline framing. */
 .card {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: var(--r-card);
-  background: var(--bg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .card__head {
@@ -1524,7 +1668,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 560;
+  font-weight: 650;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
@@ -1542,6 +1686,7 @@ button.ref:hover {
   gap: var(--sp-16);
   padding: 1.25rem;
   border: 1px solid var(--rule);
+  border-top-width: 4px;
   border-radius: var(--r-card);
   background: var(--surface);
   box-shadow: var(--shadow-card);
@@ -1559,11 +1704,12 @@ button.ref:hover {
   max-width: 62ch;
   font-family: var(--font-display);
   font-size: 1.1875rem;
-  font-stretch: 100%;
-  font-weight: 620;
+  font-stretch: 92%;
+  font-weight: 680;
   line-height: 1.35;
   /* An address or a path in the headline breaks inside the card, which clips. */
   overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 @media (min-width: 60em) {
@@ -1601,7 +1747,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-28);
   font-stretch: 104%;
-  font-weight: 640;
+  font-weight: 820;
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -1612,7 +1758,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 560;
+  font-weight: 650;
   line-height: 1.4;
   letter-spacing: 0;
   text-transform: none;
@@ -1679,9 +1825,10 @@ button.ref:hover {
   padding: 0 0.625rem;
   border-radius: var(--r-ctl);
   color: var(--code-muted);
-  font-family: var(--font-sans);
-  font-size: var(--fs-13);
-  font-weight: 560;
+  font-family: var(--font-display);
+  font-size: var(--fs-12);
+  font-stretch: 88%;
+  font-weight: 720;
   line-height: 1;
   transition:
     background-color var(--t-fast),
@@ -1727,7 +1874,8 @@ button.ref:hover {
 .code__pre {
   padding-block: var(--sp-12);
   overflow-x: auto;
-  scrollbar-color: var(--line-control) var(--code-bg);
+  color-scheme: dark;
+  scrollbar-color: var(--code-line) var(--code-bg);
   scrollbar-width: thin;
   font-size: var(--fs-13);
   line-height: 1.7;
@@ -1781,7 +1929,7 @@ button.ref:hover {
   }
 }
 
-/* Orange line: the finding. Ochre line: unproven. */
+/* Vermilion line: observed. Ochre line: unproven. */
 .code__line.is-hl {
   background: color-mix(in srgb, var(--code-hl) 18%, var(--code-bg));
 }
@@ -1811,28 +1959,6 @@ button.ref:hover {
   width: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-
-/* With line numbers, the rest of a wrapped line starts under its code. */
-.code--wrap.code--numbered .code__line {
-  padding-left: 4rem;
-  text-indent: -4rem;
-}
-
-.code--wrap.code--numbered .code__line::before {
-  position: static;
-  text-indent: 0;
-}
-
-.code--wrap.code--numbered .code__line.is-hl {
-  box-shadow: inset 2px 0 var(--code-hl);
-}
-
-@media (max-width: 43.99em) {
-  .code--wrap.code--numbered .code__line {
-    padding-left: 3rem;
-    text-indent: -3rem;
-  }
 }
 
 /* ==========================================================================
@@ -1890,7 +2016,7 @@ button.ref:hover {
   margin-left: auto;
   font-family: var(--font-display);
   font-stretch: 100%;
-  font-weight: 560;
+  font-weight: 650;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -1913,8 +2039,8 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-13);
-  font-stretch: 100%;
-  font-weight: 640;
+  font-stretch: 80%;
+  font-weight: 800;
   line-height: 1;
   letter-spacing: 0.06em;
 }
@@ -1924,8 +2050,8 @@ button.ref:hover {
   max-width: 56ch;
   font-family: var(--font-display);
   font-size: var(--fs-22);
-  font-stretch: 100%;
-  font-weight: 640;
+  font-stretch: 88%;
+  font-weight: 780;
   line-height: 1.2;
   letter-spacing: -0.005em;
   text-wrap: balance;
@@ -1982,7 +2108,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 560;
+  font-weight: 650;
   line-height: 1.65;
   letter-spacing: 0;
   text-transform: none;
@@ -2041,8 +2167,8 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 100%;
-  font-weight: 640;
+  font-stretch: 80%;
+  font-weight: 800;
   line-height: 1.9;
 }
 
@@ -2181,8 +2307,8 @@ button.ref:hover {
 
 .notice__title {
   font-family: var(--font-display);
-  font-stretch: 100%;
-  font-weight: 620;
+  font-stretch: 90%;
+  font-weight: 760;
 }
 
 .notice__body > * + * {
@@ -2229,8 +2355,8 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: 0.9375rem;
-  font-stretch: 100%;
-  font-weight: 620;
+  font-stretch: 90%;
+  font-weight: 700;
   white-space: nowrap;
   transition:
     background-color var(--t-fast),
@@ -2258,13 +2384,13 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 100%;
-  font-weight: 620;
+  font-stretch: 85%;
+  font-weight: 760;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
 
-/* Stepper: the parts of the form in a ruled strip. The current part is on the ink ground. */
+/* Stepper: the parts of the form in a ruled strip. The current part is on vermilion stock. */
 .stepper ol {
   display: flex;
   margin: 0;
@@ -2295,8 +2421,8 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: 0.9375rem;
-  font-stretch: 100%;
-  font-weight: 620;
+  font-stretch: 90%;
+  font-weight: 700;
   white-space: nowrap;
   transition:
     background-color var(--t-fast),
@@ -2323,8 +2449,8 @@ button.ref:hover {
   border-radius: var(--r-chip);
   font-family: var(--font-display);
   font-size: var(--fs-12);
-  font-stretch: 100%;
-  font-weight: 640;
+  font-stretch: 80%;
+  font-weight: 820;
   line-height: 1;
 }
 
@@ -2364,8 +2490,8 @@ button.ref:hover {
   }
 }
 
-/* Segmented control: a radio group for two to four exclusive choices, drawn
-   as a row of option boxes. The chosen box is on the ink ground. */
+/* Segmented control: a radio group for two to four exclusive choices, printed
+   as a row of option boxes. The chosen box is on vermilion stock. */
 .segmented {
   display: inline-flex;
   max-width: 100%;
@@ -2402,8 +2528,8 @@ button.ref:hover {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: var(--fs-14);
-  font-stretch: 100%;
-  font-weight: 620;
+  font-stretch: 90%;
+  font-weight: 700;
   white-space: nowrap;
   transition:
     background-color var(--t-fast),
@@ -2461,8 +2587,8 @@ button.ref:hover {
   padding: 0.875rem var(--sp-16);
   border-bottom: 1px solid var(--line);
   font-family: var(--font-display);
-  font-stretch: 100%;
-  font-weight: 620;
+  font-stretch: 90%;
+  font-weight: 760;
   text-align: left;
 }
 
@@ -2481,7 +2607,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 560;
+  font-weight: 650;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
@@ -2490,7 +2616,7 @@ button.ref:hover {
 }
 
 .table tbody th {
-  font-weight: 560;
+  font-weight: 650;
 }
 
 /* Text columns keep a readable width; on a narrow screen the table scrolls. */
@@ -2639,7 +2765,7 @@ button.ref:hover {
     font-family: var(--font-display);
     font-size: var(--fs-13);
     font-stretch: 100%;
-    font-weight: 560;
+    font-weight: 650;
     line-height: 1.5;
     letter-spacing: 0;
     text-transform: none;
@@ -2710,7 +2836,7 @@ button.ref:hover {
     font-family: var(--font-display);
     font-size: var(--fs-13);
     font-stretch: 100%;
-    font-weight: 560;
+    font-weight: 650;
     line-height: 1.5;
     letter-spacing: 0;
     text-transform: none;
@@ -2757,8 +2883,8 @@ button.ref:hover {
   gap: var(--sp-16);
   min-height: var(--tap);
   font-family: var(--font-display);
-  font-stretch: 100%;
-  font-weight: 620;
+  font-stretch: 90%;
+  font-weight: 720;
   line-height: 1.35;
   list-style: none;
   cursor: pointer;
@@ -2870,7 +2996,7 @@ button.ref:hover {
   padding: 0;
   overflow: auto;
   border: 1px solid var(--rule);
-  border-radius: var(--r-card);
+  border-radius: var(--r-hero);
   background: var(--surface);
   box-shadow: var(--shadow-pop);
   color: var(--text);
@@ -2909,7 +3035,7 @@ button.ref:hover {
 
 .dialog__title {
   font-size: 1.25rem;
-  font-weight: 640;
+  font-weight: 800;
   line-height: 1.3;
 }
 
@@ -3058,26 +3184,136 @@ button.ref:hover {
 }
 
 /* ==========================================================================
+   From page to page
+   ========================================================================== */
+
+/* The next page rises over the last one while the header stays. */
+@view-transition {
+  navigation: auto;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+:root[data-motion="on"]::view-transition-old(root) {
+  animation: page-out 320ms var(--ease-silk) both;
+}
+
+:root[data-motion="on"]::view-transition-new(root) {
+  animation: page-in 620ms var(--ease-silk) both;
+}
+
+:root:not([data-motion="on"])::view-transition-group(*),
+:root:not([data-motion="on"])::view-transition-old(*),
+:root:not([data-motion="on"])::view-transition-new(*) {
+  animation: none;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+/* ==========================================================================
    18. Site header, command palette & footer
    ========================================================================== */
 
-/* One white bar. It stays in place, and its rule keeps it apart from what scrolls under it. */
+/* Adaptive architectural edge navigation (landonorris.com x unseen.co).
+   Transitions seamlessly between sunlit stone (data-nav-theme="light") and
+   warm obsidian (data-nav-theme="dark"). Backdrop blur sits strictly on ::before
+   so position:fixed mobile drawers are never trapped. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  width: 100%;
+  padding: 0;
+  background: transparent;
   color: var(--text);
+  transition: color 280ms var(--ease-silk);
+}
+
+:root[data-nav-theme="light"] .site-header,
+:root:not([data-nav-theme]):has(main > .vault:first-child) .site-header {
+  --bg: var(--nav-light-bg);
+  --surface: var(--nav-light-surface);
+  --text: var(--nav-light-text);
+  --muted: var(--nav-light-muted);
+  --line: var(--nav-light-line);
+  --line-strong: var(--nav-light-line-strong);
+  --accent: var(--nav-light-accent);
+  --focus: var(--nav-light-accent);
+}
+
+.site-header__shell {
+  position: relative;
 }
 
 .site-header__inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--sp-24);
+  gap: var(--sp-16);
   width: 100%;
-  min-height: var(--header-h);
+  min-height: 4.5rem;
+  padding: 0;
+}
+
+/* Smooth frosted veil via ::before so scrolled content never ghost-bleeds behind nav links,
+   while staying whisper-clean at y = 0 and never trapping fixed mobile nav drawers. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1rem 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg) 94%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 82%, transparent) 74%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-mask-image: linear-gradient(180deg, var(--text) 0%, var(--text) 74%, transparent 100%);
+  mask-image: linear-gradient(180deg, var(--text) 0%, var(--text) 74%, transparent 100%);
+  transition: opacity 280ms var(--ease-silk);
+}
+
+:root[data-nav-bare] .site-header::before {
+  opacity: 0;
+}
+
+/* Without scripts nothing changes the colours of the header on the way down, so on the home page it stays at the top. */
+:root:not([data-js]):has(main > .vault:first-child) .site-header {
+  position: relative;
+  background: var(--bg);
+}
+
+/* On a picture, with no ground of its own, the header is all in full ink. */
+:root[data-nav-bare] .site-header :is(.site-nav a, .cmdk-trigger) {
+  color: var(--text);
+}
+
+:root:not([data-js]) .cmdk-trigger {
+  display: none;
+}
+
+.site-header__inner > .brand,
+.site-header__inner > .site-nav,
+.site-header__inner > .site-header__actions {
+  position: relative;
+  z-index: 2;
 }
 
 .brand {
@@ -3086,19 +3322,18 @@ button.ref:hover {
   gap: 0.625rem;
   min-height: var(--tap);
   color: var(--text);
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 640;
-  font-stretch: 106%;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 450;
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .brand__mark {
   flex: none;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.6875rem;
+  height: 1.6875rem;
 }
 
 .brand__tile {
@@ -3123,12 +3358,13 @@ button.ref:hover {
   display: flex;
   align-items: center;
   margin-left: auto;
+  margin-right: var(--sp-16);
 }
 
 .site-nav ul {
   display: flex;
   align-items: center;
-  gap: clamp(0.25rem, 1.1vw, 0.875rem);
+  gap: clamp(0.25rem, 1.2vw, 1rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -3141,31 +3377,41 @@ button.ref:hover {
   justify-content: center;
   min-height: var(--tap);
   padding: 0 0.5rem;
-  color: var(--text);
-  font-size: 0.9375rem;
-  font-weight: 520;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  font-weight: 400;
+  letter-spacing: -0.005em;
   text-decoration: none;
   white-space: nowrap;
+  transition: color 260ms var(--ease-silk);
 }
 
-/* The line draws under the pointer, and stays under the page you are on. */
 .site-nav a::after {
   content: "";
   position: absolute;
   right: 0.5rem;
-  bottom: 0.5rem;
+  bottom: 0.55rem;
   left: 0.5rem;
-  height: 2px;
-  background: currentColor;
+  height: 1px;
+  background: var(--text);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform var(--t-ui) var(--ease);
+  transition: transform 340ms var(--ease-silk);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover {
+    color: var(--text);
+  }
+
   .site-nav a:hover::after {
     transform: scaleX(1);
   }
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--text);
 }
 
 .site-nav a[aria-current="page"]::after {
@@ -3176,45 +3422,66 @@ button.ref:hover {
 .site-header__actions {
   display: flex;
   align-items: center;
-  gap: var(--sp-8);
+  gap: var(--sp-12);
 }
 
-/* Search: opens the command palette. A phone has the menu; without scripts nothing opens. */
+/* Whisper-subtle command palette trigger (desktop only). */
 .cmdk-trigger {
-  display: none;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: var(--tap);
-  height: var(--tap);
-  border-radius: var(--r-ctl);
-  color: var(--text);
-  transition: background-color var(--t-ui) var(--ease);
-}
-
-.cmdk-trigger .icon {
-  width: 1.25rem;
-  height: 1.25rem;
+  min-height: var(--tap);
+  padding: 0 0.5rem;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  white-space: nowrap;
+  transition: color 260ms var(--ease-silk);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cmdk-trigger:hover {
-    background: var(--surface-2);
+    color: var(--text);
   }
 }
 
-@media (min-width: 48em) {
-  :root[data-js] .cmdk-trigger {
-    display: inline-flex;
+/* Signature electric chartreuse pill CTA in the header on both stone and obsidian bands. */
+.site-header .site-header__cta {
+  min-height: 2.375rem;
+  padding-inline: 1.125rem;
+  border: 1px solid var(--btn-primary-bg);
+  border-radius: var(--r-pill);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-13);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-header .site-header__cta:hover {
+    border-color: var(--btn-primary-hover);
+    background: var(--btn-primary-hover);
+    color: var(--btn-primary-ink);
   }
 }
 
-/* Command palette (<dialog id="cmdk-dialog" class="dialog cmdk">) */
+@media (max-width: 59.99em) {
+  .cmdk-trigger {
+    display: none;
+  }
+}
+
+/* Global Command Palette (<dialog id="cmdk-dialog" class="dialog cmdk">) */
 .cmdk {
   --dialog-w: 36rem;
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-card);
-  background: var(--bg);
+  background: var(--glass-lens);
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
   box-shadow: var(--shadow-pop);
 }
 
@@ -3269,22 +3536,49 @@ button.ref:hover {
 }
 
 .cmdk__item {
-  display: grid;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
   width: 100%;
   min-height: var(--tap);
-  align-content: center;
-  padding: var(--sp-8) var(--sp-12);
-  border-radius: var(--r-ctl);
+  padding: 0.625rem var(--sp-12);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  text-align: left;
+  transition:
+    background-color 200ms var(--ease-silk),
+    border-color 200ms var(--ease-silk),
+    color 200ms var(--ease-silk);
+}
+
+.cmdk__item-text {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.cmdk__item-label {
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: var(--fs-16);
-  line-height: 1.4;
-  text-align: left;
-  text-decoration: none;
+  font-weight: 500;
+}
+
+.cmdk__item-hint {
+  color: var(--muted);
+  font-size: var(--fs-12);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cmdk__item[aria-selected="true"] {
-  background: var(--surface-2);
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  color: var(--text);
 }
 
 .cmdk__empty {
@@ -3339,18 +3633,16 @@ button.ref:hover {
   display: none;
 }
 
-/* The account button on /workbench: Sign up, or Sign in for a browser that has
-   signed in here before. */
+/* Contextual account label helper preserved for /workbench, /pricing, /model-api. */
 :root[data-known] .account-label--new,
 :root:not([data-known]) .account-label--known {
   display: none;
 }
 
-/* The Menu button: two bars that cross when the menu opens. The bars, not the
-   edge of their button, line up with the page's edge. */
+/* Minimal two-bar hamburger button (visible on mobile under [data-js]). */
 .site-header__menu {
   display: none;
-  margin-right: -0.75rem;
+  border-radius: var(--r-pill);
 }
 
 .menu-bars {
@@ -3364,9 +3656,9 @@ button.ref:hover {
   position: absolute;
   left: 0;
   width: 100%;
-  height: 2px;
+  height: 1px;
   background: currentColor;
-  transition: transform var(--t-ui) var(--ease);
+  transition: transform 320ms var(--ease-silk);
 }
 
 .menu-bar--top {
@@ -3378,20 +3670,15 @@ button.ref:hover {
 }
 
 .site-header__menu[aria-expanded="true"] .menu-bar--top {
-  transform: translateY(0.21875rem) rotate(45deg);
+  transform: translateY(0.25rem) rotate(45deg);
 }
 
 .site-header__menu[aria-expanded="true"] .menu-bar--bot {
-  transform: translateY(-0.21875rem) rotate(-45deg);
+  transform: translateY(-0.25rem) rotate(-45deg);
 }
 
-/* Under 960px without scripts the links wrap onto a second row, so the header
-   scrolls away with the page instead of covering it. */
+/* Tablet & narrow screens without JS: links wrap cleanly, zero sideways scroll. */
 @media (max-width: 59.99em) {
-  .site-header {
-    position: relative;
-  }
-
   .site-header__inner {
     display: flex;
     flex-wrap: wrap;
@@ -3428,11 +3715,10 @@ button.ref:hover {
   }
 }
 
-/* With scripts the header is one row that stays on screen, and the links are on
-   a full sheet behind the Menu button. */
+/* Phones and tablets with JS: one row, and a full-window sheet with the links. /theme.js closes the sheet at the same width. */
 @media (max-width: 59.99em) {
-  :root[data-js] .site-header {
-    position: sticky;
+  :root[data-js] {
+    --header-h: 4rem;
   }
 
   :root[data-js] .site-header__inner {
@@ -3443,12 +3729,6 @@ button.ref:hover {
 
   :root[data-js] .site-header__menu {
     display: inline-flex;
-  }
-
-  :root[data-js] .site-header__inner > .brand,
-  :root[data-js] .site-header__actions {
-    position: relative;
-    z-index: 2;
   }
 
   :root[data-js] .site-nav:not([data-menu-open]) {
@@ -3464,18 +3744,18 @@ button.ref:hover {
     height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
     padding: 5.5rem var(--gutter) var(--sp-48);
     border-top: 0;
     background: var(--bg);
-    overflow-y: auto;
+    pointer-events: auto;
   }
 
   :root[data-js] .site-nav[data-menu-open] ul {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    width: 100%;
+    width: min(100%, 22rem);
     gap: 0;
     border-top: 1px solid var(--line);
   }
@@ -3488,11 +3768,11 @@ button.ref:hover {
     justify-content: space-between;
     min-height: 4.25rem;
     padding-inline: 0;
+    color: var(--text);
     font-family: var(--font-display);
-    font-size: 1.75rem;
-    font-weight: 560;
-    font-stretch: var(--wide);
-    letter-spacing: -0.022em;
+    font-size: 2.25rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
   }
 
   :root[data-js] .site-nav[data-menu-open] a::after {
@@ -3501,14 +3781,15 @@ button.ref:hover {
 
   :root[data-js] .site-nav[data-menu-open] a[aria-current="page"] {
     color: var(--accent);
+    font-style: italic;
   }
 
   :root[data-motion="on"] .site-nav[data-menu-open] {
-    animation: nav-sheet-in var(--t-drawer) var(--ease) both;
+    animation: nav-sheet-in var(--t-drawer) var(--ease-silk) both;
   }
 
   :root[data-motion="on"] .site-nav[data-menu-open] li {
-    animation: rise 420ms var(--ease) both;
+    animation: rise 420ms var(--ease-silk) both;
   }
 
   :root[data-motion="on"] .site-nav[data-menu-open] li:nth-child(1) {
@@ -3532,7 +3813,7 @@ button.ref:hover {
   }
 }
 
-/* Under 480px the mark, the name, the button and the menu fit one row, down to 388px. */
+/* Compact mobile header under 480px so mark, wordmark, CTA and menu fit cleanly at 390px. */
 @media (max-width: 29.99em) {
   .btn:not(.site-header__cta, .btn--icon) {
     max-width: 100%;
@@ -3541,22 +3822,41 @@ button.ref:hover {
     text-align: center;
   }
 
-  .site-header__inner {
-    column-gap: var(--sp-16);
-  }
-
   .site-header .brand {
     gap: var(--sp-8);
-    font-size: var(--fs-16);
+    font-size: var(--fs-14);
   }
 
   .site-header .site-header__cta {
-    padding-inline: 0.75rem;
-    font-size: var(--fs-13);
+    min-height: 2.25rem;
+    padding-inline: 0.875rem;
+    gap: var(--sp-4);
+    font-size: var(--fs-12);
   }
 }
 
-/* Under 388px the name does not fit beside them: the mark stands alone. */
+@media (pointer: coarse) {
+  .site-header .site-header__cta {
+    min-height: var(--tap);
+  }
+}
+
+@media (forced-colors: active) {
+  .site-header {
+    background: Canvas;
+  }
+
+  .menu-bar {
+    background: ButtonText;
+  }
+
+  .check__box:checked {
+    forced-color-adjust: none;
+  }
+}
+
+/* Under 360px drop the wordmark so mark + CTA + menu fit comfortably at 320px. */
+/* Under 388px the name would push Menu off the screen, so the mark stands alone. */
 @media (max-width: 24.24em) {
   .site-header .brand__name {
     position: absolute;
@@ -3568,38 +3868,40 @@ button.ref:hover {
   }
 }
 
-/* The footer closes the page on ink. */
+/* Serene editorial footer. */
 .site-footer {
-  /* On a page shorter than the window the footer still ends at its foot. */
-  position: sticky;
-  top: 100dvh;
+  position: relative;
+  z-index: 1;
   margin-top: var(--sp-96);
-  font-size: 0.9375rem;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  color: var(--text);
+  font-size: var(--fs-14);
 }
 
 .site-footer__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-48) var(--sp-24);
+  gap: var(--sp-32) var(--sp-24);
   padding-block: var(--sp-72) var(--sp-48);
 }
 
 .site-footer__brand {
-  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
+  grid-column: 1 / -1;
   align-items: flex-start;
 }
 
 .site-footer__promise {
-  max-width: 15em;
+  max-width: 16em;
   margin-top: var(--sp-16);
+  color: var(--text);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
-  font-weight: 560;
-  font-stretch: var(--wide);
-  line-height: 1.12;
-  letter-spacing: -0.022em;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -3608,12 +3910,11 @@ button.ref:hover {
 }
 
 .site-footer__title {
-  margin-bottom: var(--sp-8);
+  margin-bottom: var(--sp-12);
   color: var(--muted);
   font-family: var(--font-sans);
   font-size: var(--fs-14);
-  font-weight: 560;
-  font-stretch: 100%;
+  font-weight: 450;
   line-height: 1.4;
   letter-spacing: 0;
 }
@@ -3698,6 +3999,7 @@ button.ref:hover {
 @media (min-width: 56em) {
   .site-footer__grid {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--sp-48);
   }
 
   .site-footer__brand {
@@ -3709,7 +4011,8 @@ button.ref:hover {
    19. Section heading, breadcrumbs, prose, page head
    ========================================================================== */
 
-/* A section opens with a rule across the column, the heading under it. */
+/* A section opens with a part rule: a heavy line across the column, the
+   heading under it. */
 .section-head {
   display: flex;
   flex-wrap: wrap;
@@ -3745,7 +4048,7 @@ button.ref:hover {
   font-family: var(--font-display);
   font-size: var(--fs-13);
   font-stretch: 100%;
-  font-weight: 560;
+  font-weight: 650;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -3793,13 +4096,15 @@ button.ref:hover {
   color: var(--text);
 }
 
-/* An inner page opens on a pale band. The band runs the full width of the
-   window while its content keeps to the wrap; border-image paints outside the
-   box without adding scroll. */
+/* The page head is printed on the field: the page's own black, with the
+   moving field behind it. The band runs the full width of the window while
+   its content keeps to the wrap; border-image paints outside the box without
+   adding scroll. */
 .page-field {
   --text: var(--on-field);
   --muted: var(--on-field-muted);
   --rule: var(--field-rule);
+  --line-control: var(--on-field);
   color: var(--text);
   border-image: conic-gradient(var(--field) 0 0) fill 0 / / 0 100vmax;
 }
@@ -3841,7 +4146,6 @@ button.ref:hover {
 .page-head .lede {
   max-width: 64ch;
   margin-top: var(--sp-8);
-  text-wrap: balance;
 }
 
 .page-head .lede a {
@@ -3865,19 +4169,23 @@ button.ref:hover {
 }
 
 /* The closing band: the last word of a page before the footer. One sentence
-   and the next actions on the pale ground. Every page that ends on a call to
-   action ends on this one. A page stylesheet places it; it does not restyle it. */
+   and the next actions on a raised panel; the primary action is the only
+   vermilion in it. Every page that ends on a call to action ends on this
+   one. A page stylesheet places it; it does not restyle it. */
 .closing-band {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-24);
-  padding: var(--sp-32) var(--sp-24);
-  border-radius: var(--r-card);
+  padding: var(--sp-24);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-bezel-inner);
   background: var(--surface-2);
+  box-shadow: inset 0 1px 0 var(--specular), var(--shadow-card);
 }
 
+/* 24 characters of the section cut, in em (24 x 0.562em). */
 .closing-band__title {
-  max-width: 17em;
+  max-width: 13.488em;
 }
 
 .closing-band__lede {
@@ -3901,10 +4209,73 @@ button.ref:hover {
   }
 }
 
-/* The head of an inner page, and of a section set like one. */
+/* Inside the field the secondary box and links print in the field's own ink. */
+.page-field .btn--secondary {
+  border-color: var(--on-field);
+}
+
+.page-field .link {
+  color: var(--on-field);
+  text-decoration-color: color-mix(in srgb, var(--on-field) 55%, transparent);
+}
+
+.page-field .link:hover {
+  color: var(--on-field);
+  text-decoration-color: currentColor;
+}
+
+/* The moving field (/field.mjs): lines of a report and of its code, set small,
+   with lights drifting over them and the red pen striking a line now and
+   then. The script builds it, lays it across the window behind the head and
+   fades it in; without script the head is simply printed on black.
+
+   Four layers, none of them painted again after the first time: the text, a
+   shade over it with the lights cut out (it drifts by a transform, which the
+   browser animates off the main thread), the pen's strokes, and a fade that
+   lets the field sink into the page at its foot. Nothing here uses a mask or a
+   group opacity, so moving the shade costs the compositor one picture. */
 .page-field {
   position: relative;
   isolation: isolate;
+}
+
+/* Once round a wide loop, at one pace. */
+@keyframes field-drift {
+  0% {
+    transform: translate3d(0%, 0%, 0);
+  }
+
+  12.5% {
+    transform: translate3d(-3.5%, 8.5%, 0);
+  }
+
+  25% {
+    transform: translate3d(-12%, 12%, 0);
+  }
+
+  37.5% {
+    transform: translate3d(-20.5%, 8.5%, 0);
+  }
+
+  50% {
+    transform: translate3d(-24%, 0%, 0);
+  }
+
+  62.5% {
+    transform: translate3d(-20.5%, -8.5%, 0);
+  }
+
+  75% {
+    transform: translate3d(-12%, -12%, 0);
+  }
+
+  87.5% {
+    transform: translate3d(-3.5%, -8.5%, 0);
+  }
+
+  100% {
+    transform: translate3d(0%, 0%, 0);
+  }
 }
 
 /* Long-form pages: guide, MCP setup, privacy, terms. Plain elements inside
@@ -3956,7 +4327,7 @@ button.ref:hover {
 }
 
 .prose strong {
-  font-weight: 620;
+  font-weight: 700;
 }
 
 .prose :is(ul, ol):not([class]) {
@@ -4011,8 +4382,8 @@ button.ref:hover {
 
 .prose table:not([class]) th {
   font-family: var(--font-display);
-  font-stretch: 100%;
-  font-weight: 620;
+  font-stretch: 90%;
+  font-weight: 720;
 }
 
 /* ==========================================================================
@@ -4020,9 +4391,10 @@ button.ref:hover {
    ========================================================================== */
 
 /*
-  Everything here waits for :root[data-motion="on"]. Panels and rows fade and
-  rise 10px, one after another in a list. A dialog enters from 98% scale. The
-  finding card's spine draws itself row by row. Reading text stays still.
+  Colour and border changes run 120ms. Panels fade and rise 6px over 180ms.
+  A dialog enters from 98% scale over 160ms. Lists of cards stagger by 40ms.
+  The finding card's spine draws itself row by row. Verdict text and reading
+  content remain still.
 */
 
 @keyframes rise {
@@ -4037,7 +4409,6 @@ button.ref:hover {
     opacity: 0;
   }
 }
-
 
 @keyframes spine-draw {
   from {
@@ -4085,8 +4456,6 @@ button.ref:hover {
 :root[data-motion="on"] .panel-enter {
   animation: rise var(--t-panel) var(--ease) both;
 }
-
-
 
 /* Children enter one after another: cards in a list, rows in a table. */
 :root[data-motion="on"] .stagger > * {
@@ -4205,38 +4574,38 @@ button.ref:hover {
 
     --bg: #ffffff !important;
     --surface: #ffffff !important;
-    --surface-2: #f1f4f8 !important;
-    --line: #cbd2dc !important;
-    --line-strong: #97a2b3 !important;
-    --line-control: #66738a !important;
+    --surface-2: #f1f0ea !important;
+    --surface-3: #e6e5df !important;
+    --line: #cfcec6 !important;
+    --line-strong: #9c9b93 !important;
+    --line-control: #6f6f77 !important;
     --rule: #000000 !important;
     --field: #ffffff !important;
     --on-field: #000000 !important;
-    --on-field-muted: #3d4657 !important;
+    --on-field-muted: #44444c !important;
     --field-rule: #000000 !important;
-    --stock: #000000 !important;
-    --on-stock: #ffffff !important;
+    --stock: #ffffff !important;
+    --on-stock: #000000 !important;
     --text: #000000 !important;
-    --muted: #3d4657 !important;
-    --accent: #08388f !important;
-    --flag-ink: #8a3100 !important;
-    --observed: #0a5630 !important;
-    --gap: #6a4900 !important;
-    --gap-bg: #fff3d1 !important;
-    --sev-crit: #992808 !important;
-    --sev-high: #803d00 !important;
-    --sev-med: #5f4a00 !important;
-    --sev-low: #174a8a !important;
-    --sev-info: #3d4657 !important;
-    --sev-none: #3d4657 !important;
-    --ok: #0a5630 !important;
-    --danger: #992019 !important;
+    --muted: #44444c !important;
+    --accent: #a61f0a !important;
+    --observed: #155a30 !important;
+    --gap: #6e4a00 !important;
+    --gap-bg: #fdf3c9 !important;
+    --sev-crit: #9c1428 !important;
+    --sev-high: #933a06 !important;
+    --sev-med: #6e4a00 !important;
+    --sev-low: #155a30 !important;
+    --sev-info: #1d3c94 !important;
+    --sev-none: #44444c !important;
+    --ok: #155a30 !important;
+    --danger: #9c1428 !important;
     --chip-fill: 0% !important;
-    --code-bg: #f6f8fb !important;
+    --code-bg: #f6f6f2 !important;
     --code-text: #000000 !important;
-    --code-muted: #4d5a70 !important;
-    --code-line: #cbd2dc !important;
-    --code-hl: #c84400 !important;
+    --code-muted: #5a5a62 !important;
+    --code-line: #cfcec6 !important;
+    --code-hl: #a61f0a !important;
     --code-flag: #8a5a00 !important;
     --shadow-card: none !important;
     --shadow: none !important;
@@ -4250,6 +4619,11 @@ button.ref:hover {
   body {
     background: #ffffff;
     font-size: 10.5pt;
+  }
+
+  body::before,
+  body::after {
+    display: none !important;
   }
 
   /* Chips, spines and highlighted lines only mean something in colour. */

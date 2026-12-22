@@ -258,7 +258,7 @@ Tradi3 audits Solidity contracts, chains and proofs in Rust, and the TypeScript 
 
 | | What it covers | Time | Price |
 | --- | --- | --- | --- |
-| **PR and diff sprint** | One change, up to 1,000 lines | 3 to 5 working days | $4,500 to $7,500 |
+| **Pull request audit** | One change, up to 1,000 lines | 3 to 5 working days | $4,500 to $7,500 |
 | **Pre-contest audit** | 1,000 to 3,000 lines, and the scope and severity rules of your contest | 5 to 8 working days | $9,500 to $16,000 |
 | **Full protocol audit** | 1,500 to 5,000+ lines, across every language in it | 2 to 3 weeks | $18,000 to $36,000, Rust and ZK up to $45,000 |
 | **Monthly retainer** | Up to 25 hours a month, two-month minimum | Reply within 24 hours | $6,500 to $10,000 a month |

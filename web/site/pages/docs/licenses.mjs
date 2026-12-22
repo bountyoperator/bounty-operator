@@ -2,12 +2,12 @@
 //
 // Built from the files that decide the answer, read when the site is generated:
 //   LICENSE                           the product licence
-//   web/public/fonts/*-OFL.txt        the licences of the two typefaces the site serves
+//   web/public/fonts/*-OFL.txt        the licences of the typefaces the site serves
 //   web/package-lock.json             packages bundled into the Worker
 //   mcp/package-lock.json             packages the MCP server depends on
 //
 // The pages a browser loads contain no third-party code: no framework, no icon
-// set, no analytics. The only third-party files are the two typefaces, served
+// set, no analytics. The only third-party files are the typefaces, served
 // from this site. That is stated once, below.
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -85,10 +85,11 @@ ${codeBlock({ code: unwrap(readText('LICENSE')), name: 'LICENSE', numbers: false
 
 const browser = html`
 <div class="prose">
-<p>Every script, stylesheet and icon comes from this site. There is no framework, icon set or analytics library. The two typefaces are Archivo, by the Archivo Project Authors, and Red Hat Mono, by the Red Hat Project Authors. Both are under the SIL Open Font License 1.1.</p>
+<p>Every script, stylesheet and icon comes from this site. There is no framework, icon set or analytics library. The typefaces are Archivo, by the Archivo Project Authors, and Geist and Geist Mono, by the Geist Project Authors. All are under the SIL Open Font License 1.1.</p>
+<p>The pictures and films are rendered from our own 3D scenes, made in Blender.</p>
 </div>
 ${codeBlock({ code: readText('web/public/fonts/ARCHIVO-OFL.txt'), name: 'fonts/ARCHIVO-OFL.txt', numbers: false, wrap: true, copy: true })}
-${codeBlock({ code: readText('web/public/fonts/RED-HAT-OFL.txt'), name: 'fonts/RED-HAT-OFL.txt', numbers: false, wrap: true, copy: true })}`;
+${codeBlock({ code: readText('web/public/fonts/ATELIER-FONTS-OFL.txt'), name: 'fonts/ATELIER-FONTS-OFL.txt', numbers: false, wrap: true, copy: true })}`;
 
 const workerSection =
   worker &&
@@ -133,7 +134,7 @@ const body = docPage({
   head: {
     crumbs: [{ label: 'Bounty Operator', href: '/' }, { label: 'Licences' }],
     title: 'Open-source licences and third-party notices',
-    lede: `The open core of Bounty Operator is MIT-licensed. Your browser loads nothing from other sites, and the only third-party files it gets are two typefaces. ${
+    lede: `The open core of Bounty Operator is MIT-licensed. Your browser loads nothing from other sites, and the only third-party files it gets are its typefaces. ${
       mcpHasPackages ? 'The Worker and the MCP server use the open-source packages listed here.' : 'The Worker uses the open-source packages listed here. The MCP server has no dependencies.'
     }`,
   },

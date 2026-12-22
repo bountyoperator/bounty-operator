@@ -9,9 +9,10 @@ Website
 - Seventeen published findings, each with its severity, what the test measured
   and a link to a public source. A test holds every quoted line to the
   published text.
-- New design: white pages, one typeface for text and one for code. The numbers
-  of a finding are drawn as pictures you can count. Motion follows the system
-  setting and can be paused on every page.
+- New design. The home page opens on a stone and titanium vault that comes apart
+  as you scroll, and four published bugs are shown as moving objects with a
+  switch between the bug and the fix. Motion is on by default and can be paused
+  on every page.
 - The review tool moved to /workbench. Old links to it still open it.
 - The three films are gone. /workbench opens two finished reviews instead, and
   /mcp shows one review from the first request to the verdict.

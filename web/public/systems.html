@@ -6,8 +6,8 @@
 <title>How AI Fits In | Bounty Operator</title>
 <meta name="description" content="AI models suggest where to look in an audit, and a runnable test decides. The twelve questions a finding has to answer, and what happens to your code.">
 <link rel="canonical" href="https://bountyoperator.com/systems">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121411">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounty Operator">
 <meta property="og:title" content="How AI Fits In | Bounty Operator">
@@ -16,44 +16,48 @@
 <meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<meta property="og:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BountyOperator">
 <meta name="twitter:creator" content="@Tradi3_">
 <meta name="twitter:title" content="How AI Fits In | Bounty Operator">
 <meta name="twitter:description" content="AI models suggest where to look in an audit, and a runnable test decides. The twelve questions a finding has to answer, and what happens to your code.">
 <meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
-<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
-<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
-<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
-<link rel="manifest" href="/site.webmanifest?v=bo-v5">
+<meta name="twitter:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
+<link rel="icon" href="/favicon.ico?v=bo-v6" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v6">
+<link rel="manifest" href="/site.webmanifest?v=bo-v6">
 <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/firm.css">
+<link rel="stylesheet" href="/css/world.css">
+<link rel="modulepreload" href="/js/motion.mjs" fetchpriority="low">
+<script type="module" src="/js/motion.mjs" fetchpriority="low"></script>
 <script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
 <script type="module" src="/js/evidence.mjs" fetchpriority="low"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bounty Operator","item":"https://bountyoperator.com/"},{"@type":"ListItem","position":2,"name":"Systems","item":"https://bountyoperator.com/systems"}]}</script>
+<script type="module" src="/js/objects.mjs" fetchpriority="low"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bounty Operator","item":"https://bountyoperator.com/"},{"@type":"ListItem","position":2,"name":"How AI fits in","item":"https://bountyoperator.com/systems"}]}</script>
 </head>
 <body>
 <!--
-THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
-COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
-TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
-FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
-FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
+THESIS: From the outside it looks fine. Every part passes its own check. The bug is where two parts meet. The site shows that with objects you can look into.
+WORLD: Travertine, brushed titanium, black metal and clear glass, by day on stone (#F4F3EE) and by night on obsidian (#121411). One acid green (#C8FF2E) for light and action, one orange (#FF5A1F) for the bug and nothing else.
+TYPE: Archivo set tight for headings, Geist for reading, Geist Mono for code. All self-hosted.
+FIRST VIEWPORT: A closed vault in the sun. The pointer looks through its wall. Scrolling opens it.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion on by default with a Pause and Play button in the footer. See DESIGN.md.
 -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap site-header__shell">
 <div class="site-header__inner">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems" aria-current="page">Systems</a></li><li><a href="/open-source">Open Source</a></li></ul></nav>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems" aria-current="page">How AI Fits In</a></li><li><a href="/open-source">Open Source</a></li></ul></nav>
 <div class="site-header__actions">
-<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
-<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">Search</button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>
 <button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
 </div>
 </div>
@@ -61,79 +65,84 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </header>
 <main id="main" tabindex="-1">
 
-<div class="wrap">
-  <header class="page-head page-field">
-    <h1>AI suggests where to look. A test decides.</h1>
-    <p class="lede">Models read fast and are often wrong. A finding counts when a test passes and Tradi3 has read the code behind it.</p>
-    <div class="cluster page-head__actions">
-      <a class="btn btn--primary btn--lg" href="/contact"><span class="btn__label">Request an audit</span></a>
-      <a class="btn btn--secondary btn--lg" href="#checks"><span class="btn__label">The twelve questions</span></a>
-    </div>
-  </header>
-</div>
+<header class="world theme-dark" data-nav-band="dark" data-nav-bare>
+  <div class="object object--loop world__media" data-object><div class="object__film">
+    <img src="/film/sieve.webp?v=1391ce44" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    <video muted loop playsinline preload="none" width="1600" height="900" aria-label="Grey glass beads rain on three fine sieves, one above the other. Almost all of them stay behind. One glowing green bead comes through the last sieve and lands in a stone dish."><source src="/film/sieve.webm?v=3d33a527" type="video/webm"><source src="/film/sieve.mp4?v=f422d71c" type="video/mp4"></video>
+  </div></div>
+  <div class="wrap world__inner">
+    <h1 class="display" data-reveal="words">How I use AI in an audit</h1>
+    <p class="lede" data-reveal>AI models are quick at suggesting where to look, and they’re wrong a lot. A Critical, High or Medium only goes in your report once a test shows it and I’ve read the code myself.</p>
+    <div class="cluster" data-reveal><a class="btn btn--primary btn--lg" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>
+      <a class="btn btn--secondary btn--lg" href="#checks"><span class="btn__label">The twelve questions</span></a></div>
+  </div>
+</header>
 
-<section class="section" id="workflow" aria-labelledby="workflow-heading">
+<section class="band theme-light" data-nav-band="light" id="workflow" aria-labelledby="workflow-heading">
   <div class="wrap twin">
-    <div class="twin__text">
-      <h2 id="workflow-heading">From a hunch to a finding</h2>
-      <p class="lede">What a model says is a lead. It takes three more steps to become a finding.</p>
+    <div class="twin__text twin__stay">
+      <h2 id="workflow-heading" data-reveal="words">How a lead becomes a finding</h2>
+      <p class="lede">A lead is anything a model flags. This is how I check it.</p>
     </div>
-    <ol class="phases"><li><h3>Several models read the code</h3><div class="phases__text"><p>Each works in its own copy, and their answers are compared before anyone believes one of them.</p><p class="fine">Our open-source tool for this had 249 stars on GitHub on 22 December 2026: <a class="link link--external" href="https://github.com/ichikuruma22-star/agent-hub" target="_blank" rel="noopener noreferrer">Agent Hub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p></div></li><li><h3>Every lead has to answer twelve questions</h3><div class="phases__text"><p>Is it new? Is it in the live version? Can an ordinary attacker do every step? Weak leads end here.</p></div></li><li><h3>A test shows the damage</h3><div class="phases__text"><p>The attack runs on the unmodified code, next to a control run that behaves as it should. The tools are Foundry, Medusa, Z3 and Cargo.</p></div></li><li><h3>Tradi3 reads the code and decides</h3><div class="phases__text"><p>Nothing goes into your report on a model’s word. Tradi3 checks each proof, writes the patch and tests your fix.</p></div></li></ol>
+    <ol class="phases"><li data-reveal><h3>Several models read the code</h3><div class="phases__text"><p>Each one works in its own copy of the code, and I compare what they come back with.</p><p class="fine">The tool I built for this is open source, with 249 stars on GitHub on 22 December 2026: <a class="link link--external" href="https://github.com/ichikuruma22-star/agent-hub" target="_blank" rel="noopener noreferrer">Agent <span class="nowrap">Hub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p></div></li><li data-reveal><h3>I put each lead through twelve questions</h3><div class="phases__text"><p>For example, I drop it if someone has already reported it or it isn’t in the live version.</p></div></li><li data-reveal><h3>I write a test that shows the damage</h3><div class="phases__text"><p>It runs the attack on the unmodified code, next to a normal run for comparison. I use Foundry, Medusa, Z3 and Cargo.</p></div></li><li data-reveal><h3>I read the code and make the call</h3><div class="phases__text"><p>I check each proof myself and write the patch. Later I test your fix.</p></div></li></ol>
   </div>
 </section>
 
-<section class="section section--tint" id="example" aria-labelledby="example-heading">
+<section class="band theme-dark" data-nav-band="dark" id="example" aria-labelledby="example-heading">
   <div class="wrap twin">
     <div class="twin__text">
-      <h2 id="example-heading">The draft said Critical. The code said Medium.</h2>
-      <p class="lede">We wrote this example, contract and all. The draft says an attacker can take every deposit. In its own test the attacker gets the reward budget. The code stops payouts there, and depositors can still withdraw. The bug is real, and it is a Medium.</p>
+      <h2 id="example-heading" data-reveal="words">A report that claimed more than its test showed</h2>
+      <p class="lede">I made up this contract and bug report to show how one of the checks works. The report says an attacker can take every deposit, but its own test only took the reward money, and depositors can still withdraw. So the bug is real, but it’s a Medium and not a Critical.</p>
       <p><a class="link" href="/workbench?start=example#workspace">Open the whole example</a></p>
     </div>
     <div>
-      <p class="exhibit__key">1 square is 10,000 tokens</p>
-      <div class="cells cells--claim" data-cells="rows" role="img" aria-label="107 squares, one for every 10,000 tokens the draft says were stolen. Its own test took 7 of them.">
+      <div class="cells cells--claim" data-cells="rows" role="img" aria-label="107 beads, one for every 10,000 tokens the report says were stolen. Its own test took 7 of them.">
   <span class="cells__grid"><span class="cells__tiles cells__tiles--open"></span><span class="cells__over"><span class="cells__tiles cells__tiles--flag" data-cells-layer="7"></span></span></span>
-  <span class="cells__legend"><span class="cells__share"><b>1,070,000</b>tokens, says the draft</span><span class="cells__share cells__share--flag" data-cells-mark><b>69,999</b>tokens, in its own test</span></span>
+  <span class="cells__legend"><span class="cells__share"><b>1,070,000</b>tokens claimed in the report</span><span class="cells__share cells__share--flag" data-cells-mark><b>69,999</b>tokens taken in its test</span></span>
 </div>
+      <p class="cells__key">1 bead is 10,000 tokens</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="checks" aria-labelledby="checks-heading">
+<section class="band theme-light" data-nav-band="light" id="checks" aria-labelledby="checks-heading">
   <div class="wrap">
     <div class="twin twin--head">
-      <h2 id="checks-heading">Twelve questions for every lead</h2>
-      <p class="lede">They come from 105 real case files across five platforms, the paid ones and the closed ones. Each one links to the reason behind it.</p>
+      <h2 id="checks-heading" data-reveal="words">The twelve questions</h2>
+      <p class="lede">They come from 105 real cases on five platforms, some paid and some closed. A few only apply to contests. Open one to see why I ask it.</p>
     </div>
-    <ol class="questions"><li><a href="/method#check-1"><span class="questions__n" aria-hidden="true">1</span><span>Can an ordinary attacker do every step?</span></a></li><li><a href="/method#check-2"><span class="questions__n" aria-hidden="true">2</span><span>If it was dropped before, what is new?</span></a></li><li><a href="/method#check-3"><span class="questions__n" aria-hidden="true">3</span><span>Did the project mean it to work this way?</span></a></li><li><a href="/method#check-4"><span class="questions__n" aria-hidden="true">4</span><span>Do the rules exclude this kind of bug?</span></a></li><li><a href="/method#check-5"><span class="questions__n" aria-hidden="true">5</span><span>Is it in the version that is live?</span></a></li><li><a href="/method#check-6"><span class="questions__n" aria-hidden="true">6</span><span>Is it already known?</span></a></li><li><a href="/method#check-7"><span class="questions__n" aria-hidden="true">7</span><span>Is it one we already reported?</span></a></li><li><a href="/method#check-8"><span class="questions__n" aria-hidden="true">8</span><span>Does the test show the damage itself?</span></a></li><li><a href="/method#check-9"><span class="questions__n" aria-hidden="true">9</span><span>Can real use lead to this state?</span></a></li><li><a href="/method#check-10"><span class="questions__n" aria-hidden="true">10</span><span>Which row of the severity table fits?</span></a></li><li><a href="/method#check-11"><span class="questions__n" aria-hidden="true">11</span><span>Did the platform store what we wrote?</span></a></li><li><a href="/method#check-12"><span class="questions__n" aria-hidden="true">12</span><span>How soon would someone else find it?</span></a></li></ol>
+    <ol class="questions"><li><a href="/method#check-1"><span class="questions__n" aria-hidden="true">1</span><span>Can an ordinary attacker do every step?</span></a></li><li><a href="/method#check-2"><span class="questions__n" aria-hidden="true">2</span><span>Did I drop this before, and what has changed?</span></a></li><li><a href="/method#check-3"><span class="questions__n" aria-hidden="true">3</span><span>Did the project mean it to work this way?</span></a></li><li><a href="/method#check-4"><span class="questions__n" aria-hidden="true">4</span><span>Do the rules exclude this kind of bug?</span></a></li><li><a href="/method#check-5"><span class="questions__n" aria-hidden="true">5</span><span>Is it in the version that is live?</span></a></li><li><a href="/method#check-6"><span class="questions__n" aria-hidden="true">6</span><span>Is it already known?</span></a></li><li><a href="/method#check-7"><span class="questions__n" aria-hidden="true">7</span><span>Have I already reported it?</span></a></li><li><a href="/method#check-8"><span class="questions__n" aria-hidden="true">8</span><span>Does the test show the damage itself?</span></a></li><li><a href="/method#check-9"><span class="questions__n" aria-hidden="true">9</span><span>Can the live contract ever get into this state?</span></a></li><li><a href="/method#check-10"><span class="questions__n" aria-hidden="true">10</span><span>Which row of the severity table fits?</span></a></li><li><a href="/method#check-11"><span class="questions__n" aria-hidden="true">11</span><span>Did the contest platform save the whole report?</span></a></li><li><a href="/method#check-12"><span class="questions__n" aria-hidden="true">12</span><span>How soon would someone else find it?</span></a></li></ol>
   </div>
 </section>
 
-<section class="section" id="opsec" aria-labelledby="opsec-heading">
+<section class="band theme-dark" data-nav-band="dark" id="opsec" aria-labelledby="opsec-heading">
   <div class="wrap">
     <div class="twin twin--head">
-      <h2 id="opsec-heading">What happens to your code</h2>
-      <p class="lede">This is settled before you share anything.</p>
+      <h2 id="opsec-heading" data-reveal="words">What happens to your code</h2>
+      <p class="lede">We settle this before you share anything.</p>
     </div>
-    <dl class="handling"><div><dt>In an audit</dt><dd><p>The agreement sets out how AI models are used on your code. A mutual NDA can come before any of it.</p><p><a class="link" href="/contact">Request an audit</a></p></dd></div><div><dt>On this website</dt><dd><p>The hosted tools hold what you send in memory for one request. Files, prompts, keys and answers are not stored.</p><p><a class="link" href="/security">How the site is secured</a></p></dd></div><div><dt>Before you send anything</dt><dd><p>A check that runs in your browser looks for private keys, seed phrases and private links in your files.</p><p><a class="link" href="/tools/secret-check">Check your files for secrets</a></p></dd></div><div><dt>Afterwards</dt><dd><p>Every review packet lists a hash of each file, so you can see which version was read.</p><p><a class="link" href="/tools/verify">Verify a packet</a></p></dd></div></dl>
+    <dl class="handling"><div><dt>In an audit</dt><dd><p>Our agreement says how AI models can be used on your code. If you want a mutual NDA, we sign it first.</p><p><a class="link" href="/contact">Request an audit</a></p></dd></div><div><dt>On this website</dt><dd><p>The hosted tools keep what you send in memory for one request. They don’t store files, prompts, keys or answers.</p><p><a class="link" href="/security">How the site is secured</a></p></dd></div><div><dt>Before you send anything</dt><dd><p>You can run a check in your browser that looks for private keys, seed phrases and private links in your files.</p><p><a class="link" href="/tools/secret-check">Check your files for secrets</a></p></dd></div><div><dt>Afterwards</dt><dd><p>A review from the tools comes as a packet with a hash of every file it read, so you can check later which version was reviewed.</p><p><a class="link" href="/tools/verify">Verify a packet</a></p></dd></div></dl>
   </div>
 </section>
 
-<div class="wrap">
-  <section class="closing-band" aria-labelledby="next-step">
-<div class="closing-band__text"><h2 class="closing-band__title" id="next-step">Have your next release read this way</h2><p class="closing-band__lede">Send the repository or a few lines about it. You get a fixed price within 24 hours.</p></div>
-<div class="closing-band__actions"><div class="cluster"><a class="btn btn--primary btn--lg" href="/contact"><span class="btn__label">Request an audit</span></a><a class="btn btn--secondary btn--lg" href="/work"><span class="btn__label">See past findings</span></a></div></div>
+<section class="finale theme-dark" data-nav-band="dark" id="finale" aria-labelledby="finale-heading">
+  <img class="scene finale__scene finale__scene--aside" src="/art/vault-closed-night.webp?v=b5f67621" alt="" width="2000" height="1125" decoding="async" loading="lazy">
+  <div class="wrap finale__inner">
+    <h2 class="display" id="finale-heading" data-reveal="words">Send me your code</h2>
+    <p class="lede" data-reveal>The repository or a few lines about it is enough. You’ll have a fixed price within 24 hours.</p>
+    <div class="cluster" data-reveal>
+      <a class="btn btn--primary btn--lg" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>
+      
+    </div>
+  </div>
 </section>
-</div>
 </main>
 <footer class="site-footer theme-dark">
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<p class="site-footer__promise">Direct security audits, proved with code.</p>
-<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
 </div>
-<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">How AI fits in</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
 <nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
 </div>
 <div class="wrap">

@@ -52,7 +52,7 @@ const PARTS = [
   {
     id: 'setup',
     title: 'Setup: one chain, one block, the scoped addresses',
-    text: '`vm.createSelectFork` with a block number makes the run repeatable. The triager gets the same numbers you did. `TARGET` is the address on the programme’s asset list. The header records the commit the deployed code was built from.',
+    text: '`vm.createSelectFork` with a block number makes the run repeatable. The triager gets the same numbers you did. `TARGET` is the address on the program’s asset list. The header records the commit the deployed code was built from.',
     check: 'Asset and version binding',
   },
   {

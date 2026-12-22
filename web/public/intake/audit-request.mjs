@@ -10,7 +10,7 @@ export const FALLBACK_EMAIL = 'audits@bountyoperator.com';
 export const ENGAGEMENT_LABELS = Object.freeze({
   'smart-contract-audit': 'Full protocol audit',
   'rust-chain-audit': 'Chain or Rust audit',
-  'pr-diff-review': 'PR and diff sprint',
+  'pr-diff-review': 'Pull request audit',
   'security-retainer': 'Monthly retainer',
   'offchain-infra-audit': 'Wallet, web or API audit',
   'bounty-readiness': 'Pre-contest audit',

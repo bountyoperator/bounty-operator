@@ -14,7 +14,7 @@ import { backfillDays } from '../../scripts/board/backfill.mjs';
 import * as normalize from '../../scripts/board/normalize.mjs';
 import { readAll, readJson } from '../../scripts/board/sources.mjs';
 import { PLATFORMS, platform, programLink } from '../public/board/platforms.mjs';
-import { contestList, costLabel, costLines, costPanel, filingNotes, freshList, hours, ledeLine, money, platformTable, programTable, select, shortDate, shownLine, spark, tiles, unseenCounts, updatedLine, withFresh } from '../public/board/render.mjs';
+import { contestList, costLabel, costLines, costPanel, filingNotes, freshList, hours, ledeLine, money, platformTable, programTable, select, shortDate, shownLine, spark, unseenCounts, updatedLine, withFresh } from '../public/board/render.mjs';
 import { h, toHtml } from '../public/board/tree.mjs';
 import { BOARD_SOURCE, boardData, clearBoardData } from '../src/board.ts';
 import { CLIENT_EVENTS } from '../src/funnel.ts';
@@ -378,10 +378,9 @@ const BUILT = buildDay({ raw: RAW, prior: {}, today: TODAY, at: '2026-11-10T05:2
 test('the sections say what the data says', () => {
   const { snapshot } = BUILT;
   const text = (tree) => toHtml(tree).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  assert.match(text(tiles(snapshot)), /11 Programs open 8 pay a bounty, 3 take reports without one/);
-  assert.match(text(tiles(snapshot)), /1 Launched in 30 days 1 asset added to scope in the same time/);
-  assert.match(text(tiles(snapshot)), /3 Charge to file/);
   const table = text(platformTable(snapshot));
+  // The last row adds the platforms up, and names the highest reward of all.
+  assert.match(table, /All platforms Programs 11 Paying 8 .* Launched, 30 d 1 Highest reward/);
   assert.match(table, /Cantina Web3 .* A fee on 1, \$50 KYC on 1 1,140 findings filed to date/);
   assert.match(table, /Sherlock Web3 .* A stake on 1, \$250/);
   assert.match(table, /HackerOne Web2 .* First answer in 7 h, the median of 1 \$9,000 paid in 90 days 120 reports in 90 days/);
@@ -434,7 +433,7 @@ test('the built page carries the bundled day’s figures, and its script asks th
   assert.ok(built.includes(`data-day="${SNAPSHOT.day}"`));
   assert.ok(built.includes(`${SNAPSHOT.totals.programs.toLocaleString('en-US')} programs on HackerOne, Bugcrowd, Intigriti, YesWeHack, Immunefi, Cantina, Sherlock and Code4rena`));
   assert.equal(built.split('class="board-row"').length - 1, Math.min(FIRST_ROWS, PROGRAMS.filter((entry) => entry.kind !== 'contest').length));
-  for (const id of ['board-tiles', 'board-platforms', 'board-cost', 'board-fresh', 'board-contests', 'board-programs', 'board-count', 'board-more', 'board-q', 'board-platform', 'board-sort', 'board-updated', 'board-since']) assert.ok(built.includes(`id="${id}"`), id);
+  for (const id of ['board-platforms', 'board-cost', 'board-fresh', 'board-contests', 'board-programs', 'board-count', 'board-more', 'board-q', 'board-platform', 'board-sort', 'board-updated', 'board-since']) assert.ok(built.includes(`id="${id}"`), id);
   assert.ok(built.includes('<a href="/open-source" aria-current="page">Open Source</a>') || /href="\/open-source"[^>]*aria-current="page"/.test(built), 'the header marks open source as the current section');
   // Every link out goes to one of the platforms, the data set or a page of ours.
   const hosts = new Set([...built.matchAll(/href="https:\/\/([^/"]+)/g)].map((match) => match[1]));

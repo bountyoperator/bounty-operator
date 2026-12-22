@@ -4,10 +4,11 @@
 // Every finding has an id (#t3-013) that other pages link to. The filters are
 // an extra: without /js/work-filter.mjs they stay hidden and all findings show.
 
-import { button, closingBand, html, icon, segmented } from '../components.mjs';
+import { button, html, icon, segmented } from '../components.mjs';
 import { reportCells, reportKey, severityMark } from '../exhibits.mjs';
-import { COMPETITIONS, DOMAINS, FINDINGS, PDFS, PROFILES, SEVERITIES, monthOf } from '../findings.mjs';
+import { COMPETITIONS, DOMAINS, FINDINGS, PDFS, PROFILES, SEVERITIES, finding, findingHref, monthOf } from '../findings.mjs';
 import { breadcrumbsLd } from '../layout.mjs';
+import { finale, loopObject } from '../scenes.mjs';
 
 const PATH = '/work';
 
@@ -21,21 +22,34 @@ function inWords(counts) {
   return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
 }
 
-const placeOf = (contest) => {
-  if (!contest.place) return `${totalOf(contest.counts)} valid report`;
-  return contest.of ? `${contest.place} of ${contest.of}` : `${contest.place} place`;
-};
+/** The four findings that are built as objects, in the order of the home page. */
+const OBJECTS = [
+  { ref: 'T3-011', name: 'ens-bug' },
+  { ref: 'T3-013', name: 'plether-bug' },
+  { ref: 'T3-007', name: 'quantus-bug' },
+  { ref: 'T3-005', name: 'base-bug' },
+].map((entry) => ({ ...entry, finding: finding(entry.ref) }));
 
-const contestRow = (contest) => html`<li class="twin">
-  <div>
+const objectTile = ({ name, finding: entry }) => html`<li><a class="shelf__item" href="${findingHref(entry.ref).replace(PATH, '')}">
+  ${loopObject({ name, alt: '' })}
+  <span class="shelf__name">${entry.title}</span>
+  <span class="shelf__where">${entry.program}</span>
+</a></li>`;
+
+/** The best place first. A contest without a public leaderboard comes last. */
+const BY_PLACE = [...COMPETITIONS].sort((one, other) => (parseInt(one.place, 10) || Infinity) - (parseInt(other.place, 10) || Infinity) || 0);
+
+const contestRow = (contest) => html`<li class="contest" data-reveal>
+  <p class="contest__place">${contest.place ? html`<strong>${contest.place}</strong>${contest.of && html`<span>of ${contest.of}</span>`}` : html`<strong>${totalOf(contest.counts)}</strong><span>valid report</span>`}</p>
+  <div class="contest__what">
     <h3 id="${contest.id}">${contest.name}</h3>
-    <p class="contest__when">${contest.platform}, ${monthOf(contest.date)}</p>
     <p>${contest.what}</p>
+    <p class="contest__when">${contest.platform}, ${monthOf(contest.date)}</p>
   </div>
-  <div>
-    <p class="contest__head"><span class="place__n">${placeOf(contest)}</span><span class="contest__links">${contest.links.map((entry) => out(entry, contest.name))}</span></p>
+  <div class="contest__found">
     ${reportCells(contest.counts)}
     <p>${inWords(contest.counts)}</p>
+    <p class="contest__links">${contest.links.map((entry) => out(entry, contest.name))}</p>
   </div>
 </li>`;
 
@@ -66,35 +80,32 @@ const SOURCES = [
 ];
 
 const body = html`
-<div class="wrap">
-  <header class="page-head page-field">
-    <h1>Eight public contests, seventeen published findings</h1>
-    <p class="lede">Tradi3 was 67th on Immunefi’s all-time leaderboard on 14 December 2026, with 44 paid reports published there.</p>
-    <div class="cluster page-head__actions">
-      ${button({ label: 'Request an audit', href: '/contact', variant: 'primary', size: 'lg' })}
-      ${button({ label: 'Read the findings', href: '#findings', size: 'lg' })}
-    </div>
-  </header>
-</div>
+<header class="shelf theme-dark" data-nav-band="dark">
+  <div class="wrap">
+    <h1 class="display" data-reveal="words">17 published findings from eight public contests</h1>
+    <p class="lede" data-reveal>I was 67th on Immunefi’s all-time leaderboard on 14 December 2026, with 44 paid reports.</p>
+    <ul class="shelf__row">${OBJECTS.map(objectTile)}</ul>
+  </div>
+</header>
 
-<section class="section" id="contests" aria-labelledby="contests-heading">
+<section class="band theme-light" data-nav-band="light" id="contests" aria-labelledby="contests-heading">
   <div class="wrap">
     <div class="twin twin--head">
-      <h2 id="contests-heading">The contests</h2>
+      <h2 id="contests-heading" data-reveal="words">The contests</h2>
       <div class="twin__text">
-        <p class="lede">Everyone reads the same code at the same time, and the platform decides what counts.</p>
+        <p class="lede">Everyone works on the same code at the same time, and the platform decides which reports count.</p>
         ${reportKey()}
       </div>
     </div>
-    <ol class="rows rows--tight contests">${COMPETITIONS.map(contestRow)}</ol>
-    <p class="fine places__note">Immunefi counts a paid duplicate as a valid report, and so do the squares. Places were read from the public leaderboards on 14 December 2026.</p>
+    <ol class="contests">${BY_PLACE.map(contestRow)}</ol>
+    <p class="fine contests__note">When several people report the same bug, Immunefi counts each paid report as valid, and so does this list. Places were read from the public leaderboards on 14 December 2026.</p>
   </div>
 </section>
 
-<section class="section section--tint" id="findings" aria-labelledby="findings-heading" data-findings>
+<section class="band theme-dark" data-nav-band="dark" id="findings" aria-labelledby="findings-heading" data-findings>
   <div class="wrap">
     <div class="twin twin--head">
-      <h2 id="findings-heading">The findings, in plain words</h2>
+      <h2 id="findings-heading" data-reveal="words">The 17 findings</h2>
       <p class="lede">The worst come first. Each one links to a public source.</p>
     </div>
     <form class="filters" data-filters>
@@ -103,38 +114,33 @@ const body = html`
       <p class="filters__count" role="status" data-filter-count>Showing ${FINDINGS.length} of ${FINDINGS.length} published findings.</p>
     </form>
     <ol class="bugs">${FINDINGS.map(findingRow)}</ol>
-    <p class="bugs__none" data-filter-none hidden>None of the published findings is both. Pick another severity or kind of code.</p>
+    <p class="bugs__none" data-filter-none hidden>No published finding matches both filters. Pick another severity or kind of code.</p>
   </div>
 </section>
 
-<section class="section" id="sources" aria-labelledby="sources-heading">
+<section class="band theme-light" data-nav-band="light" id="sources" aria-labelledby="sources-heading">
   <div class="wrap twin">
     <div class="twin__text">
-      <h2 id="sources-heading">Check it yourself</h2>
-      <p class="lede">The platforms keep the record. The two PDFs are Immunefi’s own reports of the ENS and Quantus contests, with every valid finding in them.</p>
+      <h2 id="sources-heading" data-reveal="words">Check it yourself</h2>
+      <p class="lede">The two PDFs are Immunefi’s own reports of the ENS and Quantus contests, with every valid finding in them.</p>
     </div>
     <ul class="arrows">${SOURCES.map((entry) => html`<li><a href="${entry.href}" target="_blank" rel="noopener noreferrer"><span>${entry.label}</span>${icon('arrow-up-right')}</a></li>`)}</ul>
   </div>
 </section>
 
-<div class="wrap">
-  ${closingBand({
-    title: 'Find it before a contest does',
-    text: 'Send the repository or a few lines about it. You get a fixed price within 24 hours.',
-    actions: [
-      { label: 'Request an audit', href: '/contact' },
-      { label: 'See what it costs', href: '/services#pricing' },
-    ],
-  })}
-</div>`;
+${finale({
+  title: 'Send me your code',
+  text: 'A link or a few lines about it is enough. You’ll have a fixed price within 24 hours.',
+  aside: button({ label: 'See what it costs', href: '/services#pricing', size: 'lg' }),
+})}`;
 
 export default {
   path: PATH,
-  title: 'Past Competitions & Published Findings | Bounty Operator',
+  title: 'Public Contests & Published Findings | Bounty Operator',
   description: 'Eight public audit contests and seventeen published findings by Tradi3, each linked to its source. 67th all-time on Immunefi on 14 December 2026.',
   nav: 'work',
-  styles: ['/css/firm.css'],
-  scripts: ['/js/evidence.mjs', '/js/work-filter.mjs'],
+  styles: ['/css/firm.css', '/css/world.css'],
+  scripts: ['/js/evidence.mjs', '/js/objects.mjs', '/js/work-filter.mjs'],
   jsonld: [breadcrumbsLd([{ name: 'Track Record', path: PATH }])],
   lastmod: '2026-12-22',
   body,

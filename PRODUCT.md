@@ -18,7 +18,7 @@ Web: a static site built from `web/site` by `scripts/build-site.mjs` and served 
 
 Bounty Operator is a security audit firm of one person, Tradi3. Tradi3 reads the code, writes the tests and answers the messages. Tools do the repeatable part: they check each claim against the lines it cites.
 
-The promise on the site: "Direct security audits, proved with code."
+The promise on the site: "I audit smart contracts and prove the bugs I find."
 
 The money comes from private audits. The free tools show how the work is done.
 
@@ -28,7 +28,7 @@ The money comes from private audits. The free tools show how the work is done.
 
 | Offer | Size | Time | Price |
 | --- | --- | --- | --- |
-| PR and diff sprint | Up to 1,000 lines | 3 to 5 working days | $4,500 to $7,500 |
+| Pull request audit | Up to 1,000 lines | 3 to 5 working days | $4,500 to $7,500 |
 | Pre-contest audit | 1,000 to 3,000 lines | 5 to 8 working days | $9,500 to $16,000 |
 | Full protocol audit | 1,500 to 5,000+ lines | 2 to 3 weeks | $18,000 to $36,000 |
 | Monthly retainer | Up to 25 hours a month | Reply within 24 hours | $6,500 to $10,000 a month |
@@ -54,7 +54,7 @@ The MIT skills, the Python CLI, the local and remote MCP servers, the workbench 
 
 - Strict CSP: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://openrouter.ai; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`. No inline style or script.
 - Open core: the methods of `general`, `solidity` and `report` are public. The method of every hosted profile, the Gauntlet stages and the Panel never appear in a public page or in the source.
-- The look is in `DESIGN.md`: white ground, ink text, scanner blue, orange for the finding only.
+- The look is in `DESIGN.md`: stone by day, obsidian by night, one acid green light, orange for the bug only.
 
 ## Brand commitments
 
@@ -74,4 +74,4 @@ The MIT skills, the Python CLI, the local and remote MCP servers, the workbench 
 
 ## Accessibility
 
-WCAG 2.2 AA contrast, 44px touch targets, full keyboard use, a visible focus ring, and motion that follows the system setting with a pause button in the footer.
+WCAG 2.2 AA contrast, 44px touch targets, full keyboard use, a visible focus ring, and motion that is on by default with a pause button in the footer.

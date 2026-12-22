@@ -115,7 +115,7 @@ const decision = kv(
         'A fork test at the deployed revision: let the real feed move the price, liquidate with 1 unit of debt, assert the borrower’s collateral before and after, and run a control that repays in full.',
       ),
     ],
-    ['Severity to claim', 'High, on the programme scale supplied in Context.'],
+    ['Severity to claim', 'High, on the program scale supplied in Context.'],
     ['Filing deadline', 'Within hours of the fork run. The fix is one line on the central liquidation path.'],
   ],
   { className: 'decision' },
@@ -124,7 +124,7 @@ const decision = kv(
 const todoTable = stackTable({
   caption: 'To do, in order',
   dense: true,
-  columns: [{ label: '#', align: 'end', header: false }, { label: 'Action' }, { label: 'Artefact it produces' }, { label: 'Stage' }],
+  columns: [{ label: '#', align: 'end', header: false }, { label: 'Action' }, { label: 'What you get' }, { label: 'Stage' }],
   rows: [
     ['1', inline('Rerun the test on a fork of the deployed revision, with the price moved by the real feed.'), 'Command and output', 'Proof'],
     ['2', inline('Assert the borrower’s collateral balance before and after, and add the full-repay control.'), 'Two assertions', 'Proof'],
@@ -150,10 +150,10 @@ const heroAside = exampleFrame({
 
 const HAND_OVER = [
   { title: 'The draft and the code', text: 'Your report, the source files it cites and the proof with its command and output.' },
-  { title: 'Impact and exclusions', text: 'The programme’s impact list, the row you intend to select, the exclusions and the trusted roles.' },
-  { title: 'The severity scale', text: 'The programme’s own scale with its thresholds and downgrade clauses, pasted in.' },
+  { title: 'Impact and exclusions', text: 'The program’s impact list, the row you intend to select, the exclusions and the trusted roles.' },
+  { title: 'The severity scale', text: 'The program’s own scale with its thresholds and downgrade clauses, pasted in.' },
   { title: 'Asset and revisions', text: 'The scoped asset, the revision your proof ran against and the revision that is deployed.' },
-  { title: 'Prior material', text: 'Known issues, audits and fix-review notes, team branches, and your own earlier reports on the programme.' },
+  { title: 'Prior material', text: 'Known issues, audits and fix-review notes, team branches, and your own earlier reports on the program.' },
   { title: 'Dates and what the platform saved', text: 'The date you first reproduced it, the fee and duplicate rules, and what the platform stored after you filled in the form.' },
 ];
 
@@ -188,8 +188,8 @@ const body = html`
 ${pageHero({
   trail: [{ label: 'Bounty Operator', href: '/' }, { label: 'Method', href: '/method' }, { label: 'Gauntlet' }],
   chip: statusChip('operator', 'For existing subscribers'),
-  title: 'Eight stages. One verdict.',
-  lede: 'Give it your draft, code and programme rules. Get a verdict, the main blocker and the quickest fix.',
+  title: 'Check a report in eight stages',
+  lede: 'Give it your draft, code and program rules. Get a verdict, the main blocker and the quickest fix.',
   actions: html`${button({ label: 'Review my report', href: workbenchLink('report'), variant: 'primary', size: 'lg' })}${button({ label: 'See the eight stages', href: '#stages', size: 'lg' })}`,
   note: 'A full run needs an existing Operator subscription. Every stage but the last also runs on its own: 1 free review a day.',
   after: proofLine(),
@@ -204,7 +204,7 @@ ${pageHero({
       ${tickList([
         'One verdict for the whole report.',
         'The main blocker: the fact that stops submission today.',
-        'The cheapest action that removes the blocker, as something you run locally.',
+        'The quickest way to fix it, as something you run on your own computer.',
         'A filing deadline, set by how exposed the finding is to a private duplicate.',
       ])}
     </div>
@@ -214,9 +214,9 @@ ${pageHero({
 
 <section class="section wrap" aria-labelledby="stages">
   ${sectionHeading({
-    title: 'Eight stages, gates first',
+    title: 'The eight stages',
     id: 'stages',
-    lede: 'Scope, provenance and prior art end a report without a proof. They run before the stages that cost you work. Each stage reads the output of the stages before it.',
+    lede: 'Scope, provenance and prior art come first, because they can end a report before you’ve written a test. Each stage reads what the earlier ones found.',
     aside: html`<a class="link" href="/method">The twelve checks behind the stages</a>`,
   })}
   ${pipeline({
@@ -312,7 +312,7 @@ ${ctaBand({
 
 <section class="section section--tight wrap">
   ${relatedLinks([
-    { label: 'The twelve checks', href: '/method', text: 'The question each check asks, and why reports die on it.' },
+    { label: 'The twelve checks', href: '/method', text: 'The question each check asks, and why reports fail it.' },
     { label: 'Panel review', href: '/panel-review', text: '2 to 4 models on the same code, then a cross-check.' },
     { label: 'Challenge a draft report', href: '/challenge-report', text: 'The report stage on its own, with an example.' },
   ])}

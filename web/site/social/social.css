@@ -3,9 +3,8 @@
 /*
   Bounty Operator: the social card (web/public/social-firm-v1.png)
 
-  Loaded after base.css and firm.css by web/site/social/card.html, rendered at
-  1200 x 630 and never served. The scan is styled in firm.css; this file sets
-  the frame around it. Every colour is a base.css token.
+  Loaded after base.css by web/site/social/card.html, rendered at 1200 x 630 and
+  never served. Every colour is a base.css token.
 */
 
 .social {
@@ -13,84 +12,57 @@
   height: 630px;
   min-height: 0;
   overflow: hidden;
-  background: var(--bg);
 }
 
 .social-card {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   width: 1200px;
   height: 630px;
+  padding: 48px 56px;
   overflow: hidden;
 }
 
-.social-card__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 32px 48px 0;
+/* The vault stands in the middle of its picture: moved right, it leaves the left half to the words. */
+.social-card__scene {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 70%;
+  width: 1360px;
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
 }
 
 .social-card__brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-stretch: var(--wide);
-  font-weight: 640;
+  gap: 14px;
+  font-size: 26px;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 
 .social-card__brand .brand__mark {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
+}
+
+.social-card__title {
+  max-width: 7.2em;
+  font-family: var(--font-display);
+  font-size: 92px;
+  font-stretch: 90%;
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
 }
 
 .social-card__url {
   color: var(--muted);
-  font-size: 22px;
-}
-
-.social-card__title {
-  max-width: none;
-  margin: 24px 48px 26px;
-  font-size: 56px;
-  line-height: 1.04;
-}
-
-/* The names fill the card, and the sources are left to the page. */
-.social-card .wrap {
-  width: 100%;
-  max-width: none;
-  padding-inline: 48px;
-}
-
-.social-card .scan__inner {
-  justify-content: center;
-  padding-block: 0 4px;
-}
-
-.social-card .scan__row {
-  font-size: 132px;
-}
-
-.social-card .scan__row:first-of-type {
-  margin-top: 0;
-}
-
-.social-card .scan__row + .scan__row {
-  margin-top: 12px;
-}
-
-.social-card .scan__label {
-  font-size: 21px;
-}
-
-.social-card .scan__tag > span {
-  font-size: 19px;
-}
-
-.social-card .scan__foot {
-  display: none;
+  font-size: 24px;
 }

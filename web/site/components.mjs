@@ -136,18 +136,18 @@ function slug(text) {
 // ---------------------------------------------------------------------------
 
 /**
- * The Bounty Operator monogram: `b/` on an ink tile, the slash in the finding's orange.
+ * The Bounty Operator monogram: `b/` on an obsidian tile, the slash in acid green.
  * The header, footer, social card and scripts/build-icons.mjs share this exact geometry.
  * On the page base.css colours it with the --brand-* tokens.
  */
 export const BRAND_MARK = {
   viewBox: '0 0 64 64',
   tileRadius: 6,
-  tile: '#0a1730',
-  ring: '#0a1730',
-  rim: 'none',
-  glyph: '#ffffff',
-  slash: '#ff7a1a',
+  tile: '#121411',
+  ring: '#2f332c',
+  rim: 'rgba(244, 243, 238, 0.19)',
+  glyph: '#f4f3ee',
+  slash: '#c8ff2e',
 };
 
 /** Canonical vector paths for the `b/` geometric monogram; shared by HTML and icon builds. */
@@ -236,7 +236,11 @@ export function button({
 /** A text link. External links open in a new tab and carry the arrow icon. */
 export function link({ label, href, external = false, className } = {}) {
   if (external) {
-    return html`<a class="${cx('link', 'link--external', className)}" href="${href}" target="_blank" rel="noopener noreferrer">${label}${icon('arrow-up-right')}</a>`;
+    // The arrow stays on the line of the last word.
+    const cut = typeof label === 'string' ? label.lastIndexOf(' ') + 1 : 0;
+    const end = icon('arrow-up-right');
+    const text = typeof label === 'string' ? html`${label.slice(0, cut)}<span class="nowrap">${label.slice(cut)}${end}</span>` : html`${label}${end}`;
+    return html`<a class="${cx('link', 'link--external', className)}" href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   }
   return html`<a class="${cx('link', className)}" href="${href}">${label}</a>`;
 }

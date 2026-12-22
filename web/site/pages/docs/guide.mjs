@@ -2,14 +2,14 @@
 //
 // Content follows .local/build/PUBLIC-METHOD.md and goes no deeper: the seven
 // things a report that lands contains, the twelve checks (name, question,
-// verdict; the method page says why reports die on each) and the eight
+// verdict; the method page says why reports fail each) and the eight
 // gauntlet stages (name and question). The worked example (HarborVault) is
 // invented for this page. Its contract and test were compiled and run with
 // Foundry; the output shown is that run.
 
 import { button, chip, closingBand, codeBlock, disclosure, html, inline, link, verdictChip } from '../../components.mjs';
 import { SITE, absoluteUrl, breadcrumbsLd, faqPageLd } from '../../layout.mjs';
-import { ALL_TIME_RANK, CHECKS, IMMUNEFI, RECORD_CLAIM, checksRunLine } from '../method/_shared.mjs';
+import { ALL_TIME_RANK, CHECKS, IMMUNEFI, RECORD_CLAIM, STAGES, checksRunLine } from '../method/_shared.mjs';
 import { DOCS_STYLES, checklist, docPage, ext } from './_shared.mjs';
 
 const PATH = '/guide';
@@ -140,7 +140,7 @@ ${PROOF_OUTPUT}
 The control test is the same exit made with one request. The final assertion in each test reads Bob's token balance. The test deploys HarborVault unmodified and a plain six-decimal token. Nothing is mocked.
 
 ## Severity
-High. The proof shows theft of part of one holder's funds: 8.333333 of Bob's 50.000000 USDC. The programme's Critical row requires loss of all funds in the vault, which this proof does not assert.
+High. The proof shows theft of part of one holder's funds: 8.333333 of Bob's 50.000000 USDC. The program's Critical row requires loss of all funds in the vault, which this proof does not assert.
 
 ## Limits
 Measured for two requests only. More requests take more; that follows from line 35 and is not measured here. deposit() reads the same balance at line 25 and is not part of this claim.
@@ -177,7 +177,7 @@ ${beforeAfter({
   label: 'Title',
   before: html`<p>${WEAK_TITLE}</p>`,
   after: html`<p>${inline(STRONG_TITLE)}</p>`,
-  why: 'Mechanism and consequence in one sentence. The severity moves to the severity field, where it has to match the programme’s scale.',
+  why: 'Mechanism and consequence in one sentence. The severity moves to the severity field, where it has to match the program’s scale.',
 })}
 
 ${beforeAfter({
@@ -208,7 +208,7 @@ ${beforeAfter({
   id: 'example-severity',
   label: 'Severity',
   before: html`<p>Critical.</p>`,
-  after: html`<p>High. The proof shows theft of part of one holder’s funds: 8.333333 of Bob’s 50.000000 USDC. The programme’s Critical row requires loss of all funds in the vault, which this proof does not assert.</p>`,
+  after: html`<p>High. The proof shows theft of part of one holder’s funds: 8.333333 of Bob’s 50.000000 USDC. The program’s Critical row requires loss of all funds in the vault, which this proof does not assert.</p>`,
   why: 'The claim is the highest row the proof fully asserts. The report also names the one fact that would move it up.',
 })}
 
@@ -245,18 +245,18 @@ ${button({
 // ---------------------------------------------------------------------------
 
 const LANDS = [
-  ['An executed proof, with its command and output, and a control case.', 'The control is the same test without the bug step. It shows the loss comes from the bug and not from the setup.'],
-  ['A final assertion on the object the impact row names.', 'A balance, an owner, a stored record. An event or a reverted call is not the object.'],
-  ['The exact code location on a pinned revision, and a concrete fix.', 'File, lines and commit. The fix names the lines it changes.'],
-  ['A title that states mechanism and consequence in one sentence.', 'Numbered attack steps follow it, kept separate from the test code.'],
-  ['Limits and non-claims, stated by you.', 'Name the nearest known issue and say how this one differs.'],
-  ['The impact row, quoted verbatim.', 'Copy it from the programme page. Do not paraphrase it.'],
-  ['Filed within hours of reproduction.', 'Fold the variants into one report.'],
+  ['A test you ran yourself, with its command and output, and a normal run.', 'The normal run is the same test without the bug step. It shows the loss comes from the bug and not from the setup.'],
+  ['A last check on the thing the impact names.', 'A balance, an owner, a stored record. An event or a reverted call doesn’t count.'],
+  ['The exact lines on one fixed version of the code, and a concrete fix.', 'File, lines and commit. The fix names the lines it changes.'],
+  ['A title that says in one sentence what breaks and what it costs.', 'Numbered attack steps follow it, kept apart from the test code.'],
+  ['What you didn’t test.', 'Name the closest known issue too, and say how yours is different.'],
+  ['The impact, copied word for word.', 'Take it from the program page and don’t rephrase it.'],
+  ['Filed within hours of reproducing it.', 'Put the variants in the same report.'],
 ];
 
 const lands = html`
 <div class="prose">
-<p>A report that lands has these seven things. A triager can verify each of them without taking your word for it.</p>
+<p>The reports that were paid have these seven things in common. A triager can check each one without taking your word for it.</p>
 </div>
 ${checklist(LANDS.map(([lead, rest]) => html`<p><strong>${lead}</strong> ${rest}</p>`), { className: 'guide-lands' })}`;
 
@@ -268,7 +268,7 @@ const outcome = (lead) => (typeof lead === 'string' ? verdictChip(lead) : chip(l
 
 const checks = html`
 <div class="prose">
-<p>Every check exists because real reports were closed for that reason. Each one asks one question of your draft and leads to a verdict. The <a href="/method">method page</a> says why reports die on each one.</p>
+<p>Every check exists because real reports were closed for that reason. Each one asks one question of your draft and leads to a verdict. The <a href="/method">method page</a> says why reports fail each one.</p>
 </div>
 <ol class="checks">
 ${CHECKS.map(
@@ -290,31 +290,20 @@ ${CHECKS.map(
 // The order to work in
 // ---------------------------------------------------------------------------
 
-const STAGES = [
-  { name: 'Scope', profile: 'scope', question: 'Is the code in the scoped asset at the deployed revision, is the class excluded, and does every clause of the impact row have an artefact behind it?' },
-  { name: 'Provenance', profile: 'provenance', question: 'Who performs each step, is the behaviour documented design or an audit fix, and is every precondition reachable from live state?' },
-  { name: 'Prior art', profile: 'prior-art', question: 'Same root cause or same one-line fix as a known issue, a prior audit note, a team branch, or your own earlier report?' },
-  { name: 'Proof', profile: 'poc', question: 'Does the proof run production code on every step and end by reading the object the impact row names, with measured numbers?' },
-  { name: 'Severity', profile: 'severity', question: 'What is the highest row of the programme’s own scale that the proof fully asserts, after every downgrade clause?' },
-  { name: 'Triager', profile: 'triage', question: 'What is the one sentence that closes this report in ten minutes, and is it answered in the first paragraph?' },
-  { name: 'Report', profile: 'report', question: 'Do the claims follow from the code, is the proof inline, do form and body agree, are the limits stated?' },
-  { name: 'Verdict', profile: null, question: 'One verdict, the blocker, the cheapest action that removes it and a filing deadline.' },
-];
-
 const VERDICTS = ['submit', 'rewrite-then-submit', 'prove-first', 'hold-duplicate', 'drop'];
 
 const order = html`
 <div class="prose">
-<p>Run the gates that end a report before the stages that cost work. Scope, provenance and prior art are reading. A proof is building, so it comes fourth.</p>
+<p>Start with the quick checks that can end a report. Scope, provenance and prior art are only reading. Writing a proof takes work, so it comes fourth.</p>
 </div>
 <ol class="stages">
 ${STAGES.map(
   (stage) => html`<li class="stages__item">
 <div class="stages__body">
 <p class="stages__name">${stage.name}</p>
-<p class="stages__q">${stage.question}</p>
+<p class="stages__q">${stage.decides}</p>
 </div>
-${stage.profile && html`<a class="stages__link" href="/workbench?profile=${stage.profile}#workspace">Run this stage<span class="visually-hidden">: ${stage.name}</span></a>`}
+${stage.id !== 'verdict' && html`<a class="stages__link" href="/workbench?profile=${stage.id}#workspace">Run this stage<span class="visually-hidden">: ${stage.name}</span></a>`}
 </li>`,
 )}
 </ol>
@@ -328,12 +317,12 @@ ${stage.profile && html`<a class="stages__link" href="/workbench?profile=${stage
 // ---------------------------------------------------------------------------
 
 const EVIDENCE = [
-  'The programme’s impact list, and the row you selected',
+  'The program’s impact list, and the row you selected',
   'Exclusions and trusted roles',
   'The severity scale, with thresholds and downgrade clauses',
   'The asset, the revision your proof ran on, and the deployed revision',
   'Known issues, audits and fix-review notes, team branches, and how deep your clone goes',
-  'Your own earlier reports on the programme',
+  'Your own earlier reports on the program',
   'The actor behind each step',
   'The measured loss',
   'The proof run: command, commit, output, and anything mocked',
@@ -367,7 +356,7 @@ const REFUSES = {
 <p>Bounty Operator tells you when a provider blocked a review. A blocked review is never counted.</p>
 <p>Run it again on another model or provider. That works today and needs no approval.</p>
 <p>The gauntlet’s fourth stage, the proof review, is where it happens most. In our own run on 9 October 2026, OpenAI’s safeguards stopped that stage on GPT-6.1 Sol for all four drafts we tried. Claude Sonnet 5.5 had no stage blocked in 16 runs, which is one reason it is the default model on OpenRouter. When a stage is blocked on an OpenRouter key, the notice has a button that resumes that stage on a model from another vendor. The finished stages are kept.</p>
-<p>For fewer blocks on your own Anthropic account, apply to the ${ext('Cyber Verification Program', CVP)}. Bug bounty hunters apply as individuals for Defense Access, on a paid plan, at ${ext('portal.anthropic.com/programs', CVP_PORTAL)}. Anthropic aims to answer within seven business days. The programme has ${ext('its own rules for API keys', CVP_KEY_RULES)}: read them before you use a granted key in any tool.</p>
+<p>For fewer blocks on your own Anthropic account, apply to the ${ext('Cyber Verification Program', CVP)}. Bug bounty hunters apply as individuals for Defense Access, on a paid plan, at ${ext('portal.anthropic.com/programs', CVP_PORTAL)}. Anthropic aims to answer within seven business days. The program has ${ext('its own rules for API keys', CVP_KEY_RULES)}: read them before you use a granted key in any tool.</p>
 <p>On OpenAI, Trusted Access for Cyber grants Daybreak access. Individuals request it at ${ext('chatgpt.com/cyber', OPENAI_CYBER)}.</p>
 <p>An approval reduces blocks. It does not remove them.</p>`,
 };

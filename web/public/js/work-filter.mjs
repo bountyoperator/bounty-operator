@@ -36,7 +36,16 @@ export function initWorkFilter(doc = globalThis.document, view = globalThis.wind
     row.scrollIntoView();
   }
 
+  // Before the page glides to a finding (motion.mjs), the filters let it show.
+  function onLink(event) {
+    const id = event.target instanceof Element ? event.target.closest('a[href^="#"]')?.getAttribute('href').slice(1) : '';
+    if (!id || !rows.some((row) => row.id === id && row.hidden)) return;
+    form.reset();
+    apply();
+  }
+
   form.addEventListener('change', apply);
+  doc.addEventListener?.('click', onLink, { capture: true });
   form.addEventListener('submit', (event) => event.preventDefault());
   view?.addEventListener('hashchange', showLinked);
   // A browser can restore an earlier choice when the reader comes back.

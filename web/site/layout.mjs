@@ -8,11 +8,11 @@ import { attrs, brandMark, button, cx, esc, html, icon, inline, raw, textOf } fr
 export const SITE = {
   origin: 'https://bountyoperator.com',
   name: 'Bounty Operator',
-  promise: 'Direct security audits, proved with code.',
+  promise: 'Smart contract audits, with a test for every serious finding.',
   summary:
     'Security audits by Tradi3 for Solidity, Rust and TypeScript. Every serious finding comes with a test you can run.',
   defaultImage: '/social-firm-v1.png',
-  iconVersion: 'bo-v5',
+  iconVersion: 'bo-v6',
   source: 'https://github.com/bountyoperator/bounty-operator',
   x: '@BountyOperator',
   xUrl: 'https://x.com/BountyOperator',
@@ -34,22 +34,22 @@ export const SITE = {
     x: '@Tradi3_',
   },
   // Keep in step with --bg in web/public/css/base.css and web/public/site.webmanifest.
-  themeColor: '#ffffff',
+  themeColor: '#121411',
 };
 
-/** Self-hosted webfonts preloaded before first paint (100% font-src 'self'): text, then code. */
+/** Self-hosted webfonts preloaded before first paint (100% font-src 'self'): headings, then text. */
 export const FONT_FILES = Object.freeze([
   '/fonts/archivo-latin-wdth.woff2',
-  '/fonts/red-hat-mono.woff2',
+  '/fonts/geist-latin.woff2',
 ]);
 
 /** The design contract emitted as the first child of every <body>. DESIGN.md holds the full record. */
 export const DESIGN_CONTRACT = `<!--
-THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
-COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
-TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
-FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
-FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
+THESIS: From the outside it looks fine. Every part passes its own check. The bug is where two parts meet. The site shows that with objects you can look into.
+WORLD: Travertine, brushed titanium, black metal and clear glass, by day on stone (#F4F3EE) and by night on obsidian (#121411). One acid green (#C8FF2E) for light and action, one orange (#FF5A1F) for the bug and nothing else.
+TYPE: Archivo set tight for headings, Geist for reading, Geist Mono for code. All self-hosted.
+FIRST VIEWPORT: A closed vault in the sun. The pointer looks through its wall. Scrolling opens it.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion on by default with a Pause and Play button in the footer. See DESIGN.md.
 -->`;
 
 /**
@@ -59,7 +59,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 export const NAV = [
   { id: 'services', label: 'Services', href: '/services', requires: '/services' },
   { id: 'work', label: 'Track Record', href: '/work', requires: '/work' },
-  { id: 'systems', label: 'Systems', href: '/systems', requires: '/systems' },
+  { id: 'systems', label: 'How AI Fits In', href: '/systems', requires: '/systems' },
   { id: 'open-source', label: 'Open Source', href: '/open-source', requires: '/open-source' },
 ];
 
@@ -205,7 +205,7 @@ function socialTags(page, canonical) {
   const height = og.height ?? (usesDefaultImage ? 630 : null);
   const alt =
     og.alt ??
-    `${SITE.name}: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.`;
+    `${SITE.name}: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.`;
 
   return html`
 <meta property="og:type" content="${og.type ?? 'website'}">
@@ -231,7 +231,7 @@ function head(page, site) {
   const canonical = indexable ? absoluteUrl(page.path) : null;
   const robots = page.robots ?? (page.dev ? 'noindex, nofollow' : null);
   const styles = ['/css/base.css', ...(page.styles ?? [])];
-  const baseScripts = ['/js/cmdk.mjs'].filter((src) => site.has(src));
+  const baseScripts = ['/js/motion.mjs', '/js/cmdk.mjs'].filter((src) => site.has(src));
   const scripts = [...new Set([...baseScripts, ...(page.scripts ?? [])])];
   const preloads = site.preloadsFor ? site.preloadsFor(page) : (page.preload ?? []);
   const fonts = FONT_FILES.filter((href) => site.has(href));
@@ -243,7 +243,7 @@ function head(page, site) {
 <meta name="description" content="${page.description}">${canonical && html`
 <link rel="canonical" href="${canonical}">`}${robots && html`
 <meta name="robots" content="${robots}">`}
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="${SITE.themeColor}">${socialTags(page, canonical)}
 <link rel="icon" href="/favicon.ico?v=${SITE.iconVersion}" sizes="48x48">
 <link rel="icon" href="/icon.svg?v=${SITE.iconVersion}" type="image/svg+xml">
@@ -274,13 +274,14 @@ function siteHeader(page, site) {
     return html`<li><a${linkAttrs}>${item.label}</a></li>`;
   });
 
-  const cmdkTrigger = html`<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">${icon('search')}</button>`;
+  const cmdkTrigger = html`<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">Search</button>`;
 
   const cta = button({
     label: 'Request an audit',
     href: auditCtaHref(page, site),
     variant: 'primary',
     size: 'sm',
+    iconEnd: 'arrow-up-right',
     className: 'site-header__cta',
   });
 
@@ -314,19 +315,21 @@ function footerColumn(title, links) {
 
 function siteFooter(page, site) {
   const optional = (path, label) => (site.has(path) ? { href: path, label } : null);
-  const ctaHref = auditCtaHref(page, site);
+  // A page that ends on the vault at night has just said this, so there the footer is only its links.
+  const said = /<section class="finale /.test(String(page.body));
+  const last = html`
+<p class="site-footer__promise">${SITE.promise}</p>
+<p class="site-footer__cta">${button({ label: 'Request an audit', href: auditCtaHref(page, site), variant: 'primary', iconEnd: 'arrow-up-right' })}</p>`;
 
   return html`<footer class="site-footer theme-dark">
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
-<a class="brand" href="/">${brandMark()}<span class="brand__name">${SITE.name}</span></a>
-<p class="site-footer__promise">${SITE.promise}</p>
-<p class="site-footer__cta">${button({ label: 'Request an audit', href: ctaHref, variant: 'primary' })}</p>
+<a class="brand" href="/">${brandMark()}<span class="brand__name">${SITE.name}</span></a>${!said && last}
 </div>
 ${footerColumn('Firm', [
     optional('/services', 'Services'),
     optional('/work', 'Track record'),
-    optional('/systems', 'Systems'),
+    optional('/systems', 'How AI fits in'),
     optional('/contact', 'Request an audit'),
     optional('/security', 'Security'),
     { href: SITE.source, label: 'GitHub', external: true },

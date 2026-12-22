@@ -6,7 +6,7 @@ Every page is generated from a module in `web/site/pages/` and styled by `web/pu
 
 ## Rules
 
-- Use the tokens in Section 1 of `base.css`. A new colour goes into both palettes, `:root, .theme-light` and `.theme-dark`, under the same name in the same place.
+- Use the tokens in Section 1 of `base.css`. A new colour goes into both palettes, `:root, .theme-dark` and `.theme-light`, under the same name in the same place.
 - Use the helpers in `components.mjs`. They escape text and emit the right classes.
 - Put page rules in the page's own stylesheet and scope them to a class. Never style a bare element there.
 - Write root-relative links with no extension and no trailing slash: `/guide`, `/services#pricing`, `/workbench?profile=report#workspace`.
@@ -59,7 +59,7 @@ export default {
 
 A module may export an array of pages. A module with no default export is a shared helper and is skipped.
 
-The layout adds the head, the skip link, the header, the footer and the search dialog. The header has the four links in `NAV`, search, "Request an audit" and, under 960px, a Menu button. It stays on screen, so anything else that sticks starts at `calc(var(--header-h) + var(--sp-24))`; on `/workbench` it scrolls away. `#account-button` is only on `/workbench`. The footer is set on ink (`.theme-dark`) and holds the motion button.
+The layout adds the head, the skip link, the header, the footer and the search dialog. The header has the four links in `NAV`, search, "Request an audit" and, under 960px, a Menu button. It stays on screen, so anything else that sticks starts at `calc(var(--header-h) + var(--sp-24))`; on `/workbench` it scrolls away. `#account-button` is only on `/workbench`. The footer is dark (`.theme-dark`) and holds the motion button.
 
 `layout.mjs` also exports the JSON-LD helpers `organizationLd()`, `websiteLd()`, `professionalServiceLd()`, `faqPageLd(items)` and `breadcrumbsLd(trail)`.
 
@@ -106,13 +106,13 @@ inline('The guard on `claim` does not cover `exit`.')           // escapes, turn
 
 ## Parts of every page
 
-**Page head.** Every page but the home page opens on `.page-head.page-field`: the trail, one `h1`, the lede, then a file line or the actions. `pageHero()`, `docHead()`, `toolHead()` and the template heads print it. Actions go in `.cluster.page-head__actions` at `size: 'lg'`. A second column puts its text in `.page-head__text`.
+**Page head.** The home page and the audit pages (`/services`, `/work`, `/systems`, `/open-source`, `/contact`, `/pricing`) open on a scene or a shelf from `scenes.mjs` and `world.css`. Every other page opens on `.page-head.page-field`: the trail, one `h1`, the lede, then a file line or the actions. `pageHero()`, `docHead()`, `toolHead()` and the template heads print it. Actions go in `.cluster.page-head__actions` at `size: 'lg'`. A second column puts its text in `.page-head__text`.
 
 **Section heading.** `sectionHeading({ title, lede, id, aside })`, under a thin rule. There is no small label above a heading.
 
 **Breadcrumbs.** `breadcrumbs([{ label: 'Bounty Operator', href: '/' }, { label: 'Tools', href: '/tools' }, { label: 'Report check' }])`. A trail of two prints nothing.
 
-**Closing band.** `closingBand({ title, text, actions, note })`, at most one a page. It builds its own buttons: the first is solid, the rest outlined, up to three.
+**Closing band.** `closingBand({ title, text, actions, note })`, at most one a page. The pages that open on a scene close with `finale()` instead. It builds its own buttons: the first is solid, the rest outlined, up to three.
 
 `base.css` styles the head and the closing band. A page stylesheet may set the margin around them and nothing else; `web/tests/page-frame.test.mjs` checks it.
 
@@ -145,7 +145,7 @@ inline('The guard on `claim` does not cover `exit`.')           // escapes, turn
 
 To add an icon, draw it on a 24px grid with a 1.75 stroke and round caps, add `--icon-<name>` and `.icon--<name>` beside the others in `base.css`, and add the name to `ICONS`.
 
-The evidence pictures are in `web/site/exhibits.mjs` and their numbers in `web/site/evidence.mjs`. The slips of the two saved reviews are in `web/site/slip.mjs`.
+The vault, the four objects and the wide pictures are in `web/site/scenes.mjs`. The evidence pictures are in `web/site/exhibits.mjs` and their numbers in `web/site/evidence.mjs`. The slips of the two saved reviews are in `web/site/slip.mjs`.
 
 ## The finding card
 
@@ -177,7 +177,7 @@ The rows, in order, are `impact`, `observed`, `counter`, `gap`, `fix`, `test` an
 It is loaded in `<head>` and blocks, so its marks on `<html>` are there before the first paint.
 
 - `data-js`: scripts run, so CSS can leave room for what a script will arrange.
-- `data-motion`: `on` unless the system asks for less motion. The footer button changes it, and `motionchange` on `document` tells other code.
+- `data-motion`: `on` unless the visitor paused it here before. The footer button changes it, and `motionchange` on `document` tells other code.
 - `data-known`: this browser has signed in here before, so the account button reads Sign in.
 - Old links to `/#workspace` and `/#account…` go on to `/workbench`.
 - It wires `[data-copy]`, `[data-close-dialog]`, `[data-menu-toggle]` and `[data-motion-toggle]`.
@@ -185,7 +185,7 @@ It is loaded in `<head>` and blocks, so its marks on `<html>` are there before t
 
 ## Motion
 
-Every animation waits for `:root[data-motion="on"]`, and the still state is complete without it. `.panel-enter` fades and lifts one panel. `.stagger` does the same for the children of a list, one after another. `findingCard({ reveal: true })` draws a card row by row. The squares and the scan are played by `/js/evidence.mjs` with the Web Animations API, because the CSP blocks inline styles.
+Every animation waits for `:root[data-motion="on"]`, and the still state is complete without it. `.panel-enter` fades and lifts one panel. `.stagger` does the same for the children of a list, one after another. `findingCard({ reveal: true })` draws a card row by row. The beads are played by `/js/evidence.mjs` with the Web Animations API, because the CSP blocks inline styles.
 
 ## Building the same markup from script
 

@@ -6,8 +6,8 @@
 <title>Review workbench for reports and contracts | Bounty Operator</title>
 <meta name="description" content="Check a bug report, a Solidity contract or other code against its source lines. Export it as a prompt with no account, or run it with your own API key.">
 <link rel="canonical" href="https://bountyoperator.com/workbench">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121411">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounty Operator">
 <meta property="og:title" content="Review workbench for reports and contracts | Bounty Operator">
@@ -16,20 +16,20 @@
 <meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<meta property="og:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BountyOperator">
 <meta name="twitter:creator" content="@Tradi3_">
 <meta name="twitter:title" content="Review workbench for reports and contracts | Bounty Operator">
 <meta name="twitter:description" content="Check a bug report, a Solidity contract or other code against its source lines. Export it as a prompt with no account, or run it with your own API key.">
 <meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
-<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
-<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
-<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
-<link rel="manifest" href="/site.webmanifest?v=bo-v5">
+<meta name="twitter:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
+<link rel="icon" href="/favicon.ico?v=bo-v6" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v6">
+<link rel="manifest" href="/site.webmanifest?v=bo-v6">
 <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/firm.css">
@@ -63,6 +63,7 @@
 <link rel="modulepreload" href="/parse.mjs" fetchpriority="low">
 <link rel="modulepreload" href="/app/blocked.mjs" fetchpriority="low">
 <link rel="modulepreload" href="/github.mjs" fetchpriority="low">
+<script type="module" src="/js/motion.mjs" fetchpriority="low"></script>
 <script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
 <script type="module" src="/app/main.mjs" fetchpriority="low"></script>
 <script type="module" src="/app/account.mjs" fetchpriority="low"></script>
@@ -71,21 +72,21 @@
 </head>
 <body>
 <!--
-THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
-COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
-TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
-FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
-FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
+THESIS: From the outside it looks fine. Every part passes its own check. The bug is where two parts meet. The site shows that with objects you can look into.
+WORLD: Travertine, brushed titanium, black metal and clear glass, by day on stone (#F4F3EE) and by night on obsidian (#121411). One acid green (#C8FF2E) for light and action, one orange (#FF5A1F) for the bug and nothing else.
+TYPE: Archivo set tight for headings, Geist for reading, Geist Mono for code. All self-hosted.
+FIRST VIEWPORT: A closed vault in the sun. The pointer looks through its wall. Scrolling opens it.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion on by default with a Pause and Play button in the footer. See DESIGN.md.
 -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap site-header__shell">
 <div class="site-header__inner">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">Systems</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">How AI Fits In</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
 <div class="site-header__actions">
-<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
-<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">Search</button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>
 <button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
 </div>
 </div>
@@ -98,7 +99,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
   <header class="page-head page-field">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Bounty Operator</a></li><li><a href="/open-source">Open Source</a></li><li aria-current="page">Review workbench</li></ol></nav>
     <h1>Check a report or a contract in your browser</h1>
-    <p class="lede">Every claim is held against the source lines you supply. Export the review as a prompt with no account, or run it with your own API key.</p>
+    <p class="lede">It checks every claim against the code you add. Export the review as a prompt with no account, or run it with your own API key.</p>
     <div class="cluster page-head__actions">
       <a class="btn btn--primary btn--lg" href="/workbench?profile=report&amp;via=export#workspace"><span class="btn__label">Start a review</span></a>
       <a class="btn btn--secondary btn--lg" href="/workbench?start=example&amp;example=confirmed-critical#workspace" data-demo data-example="confirmed-critical"><span class="btn__label">Open an example</span></a>
@@ -314,7 +315,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <details class="disclosure">
 <summary class="disclosure__summary">Eight-stage review <span class="chip status" data-status="operator">Operator</span></summary>
 <div class="disclosure__body">
-<p class="wb-lead rn-lead">Eight stages on one finding, each reading the ones before it. The gates that end a report run first.</p>
+<p class="wb-lead rn-lead">Eight stages on one finding. Each one reads what the earlier ones found, and the quick checks that can end a report come first.</p>
 <ol class="rn-pipe" id="wb-gauntlet-stages" aria-label="Gauntlet stages"></ol>
 <div class="rn-note" id="wb-gauntlet-note"></div>
 <div class="wb-actions" id="wb-gauntlet-actions">
@@ -432,17 +433,17 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </section>
 
 <section class="section section--tight wrap" aria-labelledby="verdicts-title">
-  <header class="section-head"><div class="section-head__text"><h2 id="verdicts-title">Every review ends in one of five verdicts</h2><p class="lede">One decision, with the file and line behind it. The draft stays yours to rewrite.</p></div></header>
+  <header class="section-head"><div class="section-head__text"><h2 id="verdicts-title">Every review ends in one of five verdicts</h2><p class="lede">You get one verdict, with the file and line it’s based on.</p></div></header>
   <ul class="home-verdicts">
-    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="submit">Submit</span><p class="home-verdicts__text">Every decisive claim is backed by the supplied code and proof. File it.</p></li>
-    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="rewrite-then-submit">Rewrite, then submit</span><p class="home-verdicts__text">The finding holds. The draft misstates its severity, impact, preconditions or fix.</p></li>
-    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="prove-first">Prove first</span><p class="home-verdicts__text">The claimed impact is not demonstrated on the real path yet. One artefact is missing.</p></li>
-    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="hold-duplicate">Hold: duplicate</span><p class="home-verdicts__text">A known issue, an audit note, a branch or your own earlier report has the same root cause or the same fix.</p></li>
-    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="drop">Drop</span><p class="home-verdicts__text">The code contradicts the root cause, the behaviour is the design, or the rules exclude it.</p></li></ul>
+    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="submit">Submit</span><p class="home-verdicts__text">The code and the proof back every claim that matters. File it.</p></li>
+    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="rewrite-then-submit">Rewrite, then submit</span><p class="home-verdicts__text">The bug is real, but the draft gets its severity, impact, conditions or fix wrong.</p></li>
+    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="prove-first">Prove first</span><p class="home-verdicts__text">The test doesn’t show the claimed damage on the real code yet. One piece is missing.</p></li>
+    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="hold-duplicate">Hold: duplicate</span><p class="home-verdicts__text">A known issue, an audit, a branch or a report of your own already has the same cause or the same fix.</p></li>
+    <li class="home-verdicts__item"><span class="chip verdict verdict--lg" data-verdict="drop">Drop</span><p class="home-verdicts__text">The code doesn’t do what the report says, it was built to work this way, or the rules exclude it.</p></li></ul>
 </section>
 <div class="wrap">
   <section class="closing-band" aria-labelledby="next-step">
-<div class="closing-band__text"><h2 class="closing-band__title" id="next-step">Have a person read it too</h2><p class="closing-band__lede">Tradi3 reviews a single change from $4,500, in 3 to 5 working days.</p></div>
+<div class="closing-band__text"><h2 class="closing-band__title" id="next-step">I can review it too</h2><p class="closing-band__lede">A single change starts at $4,500 and takes 3 to 5 working days.</p></div>
 <div class="closing-band__actions"><div class="cluster"><a class="btn btn--primary btn--lg" href="/contact"><span class="btn__label">Request an audit</span></a><a class="btn btn--secondary btn--lg" href="/services#pricing"><span class="btn__label">Services and prices</span></a></div></div>
 </section>
 </div>
@@ -450,11 +451,11 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <footer class="site-footer theme-dark">
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<p class="site-footer__promise">Direct security audits, proved with code.</p>
-<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<p class="site-footer__promise">Smart contract audits, with a test for every serious finding.</p>
+<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
 </div>
-<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">How AI fits in</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
 <nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
 </div>
 <div class="wrap">

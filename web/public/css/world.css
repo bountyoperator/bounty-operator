@@ -1,0 +1,1387 @@
+/*
+  The world: the vault that opens as you scroll, the objects that each stand for
+  a real bug, and the bands of the home page.
+
+  /js/vault.mjs and /js/objects.mjs set the attributes the moving states hang
+  on. With motion paused the vault is one picture with its words, then four
+  stills in a row.
+*/
+
+/* ==========================================================================
+   The vault
+   ========================================================================== */
+
+.vault {
+  position: relative;
+  margin-top: calc(-1 * var(--header-h));
+  background: var(--bg);
+}
+
+.vault__stage {
+  position: relative;
+}
+
+.vault__still,
+.vault__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+}
+
+.vault__canvas {
+  visibility: hidden;
+}
+
+.vault__hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  background: none;
+}
+
+.vault__front {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-24);
+}
+
+.vault__copy {
+  display: grid;
+  gap: var(--sp-24);
+  max-width: min(33rem, 36vw);
+}
+
+/* Three lines, which end before the vault in the middle of the picture. */
+.vault__copy .display {
+  max-width: 7.2em;
+  font-size: clamp(2.25rem, 5.1vw, 4.75rem);
+}
+
+.vault__copy .lede {
+  max-width: 25rem;
+  color: var(--text);
+}
+
+.vault__copy .btn--secondary,
+.vault__look .btn {
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+}
+
+.vault__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-24);
+  padding-block: var(--sp-24);
+  font-size: var(--fs-14);
+}
+
+.vault__fact a {
+  text-decoration-color: var(--line-strong);
+}
+
+.vault__cue {
+  color: var(--text);
+}
+
+/* Nothing opens on scrolling without the film. */
+:root:not([data-js][data-motion="on"]) .vault__cue,
+.vault[data-vault="still"] .vault__cue {
+  display: none;
+}
+
+/* Without scripts the header stands above the first screen. */
+:root:not([data-js]) .vault {
+  margin-top: 0;
+}
+
+/* Without the film: the stills, each with its line. The longer selector wins over the bare-list rule in base.css. */
+.vault .vault__beats {
+  display: grid;
+  gap: var(--sp-48);
+  padding: var(--sp-96) var(--gutter);
+}
+
+.vault__beats:focus {
+  outline: none;
+}
+
+.vault__beat {
+  position: relative;
+  display: grid;
+  align-items: end;
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+}
+
+.vault__frame {
+  width: 100%;
+  height: auto;
+}
+
+.vault__line {
+  max-width: 12em;
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4.1vw, 4.25rem);
+  font-stretch: 90%;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.034em;
+  word-spacing: 0.07em;
+  text-wrap: balance;
+}
+
+/* Orange is the bug, in the words as in the picture. */
+.vault__beat--bug em {
+  color: var(--bug);
+  font-style: normal;
+}
+
+@media (min-width: 48em) {
+  .vault__beat:not(.vault__beat--text) .vault__line {
+    position: absolute;
+    bottom: 12%;
+    left: 4%;
+    max-width: 7em;
+  }
+
+  .vault .vault__beat--text {
+    padding-left: 4%;
+  }
+}
+
+/* With the film: the section is tall, its stage stays, and the lines come and go. */
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) {
+  height: 400svh;
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+:root[data-motion="on"] .vault[data-vault="live"] .vault__canvas {
+  visibility: visible;
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__hero {
+  transition:
+    opacity 520ms var(--ease-silk),
+    translate 900ms var(--ease-silk);
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) [data-vault-hero="after"] {
+  opacity: 0;
+  translate: 0 -5rem;
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__beats {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  padding: 0;
+  background: none;
+  pointer-events: none;
+}
+
+/* The line stands on the page's columns, on a shadow that comes from the side of the window. */
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__beat {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  max-width: none;
+  padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2));
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__beat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, color-mix(in srgb, var(--bg) 78%, transparent), color-mix(in srgb, var(--bg) 52%, transparent) 30%, transparent 56%);
+  opacity: 0;
+  transition: opacity 620ms var(--ease-silk);
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__beat--end::before {
+  scale: -1 1;
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) [data-beat="now"]::before {
+  opacity: 1;
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__frame {
+  display: none;
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__line {
+  position: static;
+  width: min(33%, 26rem);
+  max-width: none;
+  transition:
+    opacity 480ms var(--ease-silk),
+    translate 900ms var(--ease-silk);
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__beat--end {
+  justify-content: flex-end;
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) [data-beat="before"] .vault__line {
+  opacity: 0;
+  translate: 0 4rem;
+}
+
+:root[data-js][data-motion="on"] .vault:not([data-vault="still"]) [data-beat="after"] .vault__line {
+  opacity: 0;
+  translate: 0 -4rem;
+}
+
+/* The vault above, the words below. vault.mjs asks the same. */
+@media (max-width: 59.99em) and (min-height: 30.01em), (max-aspect-ratio: 1/1) {
+  :root[data-js][data-motion="on"] .vault:not([data-vault="still"]) {
+    height: 360svh;
+  }
+
+  .vault__front {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding-top: var(--sp-24);
+  }
+
+  .vault__copy .display {
+    font-size: clamp(2.75rem, 7.4vw, 5rem);
+  }
+
+  .vault__hero {
+    background: linear-gradient(to bottom, transparent 34%, color-mix(in srgb, var(--bg) 92%, transparent) 62%);
+  }
+
+  .vault__copy {
+    gap: var(--sp-16);
+    max-width: 33rem;
+  }
+
+  .vault__copy .lede {
+    font-size: var(--fs-16);
+    line-height: 1.5;
+  }
+
+  .vault__look,
+  .vault__cue {
+    display: none;
+  }
+
+  .vault__foot {
+    padding-block: var(--sp-16);
+  }
+
+  :root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__beat {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-bottom: 11svh;
+    background: linear-gradient(to top, color-mix(in srgb, var(--bg) 88%, transparent), transparent 46%);
+    transition: opacity 620ms var(--ease-silk);
+  }
+
+  :root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__beat::before {
+    content: none;
+  }
+
+  :root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__beat:not([data-beat="now"]) {
+    opacity: 0;
+  }
+
+  :root[data-js][data-motion="on"] .vault:not([data-vault="still"]) .vault__line {
+    width: 100%;
+    max-width: 9em;
+    font-size: clamp(2.625rem, 7vw, 4.5rem);
+  }
+}
+
+/* A phone on its side, or a page at 400%: the words are smaller, on a wash that comes from their side. */
+@media (min-aspect-ratio: 1/1) and (max-height: 30em) {
+  .vault__hero {
+    background: linear-gradient(to right, color-mix(in srgb, var(--bg) 88%, transparent) 34%, transparent 66%);
+  }
+
+  .vault__copy {
+    gap: var(--sp-12);
+    max-width: 24rem;
+  }
+
+  .vault__copy .display {
+    max-width: 8.6em;
+    font-size: clamp(1.625rem, 4.4vw, 2.25rem);
+  }
+
+  .vault__copy .lede {
+    max-width: 19rem;
+    font-size: var(--fs-16);
+    line-height: 1.45;
+  }
+
+  .vault__look {
+    display: none;
+  }
+
+  .vault__foot {
+    padding-block: var(--sp-8);
+  }
+}
+
+/* ==========================================================================
+   Bands of the home page
+   ========================================================================== */
+
+.band {
+  position: relative;
+  overflow-x: clip;
+  padding-block: clamp(6rem, 13vw, 12rem);
+}
+
+.band__head {
+  display: grid;
+  gap: var(--sp-24);
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+
+.band .display,
+.work-band .display,
+.offers-band .display,
+.finale .display {
+  max-width: 11em;
+}
+
+.band__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-16) var(--sp-32);
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+/* ==========================================================================
+   The objects
+   ========================================================================== */
+
+.object {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-ctl);
+  background: var(--surface-3);
+}
+
+/* A film lies on its own still, which loads when it is near and stays when nothing plays. */
+.object__film {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+
+.object__film > * {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.object__film[data-state] {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 520ms var(--ease-silk),
+    visibility 520ms;
+}
+
+[data-showing="bug"] .object__film[data-state="bug"],
+[data-showing="fixed"] .object__film[data-state="fixed"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* A label points at its part: a dot on it, a hairline, a few words. The numbers are shares of the picture. */
+.object__tags {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.tag {
+  --reach: 5cqi;
+
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: flex;
+  align-items: center;
+  width: max-content;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  translate: -0.25rem -50%;
+}
+
+.tag::before {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--tag-ink, var(--switch-text));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--switch-bg) 60%, transparent);
+  content: "";
+}
+
+.tag__line {
+  flex: none;
+  width: var(--reach);
+  height: 1px;
+  background: var(--tag-ink, var(--switch-text));
+}
+
+.tag__text {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--switch-bg) 82%, transparent);
+  color: var(--switch-text);
+}
+
+[data-showing="bug"] .tag--bug {
+  --tag-ink: var(--bug-solid);
+}
+
+.tag--left {
+  flex-direction: row-reverse;
+  translate: calc(-100% + 0.25rem) -50%;
+}
+
+.tag--up {
+  flex-direction: column-reverse;
+  translate: -50% calc(-100% + 0.25rem);
+}
+
+.tag--down {
+  flex-direction: column;
+  translate: -50% -0.25rem;
+}
+
+:is(.tag--up, .tag--down) .tag__line {
+  width: 1px;
+  height: var(--reach);
+}
+
+:root:not([data-js]) .tag[data-when="fixed"] {
+  display: none;
+}
+
+.stage {
+  position: relative;
+}
+
+/* Under the picture: on it, it would cover the object or a label. */
+.object__switch {
+  display: flex;
+  width: max-content;
+  margin: var(--sp-16) auto 0;
+  padding: var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+}
+
+@media (max-width: 47.99em) {
+  .object__switch {
+    margin-inline: 0;
+  }
+}
+
+:root:not([data-js]) .object__switch {
+  display: none;
+}
+
+.object__pick {
+  min-height: var(--tap);
+  padding-inline: 1.375rem;
+  border-radius: var(--r-pill);
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 260ms var(--ease-silk),
+    color 260ms var(--ease-silk);
+}
+
+.object__pick--bug[aria-pressed="true"] {
+  background: var(--bug-solid);
+  color: var(--on-accent);
+}
+
+.object__pick--fix[aria-pressed="true"] {
+  background: var(--accent-solid);
+  color: var(--on-accent);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-24);
+}
+
+.panel__head {
+  display: grid;
+  gap: var(--sp-16);
+}
+
+.panel + .panel {
+  margin-top: clamp(6rem, 13vw, 12rem);
+}
+
+.panel__text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--sp-16);
+}
+
+.panel__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+.panel__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3.375rem);
+  font-stretch: 90%;
+  font-weight: 700;
+  line-height: 0.99;
+  letter-spacing: -0.033em;
+}
+
+.panel__title em {
+  color: var(--bug-ink);
+  font-style: normal;
+  transition: color 420ms var(--ease-silk);
+}
+
+[data-showing="fixed"] .panel__title em {
+  color: var(--accent);
+}
+
+.panel__say {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 34rem;
+  font-size: var(--fs-18);
+  line-height: 1.6;
+}
+
+/* Without scripts both texts stand under each other, and the second says which it is. */
+:root:not([data-js]) .panel__say {
+  gap: var(--sp-16);
+}
+
+:root:not([data-js]) .panel__say [data-when="fixed"]::before {
+  content: "The fix: ";
+  font-weight: 500;
+}
+
+:root[data-js] .panel__say > p {
+  grid-area: 1 / 1;
+  transition: opacity 420ms var(--ease-silk);
+}
+
+:root[data-js] [data-showing="bug"] [data-when="fixed"],
+:root[data-js] [data-showing="fixed"] [data-when="bug"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/*
+  Where each label points, as shares of the picture, and how far away its words
+  are. On a phone the words come nearer, so that they stay in the picture.
+*/
+.tag--ens-page { --x: 39%; --y: 28%; --reach: min(9.8cqi, 15.7cqi - 2rem); }
+.tag--ens-wallet { --x: 67.9%; --y: 59.9%; --reach: min(16.6cqi, 22.5cqi - 2rem); }
+.tag--plether-room { --x: 59.4%; --y: 38.4%; --reach: 10cqi; }
+.tag--plether-deposits { --x: 41.1%; --y: 52.5%; --reach: 9cqi; }
+.tag--quantus-door { --x: 30.1%; --y: 45.1%; --reach: min(20cqi, 25.3cqi - 2rem); }
+.tag--quantus-tip { --x: 60.6%; --y: 53.8%; --reach: 10.5cqi; }
+.tag--base-sent { --x: 48.8%; --y: 30.4%; --reach: min(10cqi, 17.1cqi - 2rem); }
+.tag--base-sent[data-when="fixed"] { --x: 53%; --y: 29.8%; --reach: min(9.6cqi, 16.7cqi - 2rem); }
+.tag--base-expected { --x: 63.1%; --y: 29.2%; --reach: 12cqi; }
+
+/* The day pictures are pale, so their hairlines are dark. */
+.theme-light .tag__line {
+  background: var(--tag-ink, var(--switch-bg));
+}
+
+/* On a phone the picture is as wide as the window, and its labels are smaller. */
+@media (max-width: 47.99em) {
+  .panel .object {
+    margin-inline: calc(-1 * var(--gutter));
+    border-radius: 0;
+  }
+
+  .tag {
+    font-size: var(--fs-12);
+  }
+
+  .tag__text {
+    padding: 0.375rem 0.5rem;
+  }
+}
+
+.panel__more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-8);
+}
+
+.panel__proof summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  min-height: var(--tap);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.panel__proof summary::-webkit-details-marker {
+  display: none;
+}
+
+.panel__proof summary .icon {
+  transition: rotate 320ms var(--ease-silk);
+}
+
+.panel__proof[open] summary .icon {
+  rotate: 45deg;
+}
+
+/* The picture runs to the edge of the window on its side, whole: a cut picture shows half a thing. */
+@media (min-width: 60em) {
+  .panel {
+    --out: calc((min(100vw, var(--wrap) + 2 * var(--gutter)) - 100vw) / 2 - var(--gutter));
+
+    grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+    gap: var(--sp-24) clamp(2.5rem, 4.5vw, 4.5rem);
+  }
+
+  .panel__head {
+    align-content: end;
+  }
+
+  .panel .stage {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    align-self: center;
+    margin-left: var(--out);
+  }
+
+  .panel .object {
+    border-radius: 0 var(--r-ctl) var(--r-ctl) 0;
+  }
+
+  .panel--right {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.62fr);
+  }
+
+  .panel--right .stage {
+    grid-column: 2;
+    margin-right: var(--out);
+    margin-left: 0;
+  }
+
+  .panel--right .object {
+    border-radius: var(--r-ctl) 0 0 var(--r-ctl);
+  }
+
+  .panel--right :is(.panel__head, .panel__text) {
+    grid-column: 1;
+  }
+}
+
+/* ==========================================================================
+   How the work is done
+   ========================================================================== */
+
+.work-band {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.work-band__film {
+  border-radius: 0;
+}
+
+.work-band__inner {
+  padding-block: var(--sp-48) var(--sp-96);
+}
+
+.work-band__text {
+  display: grid;
+  gap: var(--sp-48);
+}
+
+.sift {
+  display: grid;
+  gap: var(--sp-24);
+  max-width: 27rem;
+}
+
+.sift p {
+  margin-top: var(--sp-4);
+  color: var(--muted);
+}
+
+@media (min-width: 60em) {
+  .work-band {
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+  }
+
+  .work-band__film {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    aspect-ratio: auto;
+  }
+
+  .work-band__text {
+    max-width: 34rem;
+  }
+}
+
+/* ==========================================================================
+   What it costs
+   ========================================================================== */
+
+.offers-band {
+  position: relative;
+}
+
+.offers-band__view {
+  position: relative;
+  isolation: isolate;
+}
+
+/* A low strip: the prices stand on the same screen. */
+.offers-band__scene {
+  width: 100%;
+  height: 13rem;
+  object-fit: cover;
+  object-position: 74% 50%;
+}
+
+.offers-band__head {
+  display: grid;
+  gap: var(--sp-24);
+  padding-block: var(--sp-48);
+}
+
+@media (min-width: 60em) {
+  .offers-band__view {
+    display: grid;
+    align-items: center;
+    min-height: clamp(18rem, 25vw, 34rem);
+  }
+
+  .offers-band__scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .offers-band__head .display {
+    max-width: 6.6em;
+  }
+
+  .offers-band__head .lede {
+    max-width: 26rem;
+    color: var(--text);
+  }
+
+  .offers-band .ledger {
+    margin-top: var(--sp-16);
+  }
+
+  .offers-band .ledger__row {
+    padding-block: 1.375rem;
+  }
+}
+
+.ledger {
+  margin-top: var(--sp-48);
+}
+
+.ledger__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-4) var(--sp-24);
+  align-items: baseline;
+  padding-block: var(--sp-24);
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.ledger li:last-child .ledger__row {
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.7vw, 2.625rem);
+  font-stretch: 90%;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  word-spacing: 0.07em;
+  transition: translate 520ms var(--ease-silk);
+}
+
+.ledger__for,
+.ledger__time {
+  color: var(--muted);
+}
+
+.ledger__name,
+.ledger__for {
+  grid-column: 1 / -1;
+}
+
+.ledger__name > .ledger__for {
+  display: block;
+  margin-top: var(--sp-8);
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  font-stretch: 100%;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.ledger__size,
+.ledger__note {
+  color: var(--muted);
+}
+
+.ledger__note {
+  display: block;
+  margin-top: var(--sp-4);
+  font-size: var(--fs-14);
+  font-weight: 400;
+}
+
+.ledger__price {
+  font-size: var(--fs-18);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger__row > .icon {
+  display: none;
+}
+
+/* The contest results: a place, the contest, what was found there. */
+.ledger__when {
+  display: block;
+  color: var(--muted);
+}
+
+@media (max-width: 59.99em) {
+  .ledger--full .ledger__price,
+  .ledger--results .ledger__row > span {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 60em) {
+  .ledger__row {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(11.75rem, 0.72fr) 1.5rem;
+    padding-block: 2rem;
+  }
+
+  .ledger--full .ledger__row {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 0.7fr) minmax(0, 1.1fr) 1.5rem;
+  }
+
+  .ledger--results .ledger__row {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.3fr) 1.5rem;
+  }
+
+  .ledger__name,
+  .ledger__for {
+    grid-column: auto;
+  }
+
+  .ledger__price {
+    text-align: right;
+  }
+
+  .ledger__row > .icon {
+    display: block;
+    align-self: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: translate 420ms var(--ease-silk);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ledger__row:hover .ledger__name {
+    translate: 1rem 0;
+  }
+
+  .ledger__row:hover > .icon {
+    translate: 0.5rem 0;
+  }
+}
+
+/* ==========================================================================
+   Questions and the end
+   ========================================================================== */
+
+.asked {
+  display: grid;
+  gap: var(--sp-48);
+}
+
+@media (min-width: 60em) {
+  .asked {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: var(--sp-96);
+  }
+}
+
+.finale {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  overflow: clip;
+  min-height: 100svh;
+}
+
+.finale__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The vault stands in the middle of this picture: moved aside, it leaves room for the words. */
+@media (min-width: 60em) {
+  .finale .finale__scene--aside {
+    width: 138%;
+    max-width: none;
+  }
+
+  .finale .lede {
+    max-width: 30rem;
+  }
+}
+
+.finale__inner {
+  display: grid;
+  gap: var(--sp-24);
+  padding-block: clamp(5rem, 12vw, 9rem);
+}
+
+.finale .display {
+  max-width: 7em;
+  font-size: clamp(3.25rem, 8.4vw, 8.5rem);
+}
+
+.finale .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+/* The picture goes down into the ground of the footer. */
+.finale::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 34%;
+  background: linear-gradient(to top, var(--bg), transparent);
+}
+
+main:has(> .finale:last-child) + .site-footer {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.scene {
+  width: 100%;
+}
+
+@media (max-width: 59.99em) {
+  /* The vault stands above the words. Only its floor runs on behind them, and fades out. */
+  .finale {
+    grid-template-rows: minmax(20rem, 1fr) auto;
+  }
+
+  .finale__scene {
+    grid-area: 1 / 1 / 2 / 2;
+    height: 113%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  }
+
+  /* In this one the vault stands to the right of the middle. */
+  .finale__scene:not(.finale__scene--aside) {
+    object-position: 68% 50%;
+  }
+
+  .finale__inner {
+    grid-row: 2;
+    padding-top: var(--sp-24);
+  }
+}
+
+/* ==========================================================================
+   The heads of the inner pages
+   ========================================================================== */
+
+/* One picture or film across the window, with the title on its calm side. */
+.world {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  overflow: clip;
+  min-height: min(100svh, 64rem);
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: var(--header-h);
+}
+
+.world__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.world__inner {
+  display: grid;
+  gap: var(--sp-24);
+  padding-block: var(--sp-48);
+}
+
+/* What stands at the right edge of the picture stays in the window. */
+.world--right .world__media {
+  object-position: 100% 50%;
+}
+
+.world .display {
+  max-width: 7.4em;
+  font-size: clamp(2.875rem, 5.2vw, 4.6rem);
+}
+
+.world .lede {
+  max-width: 27rem;
+  color: var(--text);
+}
+
+.world .btn--secondary {
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+}
+
+@media (max-width: 59.99em) and (min-height: 30.01em), (max-aspect-ratio: 1/1) {
+  .world {
+    align-items: end;
+    min-height: 92svh;
+  }
+
+  .world__media {
+    height: 62%;
+  }
+
+  /* The things in these pictures stand right of the middle, so the crop does too. */
+  .world__media,
+  .world__media .object__film > * {
+    object-position: 90% 50%;
+  }
+
+  .world__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .world__inner {
+    background: linear-gradient(to top, var(--bg) 78%, transparent);
+    padding-top: 7rem;
+  }
+}
+
+/* A window nearly as tall as it is wide: the whole picture, on the foot of the head, so nothing in it is cut off or lies under the words. */
+@media (min-width: 60em) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  .world__media {
+    inset: auto 0 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    mask-image: linear-gradient(to bottom, transparent, var(--bg) 28%);
+  }
+
+  .world__inner {
+    max-width: none;
+  }
+
+  .world .display {
+    font-size: clamp(2.5rem, 4.6vw, 3.5rem);
+  }
+
+  .world .lede {
+    max-width: 32vw;
+  }
+}
+
+/* Two buttons side by side would lie on the picture. */
+@media (min-width: 60em) and (max-width: 68em) and (min-aspect-ratio: 1/1) {
+  .world .cluster {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* The four bugs as objects, two by two. */
+.shelf {
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem));
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.shelf .display {
+  max-width: 13em;
+}
+
+.shelf .lede {
+  max-width: 38rem;
+  margin-top: var(--sp-24);
+}
+
+.shelf__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-24) var(--sp-12);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.shelf__item {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.shelf .object__film {
+  transition: scale 1200ms var(--ease-silk);
+}
+
+.shelf__name {
+  display: block;
+  margin-top: var(--sp-12);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.shelf__where {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+@media (min-width: 60em) {
+  .shelf__row {
+    gap: var(--sp-48) var(--sp-24);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shelf__item:hover .object__film {
+    scale: 1.025;
+  }
+}
+
+/* The request form lies over the dark side of the scene, and the vault stays beside it. */
+.desk {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--header-h));
+}
+
+.desk__view {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* The scene ends in the ground of what follows, and is dark behind the header. */
+.desk__view::before,
+.desk__view::after {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 40svh;
+  background: linear-gradient(to top, var(--bg), transparent);
+  content: "";
+}
+
+.desk__view::before {
+  inset: 0 0 auto;
+  height: calc(var(--header-h) * 2);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 88%, transparent) 30%, transparent);
+}
+
+.desk__scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+}
+
+.desk__head {
+  padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem));
+}
+
+.desk__head .lede {
+  max-width: 30rem;
+  margin-top: var(--sp-24);
+  color: var(--text);
+}
+
+/* Small print over a picture is in full ink. */
+.desk :is(.fine, .label__hint) {
+  color: var(--text);
+}
+
+.desk .section {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.desk__facts {
+  padding-block: 0 clamp(5rem, 10vw, 8rem);
+}
+
+/* On a phone the vault stands behind the title only, and the form has a plain ground. */
+@media (max-width: 59.99em) {
+  .desk__view {
+    inset: 0 0 auto;
+    height: 23rem;
+  }
+
+  .desk__scene {
+    position: static;
+    height: 100%;
+    object-position: 74% 100%;
+    opacity: 0.5;
+  }
+
+  .desk__view::after {
+    height: 60%;
+  }
+}
+
+/* ==========================================================================
+   What rises into view
+   ========================================================================== */
+
+/* motion.mjs shows each part as it comes into view, and says so with
+   data-reveals. If it never runs, the parts show by themselves. */
+:root[data-motion="on"][data-js] [data-reveal]:not([data-shown]) {
+  opacity: 0;
+}
+
+:root[data-motion="on"][data-js]:not([data-reveals]) [data-reveal]:not([data-shown]) {
+  animation: world-anyway 1ms linear 5s forwards;
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
+@keyframes world-anyway {
+  to {
+    opacity: 1;
+  }
+}
+
+.word {
+  display: inline-block;
+  margin: -0.14em -0.06em -0.22em;
+  padding: 0.14em 0.06em 0.22em;
+  overflow: clip;
+  vertical-align: top;
+}
+
+.word__in {
+  display: inline-block;
+  transform-origin: 0 100%;
+}
+
+/* ==========================================================================
+   Fingers and forced colours
+   ========================================================================== */
+
+/* A link that stands alone is as tall as a finger. */
+@media (pointer: coarse) {
+  .panel__more .link,
+  .vault__fact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+}
+
+@media (forced-colors: active) {
+  .object__pick[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .tag__text {
+    border: 1px solid CanvasText;
+  }
+}

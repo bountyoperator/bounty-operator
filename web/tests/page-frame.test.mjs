@@ -16,7 +16,16 @@ import { renderSite } from '../../scripts/build-site.mjs';
 import { closingBand } from '../site/components.mjs';
 
 const CSS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'css');
-const HOME = 'index.html';
+/** The pages that open on a scene of their own, and the class of what they open on. */
+const SCENES = {
+  'index.html': 'vault',
+  'services.html': 'world theme-light',
+  'work.html': 'shelf theme-dark',
+  'systems.html': 'world theme-dark',
+  'open-source.html': 'world theme-light',
+  'contact.html': 'desk theme-dark',
+  'pricing.html': 'shelf theme-light',
+};
 
 /** Every generated page, as [file, markup]. */
 async function pages() {
@@ -49,13 +58,16 @@ function buttons(markup) {
   return [...markup.matchAll(/<(?:a|button)\b[^>]*\bclass="(btn(?: [^"]*)?)"/g)].map((match) => match[1].split(/\s+/));
 }
 
-test('every page opens on the shared head, and the home page on its own', async () => {
+test('every page opens on the shared head, and the firm\'s own pages on a scene', async () => {
   for (const [file, markup] of await pages()) {
     assert.equal((markup.match(/<h1\b/g) ?? []).length, 1, `${file}: one h1`);
     const fields = [...markup.matchAll(/<(\w+) class="([^"]*\bpage-field\b[^"]*)">/g)];
-    if (file === HOME) {
-      assert.equal(fields.length, 0, `${file}: the firm homepage leads without the inner page-field head`);
-      assert.equal((markup.match(/<section class="firm-hero\b/g) ?? []).length, 1, `${file}: one firm hero`);
+    if (SCENES[file]) {
+      assert.equal(fields.length, 0, `${file}: a scene stands in for the shared head`);
+      // It is the first thing in the page, and it tells the header what colour it stands on.
+      const opening = /<main\b[^>]*>\s*(<\w+ class="[^"]*"[^>]*>)/.exec(markup)?.[1] ?? '';
+      assert.match(opening, new RegExp(`class="${SCENES[file]}(?: world--right)?"`), `${file}: opens on its scene`);
+      assert.match(opening, /data-nav-band="(?:light|dark)"/, `${file}: names its colour`);
       continue;
     }
     assert.equal(fields.length, 1, `${file}: one page head on the field`);
@@ -78,7 +90,7 @@ test('every page opens on the shared head, and the home page on its own', async 
 test('the actions of a page head are one row of large boxes on every page', async () => {
   let rows = 0;
   for (const [file, markup] of await pages()) {
-    if (file === HOME) continue;
+    if (SCENES[file]) continue;
     const from = markup.search(/class="page-head page-field/);
     const head = markup.slice(from, markup.indexOf('</h1>', from));
     assert.doesNotMatch(head, /class="btn\b/, `${file}: no action above the h1`);

@@ -2,10 +2,10 @@
 // a message from Tradi3 can come from.
 
 import { html, link } from '../components.mjs';
-import { timeCells } from '../exhibits.mjs';
 import { PROFILES } from '../findings.mjs';
 import { SITE, breadcrumbsLd, professionalServiceLd } from '../layout.mjs';
 import { AUDIT_REQUEST_SCRIPTS, auditRequestForm } from '../fragments/audit-request.mjs';
+import { scene } from '../scenes.mjs';
 
 const PATH = '/contact';
 
@@ -21,13 +21,12 @@ const ACCOUNTS = [
   ['Source code', out('bountyoperator/bounty-operator', SITE.source)],
 ];
 
-const aside = html`<section aria-labelledby="request-reply">
-  <h3 id="request-reply">A fixed price within 24 hours</h3>
-  ${timeCells({ hours: 24, size: '24 squares, one for each hour' })}
-  <p>Tradi3 reads every request and answers it. You get a price, a start date and what is covered.</p>
+const facts = html`<section aria-labelledby="request-reply">
+  <h3 id="request-reply">What you get back</h3>
+  <p>I read every request and answer it myself, with a price, a start date and what’s covered.</p>
 </section>
 <section aria-labelledby="request-exact">
-  <h3 id="request-exact">What makes the price exact</h3>
+  <h3 id="request-exact">What helps me price it</h3>
   <ul class="lines">
     <li>The commit or branch you plan to ship</li>
     <li>A line count, without tests and comments</li>
@@ -35,8 +34,8 @@ const aside = html`<section aria-labelledby="request-reply">
   </ul>
 </section>
 <section aria-labelledby="request-private">
-  <h3 id="request-private">Private from the start</h3>
-  <p>Your code and the findings stay between you and Tradi3. Nothing is published without your written consent.</p>
+  <h3 id="request-private">Your code stays private</h3>
+  <p>Your code and the findings stay between us. I don’t publish anything unless you agree to it in writing.</p>
 </section>
 <section aria-labelledby="request-email">
   <h3 id="request-email">Prefer email?</h3>
@@ -44,21 +43,22 @@ const aside = html`<section aria-labelledby="request-reply">
 </section>`;
 
 const body = html`
-<div class="wrap">
-  <header class="page-head page-field">
-    <h1>Request an audit</h1>
-    <p class="lede">Send a link to the code, or describe it in a few lines. You get a fixed price within 24 hours.</p>
+<div class="desk theme-dark" data-nav-band="dark" data-nav-bare>
+  <div class="desk__view">${scene({ name: 'contact', first: true, className: 'desk__scene' })}</div>
+  <header class="wrap desk__head">
+    <h1 class="display" data-reveal="words">Request an audit</h1>
+    <p class="lede" data-reveal>I’m Tradi3. Send me a link to the code or describe it in a few lines, and you’ll have a fixed price within 24 hours.</p>
   </header>
+  ${auditRequestForm()}
 </div>
+<div class="desk__facts theme-dark" data-nav-band="dark"><div class="wrap request__facts">${facts}</div></div>
 
-${auditRequestForm({ aside })}
-
-<section class="section section--tint" id="accounts" aria-labelledby="accounts-heading">
+<section class="band theme-light" data-nav-band="light" id="accounts" aria-labelledby="accounts-heading">
   <div class="wrap">
     <div class="twin">
       <div class="twin__text">
-        <h2 id="accounts-heading">Is it really Tradi3?</h2>
-        <p class="lede">Got a message in Tradi3’s name? Check that it came from one of these before you share code or sign anything.</p>
+        <h2 id="accounts-heading" data-reveal="words">How to check it’s me</h2>
+        <p class="lede">If you get a message from someone saying they’re Tradi3, check that it came from one of these before you share code or sign anything.</p>
       </div>
       <dl class="accounts">${ACCOUNTS.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>
     </div>
@@ -69,8 +69,8 @@ export default {
   path: PATH,
   title: 'Request a Security Audit | Bounty Operator',
   description: 'Send an audit request straight to Tradi3. You get a fixed price within 24 hours, and a mutual NDA before you share any code if you want one.',
-  styles: ['/css/firm.css'],
-  scripts: ['/js/evidence.mjs', ...AUDIT_REQUEST_SCRIPTS],
+  styles: ['/css/firm.css', '/css/world.css'],
+  scripts: [...AUDIT_REQUEST_SCRIPTS],
   jsonld: [breadcrumbsLd([{ name: 'Contact', path: PATH }]), professionalServiceLd()],
   lastmod: '2026-12-22',
   body,

@@ -2,7 +2,7 @@
 //
 // This module has no default export, so the generator treats it as a helper.
 // Method facts (the twelve checks, the gauntlet stages, the verdict words)
-// are written at one depth: what each check asks, why reports die on it and
+// are written at one depth: what each check asks, why reports fail it and
 // the verdict it leads to; for a stage, its name, its question and the names
 // of what it outputs. How a check or a stage is executed is the hosted
 // product. It is not described on any page and does not belong in this file.
@@ -44,7 +44,7 @@ export function workbenchLink(profileId) {
  * Critical submissions is the most on that board; the next count is 14.
  *
  * One wording everywhere. A short proof line says "17 valid Critical
- * submissions in Immunefi's ENS competition, the most of 186 researchers", or
+ * submissions in Immunefi's ENS contest, the most of 186 researchers", or
  * the same fact in the line's own shape. The full breakdown is in README.md
  * and PRODUCT.md. Re-read a leaderboard before changing a number.
  */
@@ -96,11 +96,11 @@ export const RECORD_CLAIM = 'Twelve checks from 105 real case files across five 
 // ---------------------------------------------------------------------------
 
 export const VERDICTS = [
-  { id: 'submit', meaning: 'Every decisive claim is backed by the supplied code and proof. File it.' },
-  { id: 'rewrite-then-submit', meaning: 'The finding holds. The draft misstates its severity, impact, preconditions or fix.' },
-  { id: 'prove-first', meaning: 'The claimed impact is not demonstrated on the real path yet. One artefact is missing.' },
-  { id: 'hold-duplicate', meaning: 'A known issue, an audit note, a branch or your own earlier report has the same root cause or the same fix.' },
-  { id: 'drop', meaning: 'The code contradicts the root cause, the behaviour is the design, or the rules exclude it.' },
+  { id: 'submit', meaning: 'The code and the proof back every claim that matters. File it.' },
+  { id: 'rewrite-then-submit', meaning: 'The bug is real, but the draft gets its severity, impact, conditions or fix wrong.' },
+  { id: 'prove-first', meaning: 'The test doesn’t show the claimed damage on the real code yet. One piece is missing.' },
+  { id: 'hold-duplicate', meaning: 'A known issue, an audit, a branch or a report of your own already has the same cause or the same fix.' },
+  { id: 'drop', meaning: 'The code doesn’t do what the report says, it was built to work this way, or the rules exclude it.' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -109,95 +109,111 @@ export const VERDICTS = [
 
 /**
  * asks:  the one question the check asks.
- * why:   why reports die on it. Two sentences, true of any programme.
+ * why:   why reports fail it. Two sentences, true of any program.
  * leads: verdict ids, or { label } where the check does not map to a verdict word.
  */
 export const CHECKS = [
   {
     n: 1,
     name: 'Actor trace',
-    asks: 'Who performs every step, and who supplies every decisive value?',
-    why: 'A programme pays for what an unprivileged attacker does. When the deciding step belongs to an owner, an operator or the victim’s own approval, the report is closed as a trusted-role or user-error case, however real the flaw in the code.',
+    asks: 'Who does each step of the attack, and who picks the values that matter?',
+    why: 'A program pays for what an ordinary attacker can do. If an owner, an operator or the victim has to do the deciding step, the report gets closed, even if the code really is wrong.',
     leads: ['drop'],
   },
   {
     n: 2,
     name: 'Own-verdict reversal',
-    asks: 'Which new evidence defeats each reason you recorded when you held this finding or lowered its severity?',
-    why: 'A finding reads stronger on the second look because nothing argues back. A report revived with no new evidence is closed for the reason already written in your own notes.',
+    asks: 'If you dropped this before or lowered its severity, what new evidence answers each reason you wrote down?',
+    why: 'It’s easy to talk yourself back into a finding you already dropped. Without new evidence, it gets closed for the reason in your own notes.',
     leads: [{ label: 'Earlier verdict stands' }],
   },
   {
     n: 3,
     name: 'Design intent and counterfactual',
-    asks: 'Did the project mean this behaviour, and does the bug step add anything over the intended path?',
-    why: 'Behaviour the project documented, tested or introduced as an audit fix is closed as intended. A proof that reaches the same end state without the bug step shows no loss the design did not already allow.',
+    asks: 'Did the project mean it to work this way, and does the bug do anything the normal path can’t?',
+    why: 'If the project documented the behaviour, tested it or added it as a fix, the report is closed as intended. If the normal path ends in the same place, the test hasn’t shown a loss.',
     leads: ['drop'],
   },
   {
     n: 4,
     name: 'Literal impact and exclusion fit',
-    asks: 'Does an exclusion name this class, and does every clause of the impact row have an artefact behind it?',
-    why: 'A triager reads the exclusions first and the impact row word by word. One matching exclusion ends the report, and one clause with nothing behind it moves the report to a lower row.',
+    asks: 'Do the rules exclude this kind of bug, and can you prove every part of the impact you picked?',
+    why: 'Triagers read the exclusions first, then the impact word by word. One exclusion that fits ends the report, and one part you can’t prove lowers the severity.',
     leads: ['drop', 'rewrite-then-submit'],
   },
   {
     n: 5,
     name: 'Asset and version binding',
-    asks: 'Does the cited code exist in the scoped asset, at the revision that is deployed?',
-    why: 'A bug in a branch, a mirror or an old tag is a bug in something the programme does not pay for. A proof built on another revision proves that revision and leaves the deployed one untested.',
+    asks: 'Is the code you cite in scope, and is it the version that’s live?',
+    why: 'A bug in a branch, a copy or an old release isn’t in the code the program pays for. A test on another version says nothing about the live one.',
     leads: ['drop', 'prove-first'],
   },
   {
     n: 6,
     name: 'Prior-art sweep',
-    asks: 'Does a known issue, an audit note, a branch or a pull request cover the same function and consequence, or carry the same fix?',
-    why: 'Duplicates are judged on root cause and on the fix. Titles, wording and the strength of the proof carry no weight, so a report on a root cause someone already wrote down is closed.',
+    asks: 'Is there already a known issue, audit note, branch or pull request with the same cause or the same fix?',
+    why: 'Duplicates are judged on the cause and the fix. Better wording or a stronger test doesn’t help if someone wrote the cause down first.',
     leads: ['hold-duplicate'],
   },
   {
     n: 7,
     name: 'Own-report family',
-    asks: 'Stated with no file and no entry point, is the broken invariant one you have already reported on this programme?',
-    why: 'Two reports on one invariant are grouped as one finding, and the later one is closed against the earlier. New evidence belongs in the report that already exists.',
+    asks: 'If you leave out the file and the function, is this the same broken rule you’ve already reported to this program?',
+    why: 'Two reports about one broken rule count as one finding, and the later one gets closed. New evidence belongs in the report you already filed.',
     leads: ['hold-duplicate'],
   },
   {
     n: 8,
     name: 'Executed end-state proof',
-    asks: 'Does the final assertion read the object the impact row names, on production code, with the command and its output in the report?',
-    why: 'A proof that shows the defect and describes the loss leaves the impact unproven. Triagers pay for an end state they can see asserted, and a proof they cannot run or read inline counts as no proof.',
+    asks: 'Does your test end by checking the damage itself, on the project’s real code, with the command and output in the report?',
+    why: 'A test that shows the bug and only describes the loss doesn’t prove the loss. If the triager can’t run it or read it in the report, it counts as no proof.',
     leads: ['prove-first'],
   },
   {
     n: 9,
     name: 'Production reachability',
-    asks: 'Does every state the proof sets up have a route from live state by public calls?',
-    why: 'A test can write any state it likes. A state that no public call reaches is an artefact of the test, and the report is closed as not exploitable.',
+    asks: 'Can public calls take the live contract to every state your test sets up?',
+    why: 'A test can set up any state it likes. If nobody can get the live contract there, the report is closed as not exploitable.',
     leads: ['prove-first'],
   },
   {
     n: 10,
     name: 'Severity against the written scale',
-    asks: 'Which row of the programme’s own scale does the proof assert, after every recovery action is applied?',
-    why: 'Severity is graded on the programme’s written scale, read literally. A tier claimed above the measured loss, or a loss the project can undo, is downgraded.',
+    asks: 'Which row of the program’s own table does your test reach, after the project has done everything it can to recover?',
+    why: 'Severity is read straight from the program’s table. If you claim more than you measured, or the project can undo the loss, it gets lowered.',
     leads: ['rewrite-then-submit'],
   },
   {
     n: 11,
     name: 'Submission integrity',
-    asks: 'Does what the platform stored match the draft: the proof field, the severity, the impact row?',
-    why: 'The triager judges the stored submission and never sees the draft on your disk. An empty proof field, or a form that disagrees with the body, closes a finding that is real.',
+    asks: 'Does the report on the platform match your draft, with the same proof, severity and impact?',
+    why: 'The triager only sees what the platform saved. An empty proof field, or a form that disagrees with the text, closes a real finding.',
     leads: ['rewrite-then-submit'],
   },
   {
     n: 12,
     name: 'Private-duplicate clock',
-    asks: 'Small fix, old code, central path, checklist class: how long before someone else files it?',
-    why: 'Other hunters file in private, so a clean public search says nothing about who is ahead of you. A bug that is easy to find on old, central code is found more than once, and the later reports are closed as duplicates.',
+    asks: 'How soon would someone else find it, given how small the fix is and how old and central the code is?',
+    why: 'Other people file in private, so a clean search doesn’t tell you who’s ahead of you. Easy bugs in old, central code get found more than once, and the later reports are closed as duplicates.',
     leads: [{ label: 'Sets a filing deadline' }],
   },
 ];
+
+/** Check number -> its question in a few words: the list on /systems, and the headings on /method. */
+export const QUESTIONS = Object.freeze({
+  1: 'Can an ordinary attacker do every step?',
+  2: 'Did I drop this before, and what has changed?',
+  3: 'Did the project mean it to work this way?',
+  4: 'Do the rules exclude this kind of bug?',
+  5: 'Is it in the version that is live?',
+  6: 'Is it already known?',
+  7: 'Have I already reported it?',
+  8: 'Does the test show the damage itself?',
+  9: 'Can the live contract ever get into this state?',
+  10: 'Which row of the severity table fits?',
+  11: 'Did the contest platform save the whole report?',
+  12: 'How soon would someone else find it?',
+});
 
 /** The one line that sits under the checks wherever they are listed. */
 export const CHECKS_RUN_LINE = 'The executable version of each check runs inside the gauntlet.';
@@ -217,8 +233,7 @@ export const STAGES = [
     n: 1,
     id: 'scope',
     name: 'Scope',
-    decides:
-      'Whether the code is in the scoped asset at the deployed revision, whether the class is excluded, and whether every clause of the chosen impact row has an artefact behind it.',
+    decides: 'Is the code in scope and live, do the rules exclude this kind of bug, and can you prove every part of the impact you picked?',
     outputs: ['Binding table', 'Exclusion matches', 'Impact row, clause by clause'],
     checks: [4, 5],
   },
@@ -226,8 +241,7 @@ export const STAGES = [
     n: 2,
     id: 'provenance',
     name: 'Provenance',
-    decides:
-      'Who performs each step, whether the behaviour is documented design or an audit fix, whether the bug adds anything over the intended path, and whether every precondition is reachable from live state.',
+    decides: 'Who does each step, did the project mean it to work this way, does the bug add anything to the normal path, and can the live contract get into that state?',
     outputs: ['Actor table', 'Intent evidence', 'Counterfactual', 'Preconditions'],
     checks: [1, 3, 9],
   },
@@ -235,8 +249,7 @@ export const STAGES = [
     n: 3,
     id: 'prior-art',
     name: 'Prior art',
-    decides:
-      'Whether a known issue, a prior audit note, a team branch or your own earlier report has the same root cause or the same one-line fix.',
+    decides: 'Does a known issue, an audit, a team branch or one of your own reports have the same cause or the same fix?',
     outputs: ['Root-cause fingerprint', 'Matches', 'The duplicate clock'],
     checks: [6, 7, 12],
   },
@@ -244,8 +257,7 @@ export const STAGES = [
     n: 4,
     id: 'poc',
     name: 'Proof',
-    decides:
-      'Whether the proof runs production code on every step and ends by reading the object the impact row names, with measured numbers.',
+    decides: 'Does the test run the project’s real code all the way, and end by measuring the damage?',
     outputs: ['Step table: executed, mocked or narrated', 'End-state assertion', 'Measured loss'],
     checks: [8],
   },
@@ -253,7 +265,7 @@ export const STAGES = [
     n: 5,
     id: 'severity',
     name: 'Severity',
-    decides: 'The highest row of the programme’s own scale that the proof fully asserts, after every downgrade clause.',
+    decides: 'What is the highest row of the program’s table that the test fully reaches?',
     outputs: ['The tier to claim', 'The one fact that moves it'],
     checks: [10],
   },
@@ -261,7 +273,7 @@ export const STAGES = [
     n: 6,
     id: 'triage',
     name: 'Triager',
-    decides: 'The one sentence that closes this report in ten minutes, and whether the first paragraph already answers it.',
+    decides: 'Which one sentence would a triager close this with, and does the first paragraph already answer it?',
     outputs: ['Ranked rejection reasons', 'The draft sentence that triggers each'],
     checks: [],
   },
@@ -269,7 +281,7 @@ export const STAGES = [
     n: 7,
     id: 'report',
     name: 'Report',
-    decides: 'Whether the claims follow from the code, the proof is inline, the form and the body agree, and the limits are stated.',
+    decides: 'Do the claims follow from the code, is the proof in the report, do the form and the text agree, and does it say what wasn’t tested?',
     outputs: ['Claims table', 'The rewritten report'],
     checks: [11],
   },
@@ -277,8 +289,8 @@ export const STAGES = [
     n: 8,
     id: 'verdict',
     name: 'Verdict',
-    decides: 'Which verdict the report gets.',
-    outputs: ['One of five verdicts', 'The blocker', 'The cheapest action that removes it', 'A filing deadline'],
+    decides: 'Which of the five verdicts does the report get?',
+    outputs: ['One of five verdicts', 'The blocker', 'The quickest way to fix it', 'A filing deadline'],
     checks: [],
   },
 ];

@@ -13,7 +13,7 @@
 // Nothing about it is sent anywhere.
 
 import { ping } from '../tools/ping.mjs';
-import { contestList, costPanel, freshList, ledeLine, platformTable, programTable, select, shownLine, shortDate, tiles, unseenCounts, updatedLine, withFresh } from './render.mjs';
+import { contestList, costPanel, freshList, ledeLine, platformTable, programTable, select, shownLine, shortDate, unseenCounts, updatedLine, withFresh } from './render.mjs';
 import { mount } from './tree.mjs';
 
 const SEEN_KEY = 'bo:board-seen';
@@ -150,7 +150,7 @@ function drawPrograms() {
 function drawSections() {
   const { snapshot, since } = state;
   if (!snapshot) return;
-  const sections = [['board-tiles', tiles(snapshot)], ['board-platforms', platformTable(snapshot)], ['board-cost', costPanel(snapshot)],
+  const sections = [['board-platforms', platformTable(snapshot)], ['board-cost', costPanel(snapshot)],
     ['board-fresh', freshList(snapshot, { since })], ['board-contests', contestList(snapshot)]];
   for (const [id, tree] of sections) {
     const target = byId(id);

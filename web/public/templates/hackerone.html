@@ -6,8 +6,8 @@
 <title>HackerOne report template for hackers (Markdown) | Bounty Operator</title>
 <meta name="description" content="HackerOne report template in Markdown: numbered reproduction steps, expected against actual, impact, a CVSS vector, and the report states that cost reputation.">
 <link rel="canonical" href="https://bountyoperator.com/templates/hackerone">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121411">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounty Operator">
 <meta property="og:title" content="HackerOne report template for hackers (Markdown) | Bounty Operator">
@@ -16,45 +16,46 @@
 <meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<meta property="og:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BountyOperator">
 <meta name="twitter:creator" content="@Tradi3_">
 <meta name="twitter:title" content="HackerOne report template for hackers (Markdown) | Bounty Operator">
 <meta name="twitter:description" content="HackerOne report template in Markdown: numbered reproduction steps, expected against actual, impact, a CVSS vector, and the report states that cost reputation.">
 <meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
-<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
-<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
-<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
-<link rel="manifest" href="/site.webmanifest?v=bo-v5">
+<meta name="twitter:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
+<link rel="icon" href="/favicon.ico?v=bo-v6" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v6">
+<link rel="manifest" href="/site.webmanifest?v=bo-v6">
 <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/templates.css">
 <link rel="modulepreload" href="/tools/ping.mjs" fetchpriority="low">
+<script type="module" src="/js/motion.mjs" fetchpriority="low"></script>
 <script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
 <script type="module" src="/templates/template.mjs" fetchpriority="low"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bounty Operator","item":"https://bountyoperator.com/"},{"@type":"ListItem","position":2,"name":"Report templates","item":"https://bountyoperator.com/templates"},{"@type":"ListItem","position":3,"name":"HackerOne","item":"https://bountyoperator.com/templates/hackerone"}]}</script>
 </head>
 <body>
 <!--
-THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
-COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
-TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
-FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
-FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
+THESIS: From the outside it looks fine. Every part passes its own check. The bug is where two parts meet. The site shows that with objects you can look into.
+WORLD: Travertine, brushed titanium, black metal and clear glass, by day on stone (#F4F3EE) and by night on obsidian (#121411). One acid green (#C8FF2E) for light and action, one orange (#FF5A1F) for the bug and nothing else.
+TYPE: Archivo set tight for headings, Geist for reading, Geist Mono for code. All self-hosted.
+FIRST VIEWPORT: A closed vault in the sun. The pointer looks through its wall. Scrolling opens it.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion on by default with a Pause and Play button in the footer. See DESIGN.md.
 -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap site-header__shell">
 <div class="site-header__inner">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">Systems</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">How AI Fits In</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
 <div class="site-header__actions">
-<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
-<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">Search</button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>
 <button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
 </div>
 </div>
@@ -103,8 +104,8 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <div class="tpl__label"><span class="tpl__n">02</span><span class="chip" data-tone="observed">Platform</span></div>
       <div class="tpl__content">
         <h3 class="tpl__heading">Summary</h3>
-        <p class="tpl__rule">The form asks for asset, weakness and severity before the write-up. Since 21 September 2026 a severity is required on every programme that has not opted out. Use the calculator the programme lists: CVSS 3.0, 3.1, 4.0 or manual.</p>
-        <div class="tpl__fill"><ul class="tpl__list"><li>Asset: <span class="slot">the in-scope asset, exactly as the programme lists it</span></li><li>Weakness: <span class="slot">the weakness you selected on the form</span></li><li>Severity: <span class="slot">None, Low, Medium, High or Critical</span>, vector <code><span class="slot">CVSS vector in the version the programme uses</span></code></li><li>Tested on: <span class="slot">URL or build</span>, <span class="slot">version, release or commit</span>, <span class="slot">date and time in UTC</span></li></ul><p><span class="slot">One paragraph: what the vulnerability is and what an attacker gets from it.</span></p></div>
+        <p class="tpl__rule">The form asks for asset, weakness and severity before the write-up. Since 21 September 2026 a severity is required on every program that has not opted out. Use the calculator the program lists: CVSS 3.0, 3.1, 4.0 or manual.</p>
+        <div class="tpl__fill"><ul class="tpl__list"><li>Asset: <span class="slot">the in-scope asset, exactly as the program lists it</span></li><li>Weakness: <span class="slot">the weakness you selected on the form</span></li><li>Severity: <span class="slot">None, Low, Medium, High or Critical</span>, vector <code><span class="slot">CVSS vector in the version the program uses</span></code></li><li>Tested on: <span class="slot">URL or build</span>, <span class="slot">version, release or commit</span>, <span class="slot">date and time in UTC</span></li></ul><p><span class="slot">One paragraph: what the vulnerability is and what an attacker gets from it.</span></p></div>
       </div>
     </section><section class="tpl__section" id="s-steps" data-origin="platform">
       <div class="tpl__label"><span class="tpl__n">03</span><span class="chip" data-tone="observed">Platform</span></div>
@@ -117,7 +118,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <div class="tpl__label"><span class="tpl__n">04</span><span class="chip" data-tone="observed">Platform</span></div>
       <div class="tpl__content">
         <h3 class="tpl__heading">Expected vs Actual Behavior</h3>
-        <p class="tpl__rule">One line each. The expected line cites where the rule comes from: documentation, the permission model, the programme’s own policy.</p>
+        <p class="tpl__rule">One line each. The expected line cites where the rule comes from: documentation, the permission model, the program’s own policy.</p>
         <div class="tpl__fill"><ul class="tpl__list"><li>Expected: <span class="slot">what the application should do, and the source of that rule</span></li><li>Actual: <span class="slot">what it does</span></li></ul></div>
       </div>
     </section><section class="tpl__section" id="s-impact" data-origin="platform">
@@ -154,8 +155,8 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <div class="tpl__label"><span class="tpl__n">09</span><span class="chip chip--dashed" data-tone="neutral">Added</span></div>
       <div class="tpl__content">
         <h3 class="tpl__heading">Known issues checked</h3>
-        <p class="tpl__rule">A report on something the programme already knows closes as Duplicate, or as Informative when the issue is listed on its security page. Name the nearest known item and state the difference.</p>
-        <div class="tpl__fill"><ul class="tpl__list"><li>Programme policy, exclusions and known issues: <span class="slot">date checked, the nearest item, why this differs</span></li><li>Disclosed reports on this programme: <span class="slot">the nearest report, why the root cause or the endpoint differs</span></li><li>Core ineligible findings: <span class="slot">the nearest category, and the demonstrated impact that takes this out of it</span></li></ul></div>
+        <p class="tpl__rule">A report on something the program already knows closes as Duplicate, or as Informative when the issue is listed on its security page. Name the nearest known item and state the difference.</p>
+        <div class="tpl__fill"><ul class="tpl__list"><li>Program policy, exclusions and known issues: <span class="slot">date checked, the nearest item, why this differs</span></li><li>Disclosed reports on this program: <span class="slot">the nearest report, why the root cause or the endpoint differs</span></li><li>Core ineligible findings: <span class="slot">the nearest category, and the demonstrated impact that takes this out of it</span></li></ul></div>
       </div>
     </section>
     <div class="tpl__source" data-template-source>
@@ -167,9 +168,9 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </span><span class="code__line">
 </span><span class="code__line">## Summary
 </span><span class="code__line">
-</span><span class="code__line">- Asset: {the in-scope asset, exactly as the programme lists it}
+</span><span class="code__line">- Asset: {the in-scope asset, exactly as the program lists it}
 </span><span class="code__line">- Weakness: {the weakness you selected on the form}
-</span><span class="code__line">- Severity: {None, Low, Medium, High or Critical}, vector `{CVSS vector in the version the programme uses}`
+</span><span class="code__line">- Severity: {None, Low, Medium, High or Critical}, vector `{CVSS vector in the version the program uses}`
 </span><span class="code__line">- Tested on: {URL or build}, {version, release or commit}, {date and time in UTC}
 </span><span class="code__line">
 </span><span class="code__line">{One paragraph: what the vulnerability is and what an attacker gets from it.}
@@ -219,8 +220,8 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </span><span class="code__line">
 </span><span class="code__line">## Known issues checked
 </span><span class="code__line">
-</span><span class="code__line">- Programme policy, exclusions and known issues: {date checked, the nearest item, why this differs}
-</span><span class="code__line">- Disclosed reports on this programme: {the nearest report, why the root cause or the endpoint differs}
+</span><span class="code__line">- Program policy, exclusions and known issues: {date checked, the nearest item, why this differs}
+</span><span class="code__line">- Disclosed reports on this program: {the nearest report, why the root cause or the endpoint differs}
 </span><span class="code__line">- Core ineligible findings: {the nearest category, and the demonstrated impact that takes this out of it}
 </span></code></pre></figure></div></details>
     </div>
@@ -229,7 +230,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 
       <section class="tpl-block" aria-labelledby="closed">
         <h2 id="closed">What gets this closed on HackerOne</h2>
-        <p class="tpl-block__lede">Each reason comes from a page HackerOne publishes. The programme or contest page adds its own rules on top, and those win.</p>
+        <p class="tpl-block__lede">Each reason comes from a page HackerOne publishes. The program or contest page adds its own rules on top, and those win.</p>
         <ol class="closed"><li class="closed__item">
       <h3 class="closed__title">Impact not demonstrated</h3>
       <p>Not Applicable is the closed state for a report with no valid reproducible issue or no demonstrated security implication. It costs 5 reputation. Spam costs 10.</p>
@@ -244,7 +245,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://docs.hackerone.com/en/articles/8475030-report-states" target="_blank" rel="noopener noreferrer">Report States</a>, <a class="link" href="https://docs.hackerone.com/en/articles/8369865-reputation" target="_blank" rel="noopener noreferrer">Reputation</a></p>
     </li><li class="closed__item">
       <h3 class="closed__title">Known and accepted risks</h3>
-      <p>Informative is used for out-of-scope submissions, for issues listed on the programme’s security page, and for accepted risk. It leaves reputation unchanged.</p>
+      <p>Informative is used for out-of-scope submissions, for issues listed on the program’s security page, and for accepted risk. It leaves reputation unchanged.</p>
       <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://docs.hackerone.com/en/articles/8475030-report-states" target="_blank" rel="noopener noreferrer">Report States</a></p>
     </li><li class="closed__item">
       <h3 class="closed__title">One systemic issue filed as many reports</h3>
@@ -252,7 +253,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://docs.hackerone.com/en/articles/8369826-detailed-platform-standards" target="_blank" rel="noopener noreferrer">Detailed Platform Standards</a></p>
     </li><li class="closed__item">
       <h3 class="closed__title">A severity the vector does not support</h3>
-      <p>Severity is required at submission on programmes that have not opted out. The standards fix some metrics: Privileges Required is None when anyone can sign up, Attack Complexity is High for an IDOR with unpredictable IDs until the report shows how they are obtained, and deleting data counts against Integrity, not Availability.</p>
+      <p>Severity is required at submission on programs that have not opted out. The standards fix some metrics: Privileges Required is None when anyone can sign up, Attack Complexity is High for an IDOR with unpredictable IDs until the report shows how they are obtained, and deleting data counts against Integrity, not Availability.</p>
       <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://docs.hackerone.com/en/articles/8473994-submitting-reports" target="_blank" rel="noopener noreferrer">Submitting Reports</a>, <a class="link" href="https://docs.hackerone.com/en/articles/8475343-severity" target="_blank" rel="noopener noreferrer">Severity</a>, <a class="link" href="https://docs.hackerone.com/en/articles/8369826-detailed-platform-standards" target="_blank" rel="noopener noreferrer">Detailed Platform Standards</a></p>
     </li><li class="closed__item">
       <h3 class="closed__title">A report that cannot be edited</h3>
@@ -260,7 +261,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://docs.hackerone.com/en/articles/8473994-submitting-reports" target="_blank" rel="noopener noreferrer">Submitting Reports</a></p>
     </li><li class="closed__item">
       <h3 class="closed__title">Penalties</h3>
-      <p>No fee is published. The cost is reputation: a profile starts at 100, a low reputation limits how many reports you can file in a period, and programmes set Signal requirements measured over your last 365 days.</p>
+      <p>No fee is published. The cost is reputation: a profile starts at 100, a low reputation limits how many reports you can file in a period, and programs set Signal requirements measured over your last 365 days.</p>
       <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://docs.hackerone.com/en/articles/8369865-reputation" target="_blank" rel="noopener noreferrer">Reputation</a>, <a class="link" href="https://docs.hackerone.com/en/articles/8369891-signal-impact" target="_blank" rel="noopener noreferrer">Signal &amp; Impact</a></p>
     </li></ol>
       </section>
@@ -285,42 +286,42 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 
       <section class="tpl-block" aria-labelledby="sources">
         <h2 id="sources">Sources</h2>
-        <p class="tpl-block__lede">Primary sources only, read on 2 Oct 2026. Rules change. Read the programme page on the day you submit.</p>
+        <p class="tpl-block__lede">Primary sources only, read on 2 Oct 2026. Rules change. Read the program page on the day you submit.</p>
         
         <ul class="sources"><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8475116-quality-reports" target="_blank" rel="noopener noreferrer">Quality Reports<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8475116-quality-reports" target="_blank" rel="noopener noreferrer">Quality <span class="nowrap">Reports<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">The parts of a report and the pre-submission checks.</p>
       <p class="sources__date meta">Updated 5 Feb 2025 · checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8473994-submitting-reports" target="_blank" rel="noopener noreferrer">Submitting Reports<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8473994-submitting-reports" target="_blank" rel="noopener noreferrer">Submitting <span class="nowrap">Reports<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">The form fields, the severity requirement from 21 Sep 2026, attachments, no edits after submission.</p>
       <p class="sources__date meta">Updated Sep 2026 · checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8475030-report-states" target="_blank" rel="noopener noreferrer">Report States<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8475030-report-states" target="_blank" rel="noopener noreferrer">Report <span class="nowrap">States<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">What each closed state means.</p>
       <p class="sources__date meta">Updated 15 Jul 2024 · checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8369865-reputation" target="_blank" rel="noopener noreferrer">Reputation<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8369865-reputation" target="_blank" rel="noopener noreferrer"><span class="nowrap">Reputation<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Points gained and lost per report state.</p>
       <p class="sources__date meta">Updated 1 Dec 2025 · checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8369891-signal-impact" target="_blank" rel="noopener noreferrer">Signal &amp; Impact<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8369891-signal-impact" target="_blank" rel="noopener noreferrer">Signal &amp; <span class="nowrap">Impact<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">How Signal is calculated and what it gates.</p>
       <p class="sources__date meta">Updated 17 Jul 2024 · checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8494488-core-ineligible-findings" target="_blank" rel="noopener noreferrer">Core Ineligible Findings<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8494488-core-ineligible-findings" target="_blank" rel="noopener noreferrer">Core Ineligible <span class="nowrap">Findings<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Findings closed as invalid without demonstrated impact.</p>
       <p class="sources__date meta">Updated 19 May 2025 · checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8369826-detailed-platform-standards" target="_blank" rel="noopener noreferrer">Detailed Platform Standards<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8369826-detailed-platform-standards" target="_blank" rel="noopener noreferrer">Detailed Platform <span class="nowrap">Standards<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Systemic issues, bug chains, CVSS clarifications, sensitive data.</p>
       <p class="sources__date meta">Updated 21 Jan 2026 · checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8475343-severity" target="_blank" rel="noopener noreferrer">Severity<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/8475343-severity" target="_blank" rel="noopener noreferrer"><span class="nowrap">Severity<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Severity ratings and the CVSS versions offered.</p>
       <p class="sources__date meta">Updated Sep 2026 · checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/15518592-post-submission-guide" target="_blank" rel="noopener noreferrer">Post-Submission Guide<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.hackerone.com/en/articles/15518592-post-submission-guide" target="_blank" rel="noopener noreferrer">Post-Submission <span class="nowrap">Guide<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">What happens after submission and how to request mediation.</p>
       <p class="sources__date meta">Updated 16 Jun 2026 · checked 2 Oct 2026</p>
     </li></ul>
@@ -346,11 +347,11 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <footer class="site-footer theme-dark">
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<p class="site-footer__promise">Direct security audits, proved with code.</p>
-<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<p class="site-footer__promise">Smart contract audits, with a test for every serious finding.</p>
+<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
 </div>
-<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">How AI fits in</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
 <nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
 </div>
 <div class="wrap">

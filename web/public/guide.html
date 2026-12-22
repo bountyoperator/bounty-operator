@@ -6,8 +6,8 @@
 <title>Bug bounty report guide | Bounty Operator</title>
 <meta name="description" content="Twelve checks to run and the evidence to attach before you submit a bug bounty report, with a worked example rewritten line by line.">
 <link rel="canonical" href="https://bountyoperator.com/guide">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121411">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Bounty Operator">
 <meta property="og:title" content="Bug bounty report guide | Bounty Operator">
@@ -16,46 +16,47 @@
 <meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<meta property="og:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BountyOperator">
 <meta name="twitter:creator" content="@Tradi3_">
 <meta name="twitter:title" content="Bug bounty report guide | Bounty Operator">
 <meta name="twitter:description" content="Twelve checks to run and the evidence to attach before you submit a bug bounty report, with a worked example rewritten line by line.">
 <meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
-<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
-<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
-<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
-<link rel="manifest" href="/site.webmanifest?v=bo-v5">
+<meta name="twitter:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
+<link rel="icon" href="/favicon.ico?v=bo-v6" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v6">
+<link rel="manifest" href="/site.webmanifest?v=bo-v6">
 <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/docs.css">
+<script type="module" src="/js/motion.mjs" fetchpriority="low"></script>
 <script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
 <script type="module" src="/docs/handoff.mjs" fetchpriority="low"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bounty Operator","item":"https://bountyoperator.com/"},{"@type":"ListItem","position":2,"name":"Report guide","item":"https://bountyoperator.com/guide"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Bug bounty report guide","description":"Twelve checks to run and the evidence to attach before you submit a bug bounty report, with a worked example rewritten line by line.","url":"https://bountyoperator.com/guide","mainEntityOfPage":"https://bountyoperator.com/guide","datePublished":"2026-10-07","dateModified":"2026-12-22","author":{"@type":"Person","name":"Tradi3","url":"https://immunefi.com/profile/Tradi3/"},"publisher":{"@type":"Organization","name":"Bounty Operator","url":"https://bountyoperator.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When the model refuses","acceptedAnswer":{"@type":"Answer","text":"Some providers screen security work before the model answers. Anthropic’s newest Claude models block most of it by default, and OpenAI’s newer models can return a cyber policy error. A report about an exploit reads the same to a filter whether you found the bug or plan to use it. Bounty Operator tells you when a provider blocked a review. A blocked review is never counted. Run it again on another model or provider. That works today and needs no approval. The gauntlet’s fourth stage, the proof review, is where it happens most. In our own run on 9 October 2026, OpenAI’s safeguards stopped that stage on GPT-6.1 Sol for all four drafts we tried. Claude Sonnet 5.5 had no stage blocked in 16 runs, which is one reason it is the default model on OpenRouter. When a stage is blocked on an OpenRouter key, the notice has a button that resumes that stage on a model from another vendor. The finished stages are kept. For fewer blocks on your own Anthropic account, apply to the Cyber Verification Program. Bug bounty hunters apply as individuals for Defense Access, on a paid plan, at portal.anthropic.com/programs. Anthropic aims to answer within seven business days. The programme has its own rules for API keys: read them before you use a granted key in any tool. On OpenAI, Trusted Access for Cyber grants Daybreak access. Individuals request it at chatgpt.com/cyber. An approval reduces blocks. It does not remove them."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When the model refuses","acceptedAnswer":{"@type":"Answer","text":"Some providers screen security work before the model answers. Anthropic’s newest Claude models block most of it by default, and OpenAI’s newer models can return a cyber policy error. A report about an exploit reads the same to a filter whether you found the bug or plan to use it. Bounty Operator tells you when a provider blocked a review. A blocked review is never counted. Run it again on another model or provider. That works today and needs no approval. The gauntlet’s fourth stage, the proof review, is where it happens most. In our own run on 9 October 2026, OpenAI’s safeguards stopped that stage on GPT-6.1 Sol for all four drafts we tried. Claude Sonnet 5.5 had no stage blocked in 16 runs, which is one reason it is the default model on OpenRouter. When a stage is blocked on an OpenRouter key, the notice has a button that resumes that stage on a model from another vendor. The finished stages are kept. For fewer blocks on your own Anthropic account, apply to the Cyber Verification Program. Bug bounty hunters apply as individuals for Defense Access, on a paid plan, at portal.anthropic.com/programs. Anthropic aims to answer within seven business days. The program has its own rules for API keys: read them before you use a granted key in any tool. On OpenAI, Trusted Access for Cyber grants Daybreak access. Individuals request it at chatgpt.com/cyber. An approval reduces blocks. It does not remove them."}}]}</script>
 </head>
 <body>
 <!--
-THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
-COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
-TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
-FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
-FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
+THESIS: From the outside it looks fine. Every part passes its own check. The bug is where two parts meet. The site shows that with objects you can look into.
+WORLD: Travertine, brushed titanium, black metal and clear glass, by day on stone (#F4F3EE) and by night on obsidian (#121411). One acid green (#C8FF2E) for light and action, one orange (#FF5A1F) for the bug and nothing else.
+TYPE: Archivo set tight for headings, Geist for reading, Geist Mono for code. All self-hosted.
+FIRST VIEWPORT: A closed vault in the sun. The pointer looks through its wall. Scrolling opens it.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion on by default with a Pause and Play button in the footer. See DESIGN.md.
 -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap site-header__shell">
 <div class="site-header__inner">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">Systems</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">How AI Fits In</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
 <div class="site-header__actions">
-<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
-<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">Search</button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>
 <button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
 </div>
 </div>
@@ -77,14 +78,14 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <ul><li><a href="#lands">What lands</a></li><li><a href="#example">Worked example</a></li><li><a href="#checks">The twelve checks</a></li><li><a href="#order">Order of work</a></li><li><a href="#evidence">Evidence to collect</a></li><li><a href="#model-refuses">When the model refuses</a></li></ul>
 </nav>
 <div class="docs-content">
-<div class="docs-record"><p>Twelve checks from 105 real case files across five platforms, the paid ones and the closed ones. Built by Tradi3, <a class="link link--external" href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer">67th on Immunefi’s all-time leaderboard on 14 December 2026<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>: <a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-firelight-1/leaderboard/" target="_blank" rel="noopener noreferrer">2nd of 133 in the Firelight competition<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>, <a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-quantus/leaderboard/" target="_blank" rel="noopener noreferrer">8th of 65 in Quantus<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a> and <a class="link link--external" href="https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/" target="_blank" rel="noopener noreferrer">15th of 186 in ENS, with 17 valid Critical submissions, the most on the board<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>.</p></div>
+<div class="docs-record"><p>Twelve checks from 105 real case files across five platforms, the paid ones and the closed ones. Built by Tradi3, <a class="link link--external" href="https://immunefi.com/profile/Tradi3/" target="_blank" rel="noopener noreferrer">67th on Immunefi’s all-time leaderboard on 14 December <span class="nowrap">2026<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a>: <a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-firelight-1/leaderboard/" target="_blank" rel="noopener noreferrer">2nd of 133 in the Firelight <span class="nowrap">competition<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a>, <a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-quantus/leaderboard/" target="_blank" rel="noopener noreferrer">8th of 65 in <span class="nowrap">Quantus<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a> and <a class="link link--external" href="https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/" target="_blank" rel="noopener noreferrer">15th of 186 in ENS, with 17 valid Critical submissions, the most on the <span class="nowrap">board<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a>.</p></div>
 <section class="docs-section" aria-labelledby="lands">
 <h2 class="docs-section__title" id="lands">What a report that lands contains</h2>
 
 <div class="prose">
-<p>A report that lands has these seven things. A triager can verify each of them without taking your word for it.</p>
+<p>The reports that were paid have these seven things in common. A triager can check each one without taking your word for it.</p>
 </div>
-<ul class="checklist guide-lands"><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>An executed proof, with its command and output, and a control case.</strong> The control is the same test without the bug step. It shows the loss comes from the bug and not from the setup.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>A final assertion on the object the impact row names.</strong> A balance, an owner, a stored record. An event or a reverted call is not the object.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>The exact code location on a pinned revision, and a concrete fix.</strong> File, lines and commit. The fix names the lines it changes.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>A title that states mechanism and consequence in one sentence.</strong> Numbered attack steps follow it, kept separate from the test code.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>Limits and non-claims, stated by you.</strong> Name the nearest known issue and say how this one differs.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>The impact row, quoted verbatim.</strong> Copy it from the programme page. Do not paraphrase it.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>Filed within hours of reproduction.</strong> Fold the variants into one report.</p></div></li></ul>
+<ul class="checklist guide-lands"><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>A test you ran yourself, with its command and output, and a normal run.</strong> The normal run is the same test without the bug step. It shows the loss comes from the bug and not from the setup.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>A last check on the thing the impact names.</strong> A balance, an owner, a stored record. An event or a reverted call doesn’t count.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>The exact lines on one fixed version of the code, and a concrete fix.</strong> File, lines and commit. The fix names the lines it changes.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>A title that says in one sentence what breaks and what it costs.</strong> Numbered attack steps follow it, kept apart from the test code.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>What you didn’t test.</strong> Name the closest known issue too, and say how yours is different.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>The impact, copied word for word.</strong> Take it from the program page and don’t rephrase it.</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p><strong>Filed within hours of reproducing it.</strong> Put the variants in the same report.</p></div></li></ul>
 </section><section class="docs-section" aria-labelledby="example">
 <h2 class="docs-section__title" id="example">A worked example, before and after</h2>
 
@@ -150,7 +151,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <div class="ba__pane" data-side="before"><p class="ba__tag"><span class="chip chip--dashed" data-tone="unproven">Before</span></p><div class="ba__text"><p>Critical: accounting bug in HarborVault lets an attacker steal funds</p></div></div>
 <div class="ba__pane" data-side="after"><p class="ba__tag"><span class="chip" data-tone="observed">After</span></p><div class="ba__text"><p><code>requestWithdraw</code> prices shares against assets already queued for withdrawal, so a split exit is overpaid out of the remaining holders’ assets</p></div></div>
 </div>
-<p class="ba__why">Mechanism and consequence in one sentence. The severity moves to the severity field, where it has to match the programme’s scale.</p>
+<p class="ba__why">Mechanism and consequence in one sentence. The severity moves to the severity field, where it has to match the program’s scale.</p>
 </div>
 
 <div class="ba">
@@ -195,7 +196,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <h3 class="ba__label" id="example-severity">Severity</h3>
 <div class="ba__panes">
 <div class="ba__pane" data-side="before"><p class="ba__tag"><span class="chip chip--dashed" data-tone="unproven">Before</span></p><div class="ba__text"><p>Critical.</p></div></div>
-<div class="ba__pane" data-side="after"><p class="ba__tag"><span class="chip" data-tone="observed">After</span></p><div class="ba__text"><p>High. The proof shows theft of part of one holder’s funds: 8.333333 of Bob’s 50.000000 USDC. The programme’s Critical row requires loss of all funds in the vault, which this proof does not assert.</p></div></div>
+<div class="ba__pane" data-side="after"><p class="ba__tag"><span class="chip" data-tone="observed">After</span></p><div class="ba__text"><p>High. The proof shows theft of part of one holder’s funds: 8.333333 of Bob’s 50.000000 USDC. The program’s Critical row requires loss of all funds in the vault, which this proof does not assert.</p></div></div>
 </div>
 <p class="ba__why">The claim is the highest row the proof fully asserts. The report also names the one fact that would move it up.</p>
 </div>
@@ -263,7 +264,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </span><span class="code__line">The control test is the same exit made with one request. The final assertion in each test reads Bob&#39;s token balance. The test deploys HarborVault unmodified and a plain six-decimal token. Nothing is mocked.
 </span><span class="code__line">
 </span><span class="code__line">## Severity
-</span><span class="code__line">High. The proof shows theft of part of one holder&#39;s funds: 8.333333 of Bob&#39;s 50.000000 USDC. The programme&#39;s Critical row requires loss of all funds in the vault, which this proof does not assert.
+</span><span class="code__line">High. The proof shows theft of part of one holder&#39;s funds: 8.333333 of Bob&#39;s 50.000000 USDC. The program&#39;s Critical row requires loss of all funds in the vault, which this proof does not assert.
 </span><span class="code__line">
 </span><span class="code__line">## Limits
 </span><span class="code__line">Measured for two requests only. More requests take more; that follows from line 35 and is not measured here. deposit() reads the same balance at line 25 and is not part of this claim.
@@ -287,91 +288,91 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <h2 class="docs-section__title" id="checks">The twelve checks</h2>
 
 <div class="prose">
-<p>Every check exists because real reports were closed for that reason. Each one asks one question of your draft and leads to a verdict. The <a href="/method">method page</a> says why reports die on each one.</p>
+<p>Every check exists because real reports were closed for that reason. Each one asks one question of your draft and leads to a verdict. The <a href="/method">method page</a> says why reports fail each one.</p>
 </div>
 <ol class="checks">
 <li class="checks__item">
 <span class="checks__n" aria-hidden="true">01</span>
 <div class="checks__body">
 <h3 class="checks__name">Actor trace</h3>
-<p class="checks__test">Who performs every step, and who supplies every decisive value?</p>
+<p class="checks__test">Who does each step of the attack, and who picks the values that matter?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip verdict" data-verdict="drop">Drop</span></p>
 </li><li class="checks__item">
 <span class="checks__n" aria-hidden="true">02</span>
 <div class="checks__body">
 <h3 class="checks__name">Own-verdict reversal</h3>
-<p class="checks__test">Which new evidence defeats each reason you recorded when you held this finding or lowered its severity?</p>
+<p class="checks__test">If you dropped this before or lowered its severity, what new evidence answers each reason you wrote down?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip" data-tone="neutral">Earlier verdict stands</span></p>
 </li><li class="checks__item">
 <span class="checks__n" aria-hidden="true">03</span>
 <div class="checks__body">
 <h3 class="checks__name">Design intent and counterfactual</h3>
-<p class="checks__test">Did the project mean this behaviour, and does the bug step add anything over the intended path?</p>
+<p class="checks__test">Did the project mean it to work this way, and does the bug do anything the normal path can’t?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip verdict" data-verdict="drop">Drop</span></p>
 </li><li class="checks__item">
 <span class="checks__n" aria-hidden="true">04</span>
 <div class="checks__body">
 <h3 class="checks__name">Literal impact and exclusion fit</h3>
-<p class="checks__test">Does an exclusion name this class, and does every clause of the impact row have an artefact behind it?</p>
+<p class="checks__test">Do the rules exclude this kind of bug, and can you prove every part of the impact you picked?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip verdict" data-verdict="drop">Drop</span><span class="chip verdict" data-verdict="rewrite-then-submit">Rewrite, then submit</span></p>
 </li><li class="checks__item">
 <span class="checks__n" aria-hidden="true">05</span>
 <div class="checks__body">
 <h3 class="checks__name">Asset and version binding</h3>
-<p class="checks__test">Does the cited code exist in the scoped asset, at the revision that is deployed?</p>
+<p class="checks__test">Is the code you cite in scope, and is it the version that’s live?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip verdict" data-verdict="drop">Drop</span><span class="chip verdict" data-verdict="prove-first">Prove first</span></p>
 </li><li class="checks__item">
 <span class="checks__n" aria-hidden="true">06</span>
 <div class="checks__body">
 <h3 class="checks__name">Prior-art sweep</h3>
-<p class="checks__test">Does a known issue, an audit note, a branch or a pull request cover the same function and consequence, or carry the same fix?</p>
+<p class="checks__test">Is there already a known issue, audit note, branch or pull request with the same cause or the same fix?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip verdict" data-verdict="hold-duplicate">Hold: duplicate</span></p>
 </li><li class="checks__item">
 <span class="checks__n" aria-hidden="true">07</span>
 <div class="checks__body">
 <h3 class="checks__name">Own-report family</h3>
-<p class="checks__test">Stated with no file and no entry point, is the broken invariant one you have already reported on this programme?</p>
+<p class="checks__test">If you leave out the file and the function, is this the same broken rule you’ve already reported to this program?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip verdict" data-verdict="hold-duplicate">Hold: duplicate</span></p>
 </li><li class="checks__item">
 <span class="checks__n" aria-hidden="true">08</span>
 <div class="checks__body">
 <h3 class="checks__name">Executed end-state proof</h3>
-<p class="checks__test">Does the final assertion read the object the impact row names, on production code, with the command and its output in the report?</p>
+<p class="checks__test">Does your test end by checking the damage itself, on the project’s real code, with the command and output in the report?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip verdict" data-verdict="prove-first">Prove first</span></p>
 </li><li class="checks__item">
 <span class="checks__n" aria-hidden="true">09</span>
 <div class="checks__body">
 <h3 class="checks__name">Production reachability</h3>
-<p class="checks__test">Does every state the proof sets up have a route from live state by public calls?</p>
+<p class="checks__test">Can public calls take the live contract to every state your test sets up?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip verdict" data-verdict="prove-first">Prove first</span></p>
 </li><li class="checks__item">
 <span class="checks__n" aria-hidden="true">10</span>
 <div class="checks__body">
 <h3 class="checks__name">Severity against the written scale</h3>
-<p class="checks__test">Which row of the programme’s own scale does the proof assert, after every recovery action is applied?</p>
+<p class="checks__test">Which row of the program’s own table does your test reach, after the project has done everything it can to recover?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip verdict" data-verdict="rewrite-then-submit">Rewrite, then submit</span></p>
 </li><li class="checks__item">
 <span class="checks__n" aria-hidden="true">11</span>
 <div class="checks__body">
 <h3 class="checks__name">Submission integrity</h3>
-<p class="checks__test">Does what the platform stored match the draft: the proof field, the severity, the impact row?</p>
+<p class="checks__test">Does the report on the platform match your draft, with the same proof, severity and impact?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip verdict" data-verdict="rewrite-then-submit">Rewrite, then submit</span></p>
 </li><li class="checks__item">
 <span class="checks__n" aria-hidden="true">12</span>
 <div class="checks__body">
 <h3 class="checks__name">Private-duplicate clock</h3>
-<p class="checks__test">Small fix, old code, central path, checklist class: how long before someone else files it?</p>
+<p class="checks__test">How soon would someone else find it, given how small the fix is and how old and central the code is?</p>
 </div>
 <p class="checks__outcome"><span class="visually-hidden">Leads to: </span><span class="chip" data-tone="neutral">Sets a filing deadline</span></p>
 </li>
@@ -383,55 +384,55 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <h2 class="docs-section__title" id="order">The order to work in</h2>
 
 <div class="prose">
-<p>Run the gates that end a report before the stages that cost work. Scope, provenance and prior art are reading. A proof is building, so it comes fourth.</p>
+<p>Start with the quick checks that can end a report. Scope, provenance and prior art are only reading. Writing a proof takes work, so it comes fourth.</p>
 </div>
 <ol class="stages">
 <li class="stages__item">
 <div class="stages__body">
 <p class="stages__name">Scope</p>
-<p class="stages__q">Is the code in the scoped asset at the deployed revision, is the class excluded, and does every clause of the impact row have an artefact behind it?</p>
+<p class="stages__q">Is the code in scope and live, do the rules exclude this kind of bug, and can you prove every part of the impact you picked?</p>
 </div>
 <a class="stages__link" href="/workbench?profile=scope#workspace">Run this stage<span class="visually-hidden">: Scope</span></a>
 </li><li class="stages__item">
 <div class="stages__body">
 <p class="stages__name">Provenance</p>
-<p class="stages__q">Who performs each step, is the behaviour documented design or an audit fix, and is every precondition reachable from live state?</p>
+<p class="stages__q">Who does each step, did the project mean it to work this way, does the bug add anything to the normal path, and can the live contract get into that state?</p>
 </div>
 <a class="stages__link" href="/workbench?profile=provenance#workspace">Run this stage<span class="visually-hidden">: Provenance</span></a>
 </li><li class="stages__item">
 <div class="stages__body">
 <p class="stages__name">Prior art</p>
-<p class="stages__q">Same root cause or same one-line fix as a known issue, a prior audit note, a team branch, or your own earlier report?</p>
+<p class="stages__q">Does a known issue, an audit, a team branch or one of your own reports have the same cause or the same fix?</p>
 </div>
 <a class="stages__link" href="/workbench?profile=prior-art#workspace">Run this stage<span class="visually-hidden">: Prior art</span></a>
 </li><li class="stages__item">
 <div class="stages__body">
 <p class="stages__name">Proof</p>
-<p class="stages__q">Does the proof run production code on every step and end by reading the object the impact row names, with measured numbers?</p>
+<p class="stages__q">Does the test run the project’s real code all the way, and end by measuring the damage?</p>
 </div>
 <a class="stages__link" href="/workbench?profile=poc#workspace">Run this stage<span class="visually-hidden">: Proof</span></a>
 </li><li class="stages__item">
 <div class="stages__body">
 <p class="stages__name">Severity</p>
-<p class="stages__q">What is the highest row of the programme’s own scale that the proof fully asserts, after every downgrade clause?</p>
+<p class="stages__q">What is the highest row of the program’s table that the test fully reaches?</p>
 </div>
 <a class="stages__link" href="/workbench?profile=severity#workspace">Run this stage<span class="visually-hidden">: Severity</span></a>
 </li><li class="stages__item">
 <div class="stages__body">
 <p class="stages__name">Triager</p>
-<p class="stages__q">What is the one sentence that closes this report in ten minutes, and is it answered in the first paragraph?</p>
+<p class="stages__q">Which one sentence would a triager close this with, and does the first paragraph already answer it?</p>
 </div>
 <a class="stages__link" href="/workbench?profile=triage#workspace">Run this stage<span class="visually-hidden">: Triager</span></a>
 </li><li class="stages__item">
 <div class="stages__body">
 <p class="stages__name">Report</p>
-<p class="stages__q">Do the claims follow from the code, is the proof inline, do form and body agree, are the limits stated?</p>
+<p class="stages__q">Do the claims follow from the code, is the proof in the report, do the form and the text agree, and does it say what wasn’t tested?</p>
 </div>
 <a class="stages__link" href="/workbench?profile=report#workspace">Run this stage<span class="visually-hidden">: Report</span></a>
 </li><li class="stages__item">
 <div class="stages__body">
 <p class="stages__name">Verdict</p>
-<p class="stages__q">One verdict, the blocker, the cheapest action that removes it and a filing deadline.</p>
+<p class="stages__q">Which of the five verdicts does the report get?</p>
 </div>
 
 </li>
@@ -446,14 +447,14 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <div class="prose">
 <p>These decide outcomes, so gather them before you write a sentence. A missing one is a gap a triager finds for you.</p>
 </div>
-<ul class="checklist checklist--columns"><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The programme’s impact list, and the row you selected</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>Exclusions and trusted roles</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The severity scale, with thresholds and downgrade clauses</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The asset, the revision your proof ran on, and the deployed revision</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>Known issues, audits and fix-review notes, team branches, and how deep your clone goes</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>Your own earlier reports on the programme</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The actor behind each step</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The measured loss</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The proof run: command, commit, output, and anything mocked</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>Fee and duplicate rules, and the date you first reproduced it</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The platform’s read-back of the stored submission</p></div></li></ul>
+<ul class="checklist checklist--columns"><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The program’s impact list, and the row you selected</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>Exclusions and trusted roles</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The severity scale, with thresholds and downgrade clauses</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The asset, the revision your proof ran on, and the deployed revision</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>Known issues, audits and fix-review notes, team branches, and how deep your clone goes</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>Your own earlier reports on the program</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The actor behind each step</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The measured loss</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The proof run: command, commit, output, and anything mocked</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>Fee and duplicate rules, and the date you first reproduced it</p></div></li><li><span class="icon icon--check" aria-hidden="true"></span><div><p>The platform’s read-back of the stored submission</p></div></li></ul>
 </section><section class="docs-section" aria-labelledby="model-refuses">
 <h2 class="docs-section__title" id="model-refuses">When the model refuses</h2>
 <div class="prose"><p>Some providers screen security work before the model answers. Anthropic’s newest Claude models block most of it by default, and OpenAI’s newer models can return a cyber policy error. A report about an exploit reads the same to a filter whether you found the bug or plan to use it.</p>
 <p>Bounty Operator tells you when a provider blocked a review. A blocked review is never counted.</p>
 <p>Run it again on another model or provider. That works today and needs no approval.</p>
 <p>The gauntlet’s fourth stage, the proof review, is where it happens most. In our own run on 9 October 2026, OpenAI’s safeguards stopped that stage on GPT-6.1 Sol for all four drafts we tried. Claude Sonnet 5.5 had no stage blocked in 16 runs, which is one reason it is the default model on OpenRouter. When a stage is blocked on an OpenRouter key, the notice has a button that resumes that stage on a model from another vendor. The finished stages are kept.</p>
-<p>For fewer blocks on your own Anthropic account, apply to the <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program" target="_blank" rel="noopener noreferrer">Cyber Verification Program</a>. Bug bounty hunters apply as individuals for Defense Access, on a paid plan, at <a href="https://portal.anthropic.com/programs" target="_blank" rel="noopener noreferrer">portal.anthropic.com/programs</a>. Anthropic aims to answer within seven business days. The programme has <a href="https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements" target="_blank" rel="noopener noreferrer">its own rules for API keys</a>: read them before you use a granted key in any tool.</p>
+<p>For fewer blocks on your own Anthropic account, apply to the <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program" target="_blank" rel="noopener noreferrer">Cyber Verification Program</a>. Bug bounty hunters apply as individuals for Defense Access, on a paid plan, at <a href="https://portal.anthropic.com/programs" target="_blank" rel="noopener noreferrer">portal.anthropic.com/programs</a>. Anthropic aims to answer within seven business days. The program has <a href="https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements" target="_blank" rel="noopener noreferrer">its own rules for API keys</a>: read them before you use a granted key in any tool.</p>
 <p>On OpenAI, Trusted Access for Cyber grants Daybreak access. Individuals request it at <a href="https://chatgpt.com/cyber" target="_blank" rel="noopener noreferrer">chatgpt.com/cyber</a>.</p>
 <p>An approval reduces blocks. It does not remove them.</p></div>
 </section>
@@ -468,11 +469,11 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <footer class="site-footer theme-dark">
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<p class="site-footer__promise">Direct security audits, proved with code.</p>
-<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<p class="site-footer__promise">Smart contract audits, with a test for every serious finding.</p>
+<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
 </div>
-<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">How AI fits in</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
 <nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
 </div>
 <div class="wrap">

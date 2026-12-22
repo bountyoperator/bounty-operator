@@ -71,7 +71,7 @@ const head = html`
   <header class="page-head page-field">
     ${breadcrumbs([{ label: 'Bounty Operator', href: '/' }, { label: 'Open Source', href: '/open-source' }, { label: 'Review workbench' }])}
     <h1>Check a report or a contract in your browser</h1>
-    <p class="lede">Every claim is held against the source lines you supply. Export the review as a prompt with no account, or run it with your own API key.</p>
+    <p class="lede">It checks every claim against the code you add. Export the review as a prompt with no account, or run it with your own API key.</p>
     <div class="cluster page-head__actions">
       ${button({ label: 'Start a review', href: '/workbench?profile=report&via=export#workspace', variant: 'primary', size: 'lg' })}
       ${button({ label: 'Open an example', href: '/workbench?start=example&example=confirmed-critical#workspace', variant: 'secondary', size: 'lg', attrs: { 'data-demo': true, 'data-example': 'confirmed-critical' } })}
@@ -101,7 +101,7 @@ const examples = html`
 
 const verdicts = html`
 <section class="section section--tight wrap" aria-labelledby="verdicts-title">
-  ${sectionHeading({ title: 'Every review ends in one of five verdicts', id: 'verdicts-title', lede: 'One decision, with the file and line behind it. The draft stays yours to rewrite.' })}
+  ${sectionHeading({ title: 'Every review ends in one of five verdicts', id: 'verdicts-title', lede: 'You get one verdict, with the file and line it’s based on.' })}
   <ul class="home-verdicts">${VERDICTS.map((verdict) => html`
     <li class="home-verdicts__item">${verdictChip(verdict.id, { size: 'lg' })}<p class="home-verdicts__text">${verdict.meaning}</p></li>`
   )}</ul>
@@ -114,8 +114,8 @@ ${examples}
 ${verdicts}
 <div class="wrap">
   ${closingBand({
-    title: 'Have a person read it too',
-    text: `Tradi3 reviews a single change ${SPRINT.price.toLowerCase()}, in ${SPRINT.time}.`,
+    title: 'I can review it too',
+    text: `A single change starts at ${SPRINT.price.replace('From ', '')} and takes ${SPRINT.time}.`,
     actions: [
       { label: 'Request an audit', href: '/contact' },
       { label: 'Services and prices', href: '/services#pricing' },

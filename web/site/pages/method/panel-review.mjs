@@ -120,7 +120,7 @@ const agreementMini = html`
 
 const EXAMPLE_HEAD = {
   verdict: 'fix-before-deploy',
-  headline: 'Two findings survive cross-examination. Two that most of the panel reported are contradicted by the code.',
+  headline: 'Two findings hold up. Two that most of the panel reported turn out to be wrong when you read the code.',
   counts: { critical: 0, high: 1, medium: 1, hardening: 2, 'checked-safe': 2 },
 };
 
@@ -159,7 +159,7 @@ const STEPS = [
   },
   {
     title: 'The merged review',
-    text: 'What survives comes back as one review, with a count of how many models reported each finding.',
+    text: 'What’s left comes back as one review, with a count of how many models reported each finding.',
   },
 ];
 
@@ -210,7 +210,7 @@ ${pageHero({
   <div class="split">
     <div>
       ${sectionHeading({
-        title: 'The code decides, not the vote',
+        title: 'A finding stays if the cited lines prove it',
         id: 'rule',
         lede: 'The count tells you how many reviewers saw something. The cited lines tell you whether it is there.',
       })}
@@ -218,7 +218,7 @@ ${pageHero({
     <div class="stack">
       ${tickList([
         'Every finding in the merged review carries its count: how many of the panel reported it.',
-        'Every row names the lines that settle it, so you check the ruling against the source yourself.',
+        'Every row gives the lines that settle it, so you can check it against the code yourself.',
         'Kept, unproven and dropped findings are all listed, so nothing a model reported goes missing.',
       ])}
     </div>

@@ -547,7 +547,9 @@
   }
 
   .toc__list a {
-    min-height: 2.25rem;
+    align-items: baseline;
+    min-height: 0;
+    padding-block: 0.375rem;
   }
 }
 
@@ -558,7 +560,7 @@
   min-width: 0;
 }
 
-/* A check is a ledger card: the question it asks, why reports die on it, the verdict it leads to. */
+/* A check is a ledger card: the question it asks, why reports fail it, the verdict it leads to. */
 .check-card {
   scroll-margin-top: var(--sp-24);
 }

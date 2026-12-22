@@ -57,7 +57,7 @@ export const COMPETITIONS = Object.freeze([
     what: 'The ENS web apps, 137,845 lines of TypeScript',
     links: [
       { label: 'Leaderboard', href: 'https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/' },
-      { label: '20 reports', href: 'https://reports.immunefi.com/ens-or-audit-competition' },
+      { label: '20 of the 24 reports', href: 'https://reports.immunefi.com/ens-or-audit-competition' },
     ],
   },
   {
@@ -98,7 +98,7 @@ export const COMPETITIONS = Object.freeze([
     platform: 'Cantina',
     date: '2026-06',
     counts: { low: 1 },
-    what: 'A lending market with several actions in one transaction',
+    what: 'A lending market where one transaction can hold several actions',
     links: [{ label: 'Contest', href: 'https://cantina.xyz/competitions/4679e0fa-85f7-4ea5-8827-ee6c70bdee6b' }],
   },
   {
@@ -164,9 +164,9 @@ export const FINDINGS = Object.freeze([
     program: 'Plether',
     domain: 'defi-evm',
     code: 'Solidity, ERC-4626 vault',
-    title: 'Small deposits froze the vault for good',
+    title: 'Small deposits jammed the vault shut',
     impact:
-      'The vault needs 1,000 spare shares for every conversion, and nothing stopped deposits from using them up. Deposits worth 112.78 USDG froze 271,748.73 USDG that belonged to someone else.',
+      'Each time the vault converts between shares and money, it needs room for 1,000 more shares. Nothing stopped deposits from using up that room, and 112.78 USDG of them froze 271,748.73 USDG that belonged to someone else.',
     links: [
       {
         label: 'Report #99499',
@@ -198,7 +198,7 @@ export const FINDINGS = Object.freeze([
     program: 'ENS',
     domain: 'wallets-web',
     code: 'TypeScript, name handling',
-    title: 'The page cleaned the name, the wallet didn’t',
+    title: 'The wallet signed a different name than the page showed',
     impact:
       'A renewal page showed the clean name and its price, but the wallet signed the raw text from the link. An invisible character in that link sent the payment to an attacker’s copy of the name.',
     links: [
@@ -216,9 +216,9 @@ export const FINDINGS = Object.freeze([
     program: 'Quantus',
     domain: 'rust-chain',
     code: 'Rust, Substrate runtime',
-    title: 'A locked account was emptied through the tip',
+    title: 'A locked account could be emptied through the tip',
     impact:
-      'High-security accounts delay their transfers so a guardian can stop a thief. The check read the call and ignored the tip, which left at once: 99% of the balance in one transaction. The contest report lists the same root cause as IMM-BC-CRITICAL-88609.',
+      'High-security accounts delay their transfers so a guardian can stop a thief. The check read the call and ignored the tip, which left at once: 99% of the balance in one transaction. The contest report lists this bug as IMM-BC-CRITICAL-88609.',
     links: [
       {
         label: 'Report #89347',
@@ -268,9 +268,9 @@ export const FINDINGS = Object.freeze([
     program: 'Plether',
     domain: 'defi-evm',
     code: 'Solidity, fee formula',
-    title: 'A closing fee that exploded just above zero',
+    title: 'A closing fee with no limit just above zero',
     impact:
-      'The fee was waived at a depth of exactly zero and grew without limit right above it. From the same starting point, the first trader to close got 2,989.00 USDG back and the second got nothing.',
+      'The fee was waived only when the pool’s depth was exactly zero. From the same starting point, one trader got 2,989.00 USDG back by closing first, and nothing by closing second.',
     links: [
       {
         label: 'Report #99208',
@@ -285,9 +285,9 @@ export const FINDINGS = Object.freeze([
     program: 'Quantus',
     domain: 'rust-chain',
     code: 'Rust node and Flutter app',
-    title: 'The till said paid before the payment was final',
+    title: 'The shop app said paid before the payment was final',
     impact:
-      'The shop’s screen showed Payment Received as soon as a payment was queued. The payer replaced it with a different one, and the screen still said paid.',
+      'It showed Payment Received as soon as a payment was queued. The payer replaced that payment with a different one, and the shop’s screen still said paid.',
     links: [
       {
         label: 'Report #90460',
@@ -305,7 +305,7 @@ export const FINDINGS = Object.freeze([
     code: 'Solidity, Safe multisig',
     title: 'A signed approval that also fitted a bigger loss',
     impact:
-      'The approval named the incident, not the version that was reviewed. Swap the 100-unit loss for a 900-unit one, and the same signature pays it.',
+      'The approval didn’t say which version had been reviewed, so a signature given for a 100-unit loss also paid a 900-unit one.',
     links: [
       {
         label: 'Report #88618',
@@ -323,7 +323,7 @@ export const FINDINGS = Object.freeze([
     code: 'Solidity, solvency',
     title: 'The same collateral was promised twice',
     impact:
-      'New cover counted collateral that was still owed to last period’s claims. The shortfall was 100% with no first-loss buffer, and 90% with a buffer of 100 units.',
+      'New cover counted collateral that was still owed to last period’s claims. In the test the new claim got nothing, and with a safety buffer of 100 units it got a tenth.',
     links: [
       {
         label: 'Report #88281',
@@ -389,9 +389,9 @@ export const FINDINGS = Object.freeze([
     program: 'Base Azul',
     domain: 'zk-l2',
     code: 'Rust prover and Solidity',
-    title: 'The prover and the contract counted differently',
+    title: 'The prover sent three block roots and the contract accepts one',
     impact:
-      'The contract checks one block root every 30 blocks, and the official prover sent one every 10. With the official tools, no challenge could be proved.',
+      'The contract checks one block root for every 30 blocks, and the official prover sent one for every 10. With the official tools, no challenge could be proved.',
     links: [
       {
         label: 'Report #75354',

@@ -33,7 +33,7 @@ Measured by the PoC: {the number from the output below}.
 
 Likelihood: {High, Medium or Low}. {Who triggers it, what they need, and how each precondition is reached from the current state.}
 
-Severity claimed: {High, Medium or Low}, from the matrix on {the competition or programme page you used}.
+Severity claimed: {High, Medium or Low}, from the matrix on {the competition or program page you used}.
 
 ## Proof of Concept
 
@@ -71,6 +71,6 @@ Expected against actual: {what a correct implementation prints, and what this pr
 
 ## Known issues checked
 
-- Competition README or programme page, known issues: {the nearest item, why this differs}
+- Competition README or program page, known issues: {the nearest item, why this differs}
 - Previous reports on this code: {report and finding id, why the root cause differs}
 - Intended behaviour per the README: {the sentence that shows this is not by design}

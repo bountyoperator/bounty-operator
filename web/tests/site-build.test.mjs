@@ -173,9 +173,9 @@ test('renderPage emits the head contract and no markup the CSP would block', () 
 
   assert.match(markup, /<link rel="canonical" href="https:\/\/bountyoperator\.com\/tools\/report-check">/);
   assert.match(markup, /<meta name="twitter:card" content="summary_large_image">/);
-  // One look, on white: one colour scheme and one theme colour, the page's own.
-  assert.match(markup, /<meta name="color-scheme" content="light">/);
-  assert.equal([...markup.matchAll(/<meta name="theme-color" content="#ffffff">/g)].length, 1);
+  // One look, on obsidian: one colour scheme and one theme colour, the page's own.
+  assert.match(markup, /<meta name="color-scheme" content="dark">/);
+  assert.equal([...markup.matchAll(/<meta name="theme-color" content="#121411">/g)].length, 1);
   assert.equal([...markup.matchAll(/<meta name="theme-color"/g)].length, 1);
   assert.doesNotMatch(markup, /data-theme-toggle|theme-toggle/);
   assert.match(markup, /<script src="\/theme\.js"><\/script>/);
@@ -273,12 +273,12 @@ test('without scripts every header link wraps cleanly on narrow screens, never a
   // Four firm pages, and nothing else.
   const nav = renderPage({ path: '/services', title: 'Services | Bounty Operator', description: DESCRIPTION, nav: 'services', body: html`<h1>Services</h1>` }, { has: () => true, pages: [] });
   const labels = [...nav.slice(nav.indexOf('<nav class="site-nav"'), nav.indexOf('</nav>')).matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((match) => match[1]);
-  assert.deepEqual(labels, ['Services', 'Track Record', 'Systems', 'Open Source']);
+  assert.deepEqual(labels, ['Services', 'Track Record', 'How AI Fits In', 'Open Source']);
 });
 
 test('under 960px with scripts the header is one row that stays, and Menu opens the nav sheet', async () => {
   const css = (await readFile(path.join(WEB_DIR, 'public', 'css', 'base.css'), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
-  const start = css.indexOf('@media (max-width: 59.99em) {\n  :root[data-js] .site-header {');
+  const start = css.indexOf('@media (max-width: 59.99em) {\n  :root[data-js] {\n    --header-h: 4rem;');
   assert.ok(start >= 0, 'the narrow header block');
   let depth = 0;
   let end = css.indexOf('{', start);
@@ -287,7 +287,8 @@ test('under 960px with scripts the header is one row that stays, and Menu opens 
     else if (css[end] === '}' && (depth -= 1) === 0) break;
   }
   const phone = css.slice(start, end);
-  assert.match(phone, /:root\[data-js\] \.site-header \{\s*position: sticky;\s*\}/);
+  assert.match(css, /\n\.site-header \{[^}]*position: (?:sticky|fixed);/);
+  assert.match(phone, /:root\[data-js\] \.site-header__inner \{\s*flex-wrap: nowrap;/);
   assert.match(phone, /:root\[data-js\] \.site-header__menu \{\s*display: inline-flex;\s*\}/);
   assert.match(phone, /:root\[data-js\] \.site-nav:not\(\[data-menu-open\]\) \{\s*display: none;\s*\}/);
   assert.match(phone, /:root\[data-js\] \.site-nav\[data-menu-open\] li \{\s*border-bottom: 1px solid var\(--line\);\s*\}/);
@@ -485,26 +486,26 @@ test('modulePreloads follows static imports and ignores dynamic and bare ones', 
   }
 });
 
-test('base.css declares one palette for the page and a complete dark one for what stands on ink', async () => {
+test('base.css declares a complete palette for obsidian and one for stone', async () => {
   const css = (await readFile(path.join(WEB_DIR, 'public', 'css', 'base.css'), 'utf8')).replace(/\r\n/g, '\n');
   const names = (block) => [...block.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((match) => match[1]).sort();
 
-  const page = css.match(/\n:root,\n\.theme-light \{([\s\S]*?)\n\}/);
-  const ink = css.match(/\n\.theme-dark \{([\s\S]*?)\n\}/);
-  assert.ok(page && ink, 'both palettes are present');
-  assert.ok(names(page[1]).length > 50);
-  // Whatever stands on ink finds every colour it asks for.
-  assert.deepEqual(names(ink[1]), names(page[1]));
-  assert.match(page[1], /color-scheme: light;/);
-  assert.match(page[1], /--bg: #ffffff;/);
-  assert.match(ink[1], /color-scheme: dark;/);
+  const obsidian = css.match(/\n:root,\n\.theme-dark \{([\s\S]*?)\n\}/);
+  const stone = css.match(/\n\.theme-light \{([\s\S]*?)\n\}/);
+  assert.ok(obsidian && stone, 'both palettes are present');
+  assert.ok(names(obsidian[1]).length > 50);
+  // Whatever stands on stone finds every colour it asks for.
+  assert.deepEqual(names(stone[1]), names(obsidian[1]));
+  assert.match(obsidian[1], /color-scheme: dark;/);
+  assert.match(obsidian[1], /--bg: #121411;/);
+  assert.match(stone[1], /color-scheme: light;/);
   // The site has one look: nothing follows the system's scheme or a stored choice.
-  for (const name of ['base.css', 'firm.css', 'home.css', 'workbench.css', 'landing.css', 'docs.css', 'tools.css', 'templates.css', 'account.css', 'runners.css', 'kit.css']) {
+  for (const name of ['base.css', 'firm.css', 'world.css', 'home.css', 'workbench.css', 'landing.css', 'docs.css', 'tools.css', 'templates.css', 'account.css', 'runners.css', 'kit.css']) {
     const sheet = await readFile(path.join(WEB_DIR, 'public', 'css', name), 'utf8');
     assert.doesNotMatch(sheet, /prefers-color-scheme|\[data-theme/, name);
   }
   // The theme colour in the head is the page's own.
-  assert.equal(SITE.themeColor, '#ffffff');
+  assert.equal(SITE.themeColor, '#121411');
 });
 
 test('stackTable writes the column name into every cell after the first and takes two modifiers', () => {
@@ -596,11 +597,11 @@ test('supporting page content is visible without a scroll-triggered entrance', a
   assert.doesNotMatch(css, /\.rise \{[^}]*opacity: 0/);
 });
 
-test('the motion switch: on unless the system asks for less, and the visitor\'s choice wins', async () => {
+test('the motion switch: on for everyone, until the visitor pauses it', async () => {
   const vm = await import('node:vm');
   const source = await readFile(path.join(WEB_DIR, 'public', 'theme.js'), 'utf8');
 
-  /** Runs theme.js in a page that asks for less motion or not, with or without a stored choice. */
+  /** Runs theme.js on a computer that asks for less motion or not, with or without a stored choice. */
   const page = ({ less, stored = null, storage = true }) => {
     const attributes = new Map();
     const store = new Map(stored ? [['bo-motion', stored]] : []);
@@ -632,52 +633,35 @@ test('the motion switch: on unless the system asks for less, and the visitor\'s 
     };
   };
 
-  // The attribute is set as the script runs, before anything is painted.
+  // The attribute is set as the script runs, before anything is painted. The pages tell their story by
+  // moving, so motion starts on whatever the system asks for, and one button stops all of it.
   assert.equal(page({ less: false }).motion(), 'on');
-  assert.equal(page({ less: true }).motion(), 'off');
-  // A stored choice wins over the system, both ways.
-  assert.equal(page({ less: true, stored: 'on' }).motion(), 'on');
+  assert.equal(page({ less: true }).motion(), 'on');
   assert.equal(page({ less: false, stored: 'off' }).motion(), 'off');
   // Anything else in the key is not a choice.
   assert.equal(page({ less: false, stored: 'yes' }).motion(), 'on');
 
-  // A system that asks for less motion: the button offers to play, and pressing it plays and remembers.
-  const quiet = page({ less: true });
-  quiet.ready();
-  assert.equal(quiet.button.hidden, false);
-  assert.equal(quiet.button.textContent, 'Play motion');
-  quiet.press();
-  assert.equal(quiet.motion(), 'on');
-  assert.equal(quiet.stored(), 'on');
-  assert.equal(quiet.button.textContent, 'Pause motion');
-  assert.deepEqual(quiet.events, ['motionchange:on']);
-  // Pressing again goes back to what the system asks for, and keeps nothing.
-  quiet.press();
-  assert.equal(quiet.motion(), 'off');
-  assert.equal(quiet.stored(), null);
-  assert.deepEqual(quiet.events, ['motionchange:on', 'motionchange:off']);
-
-  // A system with motion: Pause stops it and is remembered.
-  const lively = page({ less: false });
+  // Pause stops it and is remembered; Play starts it again and keeps nothing.
+  const lively = page({ less: true });
   lively.ready();
+  assert.equal(lively.button.hidden, false);
   assert.equal(lively.button.textContent, 'Pause motion');
   lively.press();
   assert.equal(lively.motion(), 'off');
   assert.equal(lively.stored(), 'off');
+  assert.equal(lively.button.textContent, 'Play motion');
+  assert.deepEqual(lively.events, ['motionchange:off']);
+  lively.press();
+  assert.equal(lively.motion(), 'on');
+  assert.equal(lively.stored(), null);
+  assert.equal(lively.button.textContent, 'Pause motion');
+  assert.deepEqual(lively.events, ['motionchange:off', 'motionchange:on']);
 
-  // With no choice stored the page follows a change of the system setting; with one, it does not.
-  const follows = page({ less: false });
-  follows.system(true);
-  assert.equal(follows.motion(), 'off');
-  const chosen = page({ less: false, stored: 'off' });
-  chosen.system(false);
-  assert.equal(chosen.motion(), 'off');
-
-  // Storage blocked: the page still follows the system, and a press still works for this page.
-  const blocked = page({ less: true, storage: false });
-  assert.equal(blocked.motion(), 'off');
-  blocked.press();
+  // Storage blocked: a press still works for this page.
+  const blocked = page({ less: false, storage: false });
   assert.equal(blocked.motion(), 'on');
+  blocked.press();
+  assert.equal(blocked.motion(), 'off');
 });
 
 test('every page reports page_seen once, after it has loaded and while it is on screen, and nothing with it', async () => {
@@ -780,7 +764,7 @@ test('every animation and transition of motion in the stylesheets waits for the 
     assert.doesNotMatch(css, /prefers-reduced-motion/, name + ' still asks the system directly');
     const rules = css.replace(/@keyframes [^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
     for (const [, selector, body] of rules.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-      if (!/(?:^|[\s;])animation(?:-name)?:\s*(?!none)/.test(body)) continue;
+      if (!/(?:^|[\s;])animation(?:-name)?:\s*(?!none\b|\s)/.test(body)) continue;
       const each = selector.trim();
       if (each.startsWith('@')) continue;
       if (INDICATORS.some((pattern) => pattern.test(each))) continue;

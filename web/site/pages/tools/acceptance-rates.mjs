@@ -173,7 +173,7 @@ ${ratesTable}
 
 ${nextAction({
   title: 'Find out which side of the rate your finding is on',
-  text: 'The triager simulation reads your draft as the programme triager, ranks the three likeliest rejection reasons, quotes the sentence that triggers each and names the evidence that flips it.',
+  text: 'The triager simulation reads your draft as the program triager, ranks the three likeliest rejection reasons, quotes the sentence that triggers each and says what evidence would answer it.',
   primary: { label: 'Simulate the triager', href: '/workbench?profile=triage#workspace' },
   secondary: { label: 'How the simulation works', href: '/triager-simulation' },
 })}

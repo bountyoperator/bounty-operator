@@ -140,7 +140,7 @@ const unratedFinding = {
     status: 'open',
     why: 'Nothing supplied states when `notifyReward` is called. The deployment plan would settle it.',
   },
-  gap: ['Deployment and funding order', 'Whether stranded ETH is in scope for the programme'],
+  gap: ['Deployment and funding order', 'Whether stranded ETH is in scope for the program'],
   next: 'Ask the operator for the funding sequence before rating this.',
 };
 
@@ -358,9 +358,9 @@ const formsSection = kitSection(
           help: 'Anything the reviewer cannot see in the files: token behaviour, deployment state, known issues.',
         })}
         ${disclosure({
-          summary: 'Paste programme rules',
+          summary: 'Paste program rules',
           hint: 'Severity table, exclusions',
-          body: html`${textarea({ id: 'kit-rules', rows: 3, placeholder: 'Paste the severity table and the out-of-scope list', attrs: { 'aria-label': 'Programme rules' } })}`,
+          body: html`${textarea({ id: 'kit-rules', rows: 3, placeholder: 'Paste the severity table and the out-of-scope list', attrs: { 'aria-label': 'Program rules' } })}`,
         })}
         ${checkbox({ id: 'kit-ack', label: 'Send the two files that contain an email address.' })}
         ${field({
@@ -644,7 +644,7 @@ const tokensSection = kitSection(
       'Ink, blue, orange, green and ochre',
       html`<ul class="swatches">
         ${swatch('text', 'Body ink')}${swatch('muted', 'Secondary ink')}${swatch('accent', 'Links')}${swatch('observed', 'What the code shows')}
-        ${swatch('scan-fill', 'The object under review')}${swatch('scan-line', 'Its outline')}${swatch('flag', 'The finding')}${swatch('flag-ink', 'The finding, as text')}
+        ${swatch('bug', 'The bug')}${swatch('bug-ink', 'The bug, as text')}${swatch('bead-day', 'A working day')}${swatch('bead-flat', 'A bead that counts for little')}
         ${swatch('accent-solid', 'Chosen control')}${swatch('gap', 'Unproven')}${swatch('gap-bg', 'Unproven fill')}
       </ul>`,
     )}
@@ -705,8 +705,8 @@ const proseSection = kitSection(
     <blockquote><p>If the path needs a step you have not run, write that step down as a gap.</p></blockquote>
     <ol>
       <li>Reproduce it locally.</li>
-      <li>Check the programme’s known issues.</li>
-      <li>Rate it against the programme’s own severity table.</li>
+      <li>Check the program’s known issues.</li>
+      <li>Rate it against the program’s own severity table.</li>
     </ol>
   </div>`,
 );

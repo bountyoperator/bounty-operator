@@ -13,7 +13,7 @@ const workflows = stackTable({
   columns: [{ label: 'Your workflow' }, { label: 'What to check' }],
   rows: [
     ['Review source files', 'Enough input space for your code, instructions and conversation, with room left for the answer.'],
-    ['Check a draft finding', 'Include the relevant code, evidence and scope. Compare whether the answer supports its claims, not just whether it agrees.'],
+    ['Check a draft finding', 'Include the relevant code, evidence and scope. See if the answer backs up its claims. Agreeing with you isn’t enough.'],
     ['Run an agent with tools', html`Choose the <strong>tools</strong> capability and a client that supports OpenAI-compatible Chat Completions. The model asks for a tool; your client runs it.`],
   ],
 });

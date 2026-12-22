@@ -1157,9 +1157,6 @@ describe('rules', () => {
     // Verdict text can wrap, and its container never widens the page.
     assert.match(base, /\.verdict--lg \{[^}]*white-space: normal;/);
     assert.match(base, /\n\.dossier \{[^}]*\boverflow: clip;[^}]*\}/);
-    // The first screen's name is one long line: its frame hides what does not fit.
-    const firm = (await readFile(new URL('../public/css/firm.css', import.meta.url), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
-    assert.match(firm, /\n\.scan__window \{[^}]*\boverflow: hidden;[^}]*\}/);
   });
 
   test('no later rule undoes the phone fixes: every stylesheet is read', async () => {
@@ -1175,8 +1172,8 @@ describe('rules', () => {
     }
     // The 44px box is set once, for a reference that stands alone; nothing gives it back to one in a sentence.
     assert.equal(all.split('padding-block: 0.8125rem').length - 1, 1);
-    // Every rule for the verdict card and for the name on the first screen keeps its edge.
-    for (const [selector, value] of [['.dossier', 'clip'], ['.scan__window', 'hidden']]) {
+    // Every rule for the verdict card keeps its edge.
+    for (const [selector, value] of [['.dossier', 'clip']]) {
       const blocks = [...all.matchAll(new RegExp(`(?:^|[\\n,])\\s*\\${selector} \\{([^}]*)\\}`, 'g'))].map((match) => match[1]);
       assert.ok(blocks.length > 0, selector);
       assert.ok(blocks.some((block) => block.includes(`overflow: ${value};`)), `${selector} clips`);

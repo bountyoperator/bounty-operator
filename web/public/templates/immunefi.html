@@ -4,57 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Immunefi bug report template (bug bounties and audit competitions) | Bounty Operator</title>
-<meta name="description" content="Immunefi report template for bug bounties and audit competitions: impact quoted from the programme, a runnable PoC, the per-report fee and what closes reports.">
+<meta name="description" content="Immunefi report template for bug bounties and audit competitions: impact quoted from the program, a runnable PoC, the per-report fee and what closes reports.">
 <link rel="canonical" href="https://bountyoperator.com/templates/immunefi">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121411">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounty Operator">
 <meta property="og:title" content="Immunefi bug report template (bug bounties and audit competitions) | Bounty Operator">
-<meta property="og:description" content="Immunefi report template for bug bounties and audit competitions: impact quoted from the programme, a runnable PoC, the per-report fee and what closes reports.">
+<meta property="og:description" content="Immunefi report template for bug bounties and audit competitions: impact quoted from the program, a runnable PoC, the per-report fee and what closes reports.">
 <meta property="og:url" content="https://bountyoperator.com/templates/immunefi">
 <meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<meta property="og:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BountyOperator">
 <meta name="twitter:creator" content="@Tradi3_">
 <meta name="twitter:title" content="Immunefi bug report template (bug bounties and audit competitions) | Bounty Operator">
-<meta name="twitter:description" content="Immunefi report template for bug bounties and audit competitions: impact quoted from the programme, a runnable PoC, the per-report fee and what closes reports.">
+<meta name="twitter:description" content="Immunefi report template for bug bounties and audit competitions: impact quoted from the program, a runnable PoC, the per-report fee and what closes reports.">
 <meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
-<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
-<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
-<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
-<link rel="manifest" href="/site.webmanifest?v=bo-v5">
+<meta name="twitter:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
+<link rel="icon" href="/favicon.ico?v=bo-v6" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v6">
+<link rel="manifest" href="/site.webmanifest?v=bo-v6">
 <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/templates.css">
 <link rel="modulepreload" href="/tools/ping.mjs" fetchpriority="low">
+<script type="module" src="/js/motion.mjs" fetchpriority="low"></script>
 <script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
 <script type="module" src="/templates/template.mjs" fetchpriority="low"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bounty Operator","item":"https://bountyoperator.com/"},{"@type":"ListItem","position":2,"name":"Report templates","item":"https://bountyoperator.com/templates"},{"@type":"ListItem","position":3,"name":"Immunefi","item":"https://bountyoperator.com/templates/immunefi"}]}</script>
 </head>
 <body>
 <!--
-THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
-COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
-TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
-FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
-FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
+THESIS: From the outside it looks fine. Every part passes its own check. The bug is where two parts meet. The site shows that with objects you can look into.
+WORLD: Travertine, brushed titanium, black metal and clear glass, by day on stone (#F4F3EE) and by night on obsidian (#121411). One acid green (#C8FF2E) for light and action, one orange (#FF5A1F) for the bug and nothing else.
+TYPE: Archivo set tight for headings, Geist for reading, Geist Mono for code. All self-hosted.
+FIRST VIEWPORT: A closed vault in the sun. The pointer looks through its wall. Scrolling opens it.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion on by default with a Pause and Play button in the footer. See DESIGN.md.
 -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap site-header__shell">
 <div class="site-header__inner">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">Systems</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">How AI Fits In</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
 <div class="site-header__actions">
-<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
-<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">Search</button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>
 <button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
 </div>
 </div>
@@ -66,7 +67,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
   <header class="page-head page-field">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Bounty Operator</a></li><li><a href="/templates">Templates</a></li><li aria-current="page">Immunefi</li></ol></nav>
     <h1>Immunefi bug report template</h1>
-    <p class="lede">Ten sections in the order Immunefi asks for them, with the impact quoted from the programme and a proof of concept that runs on a local fork. Recent audit competitions and some bug bounties charge a fee for every report, so have the draft reviewed before you pay to submit it.</p>
+    <p class="lede">Ten sections in the order Immunefi asks for them, with the impact quoted from the program and a proof of concept that runs on a local fork. Recent audit competitions and some bug bounties charge a fee for every report, so have the draft reviewed before you pay to submit it.</p>
     <div class="cluster page-head__actions">
     <button class="btn btn--primary btn--lg" type="button" data-template-copy><span class="icon icon--copy" aria-hidden="true"></span><span class="btn__label">Copy as Markdown</span></button>
     <a class="btn btn--secondary btn--lg" href="/templates/immunefi.md" download="immunefi-report-template.md"><span class="icon icon--download" aria-hidden="true"></span><span class="btn__label">Download .md</span></a>
@@ -96,8 +97,8 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <div class="tpl__label"><span class="tpl__n">01</span><span class="chip" data-tone="observed">Platform</span></div>
       <div class="tpl__content">
         <h3 class="tpl__heading">Title</h3>
-        <p class="tpl__rule">One sentence: the vulnerability class, the function, the consequence. Immunefi’s own examples follow that shape. Take the consequence from the programme’s impact list so the title and the selected impact agree.</p>
-        <div class="tpl__fill"><p><span class="slot">Vulnerability class</span> in <code><span class="slot">function</span></code> lets <span class="slot">actor</span> <span class="slot">consequence, worded as the programme words the impact</span></p></div>
+        <p class="tpl__rule">One sentence: the vulnerability class, the function, the consequence. Immunefi’s own examples follow that shape. Take the consequence from the program’s impact list so the title and the selected impact agree.</p>
+        <div class="tpl__fill"><p><span class="slot">Vulnerability class</span> in <code><span class="slot">function</span></code> lets <span class="slot">actor</span> <span class="slot">consequence, worded as the program words the impact</span></p></div>
       </div>
     </section><section class="tpl__section" id="s-intro" data-origin="platform">
       <div class="tpl__label"><span class="tpl__n">02</span><span class="chip" data-tone="observed">Platform</span></div>
@@ -110,7 +111,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <div class="tpl__label"><span class="tpl__n">03</span><span class="chip" data-tone="observed">Platform</span></div>
       <div class="tpl__content">
         <h3 class="tpl__heading">Vulnerability Details</h3>
-        <p class="tpl__rule">Pin the code. The asset has to be on the programme’s list, and the lines have to exist at the commit the deployed contract was built from. Number the attack steps and name the actor on each one.</p>
+        <p class="tpl__rule">Pin the code. The asset has to be on the program’s list, and the lines have to exist at the commit the deployed contract was built from. Number the attack steps and name the actor on each one.</p>
         <div class="tpl__fill"><ul class="tpl__list"><li>Asset in scope: <span class="slot">name and address, exactly as listed under Assets in Scope</span></li><li>Source: <span class="slot">repository URL</span> at commit <code><span class="slot">40-character commit</span></code></li><li>Location: <code><span class="slot">path/Contract.sol</span></code> lines <span class="slot">start</span>-<span class="slot">end</span>, function <code><span class="slot">name</span></code></li><li>Deployed code matches this commit: <span class="slot">how you checked: verified source, bytecode hash or release tag</span></li></ul><p>Root cause: <span class="slot">the one line or missing check that opens the path, and why the surrounding checks do not stop it</span></p><figure class="code code--wrap tpl__code"><pre class="code__pre" tabindex="0" role="region" aria-label="Vulnerability Details code (solidity)"><code><span class="code__line">{The smallest excerpt that shows the root cause, with its line numbers}
 </span></code></pre></figure><p>Attack path:</p><ol class="steps tpl__steps"><li><span class="slot">Actor</span> calls <code><span class="slot">function</span></code> with <span class="slot">concrete arguments</span>. <span class="slot">State after the call.</span></li><li><span class="slot">Actor</span> calls <code><span class="slot">function</span></code> with <span class="slot">concrete arguments</span>. <span class="slot">State after the call.</span></li><li><span class="slot">Final state: the balance, owner or record that is now wrong, with the number.</span></li></ol><p>Every step is a public call from an account that holds no role. <span class="slot">If a step needs a role, a signature or an action by the victim, name it here.</span></p></div>
       </div>
@@ -118,15 +119,15 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <div class="tpl__label"><span class="tpl__n">04</span><span class="chip" data-tone="observed">Platform</span></div>
       <div class="tpl__content">
         <h3 class="tpl__heading">Impact</h3>
-        <p class="tpl__rule">Quote the impact from the programme’s Impacts in Scope, word for word. Immunefi lists selecting an impact that does not apply as prohibited behaviour. Put the measured loss next to the quote.</p>
-        <div class="tpl__fill"><ul class="tpl__list"><li>Impact selected, quoted from the programme: &quot;<span class="slot">exact text of the impact</span>&quot;</li><li>Severity that impact sits under in the programme&#39;s table: <span class="slot">Critical, High, Medium or Low</span></li><li>Who loses: <span class="slot">users, the protocol or liquidity providers</span> lose <span class="slot">amount and token</span> of <span class="slot">total at risk at the fork block</span></li><li>Loss measured by the PoC: <span class="slot">the number from the output below</span></li><li>Recovery: <span class="slot">whether a pause, an upgrade or an admin action returns the funds, and how long that takes</span></li></ul></div>
+        <p class="tpl__rule">Quote the impact from the program’s Impacts in Scope, word for word. Immunefi lists selecting an impact that does not apply as prohibited behaviour. Put the measured loss next to the quote.</p>
+        <div class="tpl__fill"><ul class="tpl__list"><li>Impact selected, quoted from the program: &quot;<span class="slot">exact text of the impact</span>&quot;</li><li>Severity that impact sits under in the program&#39;s table: <span class="slot">Critical, High, Medium or Low</span></li><li>Who loses: <span class="slot">users, the protocol or liquidity providers</span> lose <span class="slot">amount and token</span> of <span class="slot">total at risk at the fork block</span></li><li>Loss measured by the PoC: <span class="slot">the number from the output below</span></li><li>Recovery: <span class="slot">whether a pause, an upgrade or an admin action returns the funds, and how long that takes</span></li></ul></div>
       </div>
     </section><section class="tpl__section" id="s-risk" data-origin="platform">
       <div class="tpl__label"><span class="tpl__n">05</span><span class="chip" data-tone="observed">Platform</span></div>
       <div class="tpl__content">
         <h3 class="tpl__heading">Risk Breakdown</h3>
-        <p class="tpl__rule">How hard the attack is to carry out. Immunefi asks for its own severity classification here in place of a CVSS score. Read the programme’s feasibility limits and downgrade clauses before you claim the tier.</p>
-        <div class="tpl__fill"><ul class="tpl__list"><li>Difficulty: <span class="slot">capital needed, timing, number of transactions</span></li><li>Preconditions, and how each is reached from live state: <span class="slot">list</span></li><li>Privileges or user interaction needed: <span class="slot">none, or which</span></li><li>Programme downgrade clauses checked: <span class="slot">the clause, and why it does or does not apply</span></li></ul></div>
+        <p class="tpl__rule">How hard the attack is to carry out. Immunefi asks for its own severity classification here in place of a CVSS score. Read the program’s feasibility limits and downgrade clauses before you claim the tier.</p>
+        <div class="tpl__fill"><ul class="tpl__list"><li>Difficulty: <span class="slot">capital needed, timing, number of transactions</span></li><li>Preconditions, and how each is reached from live state: <span class="slot">list</span></li><li>Privileges or user interaction needed: <span class="slot">none, or which</span></li><li>Program downgrade clauses checked: <span class="slot">the clause, and why it does or does not apply</span></li></ul></div>
       </div>
     </section><section class="tpl__section" id="s-recommendation" data-origin="platform">
       <div class="tpl__label"><span class="tpl__n">06</span><span class="chip" data-tone="observed">Platform</span></div>
@@ -157,8 +158,8 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <div class="tpl__label"><span class="tpl__n">09</span><span class="chip chip--dashed" data-tone="neutral">Added</span></div>
       <div class="tpl__content">
         <h3 class="tpl__heading">Known issues checked</h3>
-        <p class="tpl__rule">Programmes exclude issues they have acknowledged and unfixed findings from the audits they link. Name the nearest one and say why this is a different root cause.</p>
-        <div class="tpl__fill"><ul class="tpl__list"><li>Programme known issues and acknowledged risks: <span class="slot">date checked, the nearest item, why this differs</span></li><li>Audits linked by the programme: <span class="slot">report and finding id, why the root cause or the fix differs</span></li><li>Public issues, pull requests and team branches: <span class="slot">what you searched, the nearest match, the difference</span></li></ul></div>
+        <p class="tpl__rule">Programs exclude issues they have acknowledged and unfixed findings from the audits they link. Name the nearest one and say why this is a different root cause.</p>
+        <div class="tpl__fill"><ul class="tpl__list"><li>Program known issues and acknowledged risks: <span class="slot">date checked, the nearest item, why this differs</span></li><li>Audits linked by the program: <span class="slot">report and finding id, why the root cause or the fix differs</span></li><li>Public issues, pull requests and team branches: <span class="slot">what you searched, the nearest match, the difference</span></li></ul></div>
       </div>
     </section><section class="tpl__section" id="s-references" data-origin="platform">
       <div class="tpl__label"><span class="tpl__n">10</span><span class="chip" data-tone="observed">Platform</span></div>
@@ -173,7 +174,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </span><span class="code__line">&gt; Replace every {placeholder}. Delete this note before you submit.
 </span><span class="code__line">&gt; Before you submit, paste the filled draft at https://bountyoperator.com/templates/immunefi?ref=template#check for a free check.
 </span><span class="code__line">
-</span><span class="code__line"># {Vulnerability class} in `{function}` lets {actor} {consequence, worded as the programme words the impact}
+</span><span class="code__line"># {Vulnerability class} in `{function}` lets {actor} {consequence, worded as the program words the impact}
 </span><span class="code__line">
 </span><span class="code__line">## Brief/Intro
 </span><span class="code__line">
@@ -202,8 +203,8 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </span><span class="code__line">
 </span><span class="code__line">## Impact
 </span><span class="code__line">
-</span><span class="code__line">- Impact selected, quoted from the programme: &quot;{exact text of the impact}&quot;
-</span><span class="code__line">- Severity that impact sits under in the programme&#39;s table: {Critical, High, Medium or Low}
+</span><span class="code__line">- Impact selected, quoted from the program: &quot;{exact text of the impact}&quot;
+</span><span class="code__line">- Severity that impact sits under in the program&#39;s table: {Critical, High, Medium or Low}
 </span><span class="code__line">- Who loses: {users, the protocol or liquidity providers} lose {amount and token} of {total at risk at the fork block}
 </span><span class="code__line">- Loss measured by the PoC: {the number from the output below}
 </span><span class="code__line">- Recovery: {whether a pause, an upgrade or an admin action returns the funds, and how long that takes}
@@ -213,7 +214,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </span><span class="code__line">- Difficulty: {capital needed, timing, number of transactions}
 </span><span class="code__line">- Preconditions, and how each is reached from live state: {list}
 </span><span class="code__line">- Privileges or user interaction needed: {none, or which}
-</span><span class="code__line">- Programme downgrade clauses checked: {the clause, and why it does or does not apply}
+</span><span class="code__line">- Program downgrade clauses checked: {the clause, and why it does or does not apply}
 </span><span class="code__line">
 </span><span class="code__line">## Recommendation
 </span><span class="code__line">
@@ -253,8 +254,8 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </span><span class="code__line">
 </span><span class="code__line">## Known issues checked
 </span><span class="code__line">
-</span><span class="code__line">- Programme known issues and acknowledged risks: {date checked, the nearest item, why this differs}
-</span><span class="code__line">- Audits linked by the programme: {report and finding id, why the root cause or the fix differs}
+</span><span class="code__line">- Program known issues and acknowledged risks: {date checked, the nearest item, why this differs}
+</span><span class="code__line">- Audits linked by the program: {report and finding id, why the root cause or the fix differs}
 </span><span class="code__line">- Public issues, pull requests and team branches: {what you searched, the nearest match, the difference}
 </span><span class="code__line">
 </span><span class="code__line">## References
@@ -269,11 +270,11 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 
       <section class="tpl-block" aria-labelledby="closed">
         <h2 id="closed">What gets this closed on Immunefi</h2>
-        <p class="tpl-block__lede">Each reason comes from a page Immunefi publishes. The programme or contest page adds its own rules on top, and those win.</p>
+        <p class="tpl-block__lede">Each reason comes from a page Immunefi publishes. The program or contest page adds its own rules on top, and those win.</p>
         <ol class="closed"><li class="closed__item">
       <h3 class="closed__title">No PoC, or one that does not run</h3>
-      <p>Submitting without a PoC, or with an incomplete one, where the programme requires it is on Immunefi’s list of prohibited behaviour. Programme terms add that such a report gets no reward. Immunefi’s guide says what a PoC is not:</p><blockquote class="closed__quote"><p>Not a list of steps</p><footer>How to Submit Bug Reports That Get Paid, Immunefi</footer></blockquote>
-      <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://immunefi.com/rules/" target="_blank" rel="noopener noreferrer">Immunefi Rules</a>, <a class="link" href="https://immunefi.com/blog/security-guides/how-to-submit-bug-reports-that-get-paid/" target="_blank" rel="noopener noreferrer">How to Submit Bug Reports That Get Paid</a>, <a class="link" href="https://immunefi.com/bug-bounty/immunefi/information/" target="_blank" rel="noopener noreferrer">Immunefi’s own bug bounty programme terms</a></p>
+      <p>Submitting without a PoC, or with an incomplete one, where the program requires it is on Immunefi’s list of prohibited behaviour. Program terms add that such a report gets no reward. Immunefi’s guide says what a PoC is not:</p><blockquote class="closed__quote"><p>Not a list of steps</p><footer>How to Submit Bug Reports That Get Paid, Immunefi</footer></blockquote>
+      <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://immunefi.com/rules/" target="_blank" rel="noopener noreferrer">Immunefi Rules</a>, <a class="link" href="https://immunefi.com/blog/security-guides/how-to-submit-bug-reports-that-get-paid/" target="_blank" rel="noopener noreferrer">How to Submit Bug Reports That Get Paid</a>, <a class="link" href="https://immunefi.com/bug-bounty/immunefi/information/" target="_blank" rel="noopener noreferrer">Immunefi’s own bug bounty program terms</a></p>
     </li><li class="closed__item">
       <h3 class="closed__title">Testing on mainnet or a public testnet</h3>
       <p>Grounds for an immediate and permanent ban. Every PoC runs on a local fork.</p>
@@ -284,16 +285,16 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://immunefi.com/rules/" target="_blank" rel="noopener noreferrer">Immunefi Rules</a></p>
     </li><li class="closed__item">
       <h3 class="closed__title">Known issues and unfixed audit findings</h3>
-      <p>Programmes publish the issues they have acknowledged and link their audits. A finding already listed there, or left unfixed in a linked audit, is not eligible. Reporting a bug that is already public is prohibited.</p>
-      <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://immunefi.com/bug-bounty/immunefi/information/" target="_blank" rel="noopener noreferrer">Immunefi’s own bug bounty programme terms</a>, <a class="link" href="https://immunefi.com/rules/" target="_blank" rel="noopener noreferrer">Immunefi Rules</a></p>
+      <p>Programs publish the issues they have acknowledged and link their audits. A finding already listed there, or left unfixed in a linked audit, is not eligible. Reporting a bug that is already public is prohibited.</p>
+      <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://immunefi.com/bug-bounty/immunefi/information/" target="_blank" rel="noopener noreferrer">Immunefi’s own bug bounty program terms</a>, <a class="link" href="https://immunefi.com/rules/" target="_blank" rel="noopener noreferrer">Immunefi Rules</a></p>
     </li><li class="closed__item">
       <h3 class="closed__title">Default out-of-scope impacts</h3>
-      <p>Unless the programme says otherwise: attacks that need a privileged address or leaked keys, wrong data supplied by a third-party oracle, 51% and Sybil attacks, lack of liquidity, centralisation risks, and best-practice recommendations. Oracle manipulation and flash-loan attacks are not excluded by that list.</p>
+      <p>Unless the program says otherwise: attacks that need a privileged address or leaked keys, wrong data supplied by a third-party oracle, 51% and Sybil attacks, lack of liquidity, centralisation risks, and best-practice recommendations. Oracle manipulation and flash-loan attacks are not excluded by that list.</p>
       <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://immunefi.com/immunefi-vulnerability-severity-classification-system-v2-3/" target="_blank" rel="noopener noreferrer">Vulnerability Severity Classification System v2.3</a></p>
     </li><li class="closed__item">
       <h3 class="closed__title">Severity qualifiers</h3>
-      <p>Severity follows the consequence. When the exploit needs elevated privileges or uncommon user interaction, the level drops or the report is rejected. Programmes add feasibility limits of their own, such as a one-level downgrade when the attack depends on another protocol.</p>
-      <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://immunefi.com/immunefi-vulnerability-severity-classification-system-v2-3/" target="_blank" rel="noopener noreferrer">Vulnerability Severity Classification System v2.3</a>, <a class="link" href="https://immunefi.com/bug-bounty/immunefi/information/" target="_blank" rel="noopener noreferrer">Immunefi’s own bug bounty programme terms</a></p>
+      <p>Severity follows the consequence. When the exploit needs elevated privileges or uncommon user interaction, the level drops or the report is rejected. Programs add feasibility limits of their own, such as a one-level downgrade when the attack depends on another protocol.</p>
+      <p class="closed__refs"><span class="meta">Source</span> <a class="link" href="https://immunefi.com/immunefi-vulnerability-severity-classification-system-v2-3/" target="_blank" rel="noopener noreferrer">Vulnerability Severity Classification System v2.3</a>, <a class="link" href="https://immunefi.com/bug-bounty/immunefi/information/" target="_blank" rel="noopener noreferrer">Immunefi’s own bug bounty program terms</a></p>
     </li><li class="closed__item">
       <h3 class="closed__title">Placeholder and scanner reports</h3>
       <p>A vague title, few details and no reproducible steps is a placeholder submission. AI-generated or scanner output that does not show the impact on the reported asset is prohibited, and so is a second report of your own bug filed to claim another reward.</p>
@@ -311,7 +312,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 
       <section class="tpl-block" aria-labelledby="check">
         <h2 id="check">Challenge the filled draft</h2>
-        <div class="tpl-check" data-handoff data-handoff-profile="report" data-handoff-focus="Immunefi report draft. Check the impact against the programme’s Impacts in Scope, the PoC rule and the known-issue list." data-handoff-name="immunefi-report-draft.md" data-handoff-note="Draft written from the Immunefi bug report template at bountyoperator.com/templates/immunefi. Platform rules checked 2 Oct 2026." data-handoff-markers="slots">
+        <div class="tpl-check" data-handoff data-handoff-profile="report" data-handoff-focus="Immunefi report draft. Check the impact against the program’s Impacts in Scope, the PoC rule and the known-issue list." data-handoff-name="immunefi-report-draft.md" data-handoff-note="Draft written from the Immunefi bug report template at bountyoperator.com/templates/immunefi. Platform rules checked 2 Oct 2026." data-handoff-markers="slots">
     <p class="tpl-block__lede">Paste the report once every placeholder is replaced. The button below opens a review with <a class="link" href="/challenge-report">Challenge a draft report</a> selected. It checks the evidence for each claim: the impact row, the proof, the severity, the known issues. Supported claims are confirmed; gaps and counterarguments show what still needs work. You decide what to rewrite.</p>
     <div class="field"><label class="label" for="draft">Your filled draft</label><textarea class="textarea mono" id="draft" name="draft" rows="8" placeholder="Paste the report with every placeholder replaced." spellcheck="false" data-handoff-input aria-describedby="draft-help draft-state"></textarea><p class="help" id="draft-help">The draft stays in this browser. It is sent only when you run a review.</p></div>
     <p class="tpl-check__state" id="draft-state" aria-live="polite" data-handoff-state></p>
@@ -329,42 +330,42 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 
       <section class="tpl-block" aria-labelledby="sources">
         <h2 id="sources">Sources</h2>
-        <p class="tpl-block__lede">Primary sources only, read on 2 Oct 2026. Rules change. Read the programme page on the day you submit.</p>
+        <p class="tpl-block__lede">Primary sources only, read on 2 Oct 2026. Rules change. Read the program page on the day you submit.</p>
         <p class="tpl-block__lede">The Rules page, the three audit competitions and the Lombard Finance bug bounty were read again on 15 Oct 2026 for the per-report fee.</p>
         <ul class="sources"><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/rules/" target="_blank" rel="noopener noreferrer">Immunefi Rules<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/rules/" target="_blank" rel="noopener noreferrer">Immunefi <span class="nowrap">Rules<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Prohibited behaviour for whitehats and the penalties. No fee is listed.</p>
       <p class="sources__date meta">checked 15 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/blog/security-guides/how-to-submit-bug-reports-that-get-paid/" target="_blank" rel="noopener noreferrer">How to Submit Bug Reports That Get Paid<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/blog/security-guides/how-to-submit-bug-reports-that-get-paid/" target="_blank" rel="noopener noreferrer">How to Submit Bug Reports That Get <span class="nowrap">Paid<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">The report sections and what counts as a PoC.</p>
       <p class="sources__date meta">Published 10 Feb 2023 · checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/immunefi-vulnerability-severity-classification-system-v2-3/" target="_blank" rel="noopener noreferrer">Vulnerability Severity Classification System v2.3<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/immunefi-vulnerability-severity-classification-system-v2-3/" target="_blank" rel="noopener noreferrer">Vulnerability Severity Classification System <span class="nowrap">v2.3<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Impact levels, default out-of-scope impacts, prohibited activities.</p>
       <p class="sources__date meta">checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/bug-bounty/immunefi/information/" target="_blank" rel="noopener noreferrer">Immunefi’s own bug bounty programme terms<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
-      <p class="sources__note">A live example of programme terms: PoC requirement, known issues, previous audits, feasibility limits.</p>
+      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/bug-bounty/immunefi/information/" target="_blank" rel="noopener noreferrer">Immunefi’s own bug bounty program <span class="nowrap">terms<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
+      <p class="sources__note">A live example of program terms: PoC requirement, known issues, previous audits, feasibility limits.</p>
       <p class="sources__date meta">Updated 9 Sep 2026 · checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/audit-competition/audit-competition-ens/information/" target="_blank" rel="noopener noreferrer">Audit Competition | ENS<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/audit-competition/audit-competition-ens/information/" target="_blank" rel="noopener noreferrer">Audit Competition | <span class="nowrap">ENS<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Submission Fees: a fee on each report, set and managed by Immunefi and shown at submission, and a fee to start a mediation.</p>
       <p class="sources__date meta">Started 18 Aug 2026 · checked 15 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-firelight-1/information/" target="_blank" rel="noopener noreferrer">Firelight Audit Competition<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-firelight-1/information/" target="_blank" rel="noopener noreferrer">Firelight Audit <span class="nowrap">Competition<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">The same Submission Fees section, word for word.</p>
       <p class="sources__date meta">Started 12 Aug 2026 · checked 15 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-quantus/information/" target="_blank" rel="noopener noreferrer">Quantus Audit Competition<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/audit-competition/audit-comp-quantus/information/" target="_blank" rel="noopener noreferrer">Quantus Audit <span class="nowrap">Competition<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">The same Submission Fees section, word for word.</p>
       <p class="sources__date meta">Started 12 Aug 2026 · checked 15 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/bug-bounty/lombard-finance/information/" target="_blank" rel="noopener noreferrer">Lombard Finance Bug Bounty<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://immunefi.com/bug-bounty/lombard-finance/information/" target="_blank" rel="noopener noreferrer">Lombard Finance Bug <span class="nowrap">Bounty<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">A non-refundable fee on every report, at every severity, collected by Immunefi and not paid to the project.</p>
       <p class="sources__date meta">Updated 11 Sep 2026 · checked 15 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://immunefisupport.zendesk.com/hc/en-us/articles/9946217628561-Proof-of-Concept-PoC-Guidelines-and-Rules" target="_blank" rel="noopener noreferrer">Proof of Concept (PoC) Guidelines and Rules<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://immunefisupport.zendesk.com/hc/en-us/articles/9946217628561-Proof-of-Concept-PoC-Guidelines-and-Rules" target="_blank" rel="noopener noreferrer">Proof of Concept (PoC) Guidelines and <span class="nowrap">Rules<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Help-centre article behind an Immunefi sign-in. Linked for reference. Nothing on this page is taken from it.</p>
       <p class="sources__date meta">checked 2 Oct 2026</p>
     </li></ul>
@@ -390,11 +391,11 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <footer class="site-footer theme-dark">
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<p class="site-footer__promise">Direct security audits, proved with code.</p>
-<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<p class="site-footer__promise">Smart contract audits, with a test for every serious finding.</p>
+<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
 </div>
-<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">How AI fits in</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
 <nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
 </div>
 <div class="wrap">

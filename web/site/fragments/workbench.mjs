@@ -239,7 +239,7 @@ ${button({ label: 'Cancel', id: `wb-${name}-cancel`, variant: 'quiet', size: 'sm
   const gauntlet = html`<details class="disclosure">
 <summary class="disclosure__summary">Eight-stage review ${statusChip('operator')}</summary>
 <div class="disclosure__body">
-<p class="wb-lead rn-lead">Eight stages on one finding, each reading the ones before it. The gates that end a report run first.</p>
+<p class="wb-lead rn-lead">Eight stages on one finding. Each one reads what the earlier ones found, and the quick checks that can end a report come first.</p>
 <ol class="rn-pipe" id="wb-gauntlet-stages" aria-label="Gauntlet stages"></ol>
 <div class="rn-note" id="wb-gauntlet-note"></div>
 <div class="wb-actions" id="wb-gauntlet-actions">

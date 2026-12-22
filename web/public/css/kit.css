@@ -149,20 +149,20 @@
   --swatch: var(--observed);
 }
 
-.swatch[data-token="flag"] {
-  --swatch: var(--flag);
+.swatch[data-token="bug"] {
+  --swatch: var(--bug);
 }
 
-.swatch[data-token="flag-ink"] {
-  --swatch: var(--flag-ink);
+.swatch[data-token="bug-ink"] {
+  --swatch: var(--bug-ink);
 }
 
-.swatch[data-token="scan-fill"] {
-  --swatch: var(--scan-fill);
+.swatch[data-token="bead-day"] {
+  --swatch: var(--bead-day);
 }
 
-.swatch[data-token="scan-line"] {
-  --swatch: var(--scan-line);
+.swatch[data-token="bead-flat"] {
+  --swatch: var(--bead-flat);
 }
 
 .swatch[data-token="rule"] {

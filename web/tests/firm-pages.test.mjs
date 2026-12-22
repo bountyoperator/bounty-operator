@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { renderSite, scanTags } from '../../scripts/build-site.mjs';
 import { BUDGET_ALIASES, ENGAGEMENT_LABELS, readScopeQuery } from '../public/intake/audit-request.mjs';
 import { ENTRIES, search } from '../public/js/cmdk.mjs';
+import { raw, textOf as words } from '../site/components.mjs';
 import { auditRequestForm } from '../site/fragments/audit-request.mjs';
 import { COMPETITIONS, FINDINGS } from '../site/findings.mjs';
 import { OFFERS } from '../site/offers.mjs';
@@ -26,13 +27,7 @@ const pages = new Map([...outputs].filter(([file]) => file.endsWith('.html')).ma
 const tagsOf = new Map([...pages].map(([route, markup]) => [route, scanTags(markup)]));
 const idsOf = new Map([...tagsOf].map(([route, tags]) => [route, new Set(tags.map((tag) => tag.attributes.get('id')).filter(Boolean))]));
 
-const textOf = (markup) => markup
-  .replace(/<script[\s\S]*?<\/script>/g, ' ')
-  .replace(/<[^>]+>/g, ' ')
-  .replace(/&amp;/g, '&')
-  .replace(/&#39;/g, "'")
-  .replace(/&quot;/g, '"')
-  .replace(/\s+/g, ' ');
+const textOf = (markup) => words(raw(markup));
 /** "$4,500", without the comma that ends its clause. */
 const AMOUNT = /(?<!US)\$\d{1,3}(?:,\d{3})*/;
 const AMOUNTS = new RegExp(AMOUNT, 'g');
@@ -88,13 +83,14 @@ test('the four audits are printed with one price, size and time wherever they st
   for (const offer of OFFERS) {
     for (const route of ['/', '/services']) {
       const text = textOf(mainOf(route));
-      for (const fact of [offer.name, offer.for, offer.price, offer.size, offer.time]) {
+      // The home page leaves the size to /services, which every row of its list leads to.
+      for (const fact of [offer.name, offer.for, offer.price, offer.time, ...(route === '/' ? [] : [offer.size])]) {
         // /services gives the range, which starts at the price.
         const shown = fact === offer.price && route === '/services' ? offer.range : fact;
         assert.ok(text.includes(shown), `${route}: ${offer.name}: ${shown}`);
       }
     }
-    assert.ok(textOf(mainOf('/pricing')).includes(offer.price), `/pricing: ${offer.name}`);
+    for (const fact of [offer.name, offer.for, offer.size, offer.time, offer.range, offer.note ?? '']) assert.ok(textOf(mainOf('/pricing')).includes(fact), `/pricing: ${offer.name}: ${fact}`);
     assert.ok(idsOf.get('/services').has(offer.anchor), offer.anchor);
     // "From $4,500" is the low end of "$4,500 to $7,500".
     assert.equal(AMOUNT.exec(offer.price)[0], AMOUNT.exec(offer.range)[0], offer.name);

@@ -40,7 +40,7 @@ ${localLine()}
 
 ${nextAction({
   title: 'Want an AI review?',
-  text: 'Add your draft and supporting files. Get a verdict and next steps.',
+  text: 'Add your draft and its files, and a model tells you what to fix.',
   primary: { label: 'Review my report', href: '/workbench?profile=report#workspace' },
   secondary: { label: 'Report guide', href: '/guide' },
 })}`;

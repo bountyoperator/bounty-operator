@@ -59,7 +59,7 @@ function platformPage(platform) {
 
       <section class="tpl-block" aria-labelledby="closed">
         <h2 id="closed">What gets this closed on ${platform.name}</h2>
-        <p class="tpl-block__lede">${platform.closedNote ?? html`Each reason comes from a page ${platform.name} publishes. The programme or contest page adds its own rules on top, and those win.`}</p>
+        <p class="tpl-block__lede">${platform.closedNote ?? html`Each reason comes from a page ${platform.name} publishes. The program or contest page adds its own rules on top, and those win.`}</p>
         ${closedList(platform)}
       </section>
 
@@ -87,7 +87,7 @@ function platformPage(platform) {
 
       <section class="tpl-block" aria-labelledby="sources">
         <h2 id="sources">Sources</h2>
-        <p class="tpl-block__lede">${platform.sourcesLede ?? `Primary sources only, read on ${checked.label}. Rules change. Read the programme page on the day you submit.`}</p>
+        <p class="tpl-block__lede">${platform.sourcesLede ?? `Primary sources only, read on ${checked.label}. Rules change. Read the program page on the day you submit.`}</p>
         ${platform.sourcesNote && html`<p class="tpl-block__lede">${platform.sourcesNote}</p>`}
         ${sourceList(
           platform.sources.map((source) => ({ ...source, note: html`${plain(source.note)}` })),

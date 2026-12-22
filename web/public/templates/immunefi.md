@@ -2,7 +2,7 @@
 > Replace every {placeholder}. Delete this note before you submit.
 > Before you submit, paste the filled draft at https://bountyoperator.com/templates/immunefi?ref=template#check for a free check.
 
-# {Vulnerability class} in `{function}` lets {actor} {consequence, worded as the programme words the impact}
+# {Vulnerability class} in `{function}` lets {actor} {consequence, worded as the program words the impact}
 
 ## Brief/Intro
 
@@ -31,8 +31,8 @@ Every step is a public call from an account that holds no role. {If a step needs
 
 ## Impact
 
-- Impact selected, quoted from the programme: "{exact text of the impact}"
-- Severity that impact sits under in the programme's table: {Critical, High, Medium or Low}
+- Impact selected, quoted from the program: "{exact text of the impact}"
+- Severity that impact sits under in the program's table: {Critical, High, Medium or Low}
 - Who loses: {users, the protocol or liquidity providers} lose {amount and token} of {total at risk at the fork block}
 - Loss measured by the PoC: {the number from the output below}
 - Recovery: {whether a pause, an upgrade or an admin action returns the funds, and how long that takes}
@@ -42,7 +42,7 @@ Every step is a public call from an account that holds no role. {If a step needs
 - Difficulty: {capital needed, timing, number of transactions}
 - Preconditions, and how each is reached from live state: {list}
 - Privileges or user interaction needed: {none, or which}
-- Programme downgrade clauses checked: {the clause, and why it does or does not apply}
+- Program downgrade clauses checked: {the clause, and why it does or does not apply}
 
 ## Recommendation
 
@@ -82,8 +82,8 @@ After the fix: {the same test on the patched build, and its failing line}
 
 ## Known issues checked
 
-- Programme known issues and acknowledged risks: {date checked, the nearest item, why this differs}
-- Audits linked by the programme: {report and finding id, why the root cause or the fix differs}
+- Program known issues and acknowledged risks: {date checked, the nearest item, why this differs}
+- Audits linked by the program: {report and finding id, why the root cause or the fix differs}
 - Public issues, pull requests and team branches: {what you searched, the nearest match, the difference}
 
 ## References

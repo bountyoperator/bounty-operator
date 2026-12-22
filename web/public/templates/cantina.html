@@ -6,8 +6,8 @@
 <title>Cantina finding report template | Bounty Operator</title>
 <meta name="description" content="Cantina finding template in Markdown: impact and likelihood stated separately, a PoC that compiles on the audit branch, and the rules that invalidate findings.">
 <link rel="canonical" href="https://bountyoperator.com/templates/cantina">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121411">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounty Operator">
 <meta property="og:title" content="Cantina finding report template | Bounty Operator">
@@ -16,45 +16,46 @@
 <meta property="og:image" content="https://bountyoperator.com/social-firm-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
+<meta property="og:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BountyOperator">
 <meta name="twitter:creator" content="@Tradi3_">
 <meta name="twitter:title" content="Cantina finding report template | Bounty Operator">
 <meta name="twitter:description" content="Cantina finding template in Markdown: impact and likelihood stated separately, a PoC that compiles on the audit branch, and the rules that invalidate findings.">
 <meta name="twitter:image" content="https://bountyoperator.com/social-firm-v1.png">
-<meta name="twitter:image:alt" content="Bounty Operator: smart contract audits that catch what looks correct. The page shows yourname.eth. The wallet signs the same name with an invisible character before the dot.">
-<link rel="icon" href="/favicon.ico?v=bo-v5" sizes="48x48">
-<link rel="icon" href="/icon.svg?v=bo-v5" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v5">
-<link rel="manifest" href="/site.webmanifest?v=bo-v5">
+<meta name="twitter:image:alt" content="Bounty Operator: I audit smart contracts and prove the bugs I find. A tall vault cut open at night, with one green line of light through its glass chambers.">
+<link rel="icon" href="/favicon.ico?v=bo-v6" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=bo-v6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bo-v6">
+<link rel="manifest" href="/site.webmanifest?v=bo-v6">
 <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/red-hat-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/templates.css">
 <link rel="modulepreload" href="/tools/ping.mjs" fetchpriority="low">
+<script type="module" src="/js/motion.mjs" fetchpriority="low"></script>
 <script type="module" src="/js/cmdk.mjs" fetchpriority="low"></script>
 <script type="module" src="/templates/template.mjs" fetchpriority="low"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bounty Operator","item":"https://bountyoperator.com/"},{"@type":"ListItem","position":2,"name":"Report templates","item":"https://bountyoperator.com/templates"},{"@type":"ListItem","position":3,"name":"Cantina","item":"https://bountyoperator.com/templates/cantina"}]}</script>
 </head>
 <body>
 <!--
-THESIS: The bugs that matter hide where two correct parts disagree. The site shows real ones, taken from published reports, at a size you can count.
-COLOUR: White ground, blue-black ink (#0A1730), translucent scanner blue for what a thing is made of, one orange (#FF7A1A) for the finding, green for a passing check. Nothing else is coloured.
-TYPE: Archivo set wide for headings and at text width for reading; Red Hat Mono for code and for anything read character by character. Both self-hosted.
-FIRST VIEWPORT: One name, twice: as the page shows it, and as the wallet signs it, with the hidden character lit.
-FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion that follows the system setting with a Pause and Play button in the footer. See DESIGN.md.
+THESIS: From the outside it looks fine. Every part passes its own check. The bug is where two parts meet. The site shows that with objects you can look into.
+WORLD: Travertine, brushed titanium, black metal and clear glass, by day on stone (#F4F3EE) and by night on obsidian (#121411). One acid green (#C8FF2E) for light and action, one orange (#FF5A1F) for the bug and nothing else.
+TYPE: Archivo set tight for headings, Geist for reading, Geist Mono for code. All self-hosted.
+FIRST VIEWPORT: A closed vault in the sun. The pointer looks through its wall. Scrolling opens it.
+FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, motion on by default with a Pause and Play button in the footer. See DESIGN.md.
 -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap site-header__shell">
 <div class="site-header__inner">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">Systems</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/services">Services</a></li><li><a href="/work">Track Record</a></li><li><a href="/systems">How AI Fits In</a></li><li><a href="/open-source" aria-current="page">Open Source</a></li></ul></nav>
 <div class="site-header__actions">
-<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K"><span class="icon icon--search" aria-hidden="true"></span></button>
-<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span></a>
+<button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">Search</button>
+<a class="btn btn--primary btn--sm site-header__cta" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a>
 <button class="btn btn--quiet btn--icon site-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="menu-bars" aria-hidden="true"><span class="menu-bar menu-bar--top"></span><span class="menu-bar menu-bar--bot"></span></span><span class="visually-hidden">Menu</span></button>
 </div>
 </div>
@@ -126,7 +127,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <div class="tpl__content">
         <h3 class="tpl__heading">Likelihood Explanation</h3>
         <p class="tpl__rule">Who triggers it and what it takes. Any user at any time is High. Capital, planning or other users’ actions is Medium. Rare conditions or admin action is Low, and a finding that needs admin access is capped at Low.</p>
-        <div class="tpl__fill"><p>Likelihood: <span class="slot">High, Medium or Low</span>. <span class="slot">Who triggers it, what they need, and how each precondition is reached from the current state.</span></p><p>Severity claimed: <span class="slot">High, Medium or Low</span>, from the matrix on <span class="slot">the competition or programme page you used</span>.</p></div>
+        <div class="tpl__fill"><p>Likelihood: <span class="slot">High, Medium or Low</span>. <span class="slot">Who triggers it, what they need, and how each precondition is reached from the current state.</span></p><p>Severity claimed: <span class="slot">High, Medium or Low</span>, from the matrix on <span class="slot">the competition or program page you used</span>.</p></div>
       </div>
     </section><section class="tpl__section" id="s-poc" data-origin="platform">
       <div class="tpl__label"><span class="tpl__n">06</span><span class="chip" data-tone="observed">Platform</span></div>
@@ -158,7 +159,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
       <div class="tpl__content">
         <h3 class="tpl__heading">Known issues checked</h3>
         <p class="tpl__rule">A finding acknowledged in a previous report is invalid, and so is one the team already knows about. The competition README is the reference for how the protocol is meant to behave.</p>
-        <div class="tpl__fill"><ul class="tpl__list"><li>Competition README or programme page, known issues: <span class="slot">the nearest item, why this differs</span></li><li>Previous reports on this code: <span class="slot">report and finding id, why the root cause differs</span></li><li>Intended behaviour per the README: <span class="slot">the sentence that shows this is not by design</span></li></ul></div>
+        <div class="tpl__fill"><ul class="tpl__list"><li>Competition README or program page, known issues: <span class="slot">the nearest item, why this differs</span></li><li>Previous reports on this code: <span class="slot">report and finding id, why the root cause differs</span></li><li>Intended behaviour per the README: <span class="slot">the sentence that shows this is not by design</span></li></ul></div>
       </div>
     </section>
     <div class="tpl__source" data-template-source>
@@ -197,7 +198,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </span><span class="code__line">
 </span><span class="code__line">Likelihood: {High, Medium or Low}. {Who triggers it, what they need, and how each precondition is reached from the current state.}
 </span><span class="code__line">
-</span><span class="code__line">Severity claimed: {High, Medium or Low}, from the matrix on {the competition or programme page you used}.
+</span><span class="code__line">Severity claimed: {High, Medium or Low}, from the matrix on {the competition or program page you used}.
 </span><span class="code__line">
 </span><span class="code__line">## Proof of Concept
 </span><span class="code__line">
@@ -235,7 +236,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 </span><span class="code__line">
 </span><span class="code__line">## Known issues checked
 </span><span class="code__line">
-</span><span class="code__line">- Competition README or programme page, known issues: {the nearest item, why this differs}
+</span><span class="code__line">- Competition README or program page, known issues: {the nearest item, why this differs}
 </span><span class="code__line">- Previous reports on this code: {report and finding id, why the root cause differs}
 </span><span class="code__line">- Intended behaviour per the README: {the sentence that shows this is not by design}
 </span></code></pre></figure></div></details>
@@ -245,7 +246,7 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 
       <section class="tpl-block" aria-labelledby="closed">
         <h2 id="closed">What gets this closed on Cantina</h2>
-        <p class="tpl-block__lede">Each reason comes from a page Cantina publishes. The programme or contest page adds its own rules on top, and those win.</p>
+        <p class="tpl-block__lede">Each reason comes from a page Cantina publishes. The program or contest page adds its own rules on top, and those win.</p>
         <ol class="closed"><li class="closed__item">
       <h3 class="closed__title">High or Medium without a coded PoC</h3>
       <p>By default every competition has a mandatory PoC rule: High and Medium submissions carry a coded PoC before the competition ends. Researchers with a reputation score of 80 or above are exempt, and so are missing-function findings. The bar for the PoC is one sentence:</p><blockquote class="closed__quote"><p>the PoC must compile and demonstrate the impact of the issue</p><footer>Competition Finding Severity Criteria, Cantina</footer></blockquote>
@@ -301,38 +302,38 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 
       <section class="tpl-block" aria-labelledby="sources">
         <h2 id="sources">Sources</h2>
-        <p class="tpl-block__lede">Primary sources only, read on 2 Oct 2026. Rules change. Read the programme page on the day you submit.</p>
+        <p class="tpl-block__lede">Primary sources only, read on 2 Oct 2026. Rules change. Read the program page on the day you submit.</p>
         
         <ul class="sources"><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/researchers/participation/submission-guidelines" target="_blank" rel="noopener noreferrer">Submission Guidelines<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/researchers/participation/submission-guidelines" target="_blank" rel="noopener noreferrer">Submission <span class="nowrap">Guidelines<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Form fields, PoC validity criteria, duplication rules, capped severities.</p>
       <p class="sources__date meta">checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/standards/severity/competition" target="_blank" rel="noopener noreferrer">Competition Finding Severity Criteria<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/standards/severity/competition" target="_blank" rel="noopener noreferrer">Competition Finding Severity <span class="nowrap">Criteria<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Severity matrix, mandatory PoC rule, acknowledged findings.</p>
       <p class="sources__date meta">checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/standards/severity/bug-bounty" target="_blank" rel="noopener noreferrer">Bug Bounty Severity Classification<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/standards/severity/bug-bounty" target="_blank" rel="noopener noreferrer">Bug Bounty Severity <span class="nowrap">Classification<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Bounty severity levels and the out-of-scope list.</p>
       <p class="sources__date meta">checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/researchers/participation/examples" target="_blank" rel="noopener noreferrer">Finding Submission Examples<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/researchers/participation/examples" target="_blank" rel="noopener noreferrer">Finding Submission <span class="nowrap">Examples<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">The five things a good finding explains.</p>
       <p class="sources__date meta">checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/researchers/participation/competitions" target="_blank" rel="noopener noreferrer">Competition Participation<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/researchers/participation/competitions" target="_blank" rel="noopener noreferrer">Competition <span class="nowrap">Participation<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Statuses, scoring, escalation, off-platform contact.</p>
       <p class="sources__date meta">checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/standards/judging" target="_blank" rel="noopener noreferrer">Judging Processes<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/standards/judging" target="_blank" rel="noopener noreferrer">Judging <span class="nowrap">Processes<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">Points, duplicate scaling, the escalation penalty.</p>
       <p class="sources__date meta">checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/researchers/participation/bug-bounty-statuses" target="_blank" rel="noopener noreferrer">Bug Bounty Finding Statuses<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/researchers/participation/bug-bounty-statuses" target="_blank" rel="noopener noreferrer">Bug Bounty Finding <span class="nowrap">Statuses<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">What Duplicate, Rejected and Spam mean on a bounty.</p>
       <p class="sources__date meta">checked 2 Oct 2026</p>
     </li><li class="sources__item">
-      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/researchers/participation/deposits" target="_blank" rel="noopener noreferrer">Deposits for Bounty Submissions<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
+      <p class="sources__link"><a class="link link--external" href="https://docs.cantina.security/researchers/participation/deposits" target="_blank" rel="noopener noreferrer">Deposits for Bounty <span class="nowrap">Submissions<span class="icon icon--arrow-up-right" aria-hidden="true"></span></span></a></p>
       <p class="sources__note">When a deposit is refunded and when it is slashed.</p>
       <p class="sources__date meta">checked 2 Oct 2026</p>
     </li></ul>
@@ -358,11 +359,11 @@ FINISH: Strict CSP (no inline styles or scripts), text contrast at WCAG 2.2 AA, 
 <footer class="site-footer theme-dark">
 <div class="wrap site-footer__grid">
 <div class="site-footer__brand">
-<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#0a1730" stroke="#0a1730" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="none" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#ffffff" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#ff7a1a" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
-<p class="site-footer__promise">Direct security audits, proved with code.</p>
-<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span></a></p>
+<a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="brand__tile" x="0.75" y="0.75" width="62.5" height="62.5" rx="5.25" fill="#121411" stroke="#2f332c" stroke-width="1.5"/><path class="brand__rim" d="M7 1.75H57" fill="none" stroke="rgba(244, 243, 238, 0.19)" stroke-width="1" stroke-linecap="round"/><path class="brand__glyph" fill="#f4f3ee" fill-rule="evenodd" d="M11 13H17.6V26.2C19.3 25.1 21.5 24.5 23.9 24.5C30.7 24.5 35.5 29.9 35.5 37.5C35.5 45.1 30.7 50.5 23.9 50.5C21.3 50.5 19.1 49.7 17.4 48.2V50H11V13ZM23.4 30.5C19.8 30.5 17.5 33.3 17.5 37.5C17.5 41.7 19.8 44.5 23.4 44.5C26.9 44.5 29 41.7 29 37.5C29 33.3 26.9 30.5 23.4 30.5Z"/><path class="brand__slash" fill="#c8ff2e" d="M46.2 13H53L43.8 50.5H37L46.2 13Z"/></svg><span class="brand__name">Bounty Operator</span></a>
+<p class="site-footer__promise">Smart contract audits, with a test for every serious finding.</p>
+<p class="site-footer__cta"><a class="btn btn--primary" href="/contact"><span class="btn__label">Request an audit</span><span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></p>
 </div>
-<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">Systems</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
+<nav class="site-footer__col" aria-label="Firm"><h2 class="site-footer__title">Firm</h2><ul><li><a href="/services">Services</a></li><li><a href="/work">Track record</a></li><li><a href="/systems">How AI fits in</a></li><li><a href="/contact">Request an audit</a></li><li><a href="/security">Security</a></li><li><a href="https://github.com/bountyoperator/bounty-operator" target="_blank" rel="noopener noreferrer">GitHub<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li><li><a href="https://x.com/BountyOperator" target="_blank" rel="noopener noreferrer">Updates on X<span class="icon icon--arrow-up-right" aria-hidden="true"></span></a></li></ul></nav>
 <nav class="site-footer__col" aria-label="Open source &amp; legal"><h2 class="site-footer__title">Open source &amp; legal</h2><ul><li><a href="/open-source">Open source &amp; skills</a></li><li><a href="/tools">Free tools</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/licenses">Licences</a></li><li><a href="/support">Support</a></li></ul></nav>
 </div>
 <div class="wrap">

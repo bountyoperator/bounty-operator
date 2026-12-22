@@ -5,35 +5,35 @@
   "start_url": "/",
   "scope": "/",
   "display": "minimal-ui",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#121411",
+  "theme_color": "#121411",
   "icons": [
     {
-      "src": "/icon-192.png?v=bo-v5",
+      "src": "/icon-192.png?v=bo-v6",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png?v=bo-v5",
+      "src": "/icon-512.png?v=bo-v6",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-192.png?v=bo-v5",
+      "src": "/icon-192.png?v=bo-v6",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon-512.png?v=bo-v5",
+      "src": "/icon-512.png?v=bo-v6",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon.svg?v=bo-v5",
+      "src": "/icon.svg?v=bo-v6",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

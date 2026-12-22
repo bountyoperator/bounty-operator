@@ -1,4 +1,4 @@
-// The site search: Ctrl K, Cmd K, or the magnifier in the header.
+// The site search: Ctrl K, Cmd K, or Search in the header.
 //
 // The list is built with createElement and textContent, so nothing that is
 // typed or listed is ever read as markup, and nothing is stored.
@@ -7,7 +7,7 @@
 export const ENTRIES = Object.freeze([
   { label: 'Services and prices', hint: 'Four kinds of audit, each at a fixed price', href: '/services', words: 'pricing cost quote offer' },
   { label: 'Request an audit', hint: 'You get a fixed price within 24 hours', href: '/contact', words: 'contact quote scope book hire email' },
-  { label: 'PR and diff sprint', hint: 'From $4,500, 3 to 5 working days', href: '/services#tier-sprint', words: 'pull request hotfix feature hook fast price' },
+  { label: 'Pull request audit', hint: 'From $4,500, 3 to 5 working days', href: '/services#tier-sprint', words: 'pr diff sprint hotfix feature hook fast price' },
   { label: 'Pre-contest audit', hint: 'From $9,500, 5 to 8 working days', href: '/services#pre-contest', words: 'bounty readiness immunefi cantina sherlock price' },
   { label: 'Full protocol audit', hint: 'From $18,000, 2 to 3 weeks', href: '/services#tier-core', words: 'smart contract solidity rust zk price' },
   { label: 'Monthly retainer', hint: 'From $6,500 / month, up to 25 hours a month', href: '/services#tier-retainer', words: 'ongoing subscription price' },

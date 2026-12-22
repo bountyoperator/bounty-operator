@@ -2,7 +2,7 @@
 // report land, and the eight-stage gauntlet.
 //
 // Depth is fixed by .local/build/PUBLIC-METHOD.md. For each check the page
-// gives its name, the one question it asks, why reports die on it and the
+// gives its name, the one question it asks, why reports fail it and the
 // verdict it leads to. For each gauntlet stage: its name, its question and the
 // names of what it outputs. How a check is executed is the hosted product and
 // is not described here.
@@ -13,6 +13,7 @@ import {
   CHECKS,
   GAUNTLET_EXAMPLE,
   LASTMOD,
+  QUESTIONS,
   RECORD_CLAIM,
   STYLES,
   checksRunLine,
@@ -29,7 +30,7 @@ import {
 } from './_shared.mjs';
 
 const PATH = '/method';
-const TITLE = 'The twelve checks behind each verdict';
+const TITLE = 'Twelve checks to run on a report before you file it';
 
 // ---------------------------------------------------------------------------
 // The twelve checks (the data is CHECKS in _shared.mjs)
@@ -45,12 +46,12 @@ function checkCard(check) {
   return html`
 <article class="finding check-card" id="${id}" aria-labelledby="${id}-title">
   <header class="finding__head">
-    <div class="finding__tags"><span class="finding__id">Check ${number}</span></div>
-    <h3 class="finding__title" id="${id}-title">${check.name}</h3>
+    <div class="finding__tags"><span class="finding__id">Check ${number}: ${check.name}</span></div>
+    <h3 class="finding__title" id="${id}-title">${QUESTIONS[check.n]}</h3>
   </header>
   <dl class="finding__rows">
     ${rail('observed', html`<p class="check-card__asks">${check.asks}</p>`, { label: 'Asks' })}
-    ${rail('gap', html`<p>${check.why}</p>`, { label: 'Why it kills' })}
+    ${rail('gap', html`<p>${check.why}</p>`, { label: 'Why reports fail' })}
     ${rail('next', html`<p class="check-card__leads">${leadChips(check)}</p>`, { label: 'Leads to' })}
   </dl>
 </article>`;
@@ -60,7 +61,7 @@ const checksIndex = html`
 <nav class="toc" aria-label="The twelve checks">
   <p class="meta">The twelve checks</p>
   <ol class="toc__list">${CHECKS.map(
-    (check) => html`<li><a href="#check-${check.n}"><span class="toc__n">${String(check.n).padStart(2, '0')}</span>${check.name}</a></li>`,
+    (check) => html`<li><a href="#check-${check.n}"><span class="toc__n">${String(check.n).padStart(2, '0')}</span>${QUESTIONS[check.n]}</a></li>`,
   )}</ol>
 </nav>`;
 
@@ -73,13 +74,13 @@ function checkRefs(numbers) {
 }
 
 const CLOSURES = [
-  ['Out of scope', 'The file is not in the scoped asset, the revision is not the deployed one, or an exclusion names the bug class.', [4, 5]],
-  ['Intended behaviour', 'A comment, a project test or the introducing commit describes the behaviour as the design.', [3]],
-  ['Trusted role or user error', 'A decisive step is performed by an admin, an operator or the victim.', [1]],
-  ['Duplicate or known issue', 'A known issue, an audit note, a branch, a pull request or your own earlier report has the same root cause or the same fix.', [6, 7, 12]],
-  ['Impact not demonstrated', 'The proof shows the bug and never asserts the loss, a mock performs the deciding step, or the starting state has no public route.', [8, 9]],
-  ['Severity downgraded', 'The loss is recoverable, or the body argues a lower row than the one selected.', [10]],
-  ['Incomplete submission', 'The stored submission is missing the proof, or the form says one thing and the body another.', [11]],
+  ['Out of scope', 'The file isn’t in scope, the version isn’t the live one, or the rules exclude this kind of bug.', [4, 5]],
+  ['Intended behaviour', 'A comment, a test or a commit message says it was built to work this way.', [3]],
+  ['Trusted role or user error', 'An admin, an operator or the victim has to do the deciding step.', [1]],
+  ['Duplicate or known issue', 'A known issue, an audit note, a branch, a pull request or one of your own reports has the same cause or the same fix.', [6, 7, 12]],
+  ['Impact not demonstrated', 'The test shows the bug but not the loss, a mock does the deciding step, or nobody can get the live contract into the starting state.', [8, 9]],
+  ['Severity downgraded', 'The project can recover the loss, or the text argues for a lower row than the one picked.', [10]],
+  ['Incomplete submission', 'The proof is missing from the saved report, or the form says one thing and the text another.', [11]],
 ];
 
 const closureList = html`
@@ -95,13 +96,13 @@ const closureList = html`
 // ---------------------------------------------------------------------------
 
 const LANDS = [
-  { text: 'An executed proof with its command and output, plus a control case.', checks: [3, 8] },
-  { text: 'A final assertion on the object the impact row names: a balance, an owner, a stored record.', checks: [4, 8] },
-  { text: 'The exact code location on a pinned revision, and a concrete fix.', checks: [5] },
-  { text: 'A title that states mechanism and consequence in one sentence, with numbered attack steps kept separate from test code.', checks: [1] },
-  { text: 'Limits and non-claims stated by the author, with the nearest known issue named and distinguished.', checks: [6] },
-  { text: 'The impact row quoted verbatim.', checks: [4, 10] },
-  { text: 'Filed within hours of reproduction, with variants folded into one report.', checks: [7, 12] },
+  { text: 'A test you ran yourself, with its command and output, and a normal run next to it.', checks: [3, 8] },
+  { text: 'A last check on the thing the impact names: a balance, an owner, a stored record.', checks: [4, 8] },
+  { text: 'The exact lines on one fixed version of the code, and a concrete fix.', checks: [5] },
+  { text: 'A title that says in one sentence what breaks and what it costs, and numbered steps kept apart from the test code.', checks: [1] },
+  { text: 'What you didn’t test, and how it differs from the closest known issue.', checks: [6] },
+  { text: 'The impact copied word for word from the program’s table.', checks: [4, 10] },
+  { text: 'Filed within hours of reproducing it, with the variants in one report.', checks: [7, 12] },
 ];
 
 const landList = html`
@@ -115,9 +116,9 @@ const landList = html`
 
 const heroAside = html`
 <div class="glance">
-  <p class="meta">Every check leads to a decision</p>
+  <p class="meta">The five verdicts</p>
   ${verdictList()}
-  <p class="fine">The gauntlet returns exactly one of these, with the blocker and the cheapest action that removes it.</p>
+  <p class="fine">The gauntlet gives you one of these, with what’s blocking the report and the quickest way to fix it.</p>
 </div>`;
 
 const body = html`
@@ -133,9 +134,9 @@ ${pageHero({
 
 <section class="section section--tight wrap" aria-labelledby="closures">
   ${sectionHeading({
-    title: 'The closure reason, and the check that catches it',
+    title: 'Why reports get closed',
     id: 'closures',
-    lede: 'A report is closed at the first of these a triager reaches. Each one is answered by a check that comes before the report is filed.',
+    lede: 'A triager stops at the first one that fits. The numbers are the checks that catch it before you file.',
   })}
   ${closureList}
 </section>
@@ -144,7 +145,7 @@ ${pageHero({
   ${sectionHeading({
     title: 'The twelve checks',
     id: 'checks',
-    lede: 'Each check asks one question. A report that fails the first never needs a proof.',
+    lede: 'Each one asks a question about your report.',
   })}
   <div class="checks">
     ${checksIndex}
@@ -159,7 +160,7 @@ ${pageHero({
   ${sectionHeading({
     title: 'What makes a report land',
     id: 'land',
-    lede: 'The reports that were paid share these. Each line answers one or more of the checks before the triager asks.',
+    lede: 'The reports that were paid have these in common. The numbers are the checks each one answers.',
   })}
   ${landList}
 </section>
@@ -168,7 +169,7 @@ ${pageHero({
   ${sectionHeading({
     title: 'The eight-stage gauntlet',
     id: 'gauntlet',
-    lede: 'The same checks, run as eight stages on your draft, your code and the programme rules. The order runs the gates that end a report before the stages that cost work.',
+    lede: 'The same checks in eight stages, run on your draft, your code and the program’s rules. The quick checks that can end a report come first.',
     aside: html`${statusChip('operator')} <a class="link" href="/gauntlet">How a run looks</a>`,
   })}
   ${pipeline()}
@@ -178,7 +179,7 @@ ${pageHero({
       label: 'What stage 8 hands you · invented protocol',
       body: dossier({ verdict: GAUNTLET_EXAMPLE.verdict, headline: GAUNTLET_EXAMPLE.headline, counts: GAUNTLET_EXAMPLE.counts }),
     })}
-    <p class="fine">One verdict, the blocker, the cheapest action that removes it and a filing deadline. <a class="link" href="/gauntlet">Read the full example dossier</a></p>
+    <p class="fine">You get one verdict, what’s blocking the report, the quickest way to fix it and a filing deadline. <a class="link" href="/gauntlet">Read the full example dossier</a></p>
   </div>
 </section>
 
@@ -208,7 +209,7 @@ ${pageHero({
       body: html`<div class="stack stack--12">
         <p>A run takes the draft through all eight stages and ends in one verdict. Each stage reads the output of the stages before it.</p>
         ${tickList([
-          'The main blocker, and the cheapest action that removes it',
+          'What’s blocking the report, and the quickest way to fix it',
           'The severity your proof supports, and a filing deadline',
           'Open to existing Operator subscribers. Operator takes no new ones',
         ])}
@@ -231,7 +232,7 @@ ${pageHero({
 </section>`;
 
 const DESCRIPTION =
-  'Why bug bounty reports get closed: twelve checks, the question each one asks, why reports die on it and the verdict it leads to. From 105 real case files.';
+  'Why bug bounty reports get closed: twelve checks, the question each one asks, why reports fail it and the verdict it leads to. From 105 real case files.';
 
 const articleLd = {
   '@context': 'https://schema.org',

@@ -118,7 +118,7 @@ const ROWS = [
   ],
   [
     'Platforms',
-    cell('Any. You paste the programme’s rules: Immunefi, Cantina, Sherlock, HackerOne.'),
+    cell('Any. You paste the program’s rules: Immunefi, Cantina, Sherlock, HackerOne.'),
     cell('Any.'),
     cell('Any.'),
     cells(cell('Its own.'), cell('Studio Review: Immunefi.', 1), cell('Report Assistant: the HackerOne report form.', 4), cell('Submission Draft Agent: Intigriti, while you draft.', 13)),
@@ -138,7 +138,7 @@ const ROWS = [
       cell('Consumer plans use conversations for model training according to your settings: OpenAI’s “Improve the model for everyone” control', 6, ' and Anthropic’s model-improvement setting.', 7),
     ),
     cell('To the model behind your coding agent, under that provider’s terms.'),
-    cells(cell('To the platform that triages the report.'), cell('HackerOne states that report data is not shared with the programme before you submit.', 4)),
+    cells(cell('To the platform that triages the report.'), cell('HackerOne states that report data is not shared with the program before you submit.', 4)),
   ],
 ];
 
@@ -202,7 +202,7 @@ const TOOL_ROWS = [
   [
     'A local go or no-go check on one finished report',
     cell(
-      'Takes the report you are about to submit and the programme brief copied from the platform, and runs the safe checks it can, read-only unless you approve a step. It answers YES, NO, NOT YET (one named proof or repair is missing) or CANNOT DECIDE SAFELY, and saves each review as a local Markdown file.',
+      'Takes the report you are about to submit and the program brief copied from the platform, and runs the safe checks it can, read-only unless you approve a step. It answers YES, NO, NOT YET (one named proof or repair is missing) or CANNOT DECIDE SAFELY, and saves each review as a local Markdown file.',
       14,
     ),
     cell('A prompt pack that Codex CLI or Claude Code reads.', 14),
@@ -212,7 +212,7 @@ const TOOL_ROWS = [
   [
     'A platform’s report-writing plugin',
     cell(
-      'A bounty platform’s own plugin. Rules loaded into every session keep unverified claims out of the report. A write skill shapes your notes into the report sections, a triage skill returns READY, NEEDS FIXES or DO NOT SUBMIT with fixes checked against the programme scope, and a third skill gives the minimum proof and common closure patterns for 14 bug classes.',
+      'A bounty platform’s own plugin. Rules loaded into every session keep unverified claims out of the report. A write skill shapes your notes into the report sections, a triage skill returns READY, NEEDS FIXES or DO NOT SUBMIT with fixes checked against the program scope, and a third skill gives the minimum proof and common closure patterns for 14 bug classes.',
       15,
     ),
     cell('A Claude Code plugin.', 15),
@@ -266,7 +266,7 @@ ${pageHero({
     lede: 'Each of these checks a finding before it is filed, on its own or as one step of a larger job: hunting, filtering, deduplicating or writing. The last column names the gauntlet stages that ask the same kind of question.',
   })}
   ${toolTable}
-  <p class="fine compare__note">Two of them hunt for bugs, two filter a batch of findings, one builds a register of known issues, and two check one report you already hold. Bounty Operator starts from one finding you already hold and checks the report against the evidence: scope, design intent, duplicates, proof, severity and what the platform stored. It tests counterarguments, confirms supported claims and identifies missing proof. It works with any platform’s programme, on your own model and key.</p>
+  <p class="fine compare__note">Two of them hunt for bugs, two filter a batch of findings, one builds a register of known issues, and two check one report you already hold. Bounty Operator starts from one finding you already hold and checks the report against the evidence: scope, design intent, duplicates, proof, severity and what the platform stored. It tests counterarguments, confirms supported claims and identifies missing proof. It works with any platform’s program, on your own model and key.</p>
 </section>
 
 <section class="section wrap" aria-labelledby="sources">
@@ -310,7 +310,7 @@ ${ctaBand({
 
 <section class="section section--tight wrap">
   ${relatedLinks([
-    { label: 'The twelve checks', href: '/method', text: 'The question each check asks, and why reports die on it.' },
+    { label: 'The twelve checks', href: '/method', text: 'The question each check asks, and why reports fail it.' },
     { label: 'Your model, your key', href: '/your-model-your-key', text: 'Where your code goes and what is stored.' },
     { label: 'Gauntlet', href: '/gauntlet', text: 'Eight stages on one finding, then a verdict.' },
     { label: 'Invalid report costs', href: '/invalid-report-costs', text: 'What a closed report costs on each platform, from its rules.' },

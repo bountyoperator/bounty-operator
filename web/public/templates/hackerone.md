@@ -6,9 +6,9 @@
 
 ## Summary
 
-- Asset: {the in-scope asset, exactly as the programme lists it}
+- Asset: {the in-scope asset, exactly as the program lists it}
 - Weakness: {the weakness you selected on the form}
-- Severity: {None, Low, Medium, High or Critical}, vector `{CVSS vector in the version the programme uses}`
+- Severity: {None, Low, Medium, High or Critical}, vector `{CVSS vector in the version the program uses}`
 - Tested on: {URL or build}, {version, release or commit}, {date and time in UTC}
 
 {One paragraph: what the vulnerability is and what an attacker gets from it.}
@@ -58,6 +58,6 @@ Attached: {file names of screenshots or the recording}
 
 ## Known issues checked
 
-- Programme policy, exclusions and known issues: {date checked, the nearest item, why this differs}
-- Disclosed reports on this programme: {the nearest report, why the root cause or the endpoint differs}
+- Program policy, exclusions and known issues: {date checked, the nearest item, why this differs}
+- Disclosed reports on this program: {the nearest report, why the root cause or the endpoint differs}
 - Core ineligible findings: {the nearest category, and the demonstrated impact that takes this out of it}

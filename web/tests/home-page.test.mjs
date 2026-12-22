@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 import { scanTags, validateMarkup } from '../../scripts/build-site.mjs';
 import { REPORTS } from '../site/evidence.mjs';
-import { scanStage } from '../site/exhibits.mjs';
+import { COMPETITIONS } from '../site/findings.mjs';
 import { renderPage } from '../site/layout.mjs';
 import home from '../site/pages/index.mjs';
 import { IMMUNEFI } from '../site/pages/method/_shared.mjs';
@@ -54,20 +54,20 @@ test('the home page passes the generator checks and has one h1', () => {
 
 
 
-test('the proof strip links the three leaderboards, profile, and firm pages', async () => {
+test('the record links both leaderboards, the profile, and the firm pages', async () => {
   // Each link is parsed and compared whole: origin and path, not a substring of the href.
   const links = find('a').map((tag) => new URL(tag.attributes.get('href'), 'https://bountyoperator.com'));
   const linksTo = (origin, pathname) => links.some((url) => url.origin === origin && url.pathname === pathname && url.search === '' && url.hash === '');
-  for (const board of ['audit-comp-firelight-1', 'audit-comp-quantus', 'audit-competition-ens']) {
+  for (const board of ['audit-comp-firelight-1', 'audit-competition-ens']) {
     assert.ok(linksTo('https://immunefi.com', `/audit-competition/${board}/leaderboard/`), `no link to the ${board} leaderboard`);
   }
-  for (const route of ['/services', '/work', '/systems', '/open-source', '/method']) {
+  for (const route of ['/services', '/work', '/systems', '/open-source', '/contact']) {
     assert.ok(linksTo('https://bountyoperator.com', route), `no link to ${route}`);
   }
   assert.match(textOf(markup), /Built by\s+Tradi3/);
   const text = textOf(own);
   // One wording for the ENS result on every short proof line.
-  assert.match(text, /17 valid Critical submissions in Immunefi’s ENS competition, the most of 186 researchers/);
+  assert.match(text, /15th of 186 ENS contest August 2026 17 valid Critical reports, more than anyone else in the contest/);
   assert.doesNotMatch(text, /including duplicates|Critical-rated|listed researchers/);
   assert.match(text, /2nd\s*(?:\/|of)\s*133/);
   // The same count wherever the result is stated: 133 is the board's last rank (two more rows are disqualified).
@@ -81,33 +81,69 @@ test('the proof strip links the three leaderboards, profile, and firm pages', as
     const mentions = [...stated.matchAll(new RegExp(`\\b${IMMUNEFI.rank}\\b`, 'g'))];
     assert.ok(mentions.length >= 1, `${file}: the all-time rank is stated`);
     for (const mention of mentions) {
-      assert.ok(stated.slice(mention.index, mention.index + 160).includes(IMMUNEFI.readOn), `${file}: the rank is given with the day it was read`);
+      assert.ok(stated.slice(mention.index, mention.index + 200).replace(/<[^>]+>/g, '').includes(IMMUNEFI.readOn), `${file}: the rank is given with the day it was read`);
     }
   }
-  assert.match(text, /8th\s*(?:\/|of)\s*65/);
   assert.ok(linksTo('https://immunefi.com', '/profile/Tradi3/'), 'no link to the Immunefi profile');
-  assert.match(text, new RegExp(`${IMMUNEFI.badge} on Immunefi\\s*: ${IMMUNEFI.rank} on its all-time leaderboard on ${IMMUNEFI.readOn}`));
+  assert.match(text, new RegExp(`${IMMUNEFI.rank} all time Immunefi’s leaderboard ${IMMUNEFI.readOn}`));
 });
 
-test('the first screen shows one real finding, and the page goes on to the evidence, the price and the request', () => {
-  const hero = main.slice(main.indexOf('<section class="firm-hero"'), main.indexOf('id="findings"'));
-  const text = textOf(hero);
-  // The same name as the page shows it and as the wallet signs it, with the report it comes from.
-  assert.match(text, /What the page shows yourname\.eth/);
-  assert.match(text, /What the wallet signs/);
-  assert.match(text, /U\+200B, an invisible character/);
-  assert.ok(hero.includes(`href="${REPORTS.ens.href}"`), 'the finding links to its published report');
-  // A screen reader hears the difference in a sentence; the drawn letters are hidden from it.
-  assert.match(hero, /<p class="visually-hidden">The page shows yourname\.eth\. The wallet signs a different name/);
-  for (const row of hero.match(/<div class="scan__row"[^>]*>/g)) assert.match(row, /aria-hidden="true"/);
-  assert.match(hero, /<button class="scan__again" type="button" data-scan-again hidden>/, 'the button waits for the script that serves it');
+test('the first screen is the closed vault, and the story under it reads without a script', async () => {
+  const vault = main.slice(main.indexOf('<section class="vault"'), main.indexOf('id="findings"'));
+  assert.match(vault, /<h1 class="display" id="hero-title">I audit smart contracts and prove the bugs I find<\/h1>/);
+  assert.match(vault, /class="btn btn--primary btn--lg" href="\/contact"/);
+  // The film is decoration: a screen reader and a visitor without scripts get the four lines as a list, in order.
+  assert.match(vault, /<canvas class="vault__canvas" data-vault-canvas aria-hidden="true"><\/canvas>/);
+  const lines = [...vault.matchAll(/<p class="vault__line">([\s\S]*?)<\/p>/g)].map((match) => textOf(match[1]));
+  assert.deepEqual(lines, ['From the outside it looks fine.', 'Each part works on its own.', 'The bug is where two of them meet .', 'I write a test for it, and run it again after your fix.']);
+  // Every still beside a line says what it shows.
+  for (const [, alt] of vault.matchAll(/<img class="vault__frame"[^>]*\salt="([^"]*)"/g)) assert.ok(alt.length > 40, alt);
+
+  // Each line has its own stretch of the film, one after the other, and the vault opens before the first one ends.
+  const attribute = (name) => Number(new RegExp(`data-${name}="(\\d+)"`).exec(vault)[1]);
+  // The pace leads from the first frame at the top to the last one at the end, and never back.
+  const pace = /data-pace="([^"]+)"/.exec(vault)[1].split(', ').map((pair) => pair.split(' ').map(Number));
+  assert.deepEqual([pace[0], pace.at(-1)[0]], [[0, 0], 100]);
+  for (const [index, [share, frame]] of pace.entries()) if (index) assert.ok(share > pace[index - 1][0] && frame > pace[index - 1][1], `${share} ${frame}`);
+  const frames = pace.at(-1)[1] + 1;
+  const beats = [...vault.matchAll(/data-from="(\d+)" data-to="(\d+)"/g)].map((match) => match.slice(1).map(Number));
+  beats.forEach(([from, to], index) => assert.ok(from < to && from > (beats[index - 1]?.[1] ?? 0) && from < frames, `${from} to ${to}`));
+  assert.ok(attribute('open-at') < frames);
+
+  // The packs named in the page are the ones on disk. Together they hold every whole frame once, and pictures between them.
+  for (const size of ['wide', 'tall']) {
+    const versions = new RegExp(`data-packs-${size}="([^"]*)"`).exec(vault)[1].split(' ');
+    const places = [];
+    for (const [index] of versions.entries()) {
+      const pack = await readFile(path.join(WEB_DIR, 'public', 'film', `vault-${size}-${index}.bin`));
+      const count = pack.readUInt32LE(0);
+      const lengths = Array.from({ length: count }, (_, at) => pack.readUInt32LE(8 + at * 8));
+      assert.equal(pack.length, 4 + count * 8 + lengths.reduce((sum, length) => sum + length, 0), `${size} ${index}`);
+      places.push(...lengths.map((_, at) => pack.readUInt32LE(4 + at * 8)));
+    }
+    assert.equal(new Set(places).size, places.length, size);
+    assert.equal(places.filter((place) => place % 1000 === 0).length, frames, size);
+    assert.equal(Math.max(...places), (frames - 1) * 1000, size);
+  }
 
   for (const id of ['findings', 'track-record', 'services', 'systems', 'faq', 'scope-request']) assert.match(main, new RegExp(`id="${id}"`), id);
-  assert.match(main, /href="\/contact"/);
   assert.match(main, /audits@bountyoperator\.com/);
-  // The request form has one address, /contact, and earlier designs are gone.
-  assert.doesNotMatch(main, /id="audit-scope-form"|BOUNTY OPERATOR \/\/ VERIFY-PIPE|spec-960\.webp|Meet Spec|A bug with standards/);
-  assert.doesNotMatch(markup, /data-vault-cutaway|data-agent-console|data-scope-calibrator|<canvas|gallery-hero/);
+  // The request form has one address, /contact.
+  assert.doesNotMatch(main, /id="audit-scope-form"/);
+});
+
+test('each of the four bugs can be looked at broken and fixed, and both films say what they show', () => {
+  const panels = [...main.matchAll(/<article class="panel [^"]*" data-object data-showing="bug"[\s\S]*?<\/article>/g)].map((match) => match[0]);
+  assert.equal(panels.length, 4);
+  for (const panel of panels) {
+    for (const state of ['bug', 'fixed']) {
+      const film = new RegExp(`<video[^>]*data-state="${state}"[^>]*>`).exec(panel)[0];
+      assert.match(film, / muted loop playsinline preload="none"/);
+      assert.ok(/aria-label="([^"]*)"/.exec(film)[1].length > 30, film);
+      assert.match(panel, new RegExp(`<button type="button"[^>]*data-show="${state}" aria-pressed="${state === 'bug'}">`));
+      assert.match(panel, new RegExp(`<p data-when="${state}">[^<]+</p>`));
+    }
+  }
 });
 
 test('every excerpt on the home page names its report and links to it', () => {
@@ -203,10 +239,10 @@ test('the social card is the first screen of the home page at 1200 x 630', async
   assert.deepEqual(CARD, { width: 1200, height: 630 });
   const card = cardDocument();
   assert.match(card, /<html lang="en">/);
-  // The same heading, and the scan printed by the same function.
+  // The same heading over the same vault.
   const heading = (source) => textOf(source.slice(source.indexOf('<h1'), source.indexOf('</h1>')));
   assert.equal(heading(card), heading(main));
-  assert.ok(card.includes(String(scanStage())));
+  assert.match(card, /src="[^"]*\/art\/vault-inside\.webp"/);
   assert.match(textOf(card), /bountyoperator\.com/);
   assert.doesNotMatch(card, /\sstyle="|brand\/spec-960\.webp/);
   // The saved source of the image is the one this module writes.
@@ -217,21 +253,9 @@ test('the social card is the first screen of the home page at 1200 x 630', async
   assert.equal(png.readUInt32BE(20), CARD.height);
 });
 
-test('each place links to the public leaderboard it was read from', () => {
-  const places = [...main.matchAll(/<li class="place">([\s\S]*?)<\/li>/g)].map((match) => match[1]);
-  const expected = [
-    ['2nd of 133', 'Firelight', 'audit-comp-firelight-1'],
-    ['8th of 65', 'Quantus', 'audit-comp-quantus'],
-    ['15th of 186', 'ENS', 'audit-competition-ens'],
-  ];
-  assert.equal(places.length, expected.length);
-  expected.forEach(([place, program, board], index) => {
-    assert.ok(textOf(places[index]).startsWith(`${place} ${program},`), place);
-    assert.ok(places[index].includes(`href="https://immunefi.com/audit-competition/${board}/leaderboard/"`), board);
-  });
-});
-
-test('the scanned name keeps its letters in forced colours, where its filter and its blending would not show', async () => {
-  const firm = (await readFile(path.join(WEB_DIR, 'public', 'css', 'firm.css'), 'utf8')).replace(/\r\n/g, '\n');
-  assert.match(firm, /@media \(forced-colors: active\) \{\n  \.scan__l \{\n    color: CanvasText;\n    filter: none;/);
+test('a place on the home page is the one /work lists', () => {
+  const places = COMPETITIONS.filter((contest) => contest.place && contest.of).map((contest) => `${contest.place} of ${contest.of}`);
+  const shown = [...textOf(main.slice(main.indexOf('id="track-record"'), main.indexOf('id="systems"'))).matchAll(/\d+(?:st|nd|rd|th) of \d+/g)].map((match) => match[0]);
+  assert.deepEqual(shown, ['2nd of 133', '8th of 65', '15th of 186']);
+  for (const place of shown) assert.ok(places.includes(place), place);
 });

@@ -108,12 +108,12 @@ test('every control that starts an account action sits on a page that loads the 
 test('the pricing page prices the audits, and nothing on the site starts a subscription', async () => {
   const pricing = pages.get('pricing.html');
   assert.doesNotMatch(pricing, /id="upgrade"|data-account-action="checkout"|US\$10/);
-  for (const tier of ['From $4,500', 'From $9,500', 'From $18,000', 'From $6,500 / month']) {
-    assert.ok(pricing.includes(tier), tier);
+  for (const range of ['$4,500 to $7,500', '$9,500 to $16,000', '$18,000 to $36,000', '$6,500 to $10,000 a month']) {
+    assert.ok(pricing.includes(range), range);
   }
   assert.match(pricing, /href="\/contact"/);
-  assert.match(pricing, /href="\/services#pricing"/);
-  assert.ok(textOf(pricing).includes('Operator, the monthly plan for the review tool, takes no new subscribers.'));
+  assert.match(pricing, /href="\/services#tier-sprint"/);
+  assert.ok(textOf(pages.get('terms.html')).includes('Operator takes no new subscribers.'));
   for (const [file, markup] of pages) assert.doesNotMatch(markup, /data-account-action="checkout"/, file);
   // The server refuses one too.
   const worker = await readFile(path.join(WEB_DIR, 'src', 'worker.ts'), 'utf8');

@@ -13,7 +13,7 @@ import { button, checkbox, closingBand, field, html, input, link, raw, sectionHe
 import { absoluteUrl, breadcrumbsLd } from '../layout.mjs';
 import { OFFERS } from '../offers.mjs';
 import { PLATFORMS } from '../../public/board/platforms.mjs';
-import { SORTS, contestList, costPanel, count, freshList, ledeLine, platformTable, programTable, select as selectPrograms, shortDate, shownLine, tiles, updatedLine, withFresh } from '../../public/board/render.mjs';
+import { SORTS, contestList, costPanel, count, freshList, ledeLine, platformTable, programTable, select as selectPrograms, shortDate, shownLine, updatedLine, withFresh } from '../../public/board/render.mjs';
 import { toHtml } from '../../public/board/tree.mjs';
 
 const PATH = '/board';
@@ -49,7 +49,7 @@ ${checkbox({ id: 'board-new', label: 'New or new scope' })}
 const body = html`
 <section class="section section--tight wrap" id="board" data-day="${SNAPSHOT.day}" data-at="${SNAPSHOT.at}">
 <header class="page-head page-field">
-<h1>Every public bug bounty, on one board</h1>
+<h1>Public bug bounties from eight platforms</h1>
 <p class="lede" id="board-lede">${ledeLine(SNAPSHOT)}</p>
 <p class="meta board-updated" id="board-updated">${updatedLine(SNAPSHOT)}</p>
 <div class="cluster page-head__actions">
@@ -57,11 +57,10 @@ ${button({ label: 'Search programs', href: '#programs', variant: 'primary', size
 ${button({ label: 'What filing costs', href: '#cost', variant: 'secondary', size: 'lg' })}
 </div>
 </header>
-<div id="board-tiles">${tree(tiles(SNAPSHOT))}</div>
 </section>
 
 <section class="section wrap" aria-labelledby="platforms">
-${sectionHeading({ id: 'platforms', title: 'By platform', lede: 'A line shows the last twelve months: green rose, ochre fell, grey held.' })}
+${sectionHeading({ id: 'platforms', title: 'By platform', lede: 'Each line shows the last twelve months. Green went up, ochre went down, grey didn’t change.' })}
 <div id="board-platforms">${tree(platformTable(SNAPSHOT))}</div>
 </section>
 
@@ -72,7 +71,7 @@ ${sectionHeading({ id: 'cost', title: 'What filing a report costs', lede: 'Some 
 ${button({ label: 'Review my report', href: '/workbench?profile=report#workspace', variant: 'primary', iconEnd: 'arrow-right' })}
 ${button({ label: 'Report templates', href: '/templates' })}
 </div>
-<p class="fine">A review argues against your draft before you pay to submit it. The copy-paste route is free and needs no account.</p>
+<p class="fine">A review looks for what’s wrong with your draft before you pay to submit it. Copying the prompt into your own AI chat is free and needs no account.</p>
 </section>
 
 <section class="section wrap">
@@ -104,17 +103,17 @@ ${button({ label: 'Clear filters', id: 'board-clear', variant: 'quiet', size: 's
 ${sectionHeading({ id: 'method', title: 'Where the figures come from', lede: 'Once a day the board reads each platform’s own public list. A program is shown only while its platform lists it as open to the public.' })}
 <div class="prose board-method">
 ${sources}
-<p>Every figure is the platform’s own. A reward is shown in the currency the platform publishes it in, and ordering by reward compares the figures as published, without converting. Where a platform does not publish something, the cell is empty; nothing is estimated.</p>
+<p>The figures come from the platforms. Rewards are in the currency each platform uses, and sorting by reward doesn’t convert them. If a platform doesn’t publish something, the cell is empty.</p>
 <p><strong>New.</strong> A launch date is the platform’s where it publishes one. Where it does not, the board uses the day it first saw the program, and says “first listed”. An asset counts as added to scope on the day the board first saw it, or on the platform’s own date where it gives one. The history of the four web2 platforms comes from the commit log of the open ${link({ label: 'bounty-targets-data', href: 'https://github.com/arkadiyt/bounty-targets-data', external: true })} set (MIT licence): one day a month back to December 2025, one a week from August 2026 and every day from 20 October 2026, so a first-listed date before then is the end of its week or month.</p>
 <p><strong>Cost to file.</strong> Immunefi marks a program “Pay to Submit” and shows the amount when you submit. Cantina publishes a submission fee per bounty. Sherlock takes a stake with a report and returns it when the report is valid. HackerOne’s response time is the latest figure in its own directory and can differ from the one on the program page.</p>
-<p>The program page is the authority. Read it before you rely on anything here.</p>
+<p>Check the program’s own page before you file.</p>
 </div>
 </section>
 
 <div class="wrap">
 ${closingBand({
   title: 'Opening a bounty or a contest?',
-  text: `Have Tradi3 look first. A ${PRE_CONTEST.name.toLowerCase()} takes ${PRE_CONTEST.time}, ${PRE_CONTEST.price.toLowerCase()}.`,
+  text: `I can look at it first. A ${PRE_CONTEST.name.toLowerCase()} takes ${PRE_CONTEST.time}, ${PRE_CONTEST.price.toLowerCase()}.`,
   actions: [
     { label: 'Request an audit', href: PRE_CONTEST.href },
     { label: 'What it includes', href: `/services#${PRE_CONTEST.anchor}` },

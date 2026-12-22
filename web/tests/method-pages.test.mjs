@@ -2,7 +2,7 @@
 // about where a profile runs.
 //
 // The twelve checks and the eight stages are explained by what they ask and
-// why reports die on them. How a check or a stage is executed is the hosted
+// why reports fail them. How a check or a stage is executed is the hosted
 // product: no page carries a procedure, a fail-condition list or the order in
 // which verdicts win. These tests hold the pages to that.
 
@@ -54,7 +54,7 @@ const sentences = (value) => (value.match(/[.?](?=\s|$)/g) ?? []).length;
 
 const VERDICT_IDS = new Set(VERDICTS.map((verdict) => verdict.id));
 
-test('the twelve checks are a name, one question, two sentences on why reports die, and a verdict', () => {
+test('the twelve checks are a name, one question, two sentences on why reports fail it, and a verdict', () => {
   assert.equal(CHECKS.length, 12);
   assert.deepEqual(CHECKS.map((check) => check.n), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   assert.equal(new Set(CHECKS.map((check) => check.name)).size, 12);
@@ -62,7 +62,7 @@ test('the twelve checks are a name, one question, two sentences on why reports d
   for (const check of CHECKS) {
     assert.deepEqual(Object.keys(check).sort(), ['asks', 'leads', 'n', 'name', 'why'], `${check.name}: nothing beyond the public depth`);
     assert.ok(check.asks.endsWith('?') && count(check.asks, '?') === 1, `${check.name}: one question`);
-    assert.equal(sentences(check.why), 2, `${check.name}: why reports die on it is two sentences`);
+    assert.equal(sentences(check.why), 2, `${check.name}: why reports fail it is two sentences`);
     assert.ok(check.leads.length >= 1 && check.leads.length <= 2, check.name);
     for (const lead of check.leads) {
       if (typeof lead === 'string') assert.ok(VERDICT_IDS.has(lead), `${check.name}: ${lead}`);
@@ -80,8 +80,8 @@ test('/method shows each check at that depth and says where the executable versi
     const cardText = textOf(`<body>${card}`);
     assert.ok(cardText.includes(check.name), check.name);
     assert.ok(cardText.includes(check.asks), `${check.name}: the question`);
-    assert.ok(cardText.includes(check.why), `${check.name}: why reports die on it`);
-    assert.deepEqual([...card.matchAll(/class="rail__label">([^<]+)</g)].map((match) => match[1]), ['Asks', 'Why it kills', 'Leads to'], check.name);
+    assert.ok(cardText.includes(check.why), `${check.name}: why reports fail it`);
+    assert.deepEqual([...card.matchAll(/class="rail__label">([^<]+)</g)].map((match) => match[1]), ['Asks', 'Why reports fail', 'Leads to'], check.name);
     for (const lead of check.leads) {
       if (typeof lead === 'string') assert.ok(card.includes(`data-verdict="${lead}"`), `${check.name}: ${lead}`);
       else assert.ok(cardText.includes(lead.label), check.name);
@@ -123,7 +123,7 @@ test('the guide lists the twelve checks by question and verdict, and points to t
     assert.ok(body.includes(check.asks), `${check.name}: the question`);
   }
   assert.equal(count(body, CHECKS_RUN_LINE), 1);
-  assert.match(pages.get('guide.html'), /<a href="\/method">method page<\/a> says why reports die on each one/);
+  assert.match(pages.get('guide.html'), /<a href="\/method">method page<\/a> says why reports fail each one/);
 });
 
 test('each gauntlet stage is a name, a question and the names of what it outputs', () => {

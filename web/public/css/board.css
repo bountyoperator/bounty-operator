@@ -9,66 +9,6 @@
   margin: 0;
 }
 
-/* --- Top figures --- */
-
-.board-tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-12);
-  margin: var(--sp-32) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.board-tile {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  min-width: 0;
-  padding: var(--sp-16);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  background: var(--surface);
-}
-
-.board-tile__n {
-  font-family: var(--font-display);
-  font-size: var(--fs-28);
-  font-stretch: 100%;
-  font-weight: 640;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
-}
-
-.board-tile__label {
-  color: var(--text);
-}
-
-.board-tile__note {
-  margin: 0;
-}
-
-@media (min-width: 40em) {
-  .board-tiles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .board-tile__n {
-    font-size: var(--fs-40);
-  }
-}
-
-@media (min-width: 72em) {
-  .board-tiles {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .board-tile__n {
-    font-size: 2.125rem;
-  }
-}
-
 /* --- Platform chips and names --- */
 
 .board-platform {
@@ -144,6 +84,10 @@
 
 .board-platforms__name .chip {
   margin-top: var(--sp-4);
+}
+
+.board-total > * {
+  border-top: 1px solid var(--line-strong);
 }
 
 .board-figure__n {
@@ -295,7 +239,7 @@
 .board-cost__n {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--fs-64);
+  font-size: var(--fs-28);
   font-stretch: 100%;
   font-weight: 640;
   line-height: 1;

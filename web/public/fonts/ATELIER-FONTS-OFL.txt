@@ -1,8 +1,9 @@
-Copyright 2019 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
+geist-latin.woff2, geist-mono-latin.woff2
 
-Red Hat Text and Red Hat Mono Font Software are licensed under the SIL Open
-Font License, Version 1.1. This license is copied below, and is also available
-with a FAQ at: http://scripts.sil.org/OFL
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------
@@ -75,7 +76,7 @@ permission.
 must be distributed entirely under this license, and must not be
 distributed under any other license. The requirement for fonts to
 remain under this license does not apply to any document created
-using the fonts or their derivatives.
+using the Font Software.
 
 TERMINATION
 This license becomes null and void if any of the above conditions are
@@ -91,3 +92,4 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+

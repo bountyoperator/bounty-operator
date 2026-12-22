@@ -98,28 +98,6 @@ export function spark(points, label) {
   ]);
 }
 
-// --- The top figures ---------------------------------------------------------
-
-function tile(figure, label, note) {
-  return h('li', { class: 'board-tile' }, [
-    h('span', { class: 'board-tile__n num' }, [figure]),
-    h('span', { class: 'board-tile__label meta' }, [label]),
-    note && h('span', { class: 'board-tile__note fine' }, [note]),
-  ]);
-}
-
-export function tiles(snapshot) {
-  const { totals } = snapshot;
-  return h('ul', { class: 'board-tiles' }, [
-    tile(count(totals.programs), 'Programs open', `${count(totals.paying)} pay a bounty, ${count(totals.vdps)} take reports without one`),
-    tile(count(totals.assets), 'Assets in scope', `${count(totals.wildcards)} of them wildcards`),
-    tile(count(totals.launched30), `Launched in ${snapshot.newDays} days`, `${plural(totals.new30, 'asset')} added to scope in the same time`),
-    tile(count(totals.withCost), 'Charge to file', 'a fee or a stake with every report'),
-    tile(count(totals.kyc), 'Ask for KYC', 'an identity check to join or be paid'),
-    totals.top && tile(money(totals.top.max, totals.top.cur), 'Highest reward', totals.top.name),
-  ]);
-}
-
 // --- By platform -------------------------------------------------------------
 
 /** What filing takes on one platform, as short phrases. */
@@ -176,13 +154,27 @@ function platformRow(entry, snapshot) {
   ]);
 }
 
+/** The platforms added up. What filing takes differs by platform, so that cell is empty. */
+function totalRow({ totals, newDays }) {
+  return h('tr', { class: 'board-total' }, [
+    h('th', { scope: 'row', class: 'board-platforms__name' }, ['All platforms']),
+    figureCell('Programs', count(totals.programs)),
+    figureCell('Paying', count(totals.paying)),
+    figureCell('Assets in scope', count(totals.assets)),
+    figureCell(`Added to scope, ${newDays} d`, totals.new30 ? `+${count(totals.new30)}` : EMPTY),
+    figureCell(`Launched, ${newDays} d`, totals.launched30 ? count(totals.launched30) : EMPTY),
+    h('td', { class: 'board-top' }, [cellLabel('Highest reward'), totals.top ? [h('span', { class: 'num board-figure__n' }, [money(totals.top.max, totals.top.cur)]), h('span', { class: 'fine board-top__name' }, [totals.top.name])] : EMPTY]),
+    h('td', {}, []),
+  ]);
+}
+
 export function platformTable(snapshot) {
   const head = ['Platform', 'Programs', 'Paying', 'Assets in scope', `Added to scope, ${snapshot.newDays} d`, `Launched, ${snapshot.newDays} d`, 'Highest reward', 'To file there'];
   return h('div', { class: 'table-wrap', tabindex: 0, role: 'region', 'aria-label': 'Figures by platform' }, [
     h('table', { class: 'table stack-table stack-table--wide board-platforms' }, [
       h('caption', { class: 'visually-hidden' }, ['Figures by platform']),
       h('thead', {}, [h('tr', {}, head.map((label, index) => h('th', { scope: 'col', class: index > 0 && index < 6 ? 'num' : null }, [label])))]),
-      h('tbody', {}, snapshot.platforms.map((entry) => platformRow(entry, snapshot))),
+      h('tbody', {}, [...snapshot.platforms.map((entry) => platformRow(entry, snapshot)), totalRow(snapshot)]),
     ]),
   ]);
 }

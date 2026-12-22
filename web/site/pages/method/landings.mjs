@@ -19,7 +19,7 @@ const RELATED = {
   triage: { label: 'Triager simulation', href: '/triager-simulation', text: 'The three reasons a triager closes this report, ranked.' },
   priorArt: { label: 'Prior-art overlap', href: '/prior-art-check', text: 'Same root cause, or only the same symptom.' },
   poc: { label: 'Proof review', href: workbenchLink('poc'), text: 'Whether the proof shows the impact or only the defect.' },
-  severity: { label: 'Severity calibration', href: workbenchLink('severity'), text: 'One level, graded on the programme’s own table.' },
+  severity: { label: 'Severity calibration', href: workbenchLink('severity'), text: 'One level, graded on the program’s own table.' },
   scanner: { label: 'Scanner triage', href: workbenchLink('scanner'), text: 'Static-analysis output, grouped by root cause and ranked.' },
   gauntlet: { label: 'Gauntlet', href: '/gauntlet', text: 'Eight stages on one finding, then a verdict.' },
   panel: { label: 'Panel review', href: '/panel-review', text: 'Two to four models, then a cross-examination pass.' },
@@ -176,7 +176,7 @@ const solidity = profileLanding({
       'A verdict and a one-sentence headline.',
       'A finding card per issue: severity, basis, location, impact and the path with concrete values.',
       'The strongest counterargument to each finding, marked resolved or open.',
-      'The evidence gap: the one artefact still missing.',
+      'The one piece of evidence that’s still missing.',
       'A fix and a test for each finding.',
       'Entry points and Invariants tables, then Hardening and Checked-and-safe lists.',
       'A packet with the SHA-256 manifest of every file reviewed.',
@@ -343,7 +343,7 @@ const challenge = profileLanding({
     title: 'What the challenge checks',
     lede: 'The draft is split into the claims that decide it. Each is checked against the code.',
     items: [
-      { title: 'Root cause', text: 'The missing or wrong check, located in the code. A root cause the code contradicts ends the report.' },
+      { title: 'Root cause', text: 'The missing or wrong check, located in the code. If the code doesn’t do what you say, the report is over.' },
       { title: 'Each attack step', text: 'Every step of the path, checked in order against the lines it relies on.' },
       { title: 'Preconditions', text: 'What has to be true before the attack starts, and whether the draft says so.' },
       { title: 'Impact and severity', text: 'Who loses what, with the bound. The severity the evidence supports, and the one assumption that would move it.' },
@@ -381,7 +381,7 @@ const challenge = profileLanding({
           <div class="card__head"><h3 class="card__title">Rewritten report</h3><div class="card__meta">Title, severity, summary and impact only</div></div>
           <div class="card__body">${kv([
             ['Title', inline('`claimFor` lets any caller trigger a reward claim for any account')],
-            ['Severity', 'Medium on the rules of this review. Grade it on the programme’s own table before filing.'],
+            ['Severity', 'Medium on the rules of this review. Grade it on the program’s own table before filing.'],
             [
               'Summary',
               inline(
@@ -400,7 +400,7 @@ const challenge = profileLanding({
     },
     {
       q: 'What if my report is correct?',
-      a: 'Every decisive claim is marked confirmed and the verdict is submit. The profile is instructed to agree when the code and the proof support the draft, and to manufacture no objections.',
+      a: 'The claims that matter are marked confirmed and the verdict is submit. The review is told to agree when the code and the proof support the draft, and not to make up objections.',
     },
     MODEL_FAQ,
     STORED_FAQ,
@@ -471,19 +471,19 @@ const TRIAGE_ANSWERS = [
   },
   { title: 'Three reasons, ranked', text: 'The three likeliest rejection reasons for this draft, the likeliest first.' },
   { title: 'The sentence that invites each', text: 'Quoted from your draft. Where the trouble is a gap, the missing section is named.' },
-  { title: 'What flips it', text: 'A line in the files you supplied, or the one artefact to add. Each reason is marked answered or open.' },
+  { title: 'What would change their mind', text: 'A line in the files you supplied, or the one thing to add. Each reason is marked answered or open.' },
 ];
 
 const triage = profileLanding({
   path: '/triager-simulation',
   title: 'See why a triager would close your report | Bounty Operator',
   description:
-    'The three likeliest reasons a triager rejects your bug bounty report, the sentence that triggers each one and the evidence that flips it. On your own model.',
+    'The three likeliest reasons a triager rejects your bug bounty report, the sentence that triggers each one and the evidence that answers it. On your own model.',
   profileId: 'triage',
   profileName: 'Triager simulation',
   hero: {
     title: 'See why a triager would close your report',
-    lede: 'Your model reads the draft as a triager does: fast, and looking for the reason to close it. It returns the three likeliest reasons, the sentence of yours that invites each one, and the evidence that flips it.',
+    lede: 'Your model reads the draft as a triager does: fast, and looking for the reason to close it. It returns the three likeliest reasons, the sentence of yours that invites each one, and the evidence that answers it.',
     exampleLabel: 'Example output · invented protocol',
     example: html`
       <div class="stack">
@@ -503,7 +503,7 @@ const triage = profileLanding({
     items: [
       { name: 'Your draft report', note: 'As you intend to submit it.' },
       { name: 'The source files it cites', note: 'So an objection the code already answers is marked answered, with the line.' },
-      { name: 'Programme rules and scope, in Context', note: 'The scope list, the exclusions and the severity table. Reasons that depend on rules are judged only when the rules are supplied.' },
+      { name: 'Program rules and scope, in Context', note: 'The scope list, the exclusions and the severity table. Reasons that depend on rules are judged only when the rules are supplied.' },
     ],
   },
   returns: {
@@ -512,23 +512,23 @@ const triage = profileLanding({
       'The closing sentence, and whether your first paragraph answers it.',
       'The three likeliest rejection reasons for this draft, in order.',
       'For each: the sentence of yours that invites it, or the missing section.',
-      'For each: the evidence that flips it. A line in your files, or the one artefact to add.',
+      'The evidence that answers each one: a line in your files, or the one thing to add.',
       'Each marked answered or open. An objection your files already answer comes back answered, with the line.',
       'One verdict: submit, rewrite-then-submit, prove-first, hold-duplicate or drop.',
     ],
   },
   faqItems: [
     {
-      q: 'Does it know my programme’s rules?',
+      q: 'Does it know my program’s rules?',
       a: 'It uses the rules you paste into Context: the scope list, the exclusions and the severity table. Rules it was not given are named in the review as not supplied.',
     },
     {
       q: 'Is this the platform’s own triager?',
-      a: 'No. It is your own model, reading the draft the way a programme triager does. It runs on a draft for any platform: Immunefi, Cantina, Sherlock or HackerOne.',
+      a: 'No. It is your own model, reading the draft the way a program triager does. It runs on a draft for any platform: Immunefi, Cantina, Sherlock or HackerOne.',
     },
     {
       q: 'What do I do with an open reason?',
-      a: 'Add the artefact the row names, or rewrite the sentence that triggers it. Then run the simulation again.',
+      a: 'Add the evidence the row asks for, or rewrite the sentence that triggers it. Then run the simulation again.',
     },
     HOSTED_MODEL_FAQ,
     HOSTED_STORED_FAQ,
@@ -792,7 +792,7 @@ const priorArt = profileLanding({
         title: 'A class for every prior item',
         text: 'Each known issue, audit note, branch or pull request classed same-root, same-symptom-different-root or unrelated, with a reference on each side.',
       },
-      { title: 'Your own earlier reports', text: 'The broken invariant compared with what you already filed on the programme.' },
+      { title: 'Your own earlier reports', text: 'The broken invariant compared with what you already filed on the program.' },
       { title: 'The duplicate clock', text: 'How exposed the finding is to a private duplicate, and the filing deadline that follows from it.' },
     ],
   },
@@ -803,7 +803,7 @@ const priorArt = profileLanding({
       { name: 'The source files it cites', note: 'At the commit the finding names.' },
       {
         name: 'Known issues, prior audits, issues and pull requests',
-        note: 'The programme’s known-issues list, audit and fix-review reports, contest findings, tracker issues, diffs and commit messages.',
+        note: 'The program’s known-issues list, audit and fix-review reports, contest findings, tracker issues, diffs and commit messages.',
       },
     ],
   },
@@ -845,7 +845,7 @@ const priorArt = profileLanding({
     },
     {
       q: 'What if I supply no prior material?',
-      a: 'The review names the documents to collect and gives you the search strings to find them. It judges the documents it was given and nothing from memory.',
+      a: 'The review names the documents to collect and gives you the search strings to find them. It only judges the documents you give it, and doesn’t work from memory.',
     },
     HOSTED_MODEL_FAQ,
     HOSTED_STORED_FAQ,

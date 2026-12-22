@@ -42,7 +42,7 @@ ${facts([
   { icon: 'lock', title: 'Your account or a payment', text: html`This one is private. Write to ${supportLink()}` },
 ])}`;
 
-const ask = html`<p>${ext('Q&A', SUPPORT_LINKS.ask)} is for questions about using Bounty Operator: a review type, a provider or a model, the MCP server, a verdict you do not follow. An answer that settles the question is marked, so the next person finds it.</p>
+const ask = html`<p>${ext('Q&A', SUPPORT_LINKS.ask)} is for questions about using Bounty Operator: a review type, a provider or a model, the MCP server, a verdict you do not follow. The answer that solved it is marked.</p>
 <p>You need a GitHub account to post. Reading needs none. With no GitHub account, write to ${supportLink()} instead.</p>
 <p>We keep no files, prompts or results, so nobody here can look your review up. Say which review type you ran, on which provider and model, and what came back.</p>`;
 
@@ -52,7 +52,7 @@ const suggest = html`<p>${ext('Ideas', SUPPORT_LINKS.ideas)} is for what the pro
 const bug = html`<p>${ext('The bug report form', SUPPORT_LINKS.bug)} asks where it happened, the version, the steps and what came back. The version is on the <a href="/changelog">changelog</a>; an error message is worth pasting word for word.</p>
 <p>A review that reads wrong is not always a bug. If the model missed something or judged it badly, ${ext('Q&A', SUPPORT_LINKS.ask)} is the better place, and the <a href="/guide#model-refuses">guide</a> covers a model that refuses.</p>`;
 
-const account = html`<p>Write to ${supportLink()} about sign-in, a lost passkey, a charge or a refund. Email is private; the forum is not.</p>
+const account = html`<p>Write to ${supportLink()} about sign-in, a lost passkey, a charge or a refund. Use email for this, because the forum is public.</p>
 <ul>
 <li><strong>A payment or a refund:</strong> give the receipt reference, so the subscription can be found. Leave out card numbers, API keys, recovery codes and private reports. The <a href="/terms">terms</a> say when a refund is due.</li>
 <li><strong>Cancelling:</strong> open <a href="/workbench#account/billing">Billing in your account</a> and go to the billing portal. Access runs to the end of the paid period.</li>
@@ -64,7 +64,7 @@ const modelApi = html`<p>The Model API is closed: it takes no requests, no new k
 
 const security = html`<p>A vulnerability in Bounty Operator itself is reported in private: through ${ext('the report form on GitHub', SUPPORT_LINKS.advisory)} or to ${securityLink()}. <a href="/security#report">The security page</a> says what is in scope and how testing is to be done.</p>`;
 
-const wins = html`<p>${ext('Wins', SUPPORT_LINKS.wins)} is for a hole the review caught before a triager did, or a report that paid. Post a finding only when the programme has resolved it and allows it to be told.</p>`;
+const wins = html`<p>${ext('Wins', SUPPORT_LINKS.wins)} is where you post if a review caught a problem in time, or your report got paid. Post a finding only when the program has fixed it and lets you talk about it.</p>`;
 
 const body = docPage({
   head: {

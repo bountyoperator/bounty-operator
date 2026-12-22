@@ -14,7 +14,7 @@ const PRIVACY_UPDATED = '2026-12-22';
 
 const glance = facts(
   [
-    { icon: 'eye', title: 'No ad cookies. No tracking pixels.', text: 'No third-party analytics scripts either.' },
+    { icon: 'eye', title: 'No ad cookies or tracking pixels', text: 'No third-party analytics scripts either.' },
     { icon: 'file', title: 'Your files are not stored', text: 'Files, instructions, your own AI provider API keys and review results are never written to our database or logs.' },
     { icon: 'lock', title: 'Two cookies', text: 'Both exist to sign you in. Nothing else is set.' },
     { icon: 'download', title: 'Export or delete', text: 'Download your account data or delete the account from the account panel.' },

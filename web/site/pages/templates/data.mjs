@@ -31,22 +31,22 @@ const immunefi = {
   title: 'Immunefi bug report template (bug bounties and audit competitions) | Bounty Operator',
   h1: 'Immunefi bug report template',
   description:
-    'Immunefi report template for bug bounties and audit competitions: impact quoted from the programme, a runnable PoC, the per-report fee and what closes reports.',
-  lede: 'Ten sections in the order Immunefi asks for them, with the impact quoted from the programme and a proof of concept that runs on a local fork. Recent audit competitions and some bug bounties charge a fee for every report, so have the draft reviewed before you pay to submit it.',
-  card: 'Bug bounties and audit competitions. Impact is picked from the programme’s own list.',
-  cardClosed: ['No runnable PoC where the programme requires one', 'An impact that is not on the programme’s list', 'Known issues and unfixed audit findings'],
+    'Immunefi report template for bug bounties and audit competitions: impact quoted from the program, a runnable PoC, the per-report fee and what closes reports.',
+  lede: 'Ten sections in the order Immunefi asks for them, with the impact quoted from the program and a proof of concept that runs on a local fork. Recent audit competitions and some bug bounties charge a fee for every report, so have the draft reviewed before you pay to submit it.',
+  card: 'Bug bounties and audit competitions. Impact is picked from the program’s own list.',
+  cardClosed: ['No runnable PoC where the program requires one', 'An impact that is not on the program’s list', 'Known issues and unfixed audit findings'],
   file: 'immunefi.md',
   download: 'immunefi-report-template.md',
   formNote:
     'Immunefi’s form takes the title, the asset and the impact as separate fields. The first line below goes in the title field. The rest goes in the description.',
-  focus: 'Immunefi report draft. Check the impact against the programme’s Impacts in Scope, the PoC rule and the known-issue list.',
+  focus: 'Immunefi report draft. Check the impact against the program’s Impacts in Scope, the PoC rule and the known-issue list.',
   sections: [
     {
       id: 'title',
       heading: 'Title',
       origin: 'platform',
-      rule: 'One sentence: the vulnerability class, the function, the consequence. Immunefi’s own examples follow that shape. Take the consequence from the programme’s impact list so the title and the selected impact agree.',
-      body: '{Vulnerability class} in `{function}` lets {actor} {consequence, worded as the programme words the impact}',
+      rule: 'One sentence: the vulnerability class, the function, the consequence. Immunefi’s own examples follow that shape. Take the consequence from the program’s impact list so the title and the selected impact agree.',
+      body: '{Vulnerability class} in `{function}` lets {actor} {consequence, worded as the program words the impact}',
     },
     {
       id: 'intro',
@@ -59,7 +59,7 @@ const immunefi = {
       id: 'details',
       heading: 'Vulnerability Details',
       origin: 'platform',
-      rule: 'Pin the code. The asset has to be on the programme’s list, and the lines have to exist at the commit the deployed contract was built from. Number the attack steps and name the actor on each one.',
+      rule: 'Pin the code. The asset has to be on the program’s list, and the lines have to exist at the commit the deployed contract was built from. Number the attack steps and name the actor on each one.',
       body: `- Asset in scope: {name and address, exactly as listed under Assets in Scope}
 - Source: {repository URL} at commit \`{40-character commit}\`
 - Location: \`{path/Contract.sol}\` lines {start}-{end}, function \`{name}\`
@@ -83,9 +83,9 @@ Every step is a public call from an account that holds no role. {If a step needs
       id: 'impact',
       heading: 'Impact',
       origin: 'platform',
-      rule: 'Quote the impact from the programme’s Impacts in Scope, word for word. Immunefi lists selecting an impact that does not apply as prohibited behaviour. Put the measured loss next to the quote.',
-      body: `- Impact selected, quoted from the programme: "{exact text of the impact}"
-- Severity that impact sits under in the programme's table: {Critical, High, Medium or Low}
+      rule: 'Quote the impact from the program’s Impacts in Scope, word for word. Immunefi lists selecting an impact that does not apply as prohibited behaviour. Put the measured loss next to the quote.',
+      body: `- Impact selected, quoted from the program: "{exact text of the impact}"
+- Severity that impact sits under in the program's table: {Critical, High, Medium or Low}
 - Who loses: {users, the protocol or liquidity providers} lose {amount and token} of {total at risk at the fork block}
 - Loss measured by the PoC: {the number from the output below}
 - Recovery: {whether a pause, an upgrade or an admin action returns the funds, and how long that takes}`,
@@ -94,11 +94,11 @@ Every step is a public call from an account that holds no role. {If a step needs
       id: 'risk',
       heading: 'Risk Breakdown',
       origin: 'platform',
-      rule: 'How hard the attack is to carry out. Immunefi asks for its own severity classification here in place of a CVSS score. Read the programme’s feasibility limits and downgrade clauses before you claim the tier.',
+      rule: 'How hard the attack is to carry out. Immunefi asks for its own severity classification here in place of a CVSS score. Read the program’s feasibility limits and downgrade clauses before you claim the tier.',
       body: `- Difficulty: {capital needed, timing, number of transactions}
 - Preconditions, and how each is reached from live state: {list}
 - Privileges or user interaction needed: {none, or which}
-- Programme downgrade clauses checked: {the clause, and why it does or does not apply}`,
+- Program downgrade clauses checked: {the clause, and why it does or does not apply}`,
     },
     {
       id: 'recommendation',
@@ -147,9 +147,9 @@ After the fix: {the same test on the patched build, and its failing line}`,
       id: 'known',
       heading: 'Known issues checked',
       origin: 'added',
-      rule: 'Programmes exclude issues they have acknowledged and unfixed findings from the audits they link. Name the nearest one and say why this is a different root cause.',
-      body: `- Programme known issues and acknowledged risks: {date checked, the nearest item, why this differs}
-- Audits linked by the programme: {report and finding id, why the root cause or the fix differs}
+      rule: 'Programs exclude issues they have acknowledged and unfixed findings from the audits they link. Name the nearest one and say why this is a different root cause.',
+      body: `- Program known issues and acknowledged risks: {date checked, the nearest item, why this differs}
+- Audits linked by the program: {report and finding id, why the root cause or the fix differs}
 - Public issues, pull requests and team branches: {what you searched, the nearest match, the difference}`,
     },
     {
@@ -165,7 +165,7 @@ After the fix: {the same test on the patched build, and its failing line}`,
   closed: [
     {
       title: 'No PoC, or one that does not run',
-      body: 'Submitting without a PoC, or with an incomplete one, where the programme requires it is on Immunefi’s list of prohibited behaviour. Programme terms add that such a report gets no reward. Immunefi’s guide says what a PoC is not:',
+      body: 'Submitting without a PoC, or with an incomplete one, where the program requires it is on Immunefi’s list of prohibited behaviour. Program terms add that such a report gets no reward. Immunefi’s guide says what a PoC is not:',
       quote: { text: 'Not a list of steps', source: 'guide' },
       sources: ['rules', 'guide', 'program'],
     },
@@ -181,17 +181,17 @@ After the fix: {the same test on the patched build, and its failing line}`,
     },
     {
       title: 'Known issues and unfixed audit findings',
-      body: 'Programmes publish the issues they have acknowledged and link their audits. A finding already listed there, or left unfixed in a linked audit, is not eligible. Reporting a bug that is already public is prohibited.',
+      body: 'Programs publish the issues they have acknowledged and link their audits. A finding already listed there, or left unfixed in a linked audit, is not eligible. Reporting a bug that is already public is prohibited.',
       sources: ['program', 'rules'],
     },
     {
       title: 'Default out-of-scope impacts',
-      body: 'Unless the programme says otherwise: attacks that need a privileged address or leaked keys, wrong data supplied by a third-party oracle, 51% and Sybil attacks, lack of liquidity, centralisation risks, and best-practice recommendations. Oracle manipulation and flash-loan attacks are not excluded by that list.',
+      body: 'Unless the program says otherwise: attacks that need a privileged address or leaked keys, wrong data supplied by a third-party oracle, 51% and Sybil attacks, lack of liquidity, centralisation risks, and best-practice recommendations. Oracle manipulation and flash-loan attacks are not excluded by that list.',
       sources: ['severity'],
     },
     {
       title: 'Severity qualifiers',
-      body: 'Severity follows the consequence. When the exploit needs elevated privileges or uncommon user interaction, the level drops or the report is rejected. Programmes add feasibility limits of their own, such as a one-level downgrade when the attack depends on another protocol.',
+      body: 'Severity follows the consequence. When the exploit needs elevated privileges or uncommon user interaction, the level drops or the report is rejected. Programs add feasibility limits of their own, such as a one-level downgrade when the attack depends on another protocol.',
       sources: ['severity', 'program'],
     },
     {
@@ -227,9 +227,9 @@ After the fix: {the same test on the patched build, and its failing line}`,
     },
     {
       id: 'program',
-      label: 'Immunefi’s own bug bounty programme terms',
+      label: 'Immunefi’s own bug bounty program terms',
       href: 'https://immunefi.com/bug-bounty/immunefi/information/',
-      note: 'A live example of programme terms: PoC requirement, known issues, previous audits, feasibility limits.',
+      note: 'A live example of program terms: PoC requirement, known issues, previous audits, feasibility limits.',
       dated: 'Updated 9 Sep 2026',
     },
     {
@@ -584,7 +584,7 @@ Measured by the PoC: {the number from the output below}.`,
       rule: 'Who triggers it and what it takes. Any user at any time is High. Capital, planning or other users’ actions is Medium. Rare conditions or admin action is Low, and a finding that needs admin access is capped at Low.',
       body: `Likelihood: {High, Medium or Low}. {Who triggers it, what they need, and how each precondition is reached from the current state.}
 
-Severity claimed: {High, Medium or Low}, from the matrix on {the competition or programme page you used}.`,
+Severity claimed: {High, Medium or Low}, from the matrix on {the competition or program page you used}.`,
     },
     {
       id: 'poc',
@@ -632,7 +632,7 @@ Expected against actual: {what a correct implementation prints, and what this pr
       heading: 'Known issues checked',
       origin: 'added',
       rule: 'A finding acknowledged in a previous report is invalid, and so is one the team already knows about. The competition README is the reference for how the protocol is meant to behave.',
-      body: `- Competition README or programme page, known issues: {the nearest item, why this differs}
+      body: `- Competition README or program page, known issues: {the nearest item, why this differs}
 - Previous reports on this code: {report and finding id, why the root cause differs}
 - Intended behaviour per the README: {the sentence that shows this is not by design}`,
     },
@@ -740,7 +740,7 @@ const hackerone = {
   description:
     'HackerOne report template in Markdown: numbered reproduction steps, expected against actual, impact, a CVSS vector, and the report states that cost reputation.',
   lede: 'The parts HackerOne’s quality guide asks for, in its order, with the asset, weakness and severity the form wants up front. The preview is the last edit you get, so the draft has to be right before it is pasted.',
-  card: 'Web, API, mobile and open-source programmes. Outcomes are report states, and each state moves reputation.',
+  card: 'Web, API, mobile and open-source programs. Outcomes are report states, and each state moves reputation.',
   cardClosed: ['Impact not demonstrated: Not Applicable', 'Core ineligible findings', 'Duplicates and issues on the policy page'],
   file: 'hackerone.md',
   download: 'hackerone-report-template.md',
@@ -759,10 +759,10 @@ const hackerone = {
       id: 'summary',
       heading: 'Summary',
       origin: 'platform',
-      rule: 'The form asks for asset, weakness and severity before the write-up. Since 21 September 2026 a severity is required on every programme that has not opted out. Use the calculator the programme lists: CVSS 3.0, 3.1, 4.0 or manual.',
-      body: `- Asset: {the in-scope asset, exactly as the programme lists it}
+      rule: 'The form asks for asset, weakness and severity before the write-up. Since 21 September 2026 a severity is required on every program that has not opted out. Use the calculator the program lists: CVSS 3.0, 3.1, 4.0 or manual.',
+      body: `- Asset: {the in-scope asset, exactly as the program lists it}
 - Weakness: {the weakness you selected on the form}
-- Severity: {None, Low, Medium, High or Critical}, vector \`{CVSS vector in the version the programme uses}\`
+- Severity: {None, Low, Medium, High or Critical}, vector \`{CVSS vector in the version the program uses}\`
 - Tested on: {URL or build}, {version, release or commit}, {date and time in UTC}
 
 {One paragraph: what the vulnerability is and what an attacker gets from it.}`,
@@ -782,7 +782,7 @@ const hackerone = {
       id: 'expected',
       heading: 'Expected vs Actual Behavior',
       origin: 'platform',
-      rule: 'One line each. The expected line cites where the rule comes from: documentation, the permission model, the programme’s own policy.',
+      rule: 'One line each. The expected line cites where the rule comes from: documentation, the permission model, the program’s own policy.',
       body: `- Expected: {what the application should do, and the source of that rule}
 - Actual: {what it does}`,
     },
@@ -832,9 +832,9 @@ Attached: {file names of screenshots or the recording}`,
       id: 'known',
       heading: 'Known issues checked',
       origin: 'added',
-      rule: 'A report on something the programme already knows closes as Duplicate, or as Informative when the issue is listed on its security page. Name the nearest known item and state the difference.',
-      body: `- Programme policy, exclusions and known issues: {date checked, the nearest item, why this differs}
-- Disclosed reports on this programme: {the nearest report, why the root cause or the endpoint differs}
+      rule: 'A report on something the program already knows closes as Duplicate, or as Informative when the issue is listed on its security page. Name the nearest known item and state the difference.',
+      body: `- Program policy, exclusions and known issues: {date checked, the nearest item, why this differs}
+- Disclosed reports on this program: {the nearest report, why the root cause or the endpoint differs}
 - Core ineligible findings: {the nearest category, and the demonstrated impact that takes this out of it}`,
     },
   ],
@@ -856,7 +856,7 @@ Attached: {file names of screenshots or the recording}`,
     },
     {
       title: 'Known and accepted risks',
-      body: 'Informative is used for out-of-scope submissions, for issues listed on the programme’s security page, and for accepted risk. It leaves reputation unchanged.',
+      body: 'Informative is used for out-of-scope submissions, for issues listed on the program’s security page, and for accepted risk. It leaves reputation unchanged.',
       sources: ['states'],
     },
     {
@@ -866,7 +866,7 @@ Attached: {file names of screenshots or the recording}`,
     },
     {
       title: 'A severity the vector does not support',
-      body: 'Severity is required at submission on programmes that have not opted out. The standards fix some metrics: Privileges Required is None when anyone can sign up, Attack Complexity is High for an IDOR with unpredictable IDs until the report shows how they are obtained, and deleting data counts against Integrity, not Availability.',
+      body: 'Severity is required at submission on programs that have not opted out. The standards fix some metrics: Privileges Required is None when anyone can sign up, Attack Complexity is High for an IDOR with unpredictable IDs until the report shows how they are obtained, and deleting data counts against Integrity, not Availability.',
       sources: ['submitting', 'severity', 'standards'],
     },
     {
@@ -877,7 +877,7 @@ Attached: {file names of screenshots or the recording}`,
     },
     {
       title: 'Penalties',
-      body: 'No fee is published. The cost is reputation: a profile starts at 100, a low reputation limits how many reports you can file in a period, and programmes set Signal requirements measured over your last 365 days.',
+      body: 'No fee is published. The cost is reputation: a profile starts at 100, a low reputation limits how many reports you can file in a period, and programs set Signal requirements measured over your last 365 days.',
       sources: ['reputation', 'signal'],
     },
   ],
@@ -1155,7 +1155,7 @@ export const PARTS = [
   ['Title rule', 'Mechanism and consequence in one sentence, in the platform’s own title shape.'],
   ['Summary', 'What breaks and who loses, before any code.'],
   ['Exact location', 'File and lines on a pinned commit, or the URL, parameter and build.'],
-  ['Impact, mapped', 'The programme’s impact row or severity threshold, quoted, with the measured number beside it.'],
+  ['Impact, mapped', 'The program’s impact row or severity threshold, quoted, with the measured number beside it.'],
   ['Proof of concept', 'The code, the command and the pasted output.'],
   ['Recommended fix', 'The change, as a diff where it fits.'],
   ['Limits and non-claims', 'What the report does not say, what was mocked, when the path stops working.'],
@@ -1167,7 +1167,7 @@ export const COMPARISON = [
   {
     question: 'Proof of concept',
     cells: [
-      'Runnable code where the programme requires one. No reward without it.',
+      'Runnable code where the program requires one. No reward without it.',
       'Recommended for complex issues. Invalid when the issue cannot be understood without one.',
       'Coded PoC for High and Medium in competitions, unless reputation is 80 or above.',
       'Reproduction steps and supporting material. Not Applicable when impact is not demonstrated.',
@@ -1176,10 +1176,10 @@ export const COMPARISON = [
   {
     question: 'Severity scale',
     cells: [
-      'The programme’s Impacts in Scope, on a four-level scale.',
+      'The program’s Impacts in Scope, on a four-level scale.',
       'High and Medium only, against written loss thresholds.',
       'Impact × likelihood matrix, with capped categories.',
-      'CVSS 3.0, 3.1 or 4.0, or manual, as the programme lists.',
+      'CVSS 3.0, 3.1 or 4.0, or manual, as the program lists.',
     ],
   },
   {

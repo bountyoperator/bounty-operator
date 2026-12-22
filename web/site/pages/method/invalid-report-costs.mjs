@@ -73,10 +73,10 @@ const ROWS = [
   [
     'Bugcrowd',
     cells(
-      cell('Managed programmes: an account whose accuracy over the last 90 days is below 50% is limited to 6 submissions a week, for at least 7 days. Accounts with a proven record of quality are exempt.', 3),
+      cell('Managed programs: an account whose accuracy over the last 90 days is below 50% is limited to 6 submissions a week, for at least 7 days. Accounts with a proven record of quality are exempt.', 3),
       cell('The limit is assessed once you have made 10 submissions in 90 days. Until 5 of them have a final state, your lifetime accuracy is used.', 3),
       cell('A report closed N/A counts as a rejection in that accuracy. Informational and duplicate reports are left out of it.', 11),
-      cell('Identity verification is required before you take part in a managed programme.', 3),
+      cell('Identity verification is required before you take part in a managed program.', 3),
     ),
     cell('10 or more invalid reports in a row: account review, and a possible 30-day suspension where they were AI-generated or automated without validation. Submission farming: a permanent ban.', 4),
   ],
@@ -87,7 +87,7 @@ const ROWS = [
   ],
   [
     'YesWeHack',
-    cell('Each programme sets a credit price per submission. A report closed as invalid, out of scope or N/A costs the price plus twice the price: three times the price in all.', 7),
+    cell('Each program sets a credit price per submission. A report closed as invalid, out of scope or N/A costs the price plus twice the price: three times the price in all.', 7),
     cell('Spam costs the price plus three times the price: four times in all. An accepted report pays back twice the price, plus a bonus by severity.', 7),
   ],
   [
@@ -129,7 +129,7 @@ ${pageHero({
 })}
 
 <section class="section section--tight wrap" aria-labelledby="costs">
-  ${sectionHeading({ title: 'The rule on each platform', id: 'costs', lede: 'Programmes can add their own rules on top. Read the programme page before you submit.' })}
+  ${sectionHeading({ title: 'The rule on each platform', id: 'costs', lede: 'Programs can add their own rules on top. Read the program page before you submit.' })}
   ${costTable}
 </section>
 

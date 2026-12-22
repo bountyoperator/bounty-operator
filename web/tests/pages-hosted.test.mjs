@@ -91,10 +91,9 @@ test('every document names the three core profiles and lists every hosted one as
   const hostedLine = /Every other profile is hosted: ([^.]+)\./.exec(mcpReadme)[1];
   assert.deepEqual([...hostedLine.matchAll(/`([a-z-]+)`/g)].map((match) => match[1]), HOSTED.map((profile) => profile.id));
 
-  // The pricing page prices audits, and says that the monthly plan is closed.
-  const pricing = text('pricing.html');
-  assert.ok(pricing.includes('Operator, the monthly plan for the review tool, takes no new subscribers.'));
-  assert.doesNotMatch(pricing, /US\$10/);
+  // The pricing page prices audits. The pages of the closed monthly plan say that it is closed.
+  assert.doesNotMatch(text('pricing.html'), /US\$10|subscri/);
+  for (const page of ['gauntlet.html', 'panel-review.html', 'terms.html']) assert.match(text(page), /Operator takes no new subscriptions\./, page);
 });
 
 test('no page or document offers prompt export, paste-back or prepare_review for a hosted profile', () => {
