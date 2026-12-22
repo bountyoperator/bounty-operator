@@ -520,24 +520,25 @@ test('the route serves the later day of the branch and the deployed copy, and a 
   await assert.rejects(boardData(boardEnv({}), 'snapshot'), (error) => error.status === 503 && error.code === 'board_unavailable');
 });
 
-test('ledeLine reflects live snapshot totals and concurrent boardData calls coalesce upstream fetches', async (t) => {
+test('the first line of the board counts what the data holds', () => {
   assert.match(ledeLine(BUILT.snapshot), /^11 programs on HackerOne, Bugcrowd, Intigriti, YesWeHack, Immunefi, Cantina, Sherlock and Code4rena:/);
+});
 
-  let fetches = 0;
-  t.mock.method(globalThis, 'fetch', async () => {
-    fetches += 1;
-    await new Promise((resolve) => setTimeout(resolve, 15));
-    return new Response(doc('snapshot', '2026-11-12'));
+test('a request never waits on another request’s read', async (t) => {
+  // The first visitor leaves mid-read, so that read never ends. In a Worker, a promise shared
+  // with it would fail or hang every later request in the isolate.
+  let reads = 0;
+  t.mock.method(globalThis, 'fetch', () => {
+    reads += 1;
+    return reads === 1 ? new Promise(() => {}) : Promise.resolve(new Response(doc('snapshot', '2026-11-12')));
   });
   const env = boardEnv({ snapshot: doc('snapshot', '2026-11-10') });
   clearBoardData();
-  const responses = await Promise.all([
-    boardData(env, 'snapshot'),
-    boardData(env, 'snapshot'),
-    boardData(env, 'snapshot'),
-  ]);
-  assert.equal(fetches, 1);
-  assert.deepEqual(responses.map((res) => res.headers.get('x-board-day')), ['2026-11-12', '2026-11-12', '2026-11-12']);
+  boardData(env, 'snapshot');
+  const second = await Promise.race([boardData(env, 'snapshot'), new Promise((resolve) => setTimeout(resolve, 1000, null))]);
+  assert.equal(second?.headers.get('x-board-day'), '2026-11-12');
+  assert.equal((await boardData(env, 'snapshot')).status, 200);
+  assert.equal(reads, 2, 'the third request reads what the second one kept');
 });
 
 test('no Worker code asks fetch for the redirect mode the Workers runtime does not implement', async () => {

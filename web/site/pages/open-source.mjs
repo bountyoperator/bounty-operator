@@ -124,7 +124,7 @@ ${worldHead({
           <p>Finds secrets before you share files, turns Slither output into a short queue, and counts how often each kind of bug was accepted. Python 3.10 or newer, no other packages.</p>
           <p>${link({ label: 'All commands', href: `${SITE.source}#cli-reference`, external: true })}</p>
         </div>
-        <div class="install">${command('Install', 'pip install "git+https://github.com/bountyoperator/bounty-operator@v0.9.24"', 'Install bounty-kit with pip')}</div>
+        <div class="install">${command('Install', 'pip install "git+https://github.com/bountyoperator/bounty-operator@v0.9.25"', 'Install bounty-kit with pip')}</div>
       </div>
       <div class="twin">
         <div class="twin__text">

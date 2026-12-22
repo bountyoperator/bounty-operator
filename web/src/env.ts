@@ -1,6 +1,6 @@
 // Bindings and constants shared by every Worker module.
 
-export const VERSION = '0.9.24';
+export const VERSION = '0.9.25';
 export const SUPPORT_EMAIL = 'support@bountyoperator.com';
 
 /** The Workers Rate Limiting binding: a counter held at the edge, with no database write. */

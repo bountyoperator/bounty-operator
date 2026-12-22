@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.25 — 2026-12-22
+
+Website
+
+- The bounty board's data loads again. In 0.9.24 a visitor who left while it was
+  being read could make it fail for everyone after them.
+- The short films answer byte ranges, which Safari asks for before it plays a
+  video.
+
+MCP
+
+- The tools are unchanged from 0.9.24.
+
 ## 0.9.24 — 2026-12-22
 
 Website
