@@ -304,17 +304,19 @@ test('the backfill reads a day a month, then a day a week, then every day of the
 
 test('one platform’s outage does not empty the board, and a refusal is not asked again at once', async () => {
   const asked = [];
-  const fetchImpl = async (url) => {
-    asked.push(String(url));
-    if (String(url).includes('immunefi.com')) return new Response('blocked', { status: 403 });
-    if (String(url).includes('code4rena.com')) return Response.json({ data: { audits: [] } });
+  const on = (url, domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`);
+  const fetchImpl = async (address) => {
+    const url = new URL(address);
+    asked.push(url);
+    if (on(url, 'immunefi.com')) return new Response('blocked', { status: 403 });
+    if (on(url, 'code4rena.com')) return Response.json({ data: { audits: [] } });
     return new Response('not json', { status: 200 });
   };
   const { raw, failed } = await readAll({ fetchImpl, tries: 1 });
   assert.deepEqual(Object.keys(raw), ['code4rena']);
   assert.match(failed.immunefi, /^immunefi\.com: HTTP 403$/);
   assert.equal(Object.keys(failed).length, 7);
-  assert.equal(asked.filter((url) => url.includes('immunefi.com')).length, 1);
+  assert.equal(asked.filter((url) => on(url, 'immunefi.com')).length, 1);
 
   let tries = 0;
   await assert.rejects(readJson('https://cantina.xyz/x', { fetchImpl: async () => { tries += 1; return new Response('', { status: 404 }); }, tries: 3 }), /cantina\.xyz: HTTP 404/);
