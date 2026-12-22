@@ -172,6 +172,8 @@ test('the findings are numbered without a gap, and each one links to a public so
     assert.equal(findingHref(ref), `/work#${ref.toLowerCase()}`);
     assert.ok(links.length > 0, ref);
     for (const { href } of links) assert.ok(hosts.includes(new URL(href).hostname), `${ref}: ${href}`);
+    // Cantina shows a finding only after a sign-in. Its contest pages are open to anyone.
+    for (const { href } of links) assert.doesNotMatch(href, /^https:\/\/cantina\.xyz\/code\//, ref);
     // A report number in the address is the number the link is labelled with.
     for (const { href, label } of links) {
       const number = /^https:\/\/reports\.immunefi\.com\/[^/]+\/(\d+)-/.exec(href)?.[1];

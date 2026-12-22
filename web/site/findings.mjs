@@ -99,7 +99,7 @@ export const COMPETITIONS = Object.freeze([
     date: '2026-06',
     counts: { low: 1 },
     what: 'A lending market with several actions in one transaction',
-    links: [{ label: 'Finding #652', href: 'https://cantina.xyz/code/4679e0fa-85f7-4ea5-8827-ee6c70bdee6b/findings/652' }],
+    links: [{ label: 'Contest', href: 'https://cantina.xyz/competitions/4679e0fa-85f7-4ea5-8827-ee6c70bdee6b' }],
   },
   {
     id: 'stableswap-hooks',
@@ -411,7 +411,7 @@ export const FINDINGS = Object.freeze([
     impact:
       'The buyer asked for at least 100 units, and the check ran before a loss in the same transaction was applied. The buyer ended up with 30.60.',
     links: [
-      { label: 'Finding #652', href: 'https://cantina.xyz/code/4679e0fa-85f7-4ea5-8827-ee6c70bdee6b/findings/652' },
+      { label: 'Contest', href: 'https://cantina.xyz/competitions/4679e0fa-85f7-4ea5-8827-ee6c70bdee6b' },
       { label: 'Test', href: 'https://gist.github.com/krutftw/0545d4660a73f661cca91292ad56b5ed' },
     ],
   },
