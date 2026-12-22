@@ -7,8 +7,8 @@ Website
 - The site now leads with private smart contract audits by Tradi3: what an
   audit covers, fixed price ranges, and a form that asks for a quote.
 - Seventeen published findings, each with its severity, what the test measured
-  and a link to the report. A test holds every quoted line to the published
-  text.
+  and a link to a public source. A test holds every quoted line to the
+  published text.
 - New design: white pages, one typeface for text and one for code. The numbers
   of a finding are drawn as pictures you can count. Motion follows the system
   setting and can be paused on every page.
@@ -21,9 +21,11 @@ Closed
 - Paydirt, the model benchmark, is no longer updated, so its pages are gone.
   The last results and the harness stay in the repository under `bench/`.
 - The Bounty Operator Model API is closed: no new keys, no top-ups, no
-  requests. Unused credit is refunded. The support page says how to ask.
+  requests. Unused credit that was bought is refunded. The support page says
+  how to ask.
 - Operator takes no new subscribers. Subscriptions that are running keep
-  every feature until they are cancelled.
+  unlimited reviews, the Gauntlet and Panel review until they are cancelled.
+  The monthly API credit ended with the Model API.
 
 MCP
 

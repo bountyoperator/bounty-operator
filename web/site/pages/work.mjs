@@ -95,7 +95,7 @@ const body = html`
   <div class="wrap">
     <div class="twin twin--head">
       <h2 id="findings-heading">The findings, in plain words</h2>
-      <p class="lede">The worst come first. Each one links to where it was published.</p>
+      <p class="lede">The worst come first. Each one links to a public source.</p>
     </div>
     <form class="filters" data-filters>
       <div class="filters__group"><span class="filters__label" aria-hidden="true">Severity</span>${segmented({ name: 'severity', label: 'Severity', options: SEVERITY_FILTER, value: 'all' })}</div>

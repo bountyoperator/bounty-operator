@@ -67,7 +67,7 @@ The MIT skills, the Python CLI, the local and remote MCP servers, the workbench 
 
 - Immunefi profile (`https://immunefi.com/profile/Tradi3/`), read 14 December 2026: 67th on the all-time leaderboard, 56th in 2026, Top Ranked, 44 paid reports. Paid duplicates count in that total. Do not headline total earnings.
 - Competitions: 2nd of 133 in Firelight, 8th of 65 in Quantus, 15th of 186 in ENS with 17 valid Critical submissions, the most of any researcher there, 24th in Plether.
-- Seventeen published findings in `web/site/findings.mjs`, each linked to its report. The tests hold every quote to the published text.
+- Seventeen published findings in `web/site/findings.mjs`, each linked to a public source. The tests hold every quote to the published text.
 - Agent Hub (`https://github.com/ichikuruma22-star/agent-hub`), read 22 December 2026: 249 stars, 31 forks, MIT.
 - Two saved reviews in `web/public/example.mjs`: Halyard Treasury, a Critical that holds, and Tessera Staking, a Critical that becomes a Medium. Both protocols are invented and labelled so.
 - No testimonials, customer logos, user counts or revenue figures are invented or implied.
