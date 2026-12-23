@@ -139,6 +139,16 @@ test('run_review runs through the Worker on the provider key from the environmen
   assert.equal(account.structuredContent.usage.remainingToday, 0);
 });
 
+/**
+ * Waits until `ready()` holds, for ten real seconds at most. The Worker hashes
+ * and signs on Node's thread pool, so how many turns of the event loop that
+ * takes is up to the machine.
+ */
+async function until(ready) {
+  const giveUp = performance.now() + 10000;
+  while (!ready() && performance.now() < giveUp) await new Promise((resolve) => setImmediate(resolve));
+}
+
 test('a review the model writes over eight minutes comes back whole from the real Worker', { skip }, async (t) => {
   // One line of the review every 33 seconds, from the provider the caller chose.
   const lines = reviewFor('input-1/src/Vault.sol').split(/(?<=\n)/);
@@ -176,10 +186,14 @@ test('a review the model writes over eight minutes comes back whole from the rea
   );
   void reply.then(() => { answeredAt = Date.now() - startedAt; });
 
+  // The mocked clock stands still while the Worker checks the call, and again while it records the review.
+  await until(() => providerCalls.length > 0);
   for (let elapsed = 0; elapsed < FINISHED_MS + 120000 && answeredAt === null; elapsed += 5000) {
     t.mock.timers.tick(5000);
     for (let turn = 0; turn < 10; turn += 1) await new Promise((resolve) => setImmediate(resolve));
   }
+  await until(() => answeredAt !== null);
+  assert.notEqual(answeredAt, null, 'the call was answered');
   const result = (await reply).result;
   assert.equal(result.isError, false, result.content[0].text);
   assert.equal(result.structuredContent.verdict, 'prove-first');
@@ -229,7 +243,7 @@ test('a review the agent cancels mid-stream is not counted', { skip }, async (t)
   const instance = local(HOSTED_ENV, readWorker);
   const reply = instance.handle({ jsonrpc: '2.0', id: 'cancel-1', method: 'tools/call', params: { name: 'run_review', arguments: ARGS } });
   const wrote = 'event: progress\ndata: {"chars":2500}';
-  for (let turn = 0; turn < 200 && !received.includes(wrote); turn += 1) await new Promise((resolve) => setImmediate(resolve));
+  await until(() => received.includes(wrote));
   assert.ok(received.includes(wrote), 'the Worker reported the 2,500 characters written');
   // Over MCP the review text does not cross the wire before `done`, so a caller
   // that reads the stream itself and leaves early has been given nothing.
