@@ -75,6 +75,24 @@ async function readOrNull(path) {
   }
 }
 
+/**
+ * The published archive, when these exact bytes pass the smoke test and install
+ * the same files as the pack that was just tested. Otherwise null.
+ */
+async function stillGood(published, files, directory, version) {
+  if (!published) return null;
+  try {
+    if (JSON.stringify(digest(readTarball(published))) !== JSON.stringify(digest(files))) return null;
+    await mkdir(directory, { recursive: true });
+    const copy = join(directory, 'published.tgz');
+    await writeFile(copy, published);
+    await smokeTest(copy, directory, version);
+    return published;
+  } catch {
+    return null;
+  }
+}
+
 const { directory, remove } = await scratch('bo-mcp-build-');
 try {
   const packed = await pack(join(directory, 'out'));
@@ -119,14 +137,14 @@ try {
     }
   } else {
     // A pinned URL keeps its bytes: a download that still installs the same is left as it is.
-    const published = await readOrNull(join(OUTPUT, versioned));
-    const bytes = published ? await verifyTarball(published, { published: true }).then(() => published, () => packed.bytes) : packed.bytes;
+    const kept = await stillGood(await readOrNull(join(OUTPUT, versioned)), files, join(directory, 'published'), packed.version);
+    const bytes = kept ?? packed.bytes;
     await mkdir(OUTPUT, { recursive: true });
     await writeFile(join(OUTPUT, versioned), bytes);
     await writeFile(join(OUTPUT, LATEST), bytes);
     await writeFile(join(OUTPUT, SUMS), sumsFor([[versioned, bytes], [LATEST, bytes], ...earlier]));
 
-    console.log(`MCP download: ${versioned}, ${files.size} files, ${bytes.length} bytes`);
+    console.log(`MCP download: ${versioned}, ${files.size} files, ${bytes.length} bytes${kept ? ', the published file kept as it is' : ''}`);
     for (const path of [...files.keys()].sort()) console.log(`  ${path.slice('package/'.length)}`);
     console.log(`Verified against the whitelist, installed into an empty folder, handshake answered with ${TOOLS.length} tools.`);
     console.log(`SHA256 ${sha256(bytes)}`);
