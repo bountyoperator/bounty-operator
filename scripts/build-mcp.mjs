@@ -19,7 +19,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { handshake, install, pack, readTarball, scratch, sha256, verifyTarball } from '../mcp/scripts/tarball.mjs';
+import { handshake, install, installedPart, pack, readTarball, scratch, sha256, verifyTarball } from '../mcp/scripts/tarball.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = join(ROOT, 'web', 'public', 'dl');
@@ -57,9 +57,9 @@ async function smokeTest(tarball, directory, version) {
   if (!/^scope:run_review .*report:prepare_review verdict:run_review$/.test(tools)) throw new Error(`The gauntlet plan routes its stages as: ${tools}.`);
 }
 
-/** path -> sha256 for every file in a tarball. */
+/** path -> sha256 of what an install takes from every file in a tarball. */
 function digest(files) {
-  return Object.fromEntries([...files].map(([path, bytes]) => [path, sha256(bytes)]).sort(([a], [b]) => a.localeCompare(b)));
+  return Object.fromEntries([...files].map(([path, bytes]) => [path, sha256(installedPart(path, bytes))]).sort(([a], [b]) => a.localeCompare(b)));
 }
 
 function sumsFor(entries) {
@@ -104,7 +104,7 @@ try {
       problems.push(`web/public/dl/ is missing ${[!published && versioned, !latest && LATEST, !sums && SUMS].filter(Boolean).join(', ')}`);
     } else {
       if (!published.equals(latest)) problems.push(`${LATEST} and ${versioned} differ`);
-      await verifyTarball(published).catch((error) => problems.push(`${versioned}: ${error.message}`));
+      await verifyTarball(published, { published: true }).catch((error) => problems.push(`${versioned}: ${error.message}`));
       const [built, served] = [digest(files), digest(readTarball(published))];
       const changed = [...new Set([...Object.keys(built), ...Object.keys(served)])].filter((path) => built[path] !== served[path]);
       if (changed.length) problems.push(`${versioned} is stale: ${changed.join(', ')}`);
@@ -118,15 +118,18 @@ try {
       console.log(`MCP download is current: ${versioned}, ${files.size} files.`);
     }
   } else {
+    // A pinned URL keeps its bytes: a download that still installs the same is left as it is.
+    const published = await readOrNull(join(OUTPUT, versioned));
+    const bytes = published ? await verifyTarball(published, { published: true }).then(() => published, () => packed.bytes) : packed.bytes;
     await mkdir(OUTPUT, { recursive: true });
-    await writeFile(join(OUTPUT, versioned), packed.bytes);
-    await writeFile(join(OUTPUT, LATEST), packed.bytes);
-    await writeFile(join(OUTPUT, SUMS), sumsFor([[versioned, packed.bytes], [LATEST, packed.bytes], ...earlier]));
+    await writeFile(join(OUTPUT, versioned), bytes);
+    await writeFile(join(OUTPUT, LATEST), bytes);
+    await writeFile(join(OUTPUT, SUMS), sumsFor([[versioned, bytes], [LATEST, bytes], ...earlier]));
 
-    console.log(`MCP download: ${versioned}, ${files.size} files, ${packed.bytes.length} bytes`);
+    console.log(`MCP download: ${versioned}, ${files.size} files, ${bytes.length} bytes`);
     for (const path of [...files.keys()].sort()) console.log(`  ${path.slice('package/'.length)}`);
     console.log(`Verified against the whitelist, installed into an empty folder, handshake answered with ${TOOLS.length} tools.`);
-    console.log(`SHA256 ${sha256(packed.bytes)}`);
+    console.log(`SHA256 ${sha256(bytes)}`);
     console.log(`Written to ${OUTPUT}`);
   }
 } finally {

@@ -5,9 +5,10 @@ import assert from 'node:assert/strict';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
+import { gzipSync } from 'node:zlib';
 
 import { ENGINE_FILES, ENGINE_SOURCE } from '../scripts/sync-engine.mjs';
-import { WHITELIST, assertNoHostedMethod, expectedFiles, handshake, hostedTextIn, install, pack, readTarball, scratch, sha256, verifyTarball } from '../scripts/tarball.mjs';
+import { WHITELIST, assertNoHostedMethod, expectedFiles, handshake, hostedTextIn, install, installedPart, pack, readTarball, scratch, sha256, verifyTarball } from '../scripts/tarball.mjs';
 import { PACKAGE_ROOT, VAULT } from './helpers.mjs';
 
 const TOOL_NAMES = ['list_profiles', 'prepare_review', 'run_gauntlet_plan', 'build_packet', 'account', 'run_review'];
@@ -93,23 +94,53 @@ test('a file that repeats eight words of a hosted method is found, however it is
   assert.deepEqual(hostedTextIn(files, {}), []);
 });
 
+/** An uncompressed tar archive of the given entries. */
+function tar(entries) {
+  const blocks = [];
+  for (const { name, body = Buffer.alloc(0), type = '0' } of entries) {
+    const header = Buffer.alloc(512);
+    header.write(name, 0, 100, 'utf8');
+    header.write('0000644\0', 100, 8, 'ascii');
+    header.write(`${body.length.toString(8).padStart(11, '0')}\0`, 124, 12, 'ascii');
+    header.write(type, 156, 1, 'ascii');
+    header.write('ustar\0', 257, 6, 'ascii');
+    blocks.push(header, body, Buffer.alloc((512 - (body.length % 512)) % 512));
+  }
+  blocks.push(Buffer.alloc(1024));
+  return Buffer.concat(blocks);
+}
+
+test('a published download stays current when only a test library changed', async (t) => {
+  const { directory, remove } = await scratch();
+  t.after(remove);
+  const files = await verifyTarball((await pack(join(directory, 'out'))).bytes);
+  const withManifest = (change) => {
+    const manifest = JSON.parse(files.get('package/package.json').toString('utf8'));
+    change(manifest);
+    const body = Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`);
+    return gzipSync(tar([...files].map(([name, bytes]) => ({ name, body: name === 'package/package.json' ? body : bytes }))));
+  };
+
+  const olderTestLibrary = withManifest((manifest) => { manifest.devDependencies = { '@modelcontextprotocol/sdk': '1.0.0' }; });
+  await verifyTarball(olderTestLibrary, { published: true });
+  // A tarball packed just now still has to match byte for byte.
+  await assert.rejects(verifyTarball(olderTestLibrary), /package\/package\.json in the tarball differs/);
+
+  // Everything an install does read still counts, in package.json and beside it.
+  for (const change of [
+    (manifest) => { manifest.version = '0.0.1'; },
+    (manifest) => { manifest.dependencies = { hono: '4.0.0' }; },
+    (manifest) => { manifest.bin = { 'bounty-operator-mcp': 'src/server.mjs' }; },
+    (manifest) => { manifest.scripts.postinstall = 'node x.mjs'; },
+  ]) {
+    await assert.rejects(verifyTarball(withManifest(change), { published: true }), /package\/package\.json in the tarball differs/);
+  }
+  const readme = Buffer.from('changed');
+  assert.ok(installedPart('package/README.md', readme).equals(readme));
+});
+
 test('the tarball reader refuses what a package must not hold', async () => {
   const packageJson = await readFile(join(PACKAGE_ROOT, 'package.json'));
-  const tar = (entries) => {
-    const blocks = [];
-    for (const { name, body = Buffer.alloc(0), type = '0' } of entries) {
-      const header = Buffer.alloc(512);
-      header.write(name, 0, 100, 'utf8');
-      header.write('0000644\0', 100, 8, 'ascii');
-      header.write(`${body.length.toString(8).padStart(11, '0')}\0`, 124, 12, 'ascii');
-      header.write(type, 156, 1, 'ascii');
-      header.write('ustar\0', 257, 6, 'ascii');
-      blocks.push(header, body, Buffer.alloc((512 - (body.length % 512)) % 512));
-    }
-    blocks.push(Buffer.alloc(1024));
-    return Buffer.concat(blocks);
-  };
-  const { gzipSync } = await import('node:zlib');
 
   const plain = readTarball(gzipSync(tar([{ name: 'package/package.json', body: packageJson }, { name: 'package/src/', type: '5' }])));
   assert.deepEqual([...plain.keys()], ['package/package.json']);

@@ -79,6 +79,21 @@ async function listed(directory) {
   return names.map((name) => `${directory}/${name}`);
 }
 
+/**
+ * What an install takes from one packaged file. That is the file itself, except
+ * for package.json: npm ignores the devDependencies of an installed package, so
+ * a newer test library does not make a published download out of date.
+ *
+ * @param {string} path  Path in the tarball, starting with "package/".
+ * @param {Buffer} bytes
+ * @returns {Buffer}
+ */
+export function installedPart(path, bytes) {
+  if (path !== 'package/package.json') return bytes;
+  const { devDependencies, ...manifest } = JSON.parse(bytes.toString('utf8'));
+  return Buffer.from(JSON.stringify(manifest));
+}
+
 /** The files the tarball must hold, as paths inside the package. */
 export async function expectedFiles() {
   const files = ['package.json', 'README.md', 'LICENSE', 'server.json', ...(await listed('bin')), ...(await listed('src')), ...ENGINE_FILES.map((name) => `lib/${name}`)];
@@ -155,10 +170,16 @@ export async function assertNoHostedMethod(files) {
  * source, and for text of a hosted method. Returns its files; throws with the
  * first difference.
  *
+ * A tarball packed just now matches the folder byte for byte. With `published`,
+ * the tarball is a download that is already out, and package.json is compared
+ * by what an install takes from it (see installedPart).
+ *
  * @param {Buffer} tgz
+ * @param {{ published?: boolean }} [options]
  * @returns {Promise<Map<string, Buffer>>}
  */
-export async function verifyTarball(tgz) {
+export async function verifyTarball(tgz, { published = false } = {}) {
+  const part = published ? installedPart : (path, bytes) => bytes;
   const files = readTarball(tgz);
   const paths = [...files.keys()].sort();
 
@@ -174,7 +195,7 @@ export async function verifyTarball(tgz) {
 
   for (const path of expected) {
     const onDisk = await readFile(join(PACKAGE_ROOT, path.slice('package/'.length)));
-    if (!onDisk.equals(files.get(path))) throw new Error(`${path} in the tarball differs from the file in mcp/.`);
+    if (!part(path, onDisk).equals(part(path, files.get(path)))) throw new Error(`${path} in the tarball differs from the file in mcp/.`);
   }
   for (const name of ENGINE_FILES) {
     const source = await readFile(join(ENGINE_SOURCE, name));
