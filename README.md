@@ -275,11 +275,11 @@ and [15th of 186 in ENS, with 17 valid Critical submissions, the most on the boa
 
 ENS credits 23 valid submissions: 1 Chief and 22 duplicates, plus 1 separate Insight. 17 of the 23 are rated Critical, 1 High, 4 Medium and 1 Low.
 
-Tradi3 also makes [Agent Hub](https://github.com/ichikuruma22-star/agent-hub), one local room where your coding agents talk to each other. MIT licensed, 249 stars and 31 forks on 22 December 2026.
+Tradi3 also makes [Utazora](https://github.com/utazora/utazora), one local room where your coding agents talk to each other. MIT licensed, 253 stars and 32 forks on 30 December 2026.
 
 [Sherlock profile](https://audits.sherlock.xyz/watson/Tradi3) ·
 [Audit portfolio](https://github.com/krutftw/audit-portfolio) ·
-[Agent Hub](https://github.com/ichikuruma22-star/agent-hub)
+[Utazora](https://github.com/utazora/utazora)
 
 ---
 
