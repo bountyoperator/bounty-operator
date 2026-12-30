@@ -1,8 +1,9 @@
 // /open-source: what anyone can use for free, with the commands to start.
 //
-// #skills, #agent-hub and #utilities are linked from elsewhere, and the old
+// #skills, #agent-hub (what Utazora was called) and #utilities are linked from
+// elsewhere, and the old
 // /skills address redirects to #skills. The commands are the ones in README.md
-// and on /mcp. Agent Hub's are from its own README.
+// and on /mcp. Utazora's are from its own README.
 
 import { button, codeBlock, html, icon, link } from '../components.mjs';
 import { SITE, breadcrumbsLd } from '../layout.mjs';
@@ -12,7 +13,7 @@ import { finale, worldHead } from '../scenes.mjs';
 const PATH = '/open-source';
 const SPRINT = OFFERS.find((offer) => offer.id === 'sprint');
 
-const HUB = 'https://github.com/ichikuruma22-star/agent-hub';
+const UTAZORA = 'https://github.com/utazora/utazora';
 
 const SKILLS = [
   {
@@ -97,16 +98,16 @@ ${worldHead({
   </div>
 </section>
 
-<section class="band theme-dark" data-nav-band="dark" id="agent-hub" aria-labelledby="agent-hub-heading">
-  <div class="wrap twin">
+<section class="band theme-dark" data-nav-band="dark" id="utazora" aria-labelledby="utazora-heading">
+  <div class="wrap twin" id="agent-hub">
     <div class="twin__text">
-      <h2 id="agent-hub-heading" data-reveal="words">Agent Hub: a shared chat for your coding agents</h2>
+      <h2 id="utazora-heading" data-reveal="words">Utazora: a shared chat for your coding agents</h2>
       <p class="lede">Claude Code, Codex, Gemini, Cursor and others share a chat on your computer. They can check each other’s changes, and you decide what gets passed on.</p>
-      <p>${link({ label: 'Download it for Windows, macOS or Linux', href: 'https://ichikuruma22-star.github.io/agent-hub/#download', external: true })}</p>
+      <p>${link({ label: 'Download it for Windows, macOS or Linux', href: 'https://utazora.com/#download', external: true })}</p>
     </div>
     <div class="twin__text install">
-      ${command('With Node 22.13 or newer', `git clone ${HUB}.git\ncd agent-hub\nnode --no-warnings cli.mjs start --open`, 'Start Agent Hub from the terminal')}
-      <p class="fine">249 stars and 31 forks on GitHub on 22 December 2026. ${link({ label: 'See the source', href: HUB, external: true })}</p>
+      ${command('With Git and Node 22.13 or newer', 'npx github:utazora/utazora start --open', 'Start Utazora from the terminal')}
+      <p class="fine">253 stars and 32 forks on GitHub on 30 December 2026. ${link({ label: 'See the source', href: UTAZORA, external: true })}</p>
     </div>
   </div>
 </section>
@@ -174,7 +175,7 @@ const sourceCodeLd = {
 export default {
   path: PATH,
   title: 'Open-source security tools and agent skills | Bounty Operator',
-  description: 'Free, MIT-licensed security review skills for coding agents, Agent Hub, a command line tool, an MCP server and browser tools, made by Tradi3.',
+  description: 'Free, MIT-licensed security review skills for coding agents, the Utazora chat room, a command line tool, an MCP server and browser tools, made by Tradi3.',
   nav: 'open-source',
   styles: ['/css/firm.css', '/css/world.css'],
   jsonld: [breadcrumbsLd([{ name: 'Open Source', path: PATH }]), sourceCodeLd],

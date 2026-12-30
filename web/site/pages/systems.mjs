@@ -17,7 +17,7 @@ const PHASES = [
   {
     title: 'Several models read the code',
     text: 'Each one works in its own copy of the code, and I compare what they come back with.',
-    more: html`The tool I built for this is open source, with 249 stars on GitHub on 22 December 2026: ${link({ label: 'Agent Hub', href: 'https://github.com/ichikuruma22-star/agent-hub', external: true })}`,
+    more: html`The tool I built for this is open source, with 253 stars on GitHub on 30 December 2026: ${link({ label: 'Utazora', href: 'https://github.com/utazora/utazora', external: true })}`,
   },
   {
     title: 'I try to rule each one out',

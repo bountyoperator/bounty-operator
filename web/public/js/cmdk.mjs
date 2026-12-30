@@ -13,7 +13,7 @@ export const ENTRIES = Object.freeze([
   { label: 'Monthly retainer', hint: 'From $6,500 / month, up to 25 hours a month', href: '/services#tier-retainer', words: 'ongoing subscription price' },
   { label: 'Track record', hint: 'Eight contests, seventeen published findings', href: '/work', words: 'results portfolio leaderboard reports pdf critical immunefi plether ens firelight quantus metric morpho midnight stableswap base azul' },
   { label: 'How AI is used in an audit', hint: 'Four steps, and the twelve questions a finding has to answer', href: '/systems', words: 'systems agents checks method privacy' },
-  { label: 'Open-source tools', hint: 'Skills for coding agents, Agent Hub, a command line tool', href: '/open-source', words: 'skills mit claude codex cursor cli github' },
+  { label: 'Open-source tools', hint: 'Skills for coding agents, Utazora, a command line tool', href: '/open-source', words: 'skills mit claude codex cursor cli github utazora agent hub' },
   { label: 'Browser tools', hint: 'Report check, packet verifier, secret check and two more', href: '/tools', words: 'free slither acceptance rates sha-256' },
   { label: 'MCP server', hint: 'Set it up in Claude Code, Codex, Cursor and others', href: '/mcp', words: 'install token remote stdio' },
   { label: 'Bug bounty board', hint: 'Every public program on eight platforms', href: '/board', words: 'programs contests rewards scope' },

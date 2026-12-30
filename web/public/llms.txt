@@ -20,7 +20,7 @@ A hosted review sends the user's files and provider key through bountyoperator.c
 
 ## Open source and tools
 
-- [Open source](https://bountyoperator.com/open-source): Five review skills for coding agents (`solidity-review`, `code-security-review`, `challenge-report`, `gauntlet`, `hunt-with-gate`), Agent Hub, the `bounty-kit` command line tool, the MCP server and the browser tools, with the command that starts each one.
+- [Open source](https://bountyoperator.com/open-source): Five review skills for coding agents (`solidity-review`, `code-security-review`, `challenge-report`, `gauntlet`, `hunt-with-gate`), Utazora (a shared chat for coding agents), the `bounty-kit` command line tool, the MCP server and the browser tools, with the command that starts each one.
 - [Bounty board](https://bountyoperator.com/board): Daily public index of bug bounty programs and open audit contests across HackerOne, Bugcrowd, Intigriti, YesWeHack, Immunefi, Cantina, Sherlock and Code4rena, with rewards, scope sizes, 30-day changes, submission fees, KYC and PoC requirements. Public JSON endpoints: https://bountyoperator.com/api/board/snapshot and https://bountyoperator.com/api/board/programs.
 - [Workbench](https://bountyoperator.com/workbench#workspace): The review tool in the browser. Export a core profile as a prompt with no account, or run a review with your own API key. Every review downloads as a packet with SHA-256 checksums.
 - [Method](https://bountyoperator.com/method): Why bug bounty reports get closed. Twelve checks, the question each one asks, why reports fail it and the verdict it leads to.
